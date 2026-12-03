@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-304",
+  "id": "ent-304-ir-disclosure-publication",
+  "version": "1.0.0",
+  "title": "IR開示資料の作成・審査・公表管理",
+  "department": "IR・ディスクロージャー",
+  "governance": {
+    "owner": "IR部長（適時開示の主管）",
+    "assignee": "IR担当者（開示案の起案・解禁時刻の確認・公表予約・結果照合）および決算・開示担当の経理担当者（数値照合）",
+    "approvers": [
+      "IR担当役員",
+      "情報取扱責任者（適時開示責任者）"
+    ],
+    "classification": "RESTRICTED",
+    "purpose": "ir-disclosure-publication",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "解禁時刻の到来確認後に、承認版の件名と開示メタデータ（資料ID・開示区分・対象期間・解禁日時）だけを合成の公表予約システム（参照システム）へ送信する。インサイダーリストは送信しない。実際の適時開示・IRサイト掲載・報道配信などの実公表は行わない。金融商品取引法・取引所規則（適時開示、フェア・ディスクロージャー・ルール、インサイダー取引規制）に関する判断は、導入先責任者と有資格の専門家による検証が必要。",
+    "cancellation": "公表予約の送信前は起案者またはIR部長（owner）が理由を記録して取消できる。送信結果が未確定の間の取消は拒否し、参照システムとの照合で結果を確定させてから判断する。送信後は取消さず、訂正開示を新しい案件として起案する。",
+    "recovery": "公表予約の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重予約しない。承認後に内容が変わった版は送信を拒否するため、取消して数値照合・承認からやり直す。解禁時刻前の解禁操作は拒否されるので、時刻到来後に再実行する。同時操作で版番号が古い側は競合として拒否され、最新版を読み直して再実行する。"
+  },
+  "attributes": {
+    "documentRef": {
+      "type": "string",
+      "label": "開示資料ID（合成）",
+      "required": true
+    },
+    "disclosureType": {
+      "type": "string",
+      "label": "開示区分",
+      "required": true
+    },
+    "fiscalPeriod": {
+      "type": "string",
+      "label": "対象期間",
+      "required": true
+    },
+    "releaseAt": {
+      "type": "date",
+      "label": "解禁日時（UTC）",
+      "required": true
+    },
+    "insiderList": {
+      "type": "strings",
+      "label": "インサイダーリスト（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "draft",
+      "label": "開示案",
+      "kind": "start",
+      "roles": [
+        "ir-drafter"
+      ]
+    },
+    {
+      "id": "figure-check",
+      "label": "数値照合",
+      "kind": "task",
+      "roles": [
+        "financial-reporting-reviewer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "担当/責任者承認",
+      "kind": "approval",
+      "roles": [
+        "ir-executive",
+        "disclosure-officer"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "release-time",
+      "label": "解禁時刻",
+      "kind": "task",
+      "roles": [
+        "ir-manager"
+      ]
+    },
+    {
+      "id": "publish-reservation",
+      "label": "公表予約",
+      "kind": "effect",
+      "roles": [
+        "ir-manager"
+      ],
+      "destination": "synthetic-disclosure-scheduler",
+      "payload": [
+        "documentRef",
+        "disclosureType",
+        "fiscalPeriod",
+        "releaseAt"
+      ]
+    },
+    {
+      "id": "result-check",
+      "label": "結果照合",
+      "kind": "task",
+      "roles": [
+        "ir-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "未公表情報漏えい",
+      "until": "release-time",
+      "participantsAttribute": "insiderList"
+    },
+    {
+      "type": "notBefore",
+      "counterexample": "解禁前送信",
+      "attribute": "releaseAt",
+      "stages": [
+        "release-time",
+        "publish-reservation"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "版差替え",
+      "approval": "approval",
+      "effect": "publish-reservation"
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "取消競合"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "数値照合者による自己承認",
+      "stages": [
+        "figure-check",
+        "approval"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "照合根拠のない開示数値",
+      "stage": "figure-check"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "documentRef": "synthetic-ir-doc-fy2099-q1-summary",
+      "disclosureType": "quarterly-earnings-summary",
+      "fiscalPeriod": "FY2099-Q1",
+      "releaseAt": "2000-04-01T06:00:00Z",
+      "insiderList": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-insider-ir-001"
+      ]
+    }
+  }
+}

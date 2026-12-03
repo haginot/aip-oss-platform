@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-402",
+  "id": "ent-402-candidate-selection",
+  "version": "1.0.0",
+  "title": "候補者管理・面接調整・評価",
+  "department": "人事（採用）",
+  "governance": {
+    "owner": "人事部長（採用選考の主管）",
+    "assignee": "採用コーディネーター（応募受付・同意記録と保存期限の登録・面接調整）、採用担当の個人情報管理者（同意/保存期限の確認）、面接官（事前に定めた職務関連の評価項目による評価の記録）",
+    "approvers": [
+      "採用部門の管理職（選考判断）",
+      "人事採用責任者（選考判断）"
+    ],
+    "classification": "STRICT",
+    "purpose": "candidate-selection",
+    "retention": "P1Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "面接日時の調整依頼として、候補者ID・面接日時・面接形式だけを合成の面接日程調整サービス（参照システム）へ送信する。評価内容・選考チーム・他の候補者の情報は送信しない。実在の候補者への連絡は行わない。個人情報の取得・保存期間、職業安定法に基づく適正な採用選考（本人に責任のない事項等の把握禁止）、AI利用の説明は、導入先責任者と専門家による検証が必要。",
+    "cancellation": "応募辞退・募集終了の場合は起案者または人事部長（owner）が理由を記録して取消できる。面接調整の送信結果が未確定の間は取消さず照合で確定させる。取消は不採用の判断ではなく、選考判断は人による選考判断の工程でのみ記録する。",
+    "recovery": "面接調整の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重連絡しない。保存期限を過ぎた応募は以後の工程を拒否するため、本人の同意を取り直して新しい案件で受け付けるか取消す。面接官資格が失効した場合は更新後に再実行する。"
+  },
+  "attributes": {
+    "candidateRef": {
+      "type": "string",
+      "label": "候補者ID（合成）",
+      "required": true
+    },
+    "requisitionRef": {
+      "type": "string",
+      "label": "求人ID（合成）",
+      "required": true
+    },
+    "consentRef": {
+      "type": "string",
+      "label": "選考目的の同意記録ID",
+      "required": true
+    },
+    "retentionUntil": {
+      "type": "date",
+      "label": "応募情報の保存期限",
+      "required": true
+    },
+    "hiringTeam": {
+      "type": "strings",
+      "label": "当該候補者の選考チーム（合成ID）",
+      "required": true
+    },
+    "interviewAt": {
+      "type": "date",
+      "label": "面接日時（UTC）",
+      "required": true
+    },
+    "interviewFormat": {
+      "type": "string",
+      "label": "面接形式",
+      "required": true
+    },
+    "evaluationCriteria": {
+      "type": "strings",
+      "label": "評価項目（職務関連のみ）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "application",
+      "label": "応募",
+      "kind": "start",
+      "roles": [
+        "recruiting-coordinator"
+      ]
+    },
+    {
+      "id": "consent-retention",
+      "label": "同意/保存期限",
+      "kind": "task",
+      "roles": [
+        "recruiting-privacy-officer"
+      ]
+    },
+    {
+      "id": "interview-scheduling",
+      "label": "面接調整",
+      "kind": "effect",
+      "roles": [
+        "recruiting-scheduler"
+      ],
+      "destination": "synthetic-interview-scheduler",
+      "payload": [
+        "candidateRef",
+        "interviewAt",
+        "interviewFormat"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "評価",
+      "kind": "task",
+      "roles": [
+        "interviewer"
+      ]
+    },
+    {
+      "id": "selection-decision",
+      "label": "人による選考判断",
+      "kind": "approval",
+      "roles": [
+        "hiring-line-manager",
+        "hr-recruiting-lead"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "候補者間漏えい",
+      "until": "consent-retention",
+      "participantsAttribute": "hiringTeam",
+      "permanent": true
+    },
+    {
+      "type": "validity",
+      "counterexample": "保存期限切れの応募情報の利用",
+      "attribute": "retentionUntil",
+      "stages": [
+        "consent-retention",
+        "interview-scheduling",
+        "evaluation",
+        "selection-decision"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "不要な属性推論",
+      "attribute": "evaluationCriteria",
+      "allowed": [
+        "job-skills",
+        "work-experience",
+        "problem-solving",
+        "communication",
+        "role-motivation"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "不要な属性推論",
+      "patterns": [
+        "本籍|出生地|出身地|門地|家族構成|家族の職業|家庭環境",
+        "宗教|支持政党|思想|信条|人生観|愛読書|尊敬する人物",
+        "労働組合|学生運動|社会運動",
+        "病歴|既往歴|健康状態|障害の有無|妊娠|出産予定",
+        "性的指向|性自認|人種|民族",
+        "(?:年齢|性別|国籍|婚姻)(?:を|の)?(?:推定|推測|推論)"
+      ],
+      "example": "面接メモ: 出身地と家族構成から定着性を推測"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "AI自動不採用",
+      "stage": "selection-decision",
+      "qualification": "human-hiring-decision"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "面接官の権限超過",
+      "stages": [
+        "evaluation",
+        "selection-decision"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "candidateRef": "synthetic-candidate-0042",
+      "requisitionRef": "synthetic-req-2099-007",
+      "consentRef": "synthetic-consent-0042-selection",
+      "retentionUntil": "2099-12-31T00:00:00Z",
+      "hiringTeam": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-interviewer-07"
+      ],
+      "interviewAt": "2099-05-10T01:00:00Z",
+      "interviewFormat": "online-video",
+      "evaluationCriteria": [
+        "job-skills",
+        "problem-solving"
+      ]
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-401",
+  "id": "ent-401-hiring-requisition",
+  "version": "1.0.0",
+  "title": "採用計画・求人承認",
+  "department": "人事（採用）",
+  "governance": {
+    "owner": "人事部長（要員計画・採用の主管）",
+    "assignee": "採用部門の管理職（採用枠/予算申請と求人票案の起案）、採用担当者（求人票版確定・公開依頼）",
+    "approvers": [
+      "人事ビジネスパートナー（要員計画・処遇の確認）",
+      "採用部門長（予算・業務必要性の確認）",
+      "要員計画委員会（同一申請者の未完了申請の合計が閾値を超える場合）"
+    ],
+    "classification": "STRICT",
+    "purpose": "hiring-requisition",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "人事・部門の双方が承認した版の求人票（職種・雇用形態・勤務地・給与レンジ・掲載先）だけを合成の求人掲載ゲートウェイ（参照システム）へ公開依頼として送信する。要員計画の残枠や採用予算は送信しない。実在の求人媒体への掲載は行わない。労働条件明示・募集時の表示義務・均等待遇など労働法令上の要件は、導入先責任者と社会保険労務士等の専門家による検証が必要。",
+    "cancellation": "公開依頼の送信前は申請者または人事部長（owner）が理由を記録して取消でき、取消で採用枠は解放される。送信結果が未確定の間は取消さず照合で確定させる。掲載後の募集停止は新しい案件（掲載停止依頼）として扱う。",
+    "recovery": "公開依頼の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重掲載しない。承認後に求人票や雇用条件が変わった版は送信を拒否するため、取消して申請から再承認を受ける。採用枠を超える申請は登録時点で拒否されるので、要員計画の残枠を確認して人数を直す。"
+  },
+  "attributes": {
+    "positionTitle": {
+      "type": "string",
+      "label": "職種",
+      "required": true
+    },
+    "departmentCode": {
+      "type": "string",
+      "label": "採用部門（合成ID）",
+      "required": true
+    },
+    "openings": {
+      "type": "integer",
+      "label": "採用人数",
+      "required": true
+    },
+    "remainingHeadcount": {
+      "type": "integer",
+      "label": "要員計画の残枠（人）",
+      "required": true
+    },
+    "hiringBudgetJpy": {
+      "type": "integer",
+      "label": "採用予算（円）",
+      "required": true
+    },
+    "employmentType": {
+      "type": "string",
+      "label": "雇用形態",
+      "required": true
+    },
+    "workLocation": {
+      "type": "string",
+      "label": "勤務地",
+      "required": true
+    },
+    "salaryMinJpy": {
+      "type": "integer",
+      "label": "年収レンジ下限（円）",
+      "required": true
+    },
+    "salaryMaxJpy": {
+      "type": "integer",
+      "label": "年収レンジ上限（円）",
+      "required": true
+    },
+    "jobBoards": {
+      "type": "strings",
+      "label": "掲載先",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "採用枠/予算申請",
+      "kind": "start",
+      "roles": [
+        "hiring-manager"
+      ]
+    },
+    {
+      "id": "hr-approval",
+      "label": "人事/部門承認",
+      "kind": "approval",
+      "roles": [
+        "hr-business-partner",
+        "department-head"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "finalize",
+      "label": "求人票版確定",
+      "kind": "task",
+      "roles": [
+        "recruiter"
+      ]
+    },
+    {
+      "id": "publish-request",
+      "label": "公開依頼",
+      "kind": "effect",
+      "roles": [
+        "recruiter"
+      ],
+      "destination": "synthetic-job-board-gateway",
+      "payload": [
+        "positionTitle",
+        "employmentType",
+        "workLocation",
+        "salaryMinJpy",
+        "salaryMaxJpy",
+        "jobBoards"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "採用枠超過",
+      "attribute": "openings",
+      "stages": [
+        "hr-approval",
+        "publish-request"
+      ],
+      "limitAttribute": "remainingHeadcount"
+    },
+    {
+      "type": "splitThreshold",
+      "counterexample": "採用枠超過",
+      "attribute": "openings",
+      "threshold": 5,
+      "approval": "hr-approval",
+      "role": "headcount-committee"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "雇用条件変更",
+      "stage": "hr-approval",
+      "attributes": [
+        "employmentType",
+        "workLocation",
+        "salaryMinJpy",
+        "salaryMaxJpy",
+        "openings"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未承認公開",
+      "approval": "hr-approval",
+      "effect": "publish-request"
+    },
+    {
+      "type": "audience",
+      "counterexample": "未承認公開",
+      "attribute": "jobBoards",
+      "allowed": [
+        "corporate-careers-site",
+        "synthetic-job-board-a",
+        "synthetic-job-board-b"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "positionTitle": "合成：バックエンドエンジニア",
+      "departmentCode": "synthetic-dept-platform",
+      "openings": 2,
+      "remainingHeadcount": 4,
+      "hiringBudgetJpy": 3000000,
+      "employmentType": "full-time-permanent",
+      "workLocation": "synthetic-office-tokyo",
+      "salaryMinJpy": 6000000,
+      "salaryMaxJpy": 8500000,
+      "jobBoards": [
+        "corporate-careers-site",
+        "synthetic-job-board-a"
+      ]
+    }
+  }
+}

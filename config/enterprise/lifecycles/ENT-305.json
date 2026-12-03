@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-305",
+  "id": "ent-305-investor-meeting-qa",
+  "version": "1.0.0",
+  "title": "投資家面談・QA・フォローアップ",
+  "department": "IR・ディスクロージャー",
+  "governance": {
+    "owner": "IR部長（投資家対応の主管）",
+    "assignee": "IR担当者（面談準備）、開示担当者（承認済み開示資料の参照確認）、IRアナリスト（QA案の作成）",
+    "approvers": [
+      "IR責任者",
+      "法務・開示担当（フェア・ディスクロージャー確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "investor-meeting-qa",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "レビュー済みのQA・フォローアップ版の件名と面談メタデータ（投資家ID・面談日・送付先・引用した公表資料ID）だけを合成のIR面談履歴・送付キュー（参照システム）へ登録する。実在の投資家・アナリストへの送付や面談は行わない。フェア・ディスクロージャー・ルールやインサイダー取引規制の解釈は、導入先責任者と有資格の専門家による検証が必要。",
+    "cancellation": "履歴登録の前は起案者またはIR部長（owner）が理由を記録して取消できる（面談中止・日程取消など）。登録結果が未確定の間は取消さず照合で確定させる。登録後は取消さず、訂正が必要な場合は新しい案件で訂正のフォローアップを起案しレビューを受ける。",
+    "recovery": "履歴登録の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重送付しない。レビュー後に内容が変わった版は登録を拒否するため、取消してQA案からやり直す。未公表を示す記載、確認済み資料一覧にない出典、面談相手以外の送付先を含む入力は拒否されるので、公表済み資料だけに直して再入力する。参照可能資料の一覧は開示担当の確認後に変更できない。"
+  },
+  "attributes": {
+    "investorOrg": {
+      "type": "string",
+      "label": "面談相手の投資家ID（合成）",
+      "required": true
+    },
+    "meetingDate": {
+      "type": "date",
+      "label": "面談日",
+      "required": true
+    },
+    "publishedMaterials": {
+      "type": "strings",
+      "label": "参照可能な公表済み開示資料ID",
+      "required": true
+    },
+    "citedSources": {
+      "type": "strings",
+      "label": "QAで引用した資料ID",
+      "required": true
+    },
+    "followUpRecipients": {
+      "type": "strings",
+      "label": "フォローアップ送付先（投資家ID:担当者ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "prepare",
+      "label": "面談準備",
+      "kind": "start",
+      "roles": [
+        "ir-staff"
+      ]
+    },
+    {
+      "id": "materials-check",
+      "label": "承認済み開示資料のみ参照",
+      "kind": "task",
+      "roles": [
+        "disclosure-officer"
+      ]
+    },
+    {
+      "id": "qa-draft",
+      "label": "QA案",
+      "kind": "task",
+      "roles": [
+        "ir-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "review",
+      "label": "レビュー",
+      "kind": "approval",
+      "roles": [
+        "ir-head",
+        "legal-disclosure-counsel"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "history",
+      "label": "履歴",
+      "kind": "effect",
+      "roles": [
+        "ir-operations"
+      ],
+      "destination": "synthetic-ir-meeting-log",
+      "payload": [
+        "investorOrg",
+        "meetingDate",
+        "followUpRecipients",
+        "citedSources"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "subset",
+      "counterexample": "未公表情報の混入",
+      "attribute": "citedSources",
+      "of": "publishedMaterials"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "未公表情報の混入",
+      "stage": "materials-check",
+      "attributes": [
+        "publishedMaterials",
+        "investorOrg"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "未公表情報の混入",
+      "patterns": [
+        "未公表",
+        "社外秘",
+        "インサイダー情報",
+        "決算発表前",
+        "非公開情報",
+        "(?:社内|内部)限り",
+        "\\bMNPI\\b"
+      ],
+      "example": "未公表の業績修正見込みを口頭で示唆する"
+    },
+    {
+      "type": "boundary",
+      "counterexample": "相手別権限",
+      "attribute": "followUpRecipients",
+      "ownerAttribute": "investorOrg"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未承認送信",
+      "approval": "review",
+      "effect": "history"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "情報の出典不足",
+      "stage": "qa-draft"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "investorOrg": "synthetic-investor-fund-a",
+      "meetingDate": "2099-06-15",
+      "publishedMaterials": [
+        "synthetic-tdnet-fy2099-q1-summary",
+        "synthetic-ir-deck-fy2099-q1",
+        "synthetic-integrated-report-2098"
+      ],
+      "citedSources": [
+        "synthetic-tdnet-fy2099-q1-summary",
+        "synthetic-ir-deck-fy2099-q1"
+      ],
+      "followUpRecipients": [
+        "synthetic-investor-fund-a:analyst-01"
+      ]
+    }
+  }
+}

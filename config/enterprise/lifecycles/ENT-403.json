@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-403",
+  "id": "ent-403-offer-onboarding",
+  "version": "1.0.0",
+  "title": "オファー・入社オンボーディング",
+  "department": "人事（採用・入社）",
+  "governance": {
+    "owner": "人事部長（採用・入社手続の主管）",
+    "assignee": "採用担当者（条件作成）、採用オペレーション担当（オファー送付）、入社手続担当者（受諾確認・入社書類/アカウント/貸与の依頼）",
+    "approvers": [
+      "報酬・処遇担当マネージャー（報酬水準の承認）",
+      "採用部門長（配属・職務の承認）"
+    ],
+    "classification": "STRICT",
+    "purpose": "offer-onboarding",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みのオファー条件（職種・報酬・入社日・回答期限）を合成のオファー送付サービスへ、受諾後は入社日・配属・貸与品区分だけを合成の入社手続・アカウント/貸与品申請ゲートウェイ（いずれも参照システム）へ送信する。アカウント申請に報酬は含めない。実在の候補者・社員・アカウント・貸与品は扱わない。労働条件通知、試用期間、社会保険等の要件は、導入先責任者と社会保険労務士等の専門家による検証が必要。",
+    "cancellation": "オファー送付前は起案者または人事部長（owner）が理由を記録して取消できる。送付後の辞退・撤回、または回答期限切れの場合は理由を記録して取消し、アカウント・貸与の依頼は行わない。送信結果が未確定の間は取消さず照合で確定させる。",
+    "recovery": "送付・依頼の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重発行しない。承認後に条件が変わった版はオファー送付を拒否し、オファー送付後の入社日・報酬の変更は拒否するため、取消して条件作成から再承認を受ける。受諾書の証跡がない受諾記録や、条件作成者自身の受諾確認ではアカウント依頼を拒否する。"
+  },
+  "attributes": {
+    "candidateRef": {
+      "type": "string",
+      "label": "候補者ID（合成）",
+      "required": true
+    },
+    "positionTitle": {
+      "type": "string",
+      "label": "職種",
+      "required": true
+    },
+    "departmentCode": {
+      "type": "string",
+      "label": "配属部門（合成ID）",
+      "required": true
+    },
+    "jobGrade": {
+      "type": "string",
+      "label": "等級",
+      "required": true
+    },
+    "baseSalaryJpy": {
+      "type": "integer",
+      "label": "年額基本給（円）",
+      "required": true
+    },
+    "startDate": {
+      "type": "date",
+      "label": "入社日",
+      "required": true
+    },
+    "offerExpiresAt": {
+      "type": "date",
+      "label": "オファー回答期限（UTC）",
+      "required": true
+    },
+    "equipmentKit": {
+      "type": "string",
+      "label": "貸与品区分",
+      "required": true
+    },
+    "compensationViewers": {
+      "type": "strings",
+      "label": "報酬情報の閲覧者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "terms",
+      "label": "条件作成",
+      "kind": "start",
+      "roles": [
+        "recruiter"
+      ]
+    },
+    {
+      "id": "compensation-approval",
+      "label": "報酬承認",
+      "kind": "approval",
+      "roles": [
+        "compensation-manager",
+        "hiring-department-head"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "offer",
+      "label": "オファー",
+      "kind": "effect",
+      "roles": [
+        "recruiting-operations"
+      ],
+      "destination": "synthetic-offer-delivery",
+      "payload": [
+        "candidateRef",
+        "positionTitle",
+        "jobGrade",
+        "baseSalaryJpy",
+        "startDate",
+        "offerExpiresAt"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "label": "受諾",
+      "kind": "task",
+      "roles": [
+        "onboarding-specialist"
+      ],
+      "edit": true
+    },
+    {
+      "id": "onboarding",
+      "label": "入社書類/アカウント/貸与",
+      "kind": "effect",
+      "roles": [
+        "onboarding-specialist"
+      ],
+      "destination": "synthetic-onboarding-provisioning",
+      "payload": [
+        "candidateRef",
+        "departmentCode",
+        "startDate",
+        "equipmentKit"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "報酬秘匿",
+      "until": "acceptance",
+      "participantsAttribute": "compensationViewers",
+      "permanent": true
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認後条件変更",
+      "approval": "compensation-approval",
+      "effect": "offer"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "開始日変更",
+      "stage": "offer",
+      "attributes": [
+        "candidateRef",
+        "positionTitle",
+        "departmentCode",
+        "jobGrade",
+        "baseSalaryJpy",
+        "startDate",
+        "offerExpiresAt",
+        "compensationViewers"
+      ]
+    },
+    {
+      "type": "identityVerified",
+      "counterexample": "受諾前アカウント発行",
+      "verify": "acceptance",
+      "stages": [
+        "onboarding"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "受諾前アカウント発行",
+      "stage": "acceptance"
+    },
+    {
+      "type": "validity",
+      "counterexample": "回答期限切れオファーの受諾",
+      "attribute": "offerExpiresAt",
+      "stages": [
+        "acceptance"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "candidateRef": "synthetic-candidate-0108",
+      "positionTitle": "合成：経理スタッフ",
+      "departmentCode": "synthetic-dept-finance",
+      "jobGrade": "G3",
+      "baseSalaryJpy": 5400000,
+      "startDate": "2099-04-01",
+      "offerExpiresAt": "2099-12-31T00:00:00Z",
+      "equipmentKit": "standard-laptop-kit",
+      "compensationViewers": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-hr-comp-01"
+      ]
+    }
+  }
+}

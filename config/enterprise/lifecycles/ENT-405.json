@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-405",
+  "id": "ent-405-attendance-leave-overtime",
+  "version": "1.0.0",
+  "title": "勤怠・休暇・残業申請",
+  "department": "人事（勤怠・労務）",
+  "governance": {
+    "owner": "人事部長（勤怠管理・労務の主管）",
+    "assignee": "申請者本人（申請）、勤怠管理担当者（残高/重複期間確認・勤怠連携）、給与・勤怠締め担当者（月締め）",
+    "approvers": [
+      "上長（不在時は期限付きで委任された代理承認者。代理者でも自分の申請や自分が確認した申請は承認できない）"
+    ],
+    "classification": "STRICT",
+    "purpose": "attendance-leave-overtime",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "上長承認済みの申請について、社員ID・申請区分・対象期間・時間数・勤務地タイムゾーンだけを合成の勤怠システム（参照システム）へ連携する。理由区分や閲覧者名簿は送信しない。実在の社員・勤怠・給与データは扱わない。労働基準法（時間外労働の上限・36協定・年次有給休暇）や就業規則上の判断は、導入先責任者と社会保険労務士等の専門家による検証が必要。",
+    "cancellation": "勤怠連携の前は申請者または人事部長（owner）が理由を記録して取消でき、取消すと同じ期間の再申請が可能になる。連携結果が未確定の間は取消を拒否し、照合で確定させる。連携後・月締め後は取消・修正せず、翌月の訂正申請として新しい案件で起票する。",
+    "recovery": "勤怠連携の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送して二重計上しない。勤怠連携後は対象期間・時間数・タイムゾーン・理由区分・閲覧者の変更を拒否し、月締め後は一切の操作を拒否する。同じ社員・区分・期間の申請は完了後も重複として拒否する。上長不在で承認が滞る場合は期限付き委任で代理承認するか、申請者が取消して再申請する。"
+  },
+  "attributes": {
+    "employeeRef": {
+      "type": "string",
+      "label": "社員ID（合成）",
+      "required": true
+    },
+    "requestType": {
+      "type": "string",
+      "label": "申請区分（年休・特別休暇・残業など）",
+      "required": true
+    },
+    "requestPeriod": {
+      "type": "string",
+      "label": "対象期間（勤務地の現地日付、ISO 8601の区間）",
+      "required": true
+    },
+    "requestedHours": {
+      "type": "integer",
+      "label": "時間数",
+      "required": true
+    },
+    "workTimezone": {
+      "type": "string",
+      "label": "勤務地タイムゾーン（IANA）",
+      "required": true
+    },
+    "reasonCategory": {
+      "type": "string",
+      "label": "理由区分（センシティブ）",
+      "required": true
+    },
+    "reasonViewers": {
+      "type": "strings",
+      "label": "理由の閲覧者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "申請",
+      "kind": "start",
+      "roles": [
+        "employee"
+      ]
+    },
+    {
+      "id": "balance-check",
+      "label": "残高/重複期間確認",
+      "kind": "task",
+      "roles": [
+        "attendance-administrator"
+      ]
+    },
+    {
+      "id": "manager-approval",
+      "label": "上長承認",
+      "kind": "approval",
+      "roles": [
+        "line-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "attendance-sync",
+      "label": "勤怠連携",
+      "kind": "effect",
+      "roles": [
+        "attendance-administrator"
+      ],
+      "destination": "synthetic-attendance-system",
+      "payload": [
+        "employeeRef",
+        "requestType",
+        "requestPeriod",
+        "requestedHours",
+        "workTimezone"
+      ]
+    },
+    {
+      "id": "monthly-close",
+      "label": "月締め",
+      "kind": "task",
+      "roles": [
+        "payroll-close-administrator"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "重複申請",
+      "attributes": [
+        "employeeRef",
+        "requestType",
+        "requestPeriod"
+      ],
+      "includeCompleted": true
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "締め後修正",
+      "stage": "attendance-sync",
+      "attributes": [
+        "employeeRef",
+        "requestType",
+        "requestPeriod",
+        "requestedHours",
+        "workTimezone",
+        "reasonCategory",
+        "reasonViewers"
+      ]
+    },
+    {
+      "type": "terminal",
+      "counterexample": "締め後修正"
+    },
+    {
+      "type": "jurisdiction",
+      "counterexample": "timezone",
+      "attribute": "workTimezone",
+      "allowed": [
+        "Asia/Tokyo"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "承認者不在",
+      "stages": [
+        "balance-check",
+        "manager-approval"
+      ]
+    },
+    {
+      "type": "embargo",
+      "counterexample": "センシティブ理由の秘匿",
+      "until": "balance-check",
+      "participantsAttribute": "reasonViewers",
+      "permanent": true
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "employeeRef": "synthetic-employee-0527",
+      "requestType": "annual-paid-leave",
+      "requestPeriod": "2099-05-01/2099-05-02",
+      "requestedHours": 16,
+      "workTimezone": "Asia/Tokyo",
+      "reasonCategory": "personal",
+      "reasonViewers": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-hr-leave-admin-01"
+      ]
+    }
+  }
+}

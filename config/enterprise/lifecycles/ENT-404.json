@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-404",
+  "id": "ent-404-employee-status-change",
+  "version": "1.0.0",
+  "title": "異動・休職・復職・退職",
+  "department": "人事（人事異動・労務）",
+  "governance": {
+    "owner": "人事部長（人事発令の主管）",
+    "assignee": "人事担当者（承認済み人事発令の登録）、情報システムのID管理担当（権限/資産/引継ぎの依頼）、ID監査担当（失効確認）",
+    "approvers": [
+      "人事マネージャー（発効日と処理計画の承認）"
+    ],
+    "classification": "STRICT",
+    "purpose": "employee-status-change",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "発効日の到来後に、社員ID・異動区分・発効日・廃止/変更する権限プロファイル・回収資産だけを合成のID管理・資産管理ゲートウェイ（参照システム）へ送信する。休職・退職の理由や引継ぎ代理者の名簿は送信しない。実在の社員・アカウント・資産は扱わない。就業規則、休職・復職の手続、退職時の法定手続（社会保険・源泉徴収等）は、導入先責任者と社会保険労務士等の専門家による検証が必要。",
+    "cancellation": "権限/資産/引継ぎの依頼前は登録者または人事部長（owner）が理由を記録して取消できる（発令撤回など）。依頼の送信結果が未確定の間は取消を拒否し、照合で結果を確定させる。送信後は取消さず、元に戻す場合は新しい人事発令（復職・再異動）として登録する。取消・完了時に引継ぎ代理者の暫定アクセスは失効する。",
+    "recovery": "アカウント廃止・権限変更の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。廃止失敗は失効確認で証跡がないため完了できず、再依頼は同じ操作IDで行う。同じ人事発令の再登録は完了後も重複として拒否する。発効日前の実行は拒否されるので、発効日到来後に再実行する。"
+  },
+  "attributes": {
+    "employeeRef": {
+      "type": "string",
+      "label": "社員ID（合成）",
+      "required": true
+    },
+    "personnelOrderRef": {
+      "type": "string",
+      "label": "人事発令番号（合成）",
+      "required": true
+    },
+    "actionType": {
+      "type": "string",
+      "label": "異動区分（異動・休職・復職・退職）",
+      "required": true
+    },
+    "effectiveDate": {
+      "type": "date",
+      "label": "発効日時（UTC）",
+      "required": true
+    },
+    "accessProfilesToChange": {
+      "type": "strings",
+      "label": "廃止/変更する権限プロファイル",
+      "required": true
+    },
+    "assetsToCollect": {
+      "type": "strings",
+      "label": "回収・貸与変更する資産（合成ID）",
+      "required": true
+    },
+    "handoverDelegates": {
+      "type": "strings",
+      "label": "引継ぎ代理者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "order",
+      "label": "異動等の承認",
+      "kind": "start",
+      "roles": [
+        "hr-administrator"
+      ]
+    },
+    {
+      "id": "effective-date",
+      "label": "発効日管理",
+      "kind": "approval",
+      "roles": [
+        "hr-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "access-handover",
+      "label": "権限/資産/引継ぎ",
+      "kind": "effect",
+      "roles": [
+        "identity-administrator"
+      ],
+      "destination": "synthetic-iam-asset-gateway",
+      "payload": [
+        "employeeRef",
+        "actionType",
+        "effectiveDate",
+        "accessProfilesToChange",
+        "assetsToCollect"
+      ]
+    },
+    {
+      "id": "expiry-check",
+      "label": "失効確認",
+      "kind": "task",
+      "roles": [
+        "identity-auditor"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "notBefore",
+      "counterexample": "過去/未来日",
+      "attribute": "effectiveDate",
+      "stages": [
+        "access-handover"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "退職後代理",
+      "attribute": "handoverDelegates",
+      "from": "effective-date",
+      "until": "access-handover"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "アカウント廃止失敗",
+      "stage": "expiry-check"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "アカウント廃止失敗",
+      "stages": [
+        "effective-date",
+        "expiry-check"
+      ]
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "再試行"
+    },
+    {
+      "type": "unique",
+      "counterexample": "再試行",
+      "attributes": [
+        "personnelOrderRef"
+      ],
+      "includeCompleted": true
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "employeeRef": "synthetic-employee-0311",
+      "personnelOrderRef": "SYN-HR-ORDER-2099-0042",
+      "actionType": "resignation",
+      "effectiveDate": "2000-04-01T00:00:00Z",
+      "accessProfilesToChange": [
+        "synthetic-profile-finance-approver",
+        "synthetic-profile-vpn"
+      ],
+      "assetsToCollect": [
+        "synthetic-asset-laptop-0311",
+        "synthetic-asset-badge-0311"
+      ],
+      "handoverDelegates": [
+        "synthetic-delegate-0412"
+      ]
+    }
+  }
+}
