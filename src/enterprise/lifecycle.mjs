@@ -118,10 +118,10 @@ const stageIndex=(d,stageId)=>d.stages.findIndex(s=>s.id===stageId);
 const completedBy=(data,stageId)=>data.completed.filter(x=>x.stage===stageId).at(-1);
 
 async function roles(r,c){const row=await r.one("SELECT data FROM enterprise_lifecycle_registry WHERE tenant=$1 AND kind='role' AND key=$2",[c.tenant,c.subject]);return row?.data.roles??[];}
-async function requireRole(r,c,required){if(!required?.length)return;const own=await roles(r,c);if(!required.some(x=>own.includes(x)))fail('PERMISSION_DENIED');}
+export async function requireRole(r,c,required){if(!required?.length)return;const own=await roles(r,c);if(!required.some(x=>own.includes(x)))fail('PERMISSION_DENIED');}
 async function registry(r,c,kind,key){return (await r.one('SELECT data FROM enterprise_lifecycle_registry WHERE tenant=$1 AND kind=$2 AND key=$3',[c.tenant,kind,key]))?.data;}
 
-function attributes(d,value,partial=false){
+export function attributes(d,value,partial=false){
  if(!value||typeof value!=='object'||Array.isArray(value))fail('INVALID_ARGUMENT');
  for(const [name,v] of Object.entries(value)){
   const a=d.attributes[name];if(!a)fail('INVALID_ARGUMENT');
@@ -278,7 +278,7 @@ async function createEffect(k,r,u,c,d,x,o,stage,actionId){
  return a.operation_id;
 }
 
-export async function lifecycle(k,u,r,c,op,b,actionId){
+export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
  if(op==='lifecycleDefinitions'){
   exact(b,['issueId'],[]);
   return {definitions:[...lifecycleDefinitions.values()].filter(d=>!b.issueId||d.issueId===b.issueId).map(d=>({id:d.id,issueId:d.issueId,version:d.version,digest:d.digest,title:d.title,department:d.department,governance:d.governance,attributes:d.attributes,stages:d.stages,controls:d.controls.map(x=>({type:x.type,counterexample:x.counterexample}))}))};
@@ -337,7 +337,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId){
   const next={title:text(b.title,200),content:text(b.content,20000),attributes:attributes(d,b.attributes??{})};
   if(await r.object(b.id))fail('CONFLICT');
   await enforce(k,r,c,d,null,'create',{stage:d.stages[0],next,b});
-  const data={status:'ACTIVE',stageIndex:1,...next,creator:who(c),completed:[{stage:d.stages[0].id,...who(c),at:new Date(k.clock()).toISOString(),note:'起案',evidence:[]}],approvals:[],approvedBinding:{},history:[]};
+  const data={status:'ACTIVE',stageIndex:1,...next,...(internal.provenance?{provenance:internal.provenance}:{}),creator:who(c),completed:[{stage:d.stages[0].id,...who(c),at:new Date(k.clock()).toISOString(),note:'起案',evidence:[]}],approvals:[],approvedBinding:{},history:[]};
   const key=businessKey(d,next.attributes);
   if(key&&await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3 AND active',[c.tenant,d.id,key]))fail('CONFLICT',{control:'unique'});
   const o=await r.create(c,{id:b.id,type:'LifecycleCase',scope:b.scope,fields:{definition:d.id,status:'ACTIVE',stage:1}},actionId);

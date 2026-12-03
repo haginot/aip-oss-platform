@@ -4,6 +4,7 @@ import {authorize,project} from './security.mjs';
 // Optional loopback reference port. There is no execution/tool dispatch interface.
 export class ProposalPort{
  constructor(url){const u=new URL(url);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||u.pathname!=='/'||u.search||u.hash||u.username||u.password)fail('PERMISSION_DENIED');this.url=u.origin;}
+ async extract(input){let res;try{res=await fetch(this.url+'/extractions',{method:'POST',redirect:'error',signal:AbortSignal.timeout(1000),headers:{'content-type':'application/json'},body:JSON.stringify(input)});}catch{fail('UNAVAILABLE');}if(!res.ok)fail('UNAVAILABLE');const raw=await res.text();if(Buffer.byteLength(raw)>65536)fail('INVALID_ARGUMENT');try{return JSON.parse(raw);}catch{fail('INVALID_ARGUMENT');}}
  async propose(input){let res;try{res=await fetch(this.url+'/proposals',{method:'POST',redirect:'error',signal:AbortSignal.timeout(1000),headers:{'content-type':'application/json'},body:JSON.stringify(input)});}catch{fail('UNAVAILABLE');}if(!res.ok)fail('UNAVAILABLE');const raw=await res.text();if(Buffer.byteLength(raw)>16384)fail('INVALID_ARGUMENT');try{return JSON.parse(raw);}catch{fail('INVALID_ARGUMENT');}}
 }
 export async function proposalContext(r,c,b){

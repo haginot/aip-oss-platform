@@ -63,7 +63,7 @@ async function show(id){
  $('effects').replaceChildren();for(const e of x.effects)item($('effects'),`${e.stage}: ${effectLabels[e.state]} (${e.operationId})`);
  $('history').replaceChildren();for(const h of x.history)item($('history'),`${h.at} ${h.actor} ${h.event}${h.stage?' '+h.stage:''}`);
 }
-$('definition').onchange=()=>guard(async()=>{renderDefinition();clearDetail();history.replaceState(null,'','/lifecycle?definition='+encodeURIComponent(definition.id));await loadCases();});
+$('definition').onchange=()=>guard(async()=>{renderDefinition();renderManual();clearDetail();history.replaceState(null,'','/lifecycle?definition='+encodeURIComponent(definition.id));await loadCases();});
 $('create').onsubmit=event=>{event.preventDefault();guard(async()=>{
  const scope=session.scopes.find(s=>s.classification===definition.governance.classification);if(!scope)throw Error('PERMISSION_DENIED');
  const result=await api('lifecycleCreate',{id:$('new-id').value,definition:definition.id,scope,title:$('title').value,content:$('content').value,attributes:attributeValues()});
@@ -78,12 +78,44 @@ $('advance').onsubmit=event=>{event.preventDefault();guard(async()=>{
 for(const [button,decision] of [['approve','APPROVE'],['return','RETURN']])$(button).onclick=()=>guard(async()=>{await api('lifecycleApprove',{id:selected.id,revision:selected.revision,stage:selected.stage.id,decision});await show(selected.id);});
 for(const mode of ['dispatch','reconcile'])$(mode).onclick=()=>guard(async()=>{const stage=mode==='dispatch'?selected.stage.id:selected.effects.find(e=>e.state==='UNKNOWN')?.stage;const result=await api('lifecycleWork',{id:selected.id,stage,mode});await show(selected.id);$('message').textContent='外部連携: '+result.state;});
 $('cancel').onclick=()=>guard(async()=>{await api('lifecycleCancel',{id:selected.id,revision:selected.revision,reason:$('cancel-reason').value});await show(selected.id);});
+// Evidence-grounded drafting (ENT-605). The server grounds and holds; the page only shows and confirms.
+let draft;
+const reasons={EXCERPT_NOT_IN_SOURCE:'抜粋が原文にありません（誤抽出）',UNGROUNDED:'根拠文書が指定されていません',MISSING_EVIDENCE:'根拠が見つかりません',VALUE_NOT_IN_EXCERPT:'値が抜粋に含まれていません',UNKNOWN_FIELD:'定義にない項目です',INVALID_VALUE:'値の形式が不正です',MALFORMED_OUTPUT:'抽出結果が不正です'};
+function renderManual(){
+ const box=$('draft-manual');box.hidden=$('draft-mode').value!=='manual';box.replaceChildren();item(box,'手入力の値と原文の抜粋','legend');
+ for(const [name,a] of Object.entries(definition.attributes)){for(const [suffix,label] of [['value',a.label+' の値'],['excerpt',a.label+' の原文抜粋']]){const l=document.createElement('label');l.textContent=label+' ';const input=document.createElement('input');input.id=`draft-${suffix}-${name}`;l.append(input);box.append(l);}}
+}
+function renderDraft(){
+ $('draft-result').hidden=false;$('draft-state').textContent=draft.state==='PROPOSED'?'提案（全項目の確認が必要）':draft.state==='HELD'?'保留：根拠不足または誤抽出':'確定済み';
+ $('draft-issues').replaceChildren();for(const i of draft.issues)item($('draft-issues'),`${definition.attributes[i.field]?.label??i.field??'出力'}: ${reasons[i.reason]??i.reason}`);
+ $('draft-fields').replaceChildren();
+ for(const [name,value] of Object.entries(draft.attributes)){
+  const tr=document.createElement('tr'),check=document.createElement('input');check.type='checkbox';check.id='draft-confirm-'+name;check.dataset.field=name;
+  const cell=document.createElement('td');cell.append(check);tr.append(cell);
+  for(const text of [definition.attributes[name]?.label??name,Array.isArray(value)?value.join('、'):String(value),`${draft.citations[name].documentId}@${draft.citations[name].version}: ${draft.citations[name].excerpt}`]){const td=document.createElement('td');td.textContent=text;tr.append(td);}
+  $('draft-fields').append(tr);
+ }
+ $('draft-confirm').disabled=draft.state!=='PROPOSED';
+}
+$('draft-mode').onchange=renderManual;
+$('draft').onsubmit=event=>{event.preventDefault();guard(async()=>{
+ const scope=session.scopes.find(s=>s.classification===definition.governance.classification);if(!scope)throw Error('PERMISSION_DENIED');
+ const evidence=[{objectId:$('draft-object').value.trim(),documentId:$('draft-document').value.trim(),version:Number($('draft-version').value)}];
+ const body={id:crypto.randomUUID(),definition:definition.id,scope,title:$('draft-title').value,evidence,mode:$('draft-mode').value};
+ if(body.mode==='manual'){body.fields={};for(const name of Object.keys(definition.attributes)){const value=$('draft-value-'+name).value.trim(),excerpt=$('draft-excerpt-'+name).value;if(value)body.fields[name]={value,documentId:evidence[0].documentId,excerpt};}}
+ draft=await api('lifecycleDraft',body);renderDraft();
+});};
+$('draft-confirm').onclick=()=>guard(async()=>{
+ const confirmed=[...document.querySelectorAll('#draft-fields input:checked')].map(x=>x.dataset.field);
+ const result=await api('lifecycleDraftConfirm',{id:draft.id,revision:draft.revision,caseId:crypto.randomUUID(),content:$('draft-content').value||'根拠文書から作成し、全項目を確認した',confirmed});
+ draft={...draft,state:'CONFIRMED'};renderDraft();await loadCases();await show(result.case.id);$('message').textContent='確認済みの下書きから案件を作成しました';
+});
 $('reload').onclick=()=>guard(loadCases);$('open').onclick=()=>guard(()=>show($('target').value));
 await guard(async()=>{
  const response=await fetch('/session');if(!response.ok)return;session=await response.json();$('identity').textContent='ログイン中: '+session.actor;$('workspace').hidden=false;$('new-id').value=crypto.randomUUID();
  ({definitions}=await api('lifecycleDefinitions'));
  for(const d of definitions){const option=document.createElement('option');option.value=d.id;option.textContent=d.issueId+' '+d.title;$('definition').append(option);}
  const wanted=new URLSearchParams(location.search).get('definition');if(wanted&&definitions.some(d=>d.id===wanted))$('definition').value=wanted;
- renderDefinition();await loadCases();
+ renderDefinition();renderManual();await loadCases();
  const wantedCase=new URLSearchParams(location.search).get('case');if(wantedCase){$('target').value=wantedCase;await show(wantedCase);}
 });

@@ -22,3 +22,11 @@ CREATE TABLE enterprise_lifecycle_registry (
  key text NOT NULL, data jsonb NOT NULL, action_id text NOT NULL REFERENCES actions(id),
  PRIMARY KEY(tenant,kind,key)
 );
+-- Evidence-grounded drafts (ENT-605). A draft never executes anything; only a
+-- human confirmation turns a PROPOSED draft into a lifecycle case.
+CREATE TABLE enterprise_lifecycle_drafts (
+ tenant text NOT NULL, id text NOT NULL, definition text NOT NULL, version text NOT NULL,
+ revision integer NOT NULL, scope jsonb NOT NULL,
+ state text NOT NULL CHECK(state IN ('PROPOSED','HELD','CONFIRMED')),
+ data jsonb NOT NULL, action_id text NOT NULL REFERENCES actions(id), PRIMARY KEY(tenant,id)
+);

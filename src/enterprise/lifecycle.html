@@ -4,6 +4,12 @@
 <main id="workspace" hidden>
 <section><h2>業務の選択</h2><label>業務 <select id="definition"></select></label><dl id="governance"></dl><ul id="controls"></ul></section>
 <section><h2>新規起案</h2><form id="create"><label>案件ID <input id="new-id" required></label><label>件名 <input id="title" required maxlength="200"></label><label>内容 <textarea id="content" required maxlength="20000"></textarea></label><fieldset id="attributes"><legend>業務属性</legend></fieldset><button>起案を保存</button></form></section>
+<section id="drafting"><h2>根拠から起案</h2><p>添付済み文書だけを根拠に項目を抽出します。抽出結果は提案であり、全項目を確認するまで案件は作成されません。</p>
+<form id="draft"><label>根拠文書を持つ案件ID <input id="draft-object" required></label><label>文書ID <input id="draft-document" required></label><label>文書版 <input id="draft-version" type="number" min="1" step="1" value="1" required></label>
+<label>抽出方法 <select id="draft-mode"><option value="model">参照モデルで抽出</option><option value="manual">手入力（モデルを使わない）</option></select></label><label>件名 <input id="draft-title" required maxlength="200"></label>
+<fieldset id="draft-manual" hidden><legend>手入力の値と原文の抜粋</legend></fieldset><button id="draft-run">下書きを作成</button></form>
+<div id="draft-result" hidden><p id="draft-state"></p><ul id="draft-issues"></ul><table><thead><tr><th>確認</th><th>項目</th><th>値</th><th>根拠（原文の抜粋）</th></tr></thead><tbody id="draft-fields"></tbody></table>
+<label>案件の内容 <textarea id="draft-content"></textarea></label><button id="draft-confirm">確認した内容で案件を作成</button></div></section>
 <section><h2>案件一覧</h2><button id="reload">再読込</button><div id="cases"></div><label>案件ID <input id="target"></label><button id="open">開く</button></section>
 <section id="detail" hidden><h2>案件</h2><p id="status"></p><ol id="stages"></ol><h3 id="case-title"></h3><pre id="case-content"></pre><dl id="case-attributes"></dl>
 <h3>現在の工程</h3><form id="advance"><label>記録・所見 <textarea id="note" required></textarea></label><label>根拠の出典（任意） <input id="evidence-source"></label><label>根拠の名称（任意） <input id="evidence-label"></label><label>内容の修正（修正可能な工程のみ・任意） <textarea id="edit-content"></textarea></label><button id="advance-submit">工程を完了</button></form>

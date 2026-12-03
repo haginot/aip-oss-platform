@@ -44,7 +44,7 @@ export async function lifecycleEnvironment(d){
   f.kernel.lifecyclePort=new SyntheticPort(effects.url);
   const env={cluster,f,effects,d,scope:scopes.find(s=>s.classification===d.governance.classification),inject(name){point=name;},
    async close(){await effects.close();await f.close();await cluster.close();},
-   restart(){f.kernel=new Kernel(f.state,new RecoveryJournal(f.journal.path),{fault});f.kernel.lifecyclePort=new SyntheticPort(effects.url);f.call=(who,operation,body={},key=randomUUID())=>f.kernel.enterprise(f.credentials[who],{operation,body,key});}};
+   restart(){const previous=f.kernel;f.kernel=new Kernel(f.state,new RecoveryJournal(f.journal.path),{fault});f.kernel.lifecyclePort=new SyntheticPort(effects.url);for(const key of ['proposalPort','documentScanner','controlPorts','connections'])if(previous[key]!==undefined)f.kernel[key]=previous[key];f.call=(who,operation,body={},key=randomUUID())=>f.kernel.enterprise(f.credentials[who],{operation,body,key});}};
   await seedRoles(env);
   for(const c of controls(d,'consent'))for(const s of [d.fixture.attributes[c.subjectAttribute]].flat().filter(Boolean))await consent(env,s,c.purpose,'GRANTED');
   for(const c of controls(d,'qualification'))for(const who of PERFORMERS)await qualify(env,who,c.qualification,FUTURE);
