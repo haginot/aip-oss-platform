@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-501",
+  "id": "ent-501-executive-scheduling-delegation",
+  "version": "1.0.0",
+  "title": "役員の日程調整・代理操作",
+  "department": "秘書・役員室",
+  "governance": {
+    "owner": "役員室長（役員日程管理の統括責任者）",
+    "assignee": "役員秘書（空き時間確認・起案）、日程調整担当（候補調整・招待・変更/取消の記録）、期限付き代理者（担当秘書の不在時に期間を限って代理操作する者）",
+    "approvers": [
+      "役員本人または役員から期限付きで委任を受けた代理承認者（候補調整者以外）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "executive-scheduling",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの役員ID・確定枠・招待用件名・招待先だけを合成カレンダーサービス（参照システム）へ招待として送信する。役員の他会議の件名・参加者・場所、調整関与者、代理者の情報は送らない。実在の役員・取引先・カレンダーは使用しない。代理権限の範囲・期間や役員日程の開示範囲など会社固有の規程は導入先責任者の検証を要する。",
+    "cancellation": "招待送信前は起案者または役員室長が理由を記録して取消でき、確定枠は解放される。招待の送信中は取消できず、送信結果の確定後に取消す。招待後に会議自体を取り消す場合は案件を取消して枠を解放し、招待先への取消連絡は変更/取消の記録に残す。",
+    "recovery": "招待結果が不明な場合は同一操作IDで参照システムを照合し、二重に招待しない。同じ版への同時操作は一方だけを受け付け、他方は競合として拒否する。代理権限の有効期限が切れた後の承認・招待は拒否するため、役員本人の承認または新しい委任を登録して起案し直す。"
+  },
+  "attributes": {
+    "executiveId": {
+      "type": "string",
+      "label": "対象役員（合成ID）",
+      "required": true
+    },
+    "slotId": {
+      "type": "string",
+      "label": "確定枠",
+      "required": true
+    },
+    "candidateSlots": {
+      "type": "strings",
+      "label": "候補枠（空き時間のみ、他会議の内容は記録しない）",
+      "required": true
+    },
+    "meetingTitle": {
+      "type": "string",
+      "label": "招待用件名（社外向け）",
+      "required": true
+    },
+    "inviteeIds": {
+      "type": "strings",
+      "label": "招待先（合成ID）",
+      "required": true
+    },
+    "schedulingParticipants": {
+      "type": "strings",
+      "label": "調整関与者（知る必要のある者、合成ID）",
+      "required": true
+    },
+    "proxyDelegates": {
+      "type": "strings",
+      "label": "期限付き代理者（合成ID）",
+      "required": true
+    },
+    "delegationValidUntil": {
+      "type": "date",
+      "label": "代理・委任の有効期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "availability-check",
+      "label": "空き時間確認",
+      "kind": "start",
+      "roles": [
+        "executive-secretary"
+      ]
+    },
+    {
+      "id": "slot-coordination",
+      "label": "候補調整",
+      "kind": "task",
+      "roles": [
+        "scheduling-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "executive-approval",
+      "label": "役員承認/委任",
+      "kind": "approval",
+      "roles": [
+        "executive",
+        "executive-delegate"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "invitation",
+      "label": "招待",
+      "kind": "effect",
+      "roles": [
+        "scheduling-coordinator"
+      ],
+      "destination": "synthetic-calendar-service",
+      "payload": [
+        "executiveId",
+        "slotId",
+        "meetingTitle",
+        "inviteeIds"
+      ]
+    },
+    {
+      "id": "change-or-cancel",
+      "label": "変更/取消",
+      "kind": "task",
+      "roles": [
+        "scheduling-coordinator"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "他会議の詳細漏えい",
+      "until": "slot-coordination",
+      "participantsAttribute": "schedulingParticipants",
+      "permanent": true
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重予約",
+      "attributes": [
+        "executiveId",
+        "slotId"
+      ],
+      "includeCompleted": true
+    },
+    {
+      "type": "validity",
+      "counterexample": "期限付き代理",
+      "attribute": "delegationValidUntil",
+      "stages": [
+        "executive-approval",
+        "invitation"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "期限付き代理",
+      "attribute": "proxyDelegates",
+      "from": "availability-check",
+      "until": "invitation"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "代理調整者による自己承認",
+      "stages": [
+        "slot-coordination",
+        "executive-approval"
+      ]
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "取消と招待の競合"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "executiveId": "synthetic-exec-001",
+      "slotId": "slot-2099-05-12-1000-60m",
+      "candidateSlots": [
+        "slot-2099-05-12-1000-60m",
+        "slot-2099-05-13-1500-60m"
+      ],
+      "meetingTitle": "合成定例打合せ",
+      "inviteeIds": [
+        "synthetic-guest-201",
+        "synthetic-guest-202"
+      ],
+      "schedulingParticipants": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-secretary-031"
+      ],
+      "proxyDelegates": [
+        "synthetic-deputy-secretary-07"
+      ],
+      "delegationValidUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

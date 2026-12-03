@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-502",
+  "id": "ent-502-executive-travel-arrangement",
+  "version": "1.0.0",
+  "title": "役員出張・会食・手配",
+  "department": "秘書・役員室",
+  "governance": {
+    "owner": "役員室長（役員出張・会食手配の統括責任者）",
+    "assignee": "役員秘書（日程/参加者の起案）、手配担当（手配依頼・変更/取消と取消料の記録）、経費精算担当（精算）",
+    "approvers": [
+      "役員室長（予算承認）",
+      "経理責任者（予算承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "executive-travel-arrangement",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "予算承認済みの手配内容のうち役員コード・日程・行先・手配区分・手配項目だけを合成旅行代理店（参照システム）へ手配依頼として送信する。参加者・知る必要のある者の一覧・金額は送らない。実購入・実予約・実決済は行わず、実在の役員・店舗・交通機関は使用しない。代理手配の上限額、取消料の負担区分、経費の税務処理など会社・税務固有の要件は導入先責任者と専門家の検証を要する。",
+    "cancellation": "手配依頼の送信前は起案者または役員室長が理由を記録して取消できる。送信後の変更・取消は変更/取消工程で手配先の取消規定を証跡として記録し、取消料を計上する。取消料または手配額が代理上限を超える場合は拒否されるため、案件を取消して役員室長の判断で起案し直す。",
+    "recovery": "手配依頼の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合だけ同一操作IDで再送する。同一役員・同一出発日・同一手配区分の手配は精算完了後も二重起案を拒否する。承認後に内容が変わった場合は手配依頼を拒否し、予算承認からやり直す。"
+  },
+  "attributes": {
+    "executiveCode": {
+      "type": "string",
+      "label": "役員コード（合成）",
+      "required": true
+    },
+    "arrangementType": {
+      "type": "string",
+      "label": "手配区分（出張・会食）",
+      "required": true
+    },
+    "departureDate": {
+      "type": "string",
+      "label": "出発日・開催日（YYYY-MM-DD）",
+      "required": true
+    },
+    "returnDate": {
+      "type": "string",
+      "label": "帰着日（YYYY-MM-DD）",
+      "required": true
+    },
+    "destinationCity": {
+      "type": "string",
+      "label": "行先（合成コード）",
+      "required": true
+    },
+    "arrangementItems": {
+      "type": "strings",
+      "label": "手配項目",
+      "required": true
+    },
+    "participants": {
+      "type": "strings",
+      "label": "参加者（合成ID）",
+      "required": true
+    },
+    "itineraryNeedToKnow": {
+      "type": "strings",
+      "label": "行程を知る必要のある者（合成ID）",
+      "required": true
+    },
+    "estimatedCost": {
+      "type": "integer",
+      "label": "手配額（円）",
+      "required": true
+    },
+    "cancellationFee": {
+      "type": "integer",
+      "label": "取消料（円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "itinerary-participants",
+      "label": "日程/参加者",
+      "kind": "start",
+      "roles": [
+        "executive-secretary"
+      ]
+    },
+    {
+      "id": "budget-approval",
+      "label": "予算承認",
+      "kind": "approval",
+      "roles": [
+        "executive-office-head",
+        "finance-controller"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "arrangement-request",
+      "label": "手配依頼",
+      "kind": "effect",
+      "roles": [
+        "travel-coordinator"
+      ],
+      "destination": "synthetic-travel-agency",
+      "payload": [
+        "executiveCode",
+        "arrangementType",
+        "departureDate",
+        "returnDate",
+        "destinationCity",
+        "arrangementItems"
+      ]
+    },
+    {
+      "id": "change-or-cancel",
+      "label": "変更/取消",
+      "kind": "task",
+      "roles": [
+        "travel-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "settlement",
+      "label": "精算",
+      "kind": "task",
+      "roles": [
+        "expense-accountant"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "役員の所在/行程秘匿",
+      "until": "change-or-cancel",
+      "participantsAttribute": "itineraryNeedToKnow",
+      "permanent": true
+    },
+    {
+      "type": "limit",
+      "counterexample": "代理上限",
+      "attribute": "estimatedCost",
+      "stages": [
+        "budget-approval",
+        "arrangement-request",
+        "change-or-cancel",
+        "settlement"
+      ],
+      "max": 500000
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "代理上限",
+      "approval": "budget-approval",
+      "effect": "arrangement-request"
+    },
+    {
+      "type": "limit",
+      "counterexample": "取消料",
+      "attribute": "cancellationFee",
+      "stages": [
+        "change-or-cancel",
+        "settlement"
+      ],
+      "max": 100000
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "取消料",
+      "stage": "change-or-cancel"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重予約",
+      "attributes": [
+        "executiveCode",
+        "departureDate",
+        "arrangementType"
+      ],
+      "includeCompleted": true
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "executiveCode": "synthetic-exec-002",
+      "arrangementType": "business-trip",
+      "departureDate": "2099-06-10",
+      "returnDate": "2099-06-11",
+      "destinationCity": "synthetic-city-k07",
+      "arrangementItems": [
+        "rail-reserved-seat",
+        "hotel-one-night",
+        "business-dinner-table"
+      ],
+      "participants": [
+        "synthetic-exec-002",
+        "synthetic-guest-511"
+      ],
+      "itineraryNeedToKnow": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-secretary-032"
+      ],
+      "estimatedCost": 180000,
+      "cancellationFee": 0
+    }
+  }
+}

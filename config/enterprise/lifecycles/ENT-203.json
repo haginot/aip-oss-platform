@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-203",
+  "id": "ent-203-expense-travel-reimbursement",
+  "version": "1.0.0",
+  "title": "経費・出張精算",
+  "department": "経理・財務（経費精算）",
+  "governance": {
+    "owner": "経理部長（経費精算規程・旅費規程の主管）",
+    "assignee": "申請者本人（申請）、経費精算担当者（証憑の確認・訂正）、経費監査担当者（規程/上限検査）",
+    "approvers": [
+      "コストセンター責任者（予算執行の承認。証憑確認・規程検査の担当者とは別人）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "expense-travel-reimbursement",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの精算データのうち申請者ID・コストセンター・費目・円換算額・取引日・出張申請IDだけを合成の精算システム（参照システム）へ連携する。領収書番号・税率版・換算レート表は送らない。実送金・実在の社員・取引先・口座は使用しない。適格請求書の保存要件、電子帳簿保存法、旅費規程の上限額、外貨換算の方法、帳簿保存期間（欠損金がある事業年度は10年）など会社・税務固有の要件は導入先責任者と税理士等の専門家の検証を要する。",
+    "cancellation": "精算連携の送信前は申請者または経理部長が理由を記録して取消できる。出張が取り消された場合は申請を取消し、取消後の案件はあらゆる操作と精算連携を拒否する。精算連携の結果未確定中の取消は拒否し、照合で結果を確定させてから戻入れ・返金を別案件で処理する。",
+    "recovery": "精算連携の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。同じ領収書（発行者ID＋領収書番号）は精算完了後も別案件で申請できないため二重精算にならない。中断したコマンドは同一冪等キーで再実行し、古い版番号での更新はCONFLICTで拒否される。"
+  },
+  "attributes": {
+    "claimantEmployeeId": {
+      "type": "string",
+      "label": "申請者の社員ID（合成）",
+      "required": true
+    },
+    "tripRequestId": {
+      "type": "string",
+      "label": "出張申請ID",
+      "required": true
+    },
+    "costCenter": {
+      "type": "string",
+      "label": "コストセンター",
+      "required": true
+    },
+    "expenseCategory": {
+      "type": "string",
+      "label": "費目",
+      "required": true
+    },
+    "receiptIssuerId": {
+      "type": "string",
+      "label": "領収書発行者ID（合成）",
+      "required": true
+    },
+    "receiptNumber": {
+      "type": "string",
+      "label": "領収書番号",
+      "required": true
+    },
+    "transactionDate": {
+      "type": "date",
+      "label": "取引日",
+      "required": true
+    },
+    "receiptCurrency": {
+      "type": "string",
+      "label": "領収書の通貨",
+      "required": true
+    },
+    "conversionRateCurrency": {
+      "type": "string",
+      "label": "適用した換算レートの通貨",
+      "required": true
+    },
+    "fxRateTableVersion": {
+      "type": "string",
+      "label": "換算レート表の版",
+      "required": true
+    },
+    "taxRateVersions": {
+      "type": "strings",
+      "label": "適用した消費税率の版",
+      "required": true
+    },
+    "amountJpy": {
+      "type": "integer",
+      "label": "精算額（円換算）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "apply",
+      "label": "申請",
+      "kind": "start",
+      "roles": [
+        "expense-claimant"
+      ]
+    },
+    {
+      "id": "receipts",
+      "label": "証憑",
+      "kind": "task",
+      "roles": [
+        "expense-clerk"
+      ],
+      "edit": true
+    },
+    {
+      "id": "policy-check",
+      "label": "規程/上限検査",
+      "kind": "task",
+      "roles": [
+        "expense-auditor"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "cost-center-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "settlement",
+      "label": "精算連携",
+      "kind": "effect",
+      "roles": [
+        "expense-clerk"
+      ],
+      "destination": "synthetic-expense-settlement",
+      "payload": [
+        "claimantEmployeeId",
+        "tripRequestId",
+        "costCenter",
+        "expenseCategory",
+        "amountJpy",
+        "transactionDate"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "重複領収書",
+      "attributes": [
+        "receiptIssuerId",
+        "receiptNumber"
+      ],
+      "includeCompleted": true
+    },
+    {
+      "type": "audience",
+      "counterexample": "通貨/税率版",
+      "attribute": "taxRateVersions",
+      "allowed": [
+        "jp-ct-2019-10-standard",
+        "jp-ct-2019-08-reduced",
+        "overseas-out-of-scope",
+        "tax-exempt"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "通貨/税率版",
+      "left": "conversionRateCurrency",
+      "right": "receiptCurrency"
+    },
+    {
+      "type": "terminal",
+      "counterexample": "出張取消"
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "出張取消"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "自己承認",
+      "stages": [
+        "policy-check",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "claimantEmployeeId": "synthetic-employee-0203",
+      "tripRequestId": "SYN-TRIP-2026-0042",
+      "costCenter": "synthetic-cc-sales-01",
+      "expenseCategory": "lodging",
+      "receiptIssuerId": "synthetic-hotel-issuer-07",
+      "receiptNumber": "SYN-RCPT-000123",
+      "transactionDate": "2026-10-14",
+      "receiptCurrency": "USD",
+      "conversionRateCurrency": "USD",
+      "fxRateTableVersion": "synthetic-fx-table-2026-10",
+      "taxRateVersions": [
+        "overseas-out-of-scope"
+      ],
+      "amountJpy": 48600
+    }
+  }
+}

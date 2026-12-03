@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-503",
+  "id": "ent-503-meeting-briefing-action-tracking",
+  "version": "1.0.0",
+  "title": "会議準備・ブリーフィング・宿題管理",
+  "department": "秘書・役員室",
+  "governance": {
+    "owner": "役員室長（役員会議準備の統括責任者）",
+    "assignee": "役員秘書（許可された資料庫からの資料収集）、ブリーフィング担当（出典付きbriefの作成）、会議事務局（会議記録・宿題と期限の登録）",
+    "approvers": [
+      "役員本人（在任資格が有効な役員に限る。briefの確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "executive-meeting-briefing",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "会議後の宿題・担当者・期限だけを合成タスク管理システム（参照システム）へ登録し、通知先は会議出席者に限る。brief本文・出典・会議内容・対象役員は送らない。実在の役員・資料・会議は使用しない。秘書が閲覧できる資料庫の範囲、未公表の重要事実を含む会議の扱い、役員の在任資格の登録方法など会社固有の要件は導入先責任者の検証を要する。",
+    "cancellation": "宿題登録の前は起案者または役員室長が理由を記録して取消できる。会議が中止された場合は会議工程の前に取消す。宿題登録後は取消さず、宿題の変更・完了は登録先で管理する。",
+    "recovery": "宿題登録の結果が不明な場合は同一操作IDで参照システムを照合し、二重登録しない。役員交代で対象役員または確認者の在任資格が失効した場合は確認を拒否するため、新任役員を対象に新しい案件で起案し直す。確認後の対象役員の差替えは拒否する。"
+  },
+  "attributes": {
+    "meetingId": {
+      "type": "string",
+      "label": "会議ID（合成）",
+      "required": true
+    },
+    "sourceRepositories": {
+      "type": "strings",
+      "label": "収集元の資料庫",
+      "required": true
+    },
+    "collectedSources": {
+      "type": "strings",
+      "label": "収集した資料（資料庫:文書ID）",
+      "required": true
+    },
+    "citedSources": {
+      "type": "strings",
+      "label": "briefの出典（収集した資料に限る）",
+      "required": true
+    },
+    "briefedExecutives": {
+      "type": "strings",
+      "label": "対象役員（合成ID）",
+      "required": true
+    },
+    "attendees": {
+      "type": "strings",
+      "label": "会議出席者（合成ID）",
+      "required": true
+    },
+    "actionItems": {
+      "type": "strings",
+      "label": "宿題",
+      "required": true
+    },
+    "actionOwners": {
+      "type": "strings",
+      "label": "宿題の担当者・通知先（出席者に限る）",
+      "required": true
+    },
+    "actionDueDate": {
+      "type": "date",
+      "label": "宿題の期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "permitted-collection",
+      "label": "許可された資料収集",
+      "kind": "start",
+      "roles": [
+        "executive-secretary"
+      ]
+    },
+    {
+      "id": "evidence-brief",
+      "label": "根拠付きbrief",
+      "kind": "task",
+      "roles": [
+        "briefing-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "executive-review",
+      "label": "確認",
+      "kind": "approval",
+      "roles": [
+        "executive"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "meeting",
+      "label": "会議",
+      "kind": "task",
+      "roles": [
+        "meeting-secretariat"
+      ],
+      "edit": true
+    },
+    {
+      "id": "action-tracking",
+      "label": "宿題/期限追跡",
+      "kind": "effect",
+      "roles": [
+        "meeting-secretariat"
+      ],
+      "destination": "synthetic-task-tracker",
+      "payload": [
+        "actionItems",
+        "actionOwners",
+        "actionDueDate"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "秘書が閲覧不可の資料",
+      "attribute": "sourceRepositories",
+      "allowed": [
+        "exec-office-shared",
+        "corporate-intranet",
+        "public-disclosures",
+        "meeting-minutes-archive"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "出典なし要約",
+      "stage": "evidence-brief"
+    },
+    {
+      "type": "subset",
+      "counterexample": "出典なし要約",
+      "attribute": "citedSources",
+      "of": "collectedSources"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "役員交代",
+      "stage": "executive-review",
+      "qualification": "current-executive-appointment",
+      "attribute": "briefedExecutives"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "役員交代",
+      "stage": "executive-review",
+      "attributes": [
+        "briefedExecutives"
+      ]
+    },
+    {
+      "type": "subset",
+      "counterexample": "機密内容の通知漏えい",
+      "attribute": "actionOwners",
+      "of": "attendees"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "meetingId": "synthetic-mtg-2099-0412",
+      "sourceRepositories": [
+        "exec-office-shared",
+        "public-disclosures"
+      ],
+      "collectedSources": [
+        "exec-office-shared:doc-101",
+        "public-disclosures:doc-202"
+      ],
+      "citedSources": [
+        "exec-office-shared:doc-101",
+        "public-disclosures:doc-202"
+      ],
+      "briefedExecutives": [
+        "reviewer"
+      ],
+      "attendees": [
+        "synthetic-attendee-301",
+        "synthetic-attendee-302"
+      ],
+      "actionItems": [
+        "次回までに論点を整理する"
+      ],
+      "actionOwners": [
+        "synthetic-attendee-301"
+      ],
+      "actionDueDate": "2099-12-31T00:00:00Z"
+    }
+  }
+}

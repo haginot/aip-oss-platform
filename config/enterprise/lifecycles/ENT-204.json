@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-204",
+  "id": "ent-204-contract-review-renewal",
+  "version": "1.0.0",
+  "title": "契約審査・締結・更新管理",
+  "department": "法務（契約管理）",
+  "governance": {
+    "owner": "法務部長（契約管理・署名権限規程の主管）",
+    "assignee": "事業部の契約依頼者（依頼）、法務担当者（審査・条文修正）、契約管理担当者（署名依頼・期限/更新/解約の管理）",
+    "approvers": [
+      "法務責任者（契約版の法的承認）",
+      "事業部門責任者（取引条件の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "contract-review-renewal",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "法務と事業部門の両方が承認した契約版について、相手方ID・契約版・署名者・署名パッケージの文書区分・効力発生日だけを合成の電子署名サービス（参照システム）へ署名依頼として送信する。法務レビューのメモ、社内添付、契約金額の社内根拠は送らない。実在の相手方・署名者・電子署名サービスは使用しない。署名権限規程、電子契約の有効性、印紙税、自動更新・解約通知条項の解釈など会社・法務固有の要件は導入先責任者と弁護士等の専門家の検証を要する。",
+    "cancellation": "署名依頼の送信前は依頼者または法務部長が理由を記録して取消できる。署名者に有効な締結権限がない場合は契約版承認も差戻しもできないため、取消して正しい締結権限者で再依頼する。結果未確定中の取消は拒否し、照合で確定後に相手方へ署名撤回を別途依頼する。締結後は取消さず、期限/更新/解約工程で更新・解約を記録する。",
+    "recovery": "署名依頼の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。承認後に条文・金額・署名者が変わった版は送信を拒否するため、新しい依頼として法務レビューと承認をやり直す。更新拒絶・解約の通知期限を過ぎた案件は期限/更新/解約を完了できないため、自動更新を前提に新規案件で相手方と再交渉する。"
+  },
+  "attributes": {
+    "counterpartyId": {
+      "type": "string",
+      "label": "相手方ID（合成）",
+      "required": true
+    },
+    "contractType": {
+      "type": "string",
+      "label": "契約類型",
+      "required": true
+    },
+    "agreementVersion": {
+      "type": "string",
+      "label": "契約書の版（承認対象）",
+      "required": true
+    },
+    "contractAmount": {
+      "type": "integer",
+      "label": "契約金額（円）",
+      "required": true
+    },
+    "signatories": {
+      "type": "strings",
+      "label": "署名者（締結権限者の合成ID）",
+      "required": true
+    },
+    "signaturePackage": {
+      "type": "strings",
+      "label": "署名依頼に添付する文書区分",
+      "required": true
+    },
+    "effectiveDate": {
+      "type": "date",
+      "label": "効力発生日",
+      "required": true
+    },
+    "expiryDate": {
+      "type": "date",
+      "label": "契約満了日",
+      "required": true
+    },
+    "renewalNoticeDeadline": {
+      "type": "date",
+      "label": "更新拒絶・解約の通知期限",
+      "required": true
+    },
+    "renewalDecision": {
+      "type": "string",
+      "label": "更新/解約の判断",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "依頼",
+      "kind": "start",
+      "roles": [
+        "contract-requester"
+      ]
+    },
+    {
+      "id": "legal-review",
+      "label": "法務レビュー",
+      "kind": "task",
+      "roles": [
+        "legal-counsel"
+      ],
+      "edit": true
+    },
+    {
+      "id": "version-approval",
+      "label": "契約版承認",
+      "kind": "approval",
+      "roles": [
+        "legal-manager",
+        "business-approver"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "signature-request",
+      "label": "署名依頼",
+      "kind": "effect",
+      "roles": [
+        "contract-administrator"
+      ],
+      "destination": "synthetic-e-signature-service",
+      "payload": [
+        "counterpartyId",
+        "agreementVersion",
+        "signatories",
+        "signaturePackage",
+        "effectiveDate"
+      ]
+    },
+    {
+      "id": "term-management",
+      "label": "期限/更新/解約",
+      "kind": "task",
+      "roles": [
+        "contract-administrator"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認後の条文変更",
+      "approval": "version-approval",
+      "effect": "signature-request"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "承認後の条文変更",
+      "stage": "signature-request",
+      "attributes": [
+        "agreementVersion",
+        "contractAmount",
+        "counterpartyId",
+        "signatories",
+        "effectiveDate"
+      ]
+    },
+    {
+      "type": "qualification",
+      "counterexample": "権限外署名",
+      "stage": "version-approval",
+      "qualification": "contract-execution-authority",
+      "attribute": "signatories"
+    },
+    {
+      "type": "deadline",
+      "counterexample": "更新期限",
+      "attribute": "renewalNoticeDeadline",
+      "stages": [
+        "term-management"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "機密添付",
+      "attribute": "signaturePackage",
+      "allowed": [
+        "execution-version",
+        "signature-page",
+        "approved-exhibit"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "法務レビュー担当者による契約版の自己承認",
+      "stages": [
+        "legal-review",
+        "version-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "counterpartyId": "synthetic-counterparty-204",
+      "contractType": "service-agreement",
+      "agreementVersion": "SYN-AGR-0204-v3",
+      "contractAmount": 2400000,
+      "signatories": [
+        "publisher"
+      ],
+      "signaturePackage": [
+        "execution-version",
+        "signature-page"
+      ],
+      "effectiveDate": "2026-04-01",
+      "expiryDate": "2099-12-31",
+      "renewalNoticeDeadline": "2099-09-30T00:00:00Z",
+      "renewalDecision": "pending-review"
+    }
+  }
+}

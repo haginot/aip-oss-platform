@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-303",
+  "id": "ent-303-kpi-plan-initiative-tracking",
+  "version": "1.0.0",
+  "title": "KPI・事業計画・施策追跡",
+  "department": "経営企画（KPI・事業計画管理）",
+  "governance": {
+    "owner": "経営企画部長（KPI・事業計画管理の主管）",
+    "assignee": "KPIオーナー（指標定義）、データスチュワード（source取込）、FP&A担当者（計画/実績）、事業部責任者（差異説明）",
+    "approvers": [
+      "担当役員（是正施策の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "kpi-plan-initiative-tracking",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。指標定義・取込データ・計画/実績・差異説明・是正施策は合成データ上の記録のみで、実在のデータ基盤・BIツールへの書込みや社外開示は行わない。開示KPIとの整合、セグメント情報の開示規則、個人別データを含む指標の取扱いなど会社・法務固有の要件は導入先責任者と専門家の検証を要する。",
+    "cancellation": "是正施策の承認前は起票者または経営企画部長が理由を記録して取消できる。指標定義（指標ID・定義版・算式）は起票後に変更できないため、定義変更は取消して新しい定義版で起票する。",
+    "recovery": "中断したコマンドは同一冪等キーで再実行し、版番号で二重更新を防ぐ。データ鮮度の期限を過ぎた案件は計画/実績・差異説明を完了できないため、取消してsource取込からやり直す。計画と実績の対象期間が一致しない入力は登録・更新時点で拒否する。閲覧・一覧・集計は利用目的の宣言が必要で、少数の集計単位は件数を表示しない。"
+  },
+  "attributes": {
+    "metricId": {
+      "type": "string",
+      "label": "指標ID",
+      "required": true
+    },
+    "metricDefinitionVersion": {
+      "type": "string",
+      "label": "指標定義版",
+      "required": true
+    },
+    "calculationRule": {
+      "type": "string",
+      "label": "算式（定義）",
+      "required": true
+    },
+    "sourceSystemId": {
+      "type": "string",
+      "label": "取込元（合成ID）",
+      "required": true
+    },
+    "sourceSnapshotFreshUntil": {
+      "type": "date",
+      "label": "データ鮮度の期限",
+      "required": true
+    },
+    "planPeriod": {
+      "type": "string",
+      "label": "計画の対象期間",
+      "required": true
+    },
+    "actualPeriod": {
+      "type": "string",
+      "label": "実績の対象期間",
+      "required": true
+    },
+    "planValue": {
+      "type": "integer",
+      "label": "計画値",
+      "required": true
+    },
+    "actualValue": {
+      "type": "integer",
+      "label": "実績値",
+      "required": true
+    },
+    "reportingUnit": {
+      "type": "string",
+      "label": "集計単位（事業部）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "metric-definition",
+      "label": "指標定義",
+      "kind": "start",
+      "roles": [
+        "kpi-owner"
+      ]
+    },
+    {
+      "id": "source-ingest",
+      "label": "source取込",
+      "kind": "task",
+      "roles": [
+        "data-steward"
+      ],
+      "edit": true
+    },
+    {
+      "id": "plan-actual",
+      "label": "計画/実績",
+      "kind": "task",
+      "roles": [
+        "fpa-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "variance-explanation",
+      "label": "差異説明",
+      "kind": "task",
+      "roles": [
+        "business-unit-lead"
+      ]
+    },
+    {
+      "id": "corrective-action",
+      "label": "是正施策",
+      "kind": "approval",
+      "roles": [
+        "executive-sponsor"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "定義版/データ鮮度/根拠",
+      "stage": "metric-definition",
+      "attributes": [
+        "metricId",
+        "metricDefinitionVersion",
+        "calculationRule"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "定義版/データ鮮度/根拠",
+      "stage": "source-ingest"
+    },
+    {
+      "type": "validity",
+      "counterexample": "定義版/データ鮮度/根拠",
+      "attribute": "sourceSnapshotFreshUntil",
+      "stages": [
+        "plan-actual",
+        "variance-explanation"
+      ]
+    },
+    {
+      "type": "purpose",
+      "counterexample": "認可外集計",
+      "allowed": [
+        "kpi-plan-initiative-tracking"
+      ]
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "認可外集計",
+      "k": 3,
+      "attribute": "reportingUnit"
+    },
+    {
+      "type": "match",
+      "counterexample": "誤った期間比較",
+      "left": "actualPeriod",
+      "right": "planPeriod"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "metricId": "SYN-KPI-303-NRR",
+      "metricDefinitionVersion": "def-v3",
+      "calculationRule": "synthetic: 期末継続売上 / 期首売上 × 100",
+      "sourceSystemId": "synthetic-dwh-sales",
+      "sourceSnapshotFreshUntil": "2099-12-31T00:00:00Z",
+      "planPeriod": "FY2026-Q3",
+      "actualPeriod": "FY2026-Q3",
+      "planValue": 105,
+      "actualValue": 98,
+      "reportingUnit": "synthetic-bu-retail"
+    }
+  }
+}

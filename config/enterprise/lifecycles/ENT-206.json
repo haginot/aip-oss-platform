@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-206",
+  "id": "ent-206-internal-request-policy-revision",
+  "version": "1.0.0",
+  "title": "社内申請・問い合わせ・規程改定",
+  "department": "総務（社内サービスデスク・規程管理）",
+  "governance": {
+    "owner": "総務部長（社内サービスデスク・規程管理の主管）",
+    "assignee": "申請者（受付）、サービスデスク振分担当（担当振分）、サービスデスク責任者（SLA確認）、規程管理担当（改定公開）",
+    "approvers": [
+      "規程所管部門の承認者（申請の承認・問い合わせへの回答。期限付き代行を含む）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "internal-request-policy-revision",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの規程改定について、規程IDと改定版だけを合成の社内規程ポータル（参照システム）へ公開予約として送信する。申請・問い合わせの本文、申請部門、閲覧可能者リスト、担当者は送らない。実在の社内ポータル・社員への通知は行わない。就業規則等の改定に伴う労働者代表の意見聴取・届出・周知方法など会社・労務固有の要件は導入先責任者と社会保険労務士等の専門家の検証を要する。",
+    "cancellation": "公開予約の送信前は申請者または総務部長が理由を記録して取消できる。結果未確定中の取消は拒否し、照合で確定させる。適用規程版の有効期限を過ぎた進行中の案件は承認/回答・公開を拒否するため、取消して改定後の規程版で再受付する。",
+    "recovery": "公開予約の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。差戻し後に内容を変えた場合は旧い承認では公開できないため再承認を得る。担当者不在時は有効な回答権限（期限付き代行を含む）を持つ別の承認者が処理し、権限の期限切れや振分担当者自身による承認は拒否される。"
+  },
+  "attributes": {
+    "requestCategory": {
+      "type": "string",
+      "label": "申請・問い合わせ区分",
+      "required": true
+    },
+    "requesterDepartment": {
+      "type": "string",
+      "label": "申請部門",
+      "required": true
+    },
+    "authorizedViewers": {
+      "type": "strings",
+      "label": "閲覧可能者（部門内で知る必要がある者・合成ID）",
+      "required": true
+    },
+    "assignedHandlers": {
+      "type": "strings",
+      "label": "担当者（合成ID）",
+      "required": true
+    },
+    "policyId": {
+      "type": "string",
+      "label": "対象規程ID",
+      "required": true
+    },
+    "appliedPolicyVersion": {
+      "type": "string",
+      "label": "適用規程版",
+      "required": true
+    },
+    "appliedPolicyValidUntil": {
+      "type": "date",
+      "label": "適用規程版の有効期限",
+      "required": true
+    },
+    "revisedPolicyVersion": {
+      "type": "string",
+      "label": "改定版",
+      "required": true
+    },
+    "slaDueAt": {
+      "type": "date",
+      "label": "SLA期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "internal-requester"
+      ]
+    },
+    {
+      "id": "assign",
+      "label": "担当振分",
+      "kind": "task",
+      "roles": [
+        "service-desk-dispatcher"
+      ],
+      "edit": true
+    },
+    {
+      "id": "answer",
+      "label": "承認/回答",
+      "kind": "approval",
+      "roles": [
+        "policy-approver"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "sla",
+      "label": "SLA",
+      "kind": "task",
+      "roles": [
+        "service-desk-lead"
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "規程改定公開",
+      "kind": "effect",
+      "roles": [
+        "policy-administrator"
+      ],
+      "destination": "synthetic-policy-portal",
+      "payload": [
+        "policyId",
+        "revisedPolicyVersion"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "部門別秘匿",
+      "until": "sla",
+      "participantsAttribute": "authorizedViewers",
+      "permanent": true
+    },
+    {
+      "type": "qualification",
+      "counterexample": "担当不在",
+      "stage": "answer",
+      "qualification": "inquiry-response-authority"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "担当不在",
+      "stages": [
+        "assign",
+        "answer"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "差戻し",
+      "approval": "answer",
+      "effect": "publish"
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "差戻し"
+    },
+    {
+      "type": "validity",
+      "counterexample": "旧規程で進行中の案件",
+      "attribute": "appliedPolicyValidUntil",
+      "stages": [
+        "answer",
+        "publish"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "requestCategory": "policy-inquiry",
+      "requesterDepartment": "synthetic-dept-sales",
+      "authorizedViewers": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-dept-member-061"
+      ],
+      "assignedHandlers": [
+        "synthetic-handler-062"
+      ],
+      "policyId": "SYN-POLICY-TRAVEL",
+      "appliedPolicyVersion": "rev-2026-04",
+      "appliedPolicyValidUntil": "2099-12-31T00:00:00Z",
+      "revisedPolicyVersion": "rev-2026-12",
+      "slaDueAt": "2099-12-31T00:00:00Z"
+    }
+  }
+}

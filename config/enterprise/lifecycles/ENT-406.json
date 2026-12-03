@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-406",
+  "id": "ent-406-payroll-change-close-check",
+  "version": "1.0.0",
+  "title": "給与変更・給与締めの確認",
+  "department": "人事・労務",
+  "governance": {
+    "owner": "人事部長（報酬制度・給与締めの統括責任者）",
+    "assignee": "報酬担当者（報酬変更の起案）、給与計算担当者（給与計算入力照合・給与連携）、給与チェック担当者（差分確認。照合者・起案者とは別人）",
+    "approvers": [
+      "人事責任者（報酬決定の承認）",
+      "給与責任者（給与計算・支給への反映の承認）"
+    ],
+    "classification": "STRICT",
+    "purpose": "payroll-compensation-change",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "二者承認済みの報酬変更のうち従業員コード・適用月・変更項目・変更後月額だけを合成給与計算システム（参照システム）へ連携する。所属部門・変更理由・変更前月額は送らない。実在の従業員・給与・口座は使用せず、実際の給与支払は行わない。所得税・住民税・社会保険料の計算、賃金台帳等の保存期間、就業規則・賃金規程との整合など会社・法令・労務固有の要件は本定義の対象外で、導入先責任者と社会保険労務士・税理士等の専門家による別途確認を要する。",
+    "cancellation": "給与連携の送信前は起案者または人事部長が理由を記録して取消できる。連携後は取消さず、誤りは新しい報酬変更案件で訂正する。給与締め日時を過ぎた案件は照合・連携できないため取消し、遡及精算として別案件で起案し直す。",
+    "recovery": "連携結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合だけ同一操作IDで再送する。同一従業員・同一適用月・同一変更項目の報酬変更は完了後も二重起案を拒否するため二重反映は起きない。承認後に内容が変わった場合は連携を拒否し、二者承認からやり直す。"
+  },
+  "attributes": {
+    "employeeCode": {
+      "type": "string",
+      "label": "従業員コード（合成）",
+      "required": true
+    },
+    "effectiveMonth": {
+      "type": "string",
+      "label": "適用月（YYYY-MM）",
+      "required": true
+    },
+    "payComponent": {
+      "type": "string",
+      "label": "変更項目",
+      "required": true
+    },
+    "department": {
+      "type": "string",
+      "label": "所属部門（集計単位）",
+      "required": true
+    },
+    "previousMonthlyAmount": {
+      "type": "integer",
+      "label": "変更前月額（円）",
+      "required": true
+    },
+    "newMonthlyAmount": {
+      "type": "integer",
+      "label": "変更後月額（円）",
+      "required": true
+    },
+    "changeReason": {
+      "type": "string",
+      "label": "変更理由区分",
+      "required": true
+    },
+    "payrollCutoff": {
+      "type": "date",
+      "label": "適用月の給与締め日時",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "compensation-change",
+      "label": "報酬変更",
+      "kind": "start",
+      "roles": [
+        "compensation-officer"
+      ]
+    },
+    {
+      "id": "dual-approval",
+      "label": "二者承認",
+      "kind": "approval",
+      "roles": [
+        "hr-director",
+        "payroll-manager"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "payroll-input-match",
+      "label": "給与計算入力照合",
+      "kind": "task",
+      "roles": [
+        "payroll-operator"
+      ]
+    },
+    {
+      "id": "diff-review",
+      "label": "差分確認",
+      "kind": "task",
+      "roles": [
+        "payroll-checker"
+      ]
+    },
+    {
+      "id": "payroll-sync",
+      "label": "連携",
+      "kind": "effect",
+      "roles": [
+        "payroll-operator"
+      ],
+      "destination": "synthetic-payroll-system",
+      "payload": [
+        "employeeCode",
+        "effectiveMonth",
+        "payComponent",
+        "newMonthlyAmount"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "給与の列/集計秘匿",
+      "until": "diff-review",
+      "permanent": true
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "給与の列/集計秘匿",
+      "k": 5,
+      "attribute": "department"
+    },
+    {
+      "type": "deadline",
+      "counterexample": "遡及改定",
+      "attribute": "payrollCutoff",
+      "stages": [
+        "payroll-input-match",
+        "payroll-sync"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "遡及改定",
+      "approval": "dual-approval",
+      "effect": "payroll-sync"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重反映",
+      "attributes": [
+        "employeeCode",
+        "effectiveMonth",
+        "payComponent"
+      ],
+      "includeCompleted": true
+    },
+    {
+      "type": "segregation",
+      "counterexample": "給与計算入力照合者による差分確認の兼務",
+      "stages": [
+        "payroll-input-match",
+        "diff-review"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "employeeCode": "SYN-EMP-004211",
+      "effectiveMonth": "2099-12",
+      "payComponent": "base-salary",
+      "department": "synthetic-dept-sales-03",
+      "previousMonthlyAmount": 320000,
+      "newMonthlyAmount": 335000,
+      "changeReason": "annual-pay-review",
+      "payrollCutoff": "2099-12-15T00:00:00Z"
+    }
+  }
+}

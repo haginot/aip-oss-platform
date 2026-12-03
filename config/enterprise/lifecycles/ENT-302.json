@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-302",
+  "id": "ent-302-board-materials-decisions",
+  "version": "1.0.0",
+  "title": "経営会議・取締役会の資料と決定事項",
+  "department": "取締役会事務局（コーポレートガバナンス）",
+  "governance": {
+    "owner": "取締役会事務局長（コーポレート・セクレタリー）",
+    "assignee": "議題提案部門（議題受付）、取締役会事務局員（資料配布・宿題追跡）",
+    "approvers": [
+      "担当役員（議題資料の版確定）",
+      "取締役会事務局長（議題資料の版確定）",
+      "取締役会議長（議事録承認。不在時は期限付きの承認権限を持つ代行者）"
+    ],
+    "classification": "RESTRICTED",
+    "purpose": "board-materials-decisions",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "版確定した資料について、会議ID・議題ID・資料版・閲覧限定配布先だけを合成の役員会ポータル（参照システム）へ配布指示として送信する。資料本文・議事内容・インサイダーリストは送らない。実在の役員・ポータル・開示システムへの送信は行わない。会社法上の議事録の記載事項と署名、代理出席・書面決議の可否、未公表の重要事実の管理など会社・法務固有の要件は導入先責任者と弁護士等の専門家の検証を要する。",
+    "cancellation": "閲覧限定配布の送信前は提案者または事務局長が理由を記録して取消できる。取消すと配布先の閲覧権限は即時に失効する。結果未確定中の取消は拒否し、照合で確定後にポータル側の閲覧停止を別途依頼する。議事録承認後は取消さず、訂正は新しい案件で記録する。",
+    "recovery": "配布結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。版確定後に資料が差し替えられた版は配布を拒否するため、取消して新しい資料版で議題受付からやり直す。議事録承認権限（不在時の期限付き代行を含む）が期限切れの場合は拒否されるため、有効な権限者が承認する。"
+  },
+  "attributes": {
+    "meetingId": {
+      "type": "string",
+      "label": "会議ID",
+      "required": true
+    },
+    "agendaItemId": {
+      "type": "string",
+      "label": "議題ID",
+      "required": true
+    },
+    "materialVersion": {
+      "type": "string",
+      "label": "資料版",
+      "required": true
+    },
+    "materialDigest": {
+      "type": "string",
+      "label": "資料のハッシュ（版確定の対象）",
+      "required": true
+    },
+    "minutesDocumentRef": {
+      "type": "string",
+      "label": "議事録文書の参照ID",
+      "required": true
+    },
+    "boardInsiders": {
+      "type": "strings",
+      "label": "閲覧権限者（インサイダーリスト・合成ID）",
+      "required": true
+    },
+    "portalViewers": {
+      "type": "strings",
+      "label": "閲覧限定配布先（合成ID）",
+      "required": true
+    },
+    "actionItems": {
+      "type": "strings",
+      "label": "宿題（決定事項のフォローアップ）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "agenda-intake",
+      "label": "議題受付",
+      "kind": "start",
+      "roles": [
+        "agenda-proposer"
+      ]
+    },
+    {
+      "id": "material-freeze",
+      "label": "資料版確定",
+      "kind": "approval",
+      "roles": [
+        "executive-sponsor",
+        "corporate-secretary"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "restricted-distribution",
+      "label": "閲覧限定配布",
+      "kind": "effect",
+      "roles": [
+        "board-secretariat"
+      ],
+      "destination": "synthetic-board-portal",
+      "payload": [
+        "meetingId",
+        "agendaItemId",
+        "materialVersion",
+        "portalViewers"
+      ]
+    },
+    {
+      "id": "minutes-approval",
+      "label": "議事録承認",
+      "kind": "approval",
+      "roles": [
+        "board-chair"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "action-tracking",
+      "label": "宿題追跡",
+      "kind": "task",
+      "roles": [
+        "board-secretariat"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "機密役員資料",
+      "until": "action-tracking",
+      "participantsAttribute": "boardInsiders",
+      "permanent": true
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "差替え",
+      "approval": "material-freeze",
+      "effect": "restricted-distribution"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "差替え",
+      "stage": "minutes-approval",
+      "attributes": [
+        "meetingId",
+        "agendaItemId",
+        "materialVersion",
+        "materialDigest",
+        "minutesDocumentRef"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "承認前配布",
+      "attribute": "portalViewers",
+      "from": "material-freeze",
+      "until": "minutes-approval"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "不在代理",
+      "stage": "minutes-approval",
+      "qualification": "board-minutes-approval-authority"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "不在代理",
+      "stages": [
+        "material-freeze",
+        "minutes-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "meetingId": "SYN-BOARD-2026-12",
+      "agendaItemId": "SYN-AGENDA-302-03",
+      "materialVersion": "v2",
+      "materialDigest": "sha256-synthetic-302-material-v2",
+      "minutesDocumentRef": "SYN-MINUTES-2026-12-03",
+      "boardInsiders": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-director-01",
+        "synthetic-director-02"
+      ],
+      "portalViewers": [
+        "synthetic-director-01",
+        "synthetic-director-02",
+        "synthetic-auditor-01"
+      ],
+      "actionItems": [
+        "synthetic-action-302-01"
+      ]
+    }
+  }
+}

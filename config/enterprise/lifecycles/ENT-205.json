@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-205",
+  "id": "ent-205-fixed-asset-loan-inventory",
+  "version": "1.0.0",
+  "title": "固定資産・貸与品・棚卸",
+  "department": "総務・経理（固定資産・貸与品管理）",
+  "governance": {
+    "owner": "総務部長（固定資産・貸与品管理規程の主管）",
+    "assignee": "資産登録担当者（購入/貸与の登録）、資産管理担当者（管理者・所在の変更）、棚卸担当者（現物確認。対象資産の管理者・借用者本人は不可）",
+    "approvers": [
+      "資産管理責任者（返却受入・廃棄の承認）",
+      "経理責任者（除却・固定資産台帳の会計処理の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "fixed-asset-loan-inventory",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。資産台帳・貸与記録・棚卸結果・返却/廃棄の承認は合成データ上の記録のみで、実在の社員・資産・廃棄業者への手配や会計システムへの計上は行わない。減価償却・除却の会計/税務処理、償却資産税の申告、データ消去証明、廃棄物処理の法令要件、退職手続との連携方法など会社・税務・労務固有の要件は導入先責任者と専門家の検証を要する。",
+    "cancellation": "登録誤りや重複登録は登録者または総務部長が理由を記録して取消できる。取消すと同じ資産番号で新しい案件を登録できる。返却/廃棄の承認後は取消さず、再貸与は新規案件で登録する。",
+    "recovery": "中断したコマンドは同一冪等キーで再実行する。同じ版番号に対する所在・管理者の同時変更は一方がCONFLICTで拒否されるため、最新版を読み直して再実行する。貸与期限（借用者の雇用終了日以前）を過ぎた資産は棚卸を完了できないため、現物を回収して取消し、回収後の管理者・貸与期限で新規案件に再登録する。"
+  },
+  "attributes": {
+    "assetTag": {
+      "type": "string",
+      "label": "資産番号",
+      "required": true
+    },
+    "assetCategory": {
+      "type": "string",
+      "label": "資産区分",
+      "required": true
+    },
+    "acquisitionType": {
+      "type": "string",
+      "label": "取得区分（購入/貸与）",
+      "required": true
+    },
+    "acquisitionCost": {
+      "type": "integer",
+      "label": "取得価額（円）",
+      "required": true
+    },
+    "custodianHistory": {
+      "type": "strings",
+      "label": "管理者・借用者（現・旧の合成ID、追記のみ）",
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "label": "所在",
+      "required": true
+    },
+    "loanValidUntil": {
+      "type": "date",
+      "label": "貸与期限（借用者の雇用終了日以前）",
+      "required": true
+    },
+    "plannedDisposition": {
+      "type": "string",
+      "label": "返却/廃棄区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "acquire",
+      "label": "購入/貸与",
+      "kind": "start",
+      "roles": [
+        "asset-registrar"
+      ]
+    },
+    {
+      "id": "custodian-change",
+      "label": "管理者変更",
+      "kind": "task",
+      "roles": [
+        "asset-administrator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "inventory",
+      "label": "棚卸",
+      "kind": "task",
+      "roles": [
+        "inventory-auditor"
+      ]
+    },
+    {
+      "id": "return-or-dispose",
+      "label": "返却/廃棄",
+      "kind": "approval",
+      "roles": [
+        "asset-manager",
+        "accounting-manager"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "validity",
+      "counterexample": "退職時の未返却",
+      "attribute": "loanValidUntil",
+      "stages": [
+        "inventory"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "退職時の未返却",
+      "stage": "inventory"
+    },
+    {
+      "type": "unique",
+      "counterexample": "所在変更競合",
+      "attributes": [
+        "assetTag"
+      ]
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "所在変更競合"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "廃棄の別承認",
+      "stages": [
+        "inventory",
+        "return-or-dispose"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "廃棄の別承認",
+      "stages": [
+        "inventory",
+        "return-or-dispose"
+      ],
+      "attribute": "custodianHistory"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "assetTag": "SYN-ASSET-0205-0001",
+      "assetCategory": "laptop",
+      "acquisitionType": "loan",
+      "acquisitionCost": 198000,
+      "custodianHistory": [
+        "synthetic-employee-2051"
+      ],
+      "location": "synthetic-office-tokyo-3f",
+      "loanValidUntil": "2099-12-31T00:00:00Z",
+      "plannedDisposition": "return-to-pool"
+    }
+  }
+}

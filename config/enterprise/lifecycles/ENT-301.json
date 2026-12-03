@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-301",
+  "id": "ent-301-budget-forecast-variance",
+  "version": "1.0.0",
+  "title": "予算策定・見込更新・予実分析",
+  "department": "経営企画（予算・FP&A）",
+  "governance": {
+    "owner": "経営企画部長（予算編成・見込管理の主管）",
+    "assignee": "部門予算責任者（部門予算の提出）、FP&A担当者（版付き集約）、FP&Aレビュー担当者（差分/根拠の確認）、予算管理担当者（確定）",
+    "approvers": [
+      "CFO（財務責任者）",
+      "経営企画担当役員"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "budget-forecast-variance",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。確定した予算版は合成データ上の記録のみで、実在の会計・予算管理システムへの登録や社外開示は行わない。業績予想の修正開示（適時開示）への該当性、管理会計と財務会計の区分、社内換算レートの規程など会社・法務固有の判断は導入先責任者と専門家の検証を要する。",
+    "cancellation": "確定前は提出者または経営企画部長が理由を記録して取消できる。取消した予算版の番号は再提出に使えるが、確定済みと同じ部門・予算版の案件は起票できず、見込更新は新しい版番号で起票する。",
+    "recovery": "中断したコマンドは同一冪等キーで再実行し、版番号で二重更新を防ぐ。見込の有効期限を過ぎた案件は経営承認・確定を拒否するため、取消して最新見込で新しい版を起票する。期間・通貨が集約側と一致しない入力、内訳の合計と総額が一致しない入力は登録・更新時点で拒否する。"
+  },
+  "attributes": {
+    "budgetUnitId": {
+      "type": "string",
+      "label": "予算単位（部門コード）",
+      "required": true
+    },
+    "planVersionId": {
+      "type": "string",
+      "label": "予算版",
+      "required": true
+    },
+    "submissionPeriod": {
+      "type": "string",
+      "label": "提出対象期間",
+      "required": true
+    },
+    "consolidationPeriod": {
+      "type": "string",
+      "label": "集約対象期間",
+      "required": true
+    },
+    "submissionCurrency": {
+      "type": "string",
+      "label": "提出通貨",
+      "required": true
+    },
+    "consolidationCurrency": {
+      "type": "string",
+      "label": "集約通貨",
+      "required": true
+    },
+    "personnelCost": {
+      "type": "integer",
+      "label": "人件費（千円）",
+      "required": true
+    },
+    "operatingExpense": {
+      "type": "integer",
+      "label": "経費（千円）",
+      "required": true
+    },
+    "capitalExpenditure": {
+      "type": "integer",
+      "label": "設備投資（千円）",
+      "required": true
+    },
+    "budgetTotal": {
+      "type": "integer",
+      "label": "予算総額（千円）",
+      "required": true
+    },
+    "forecastValidUntil": {
+      "type": "date",
+      "label": "見込の有効期限",
+      "required": true
+    },
+    "preConsolidationViewers": {
+      "type": "strings",
+      "label": "集計前の閲覧者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "department-budget",
+      "label": "部門予算",
+      "kind": "start",
+      "roles": [
+        "department-budget-owner"
+      ]
+    },
+    {
+      "id": "versioned-consolidation",
+      "label": "版付き集約",
+      "kind": "task",
+      "roles": [
+        "fpa-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "variance-rationale",
+      "label": "差分/根拠",
+      "kind": "task",
+      "roles": [
+        "fpa-reviewer"
+      ]
+    },
+    {
+      "id": "executive-approval",
+      "label": "経営承認",
+      "kind": "approval",
+      "roles": [
+        "cfo",
+        "corporate-planning-executive"
+      ],
+      "quorum": 2,
+      "distinctRoles": true
+    },
+    {
+      "id": "finalize",
+      "label": "確定",
+      "kind": "task",
+      "roles": [
+        "budget-controller"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "集計前の閲覧認可",
+      "until": "versioned-consolidation",
+      "participantsAttribute": "preConsolidationViewers"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重計上",
+      "attributes": [
+        "budgetUnitId",
+        "planVersionId"
+      ],
+      "includeCompleted": true
+    },
+    {
+      "type": "sum",
+      "counterexample": "二重計上",
+      "total": "budgetTotal",
+      "parts": [
+        "personnelCost",
+        "operatingExpense",
+        "capitalExpenditure"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "期間/通貨混在",
+      "left": "consolidationCurrency",
+      "right": "submissionCurrency"
+    },
+    {
+      "type": "match",
+      "counterexample": "期間/通貨混在",
+      "left": "consolidationPeriod",
+      "right": "submissionPeriod"
+    },
+    {
+      "type": "validity",
+      "counterexample": "古い見込",
+      "attribute": "forecastValidUntil",
+      "stages": [
+        "executive-approval",
+        "finalize"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "budgetUnitId": "synthetic-dept-301-sales",
+      "planVersionId": "FY2027-B-v1",
+      "submissionPeriod": "FY2027",
+      "consolidationPeriod": "FY2027",
+      "submissionCurrency": "JPY",
+      "consolidationCurrency": "JPY",
+      "personnelCost": 120000,
+      "operatingExpense": 45000,
+      "capitalExpenditure": 15000,
+      "budgetTotal": 180000,
+      "forecastValidUntil": "2099-12-31T00:00:00Z",
+      "preConsolidationViewers": [
+        "manager",
+        "reviewer",
+        "publisher"
+      ]
+    }
+  }
+}

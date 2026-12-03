@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-407",
+  "id": "ent-407-hr-consultation-certificate",
+  "version": "1.0.0",
+  "title": "人事相談・機密案件・証明書発行",
+  "department": "人事・労務",
+  "governance": {
+    "owner": "人事部長（人事相談窓口・証明書発行の統括責任者）",
+    "assignee": "相談窓口担当者（限定受付）、担当者限定リストに登録された人事ケース担当者（担当ケース管理）、文書作成担当者（証明書・回答文書の作成）、人事記録担当者（保存/削除）",
+    "approvers": [
+      "人事労務責任者（証明書・回答文書の発行承認。当事者に該当しない者）"
+    ],
+    "classification": "STRICT",
+    "purpose": "hr-confidential-consultation",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。証明書は合成データ上で作成し、交付先は相談者本人、交付方法は社内の安全な従業員ポータルまたは人事窓口での手渡しに限る。証明書の記載項目は在籍期間・職位等に限定し、健康情報は記載しない。実在の従業員・上司・健康情報は使用しない。要配慮個人情報の取得同意、ハラスメント相談の取扱い、証明書の記載事項など労働法・個人情報保護法上の判断は導入先責任者と専門家による検証を要する。",
+    "cancellation": "受付直後の誤登録・重複は相談者本人の申出または人事部長の判断で理由を記録して取消できる。取消後も相談内容は担当者限定リスト以外に表示せず、当事者には案件の存在も示さない。発行承認後の証明書は取消さず、保存/削除工程で失効・回収を記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。健康情報の同意が撤回された場合は以降の工程を拒否し、同意の再取得または該当情報の削除で対応する。当事者として登録された者は案件を閲覧・一覧できず、登録の削除もできない。交付先・交付方法の誤りは作成時点で拒否する。"
+  },
+  "attributes": {
+    "consultationCategory": {
+      "type": "string",
+      "label": "相談区分",
+      "required": true
+    },
+    "consultantId": {
+      "type": "string",
+      "label": "相談者（合成ID）",
+      "required": true
+    },
+    "caseHandlers": {
+      "type": "strings",
+      "label": "担当者限定リスト（合成ID）",
+      "required": true
+    },
+    "involvedParties": {
+      "type": "strings",
+      "label": "当事者・利害関係者（上司を含む、合成ID）",
+      "required": true
+    },
+    "healthDataSubjects": {
+      "type": "strings",
+      "label": "健康情報の本人（合成ID）",
+      "required": true
+    },
+    "certificateType": {
+      "type": "string",
+      "label": "証明書・文書の種別",
+      "required": true
+    },
+    "certificateFields": {
+      "type": "strings",
+      "label": "証明書の記載項目",
+      "required": true
+    },
+    "certificateRecipient": {
+      "type": "string",
+      "label": "証明書の交付先（合成ID）",
+      "required": true
+    },
+    "deliveryChannels": {
+      "type": "strings",
+      "label": "交付方法",
+      "required": true
+    },
+    "disposition": {
+      "type": "string",
+      "label": "保存/削除区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "restricted-intake",
+      "label": "限定受付",
+      "kind": "start",
+      "roles": [
+        "hr-consultation-desk"
+      ]
+    },
+    {
+      "id": "case-management",
+      "label": "担当ケース管理",
+      "kind": "task",
+      "roles": [
+        "hr-case-officer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "document-drafting",
+      "label": "文書作成",
+      "kind": "task",
+      "roles": [
+        "hr-document-officer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "issue-approval",
+      "label": "発行承認",
+      "kind": "approval",
+      "roles": [
+        "hr-labor-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "retention-disposal",
+      "label": "保存/削除",
+      "kind": "task",
+      "roles": [
+        "hr-records-officer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "上司にも見せない相談",
+      "until": "case-management",
+      "participantsAttribute": "caseHandlers",
+      "permanent": true
+    },
+    {
+      "type": "consent",
+      "counterexample": "健康情報",
+      "subjectAttribute": "healthDataSubjects",
+      "purpose": "hr-health-information",
+      "stages": [
+        "case-management",
+        "document-drafting"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "健康情報",
+      "attribute": "certificateFields",
+      "allowed": [
+        "employment-period",
+        "job-title",
+        "employment-type",
+        "work-location",
+        "employer-name"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "当事者の利益相反",
+      "stages": [
+        "case-management",
+        "document-drafting",
+        "issue-approval",
+        "retention-disposal"
+      ],
+      "attribute": "involvedParties",
+      "hideFromRelated": true
+    },
+    {
+      "type": "match",
+      "counterexample": "証明書の誤送信",
+      "left": "certificateRecipient",
+      "right": "consultantId"
+    },
+    {
+      "type": "audience",
+      "counterexample": "証明書の誤送信",
+      "attribute": "deliveryChannels",
+      "allowed": [
+        "secure-employee-portal",
+        "hr-counter-in-person"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "consultationCategory": "workplace-relations",
+      "consultantId": "synthetic-employee-c301",
+      "caseHandlers": [
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-hr-handler-07"
+      ],
+      "involvedParties": [
+        "synthetic-supervisor-s12",
+        "synthetic-colleague-k45"
+      ],
+      "healthDataSubjects": [
+        "synthetic-employee-c301"
+      ],
+      "certificateType": "employment-certificate",
+      "certificateFields": [
+        "employment-period",
+        "job-title"
+      ],
+      "certificateRecipient": "synthetic-employee-c301",
+      "deliveryChannels": [
+        "secure-employee-portal"
+      ],
+      "disposition": "retain-until-retention-end"
+    }
+  }
+}
