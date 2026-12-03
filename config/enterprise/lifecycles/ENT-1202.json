@@ -119,7 +119,8 @@
       "counterexample": "二重督促",
       "attributes": [
         "invoiceNumber"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "sum",

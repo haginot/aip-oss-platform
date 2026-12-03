@@ -98,7 +98,8 @@
         "finding",
         "verify-improvement"
       ],
-      "attribute": "auditees"
+      "attribute": "auditees",
+      "hideFromRelated": true
     },
     {
       "type": "immutableAfter",

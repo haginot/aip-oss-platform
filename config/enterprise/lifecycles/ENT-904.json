@@ -66,7 +66,11 @@
       "id": "recruit",
       "label": "募集",
       "kind": "effect",
-      "destination": "synthetic-event-portal"
+      "destination": "synthetic-event-portal",
+      "payload": [
+        "eventDate",
+        "speakerIds"
+      ]
     },
     {
       "id": "hold",
@@ -81,7 +85,11 @@
       "id": "follow-up",
       "label": "フォロー",
       "kind": "effect",
-      "destination": "synthetic-cohost-share"
+      "destination": "synthetic-cohost-share",
+      "payload": [
+        "eventDate",
+        "attendeeIds"
+      ]
     }
   ],
   "controls": [

@@ -121,7 +121,8 @@
       "counterexample": "虚偽請求",
       "attributes": [
         "accidentRef"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "immutableAfter",

@@ -96,7 +96,8 @@
     {
       "type": "embargo",
       "counterexample": "被調査者への閲覧権限",
-      "until": "remediate"
+      "until": "remediate",
+      "permanent": true
     },
     {
       "type": "conflict",
@@ -107,7 +108,8 @@
         "decide",
         "remediate"
       ],
-      "attribute": "respondents"
+      "attribute": "respondents",
+      "hideFromRelated": true
     },
     {
       "type": "segregation",

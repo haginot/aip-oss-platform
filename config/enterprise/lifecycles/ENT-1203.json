@@ -119,7 +119,8 @@
       "attributes": [
         "vendorId",
         "invoiceNumber"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "segregation",

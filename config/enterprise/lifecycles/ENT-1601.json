@@ -103,7 +103,8 @@
     {
       "type": "embargo",
       "counterexample": "秘匿特権/法務機密の共有漏れ",
-      "until": "research"
+      "until": "research",
+      "permanent": true
     },
     {
       "type": "purpose",

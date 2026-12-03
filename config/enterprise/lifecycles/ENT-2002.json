@@ -122,7 +122,8 @@
       "type": "grantWhileActive",
       "counterexample": "退場後の入館権限",
       "attribute": "visitorIds",
-      "from": "permit"
+      "from": "permit",
+      "until": "entry"
     },
     {
       "type": "validity",

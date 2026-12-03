@@ -97,7 +97,8 @@
       "attributes": [
         "payeeId",
         "forecastPeriod"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "conflict",

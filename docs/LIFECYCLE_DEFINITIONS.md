@@ -82,9 +82,11 @@ completes it on creation.
 | `start` | creator (`roles` optional) | Re-completed only after a return to the start |
 | `task` | a holder of one of `roles` | `edit: true` allows title, content and attribute changes |
 | `approval` | `quorum` distinct holders of `roles` | The creator never approves. Votes bind the exact content |
-| `effect` | any actor with the action permission, then the worker dispatches | `destination` names the synthetic reference destination |
+| `effect` | any actor with the action permission, then the worker dispatches | `destination` names the synthetic reference destination. Optional `payload` lists the only attributes sent |
 
-`RETURN` on an approval sends the case back one stage.
+`RETURN` on an approval sends the case back to the previous working stage. Effects that were already accepted are skipped and never sent again.
+
+An approval stage with `distinctRoles: true` needs at least one approving vote from each listed role (for example legal *and* IR), so `quorum` must be at least the number of roles.
 
 Test harness convention: the creator holds only the start-stage roles. Three
 performers (`manager`, `reviewer`, `publisher`) hold every non-start role. A
@@ -99,20 +101,21 @@ must name existing stages and attribute parameters existing attributes.
 | type | Parameters | Enforcement | Authoring constraints |
 |---|---|---|---|
 | `approvedVersion` | `approval`, `effect` | The effect stage needs the current content digest to equal the digest approved at `approval`. A later change makes the approval stale | `approval` is an approval stage before the `effect` stage |
-| `embargo` | `until` | Until `until` completes, non-participants see neither the title, content nor attributes in read or list | `until` is a task stage, not the start |
+| `embargo` | `until`, optional `participantsAttribute`, `permanent` | Until `until` completes, non-participants see neither the title, content nor attributes in read or list. With `participantsAttribute` (an insider list) holding a stage role is not enough. With `permanent: true` the restriction stays after `until` (need to know) | `until` is a task stage, not the start |
 | `notBefore` | `attribute` (date), `stages` | A stage cannot complete before the date | Fixture date in the past (for example `2000-04-01T00:00:00Z`). Stages exclude the start |
 | `deadline`, `validity` | `attribute` (date), `stages` | A stage cannot complete after the date | Fixture date far in the future (`2099-12-31T00:00:00Z`) |
 | `audience` | `attribute` (strings), `allowed` | Every value must be in `allowed` | Fixture values are a subset of `allowed` |
 | `immutableAfter` | `stage`, optional `attributes` | Once `stage` is complete, content edits (or the listed attributes) are rejected | Put an `edit` stage after `stage` to exercise it |
 | `evidenceRequired` | `stage` | Completing `stage` requires at least one evidence item | `stage` is a task |
+| `subset` | `attribute`, `of` | Every value of `attribute` must be in `of` (for example covered items within the inventory) | Fixture values are a subset |
 | `segregation` | `stages`, optional `includeCreator` (default true) | Actors of the listed stages and the creator must all differ | At most 3 distinct performers needed overall |
 | `limit` | `attribute` (integer), `stages`, `max` or `limitAttribute` | The value must not exceed the maximum, checked at creation, on edits and at `stages` | Fixture value ≤ maximum |
-| `unique` | `attributes` (strings) | Only one active case per business key. PostgreSQL enforces it | Use string attributes only. The harness appends a per-case suffix |
+| `unique` | `attributes` (strings), optional `includeCompleted` | One case per business key; cancellation releases it, completion releases it unless `includeCompleted: true` (no second payment or refund after the first completed). PostgreSQL enforces it | Use string attributes only. The harness appends a per-case suffix |
 | `consent` | `subjectAttribute`, `purpose`, `stages` | Every data subject needs a `GRANTED` consent record for `purpose` at those stages | Fixture subjects are synthetic ids |
 | `boundary` | `attribute` (strings `owner:id`), `ownerAttribute` | Every reference must belong to the case owner (customer, company or store) | Fixture references use the fixture owner prefix |
-| `qualification` | `stage`, `qualification` | The actor needs an unexpired qualification record | `stage` is a task |
+| `qualification` | `stage`, `qualification`, optional `attribute` | The actor needs an unexpired qualification record; with `attribute`, every principal listed there needs it too | `stage` is a task or approval |
 | `identityVerified` | `verify`, `stages` | The `verify` task must be completed by someone other than the requester before `stages` | `verify` is a task before `stages` |
-| `conflict` | `stages`, `attribute` (strings) | Actors listed as related parties, or with a registered relationship to the creator, are denied | Fixture parties are synthetic ids, never the performers |
+| `conflict` | `stages`, `attribute` (strings), optional `hideFromRelated` | Actors listed as related parties, or with a registered relationship to the creator, are denied. The list is append-only. With `hideFromRelated: true` they cannot read or list the case either (information wall) | Fixture parties are synthetic ids, never the performers |
 | `splitThreshold` | `attribute` (integer), `threshold`, `approval`, `role` | When the requester's open cases together exceed `threshold`, approvers need `role` | Fixture value well below `threshold` |
 | `jurisdiction` | `attribute` (string), `allowed`, optional `allowedAttribute` | The value must be in `allowed` and in the case's own allowed list | Fixture value valid |
 | `verifiedChange` | `attribute`, `verify` | Changing the attribute requires `verify` to be completed by someone who did no earlier stage | Needs an `edit` task before `verify`. Keep `verify` close to it |
@@ -120,15 +123,19 @@ must name existing stages and attribute parameters existing attributes.
 | `redaction` | `patterns` (regex), `example` | Text matching a pattern (secrets, personal data) is rejected | `example` must match a pattern |
 | `purpose` | `allowed` | Reads must declare an allowed purpose | `allowed` includes `governance.purpose` |
 | `minimumGroup` | `k`, `attribute` | Aggregate reports suppress groups smaller than `k` | `attribute` is a free-form string |
-| `grantWhileActive` | `attribute` (strings), `from` | Access granted after `from` ends when the case completes or is cancelled | `from` is not the last stage |
-| `match` | `left`, `right` | Both attributes must be equal | Same type, equal fixture values |
+| `grantWhileActive` | `attribute` (strings), `from`, optional `until` | Access granted after `from` ends when `until` completes, or when the case completes or is cancelled | `from` is not the last stage |
+| `match` | `left`, `right` | Both attributes must be equal; lists are compared as sets | Same type, equal fixture values |
 | `sum` | `total`, `parts` (integers) | The parts must add up to the total | Consistent fixture |
 | `prohibited` | `attribute`, `values` | Listed values (sanctioned parties, excluded criteria) are denied | Fixture avoids `values` |
 | `systemSample` | `population`, `sample` (strings), `size`, `stage` | The sample must equal the deterministic system sample for the case | Fixture population has more than `size` items |
 | `terminal` | none | Completed or cancelled cases reject every further command and effect | — |
+| `concurrency` | none | Two commands on the same revision: one wins, the other gets CONFLICT. A case cannot be cancelled while an external effect is pending | At least two performers can act at the first stage after start |
 
 Stage order is always enforced: no stage can be skipped, and every write needs
-the current revision.
+the current revision. When a stage completion also edits values, the stage's
+controls must pass on both the stored and the edited values, so a value cannot
+be changed in the same command to clear a control. `limit` is also checked at
+approval stages listed in its `stages`.
 
 ## Recording the operational definitions (AC-03)
 

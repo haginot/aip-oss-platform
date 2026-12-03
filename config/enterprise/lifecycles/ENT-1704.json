@@ -98,7 +98,8 @@
       "type": "grantWhileActive",
       "counterexample": "緊急権限残存",
       "attribute": "emergencyGrantees",
-      "from": "activate"
+      "from": "activate",
+      "until": "recover"
     },
     {
       "type": "audience",

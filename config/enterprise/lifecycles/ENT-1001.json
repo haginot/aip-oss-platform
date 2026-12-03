@@ -103,7 +103,8 @@
         "progress",
         "close"
       ],
-      "attribute": "competitorAccountStaff"
+      "attribute": "competitorAccountStaff",
+      "hideFromRelated": true
     },
     {
       "type": "boundary",

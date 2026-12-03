@@ -43,9 +43,14 @@ const CONTROLS={
  validity:['attribute','stages'],
  notBefore:['attribute','stages'],
  systemSample:['population','sample','size','stage'],
+ subset:['attribute','of'],
+ // Declarative: the engine always rejects stale revisions and cancellation while an effect is pending.
+ concurrency:[],
  terminal:[]
 };
-const OPTIONAL={minimumGroup:['attribute'],redaction:['example'],limit:['max','limitAttribute'],evidenceRequired:['verifiedBy'],immutableAfter:['attributes'],segregation:['includeCreator'],jurisdiction:['allowedAttribute']};
+const OPTIONAL={minimumGroup:['attribute'],redaction:['example'],limit:['max','limitAttribute'],immutableAfter:['attributes'],segregation:['includeCreator'],jurisdiction:['allowedAttribute'],
+ qualification:['attribute'],embargo:['participantsAttribute','permanent'],unique:['includeCompleted'],grantWhileActive:['until'],conflict:['hideFromRelated']};
+const FLAGS=['includeCreator','permanent','includeCompleted','hideFromRelated'];
 
 const text=(x,max=500)=>{if(typeof x!=='string'||!x.trim()||x.length>max)fail('INVALID_ARGUMENT');return x;};
 const list=(x,max=50)=>{if(!Array.isArray(x)||x.length>max)fail('INVALID_ARGUMENT');return x;};
@@ -64,22 +69,27 @@ export function validateLifecycle(d){
  if(!Array.isArray(d.stages)||d.stages.length<3||d.stages.length>10)fail('INVALID_ARGUMENT');
  const ids=new Set();
  d.stages.forEach((s,i)=>{
-  exact(s,['id','label','kind','roles','quorum','destination','edit'],['id','label','kind']);id(s.id);text(s.label,40);
+  exact(s,['id','label','kind','roles','quorum','destination','edit','distinctRoles','payload'],['id','label','kind']);id(s.id);text(s.label,40);
   if(ids.has(s.id)||!STAGE_KINDS.includes(s.kind)||(i===0)!==(s.kind==='start'))fail('INVALID_ARGUMENT');ids.add(s.id);
   if(s.roles!==undefined)list(s.roles,10).forEach(id);
   if(s.kind==='approval'&&(!s.roles?.length||!Number.isInteger(s.quorum)||s.quorum<1||s.quorum>4))fail('INVALID_ARGUMENT');
   if(s.kind!=='approval'&&s.quorum!==undefined)fail('INVALID_ARGUMENT');
   if((s.kind==='effect')!==(s.destination!==undefined))fail('INVALID_ARGUMENT');if(s.destination!==undefined)id(s.destination);
   if(s.edit!==undefined&&(typeof s.edit!=='boolean'||s.kind!=='task'))fail('INVALID_ARGUMENT');
+  // distinctRoles: every listed role must be represented among the approving votes.
+  if(s.distinctRoles!==undefined&&(s.distinctRoles!==true||s.kind!=='approval'||s.quorum<s.roles.length))fail('INVALID_ARGUMENT');
+  // payload: the attributes an effect may send; the default sends all of them.
+  if(s.payload!==undefined&&(s.kind!=='effect'||list(s.payload,24).some(a=>!d.attributes[a])))fail('INVALID_ARGUMENT');
  });
  const stage=x=>{if(!ids.has(x))fail('INVALID_ARGUMENT');return x;},attr=x=>{if(!d.attributes[x])fail('INVALID_ARGUMENT');return x;};
  if(!list(d.controls,12).length)fail('INVALID_ARGUMENT');
  for(const c of d.controls){
   const required=CONTROLS[c?.type];if(!required)fail('INVALID_ARGUMENT');
   exact(c,['type','counterexample',...required,...(OPTIONAL[c.type]??[])],['type','counterexample',...required]);text(c.counterexample,120);
-  for(const k of ['approval','effect','until','stage','verify','from','verifiedBy'])if(c[k]!==undefined)stage(c[k]);
+  for(const k of ['approval','effect','until','stage','verify','from'])if(c[k]!==undefined)stage(c[k]);
+  for(const k of FLAGS)if(c[k]!==undefined&&typeof c[k]!=='boolean')fail('INVALID_ARGUMENT');
   for(const k of ['stages'])if(c[k]!==undefined)list(c[k],10).forEach(stage);
-  for(const k of ['attribute','subjectAttribute','ownerAttribute','limitAttribute','left','right','total','population','sample','allowedAttribute'])if(c[k]!==undefined)attr(c[k]);
+  for(const k of ['attribute','subjectAttribute','ownerAttribute','limitAttribute','left','right','total','population','sample','allowedAttribute','of','participantsAttribute'])if(c[k]!==undefined)attr(c[k]);
   for(const k of ['attributes','parts'])if(c[k]!==undefined)list(c[k],10).forEach(attr);
   for(const k of ['allowed','values','order'])if(c[k]!==undefined)list(c[k],30).forEach(x=>text(x,80));
   if(c.patterns!==undefined)list(c.patterns,10).forEach(x=>{text(x,120);new RegExp(x,'u');});
@@ -147,13 +157,19 @@ export async function enforce(k,r,c,d,x,phase,{stage,next,b}={}){
     const values=[next?.title,next?.content,b?.note,b?.reason,...Object.values(next?.attributes??{}).flat()].filter(v=>typeof v==='string');
     if(values.some(v=>ctl.patterns.some(p=>new RegExp(p,'u').test(v))))fail('INVALID_ARGUMENT',{control:'redaction'});break;}
    case 'limit':{
-    if(!next||!(ctl.stages.includes(stage?.id)||phase==='create'||phase==='edit'))break;
-    const value=next.attributes[ctl.attribute];if(value===undefined)break;
-    const max=ctl.limitAttribute?next.attributes[ctl.limitAttribute]:ctl.max;
+    // Approval stages pass no new values: the stored ones are checked.
+    const data=next??x?.data;if(!data||!(ctl.stages.includes(stage?.id)||phase==='create'||phase==='edit'))break;
+    const value=data.attributes[ctl.attribute];if(value===undefined)break;
+    const max=ctl.limitAttribute?data.attributes[ctl.limitAttribute]:ctl.max;
     if(max===undefined||value>max)fail('INVALID_STATE',{control:'limit'});break;}
    case 'match':{
     if(!next)break;const left=next.attributes[ctl.left],right=next.attributes[ctl.right];
-    if(left!==undefined&&right!==undefined&&digest(left)!==digest(right))fail('INVALID_ARGUMENT',{control:'match'});break;}
+    // Lists are compared as sets: the order of lots or items is not meaningful.
+    const norm=v=>Array.isArray(v)?[...v].sort():v;
+    if(left!==undefined&&right!==undefined&&digest(norm(left))!==digest(norm(right)))fail('INVALID_ARGUMENT',{control:'match'});break;}
+   case 'subset':{
+    if(!next)break;const values=next.attributes[ctl.attribute]??[],of=next.attributes[ctl.of]??[];
+    if([values].flat().some(v=>![of].flat().includes(v)))fail('INVALID_ARGUMENT',{control:'subset'});break;}
    case 'sum':{
     if(!next)break;const total=next.attributes[ctl.total];if(total===undefined)break;
     const parts=ctl.parts.map(p=>next.attributes[p]).filter(v=>v!==undefined);
@@ -189,11 +205,15 @@ export async function enforce(k,r,c,d,x,phase,{stage,next,b}={}){
     const prior=ctl.stages.filter(s=>s!==stage.id).map(s=>[completedBy(x.data,s),...x.data.approvals.filter(v=>v.stage===s)]).flat().filter(Boolean);
     if((ctl.includeCreator!==false&&same(x.data.creator,c))||prior.some(p=>same(p,c)))fail('PERMISSION_DENIED',{control:'segregation'});break;}
    case 'conflict':{
+    // Declared related parties are append-only: nobody can remove a name to clear a conflict.
+    if(phase==='edit'&&x&&(x.data.attributes[ctl.attribute]??[]).some(p=>!(next.attributes[ctl.attribute]??[]).includes(p)))fail('PERMISSION_DENIED',{control:'conflict'});
     if(!stage||!ctl.stages.includes(stage.id)||!x)break;const related=x.data.attributes[ctl.attribute]??[];
     if(related.includes(c.subject)||related.includes(c.actor)||await registry(r,c,'relationship',c.subject+':'+x.data.creator.subject))fail('PERMISSION_DENIED',{control:'conflict'});break;}
    case 'qualification':{
     if(stage?.id!==ctl.stage)break;const q=await registry(r,c,'qualification',c.subject+':'+ctl.qualification);
-    if(!q||Date.parse(q.expires)<=now)fail('PERMISSION_DENIED',{control:'qualification'});break;}
+    if(!q||Date.parse(q.expires)<=now)fail('PERMISSION_DENIED',{control:'qualification'});
+    // Optionally every assignee listed on the case must hold the qualification too.
+    if(ctl.attribute)for(const p of [(next??x?.data)?.attributes[ctl.attribute]??[]].flat()){const pq=await registry(r,c,'qualification',p+':'+ctl.qualification);if(!pq||Date.parse(pq.expires)<=now)fail('PERMISSION_DENIED',{control:'qualification'});}break;}
    case 'identityVerified':{
     if(!stage||!ctl.stages.includes(stage.id)||!x)break;const v=completedBy(x.data,ctl.verify);
     if(!v||same(v,x.data.creator)||x.data.verificationRequired?.[ctl.verify])fail('INVALID_STATE',{control:'identityVerified'});break;}
@@ -230,12 +250,17 @@ export function systemSample(population,size,caseId){return [...population].sort
 
 async function participant(r,c,d,x){
  if(same(x.data.creator,c)||x.data.completed.some(y=>same(y,c))||x.data.approvals.some(v=>same(v,c)))return true;
- const own=await roles(r,c),embargo=control(d,'embargo')[0],limit=embargo?stageIndex(d,embargo.until):d.stages.length-1;
+ const embargo=control(d,'embargo')[0];
+ // With an insider list, holding a role is not enough: the person must be on the list.
+ if(embargo?.participantsAttribute)return (x.data.attributes[embargo.participantsAttribute]??[]).some(p=>p===c.subject||p===c.actor);
+ const own=await roles(r,c),limit=embargo?stageIndex(d,embargo.until):d.stages.length-1;
  return d.stages.slice(0,limit+1).some(s=>s.roles?.some(role=>own.includes(role)));
 }
 async function hidden(r,c,d,x){
- const e=control(d,'embargo')[0];if(!e||completedBy(x.data,e.until))return false;return !(await participant(r,c,d,x));
+ const e=control(d,'embargo')[0];if(!e||completedBy(x.data,e.until)&&!e.permanent)return false;return !(await participant(r,c,d,x));
 }
+// Information wall: related parties of a conflict control with hideFromRelated cannot see the case at all.
+const walled=(c,d,x)=>control(d,'conflict').some(ctl=>ctl.hideFromRelated&&(x.data.attributes[ctl.attribute]??[]).some(p=>p===c.subject||p===c.actor));
 async function view(r,c,d,x,o){
  const redact=await hidden(r,c,d,x),stage=d.stages[x.data.stageIndex];
  const effects=await r.query('SELECT stage,operation_id,state FROM enterprise_lifecycle_effects WHERE tenant=$1 AND id=$2 ORDER BY stage',[c.tenant,x.id]);
@@ -251,7 +276,7 @@ async function view(r,c,d,x,o){
 export async function load(k,r,c,key,{lock=true}={}){
  id(key);const o=await r.object(key);authorize(c,o);if(o.type!=='LifecycleCase'||!visible(c,o.enterprise_scope.classification))fail('NOT_FOUND');
  const x=await r.one(`SELECT * FROM enterprise_lifecycle WHERE tenant=$1 AND id=$2${lock?' FOR UPDATE':''}`,[c.tenant,key]);if(!x)fail('NOT_FOUND');
- const d=lifecycleDefinition(x.definition);if(d.version!==x.version)fail('UNSUPPORTED_VERSION');
+ const d=lifecycleDefinition(x.definition);if(d.version!==x.version)fail('UNSUPPORTED_VERSION');if(walled(c,d,x))fail('NOT_FOUND');
  // Journal witness fences an SQL snapshot older than a committed lifecycle version.
  const latest=k.journal.records().filter(v=>v.operationKind==='lifecycle-version'&&v.tenant===c.tenant&&v.id===key).at(-1);
  if(latest&&latest.revision>x.revision){const aborted=k.journal.records().some(v=>v.actionId===latest.actionId&&v.operationKind==='submission'&&v.phase==='ABORTED');if(!aborted)fail('RECOVERING');}
@@ -260,7 +285,9 @@ export async function load(k,r,c,key,{lock=true}={}){
 export async function save(k,r,u,c,x,o,actionId,event,{witness=true}={}){
  x.revision++;
  x.data.history.push({at:new Date(k.clock()).toISOString(),actor:c.actor,subject:c.subject,...event});
- const key=x.data.status==='ACTIVE'?x.business_key:null;
+ // A completed case keeps its business key when the definition forbids duplicates over the whole history.
+ const keep=x.data.status==='ACTIVE'||x.data.status==='COMPLETED'&&!!lifecycleDefinitions.get(x.definition)&&control(lifecycleDefinitions.get(x.definition),'unique')[0]?.includeCompleted;
+ const key=keep?x.business_key:null;
  if(witness)k.journal.append({operationKind:'lifecycle-version',tenant:c.tenant,id:x.id,revision:x.revision,digest:digest(x.data),actionId});
  await r.query('UPDATE enterprise_lifecycle SET revision=$3,data=$4,active=$5,business_key=$6,action_id=$7 WHERE tenant=$1 AND id=$2',[c.tenant,x.id,x.revision,JSON.stringify(x.data),x.data.status==='ACTIVE',key,actionId]);
  const fields={definition:x.definition,status:x.data.status,stage:x.data.stageIndex};
@@ -272,7 +299,7 @@ async function createEffect(k,r,u,c,d,x,o,stage,actionId){
  const a=await u.action(actionId);if(!a)fail('INCONSISTENT_STATE');
  const event={contractVersion:'2.0.0',operationKind:'lifecycle-effect',destination:stage.destination,definition:d.id,definitionDigest:d.digest,stage:stage.id,
   operationId:a.operation_id,actionId,aggregateId:x.id,sequence:await u.nextSequence(x.id),tenant:c.tenant,scope:o.enterprise_scope,bindingDigest:binding(x.data),
-  payload:{title:x.data.title,attributes:x.data.attributes}};
+  payload:{title:x.data.title,attributes:stage.payload?Object.fromEntries(stage.payload.filter(a=>a in x.data.attributes).map(a=>[a,x.data.attributes[a]])):x.data.attributes}};
  await u.enqueue(event);
  await r.query("INSERT INTO enterprise_lifecycle_effects(tenant,id,stage,operation_id,action_id,event,digest,state) VALUES($1,$2,$3,$4,$5,$6,$7,'READY')",[c.tenant,x.id,stage.id,a.operation_id,actionId,event,digest(event)]);
  return a.operation_id;
@@ -302,7 +329,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   const actionable=[],mine=[],returned=[];
   for(const x of rows){
    if(!c.scopes.some(s=>digest(s)===digest(x.enterprise_scope))||!visible(c,x.enterprise_scope.classification))continue;
-   const d=lifecycleDefinitions.get(x.definition);if(!d||d.version!==x.version||b.department&&d.department!==b.department)continue;
+   const d=lifecycleDefinitions.get(x.definition);if(!d||d.version!==x.version||b.department&&d.department!==b.department||walled(c,d,x))continue;
    const stage=d.stages[x.data.stageIndex],redact=await hidden(r,c,d,x)||control(d,'purpose').length>0;
    const item={id:x.id,definition:d.id,issueId:d.issueId,department:d.department,title:redact?null:x.data.title,status:x.data.status,stage:stage?.label??null,revision:x.revision};
    const creator=same(x.data.creator,c),last=x.data.history.at(-1)?.event;
@@ -320,7 +347,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   purposeCheck(d,b.purpose);
   const rows=await r.query('SELECT l.*,o.enterprise_scope,o.revision AS object_revision,o.tenant AS object_tenant,o.store FROM enterprise_lifecycle l JOIN objects o ON o.id=l.id WHERE l.tenant=$1 AND l.definition=$2 ORDER BY l.id',[c.tenant,d.id]);
   const items=[];
-  for(const x of rows){const o={tenant:x.object_tenant,store:x.store,enterprise_scope:x.enterprise_scope};if(!c.scopes.some(s=>digest(s)===digest(o.enterprise_scope))||!visible(c,o.enterprise_scope.classification))continue;items.push(x);}
+  for(const x of rows){const o={tenant:x.object_tenant,store:x.store,enterprise_scope:x.enterprise_scope};if(!c.scopes.some(s=>digest(s)===digest(o.enterprise_scope))||!visible(c,o.enterprise_scope.classification)||walled(c,d,x))continue;items.push(x);}
   if(op==='lifecycleList'){const out=[];for(const x of items){const redact=await hidden(r,c,d,x);out.push({id:x.id,title:redact?null:x.data.title,status:x.data.status,stage:d.stages[x.data.stageIndex]?.label??null,revision:x.revision,embargoed:redact});}return {items:out};}
   if(!d.attributes[b.groupBy])fail('INVALID_ARGUMENT');
   const k=control(d,'minimumGroup')[0]?.k??1,groups=new Map();
@@ -339,7 +366,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   await enforce(k,r,c,d,null,'create',{stage:d.stages[0],next,b});
   const data={status:'ACTIVE',stageIndex:1,...next,...(internal.provenance?{provenance:internal.provenance}:{}),creator:who(c),completed:[{stage:d.stages[0].id,...who(c),at:new Date(k.clock()).toISOString(),note:'起案',evidence:[]}],approvals:[],approvedBinding:{},history:[]};
   const key=businessKey(d,next.attributes);
-  if(key&&await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3 AND active',[c.tenant,d.id,key]))fail('CONFLICT',{control:'unique'});
+  if(key&&await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3',[c.tenant,d.id,key]))fail('CONFLICT',{control:'unique'});
   const o=await r.create(c,{id:b.id,type:'LifecycleCase',scope:b.scope,fields:{definition:d.id,status:'ACTIVE',stage:1}},actionId);
   data.history.push({at:new Date(k.clock()).toISOString(),actor:c.actor,subject:c.subject,event:'CREATED',stage:d.stages[0].id});
   try{await r.query('INSERT INTO enterprise_lifecycle(tenant,id,definition,version,revision,data,business_key,active,action_id) VALUES($1,$2,$3,$4,1,$5,$6,true,$7)',[c.tenant,b.id,d.id,d.version,JSON.stringify(data),key,actionId]);}
@@ -352,7 +379,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
  if(op==='lifecycleRead'){exact(b,['id','purpose'],['id']);purposeCheck(d,b.purpose);return view(r,c,d,x,o);}
  if(op==='lifecycleAccess'){
   exact(b,['id','subject']);id(b.subject);const g=control(d,'grantWhileActive')[0];if(!g)fail('UNSUPPORTED_CAPABILITY');
-  const granted=(x.data.attributes[g.attribute]??[]).includes(b.subject)&&!!completedBy(x.data,g.from);
+  const granted=(x.data.attributes[g.attribute]??[]).includes(b.subject)&&!!completedBy(x.data,g.from)&&!(g.until&&completedBy(x.data,g.until));
   return {id:x.id,subject:b.subject,allowed:granted&&x.data.status==='ACTIVE',status:x.data.status};
  }
  // Every write: current revision, active case, current stage only (no skipping).
@@ -371,12 +398,15 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   await requireRole(r,c,stage.roles);
   if(same(x.data.creator,c)||x.data.approvals.some(v=>v.stage===stage.id&&same(v,c)&&v.binding===binding(x.data)))fail('PERMISSION_DENIED');
   await enforce(k,r,c,d,x,'approve',{stage,b});
-  const current=binding(x.data);x.data.approvals.push({stage:stage.id,...who(c),decision:b.decision,binding:current,at:new Date(k.clock()).toISOString()});
+  const current=binding(x.data),voterRoles=(await roles(r,c)).filter(role=>stage.roles.includes(role));
+  x.data.approvals.push({stage:stage.id,...who(c),roles:voterRoles,decision:b.decision,binding:current,at:new Date(k.clock()).toISOString()});
   if(b.decision==='RETURN'){
    x.data.approvals=x.data.approvals.filter(v=>v.stage!==stage.id);delete x.data.approvedBinding[stage.id];
-   x.data.stageIndex=Math.max(0,x.data.stageIndex-1);const back=d.stages[x.data.stageIndex].id;x.data.completed=x.data.completed.filter(y=>y.stage!==back);
-  }else if(x.data.approvals.filter(v=>v.stage===stage.id&&v.decision==='APPROVE'&&v.binding===current).length>=stage.quorum){
-   x.data.approvedBinding[stage.id]=current;x.data.completed.push({stage:stage.id,...who(c),at:new Date(k.clock()).toISOString(),note:'承認',evidence:[]});x.data.stageIndex++;
+   // Return to the previous working stage; an external effect that was already sent is never redone.
+   let back=x.data.stageIndex-1;while(back>0&&d.stages[back].kind==='effect')back--;
+   x.data.stageIndex=Math.max(0,back);const backId=d.stages[x.data.stageIndex].id;x.data.completed=x.data.completed.filter(y=>y.stage!==backId);
+  }else if(approvedEnough(stage,x.data.approvals.filter(v=>v.stage===stage.id&&v.decision==='APPROVE'&&v.binding===current))){
+   x.data.approvedBinding[stage.id]=current;x.data.completed.push({stage:stage.id,...who(c),at:new Date(k.clock()).toISOString(),note:'承認',evidence:[]});nextStage(d,x);
   }
   if(x.data.stageIndex>=d.stages.length)x.data.status='COMPLETED';
   await save(k,r,u,c,x,o,actionId,{event:b.decision==='RETURN'?'RETURNED':'APPROVED',stage:stage.id});return {...await view(r,c,d,x,await r.object(x.id)),state:x.data.status};
@@ -390,10 +420,12 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
  if(editing&&!(stage.edit||stage.kind==='start'))fail('PERMISSION_DENIED');
  const next={title:b.title===undefined?x.data.title:text(b.title,200),content:b.content===undefined?x.data.content:text(b.content,20000),attributes:b.attributes===undefined?x.data.attributes:attributes(d,{...x.data.attributes,...b.attributes})};
  if(editing)await enforce(k,r,c,d,x,'edit',{stage,next,b});
+ // With an edit, the stage must also pass on the stored values: changing a value in the same command cannot clear a control.
+ if(editing)await enforce(k,r,c,d,x,'advance',{stage,next:{title:x.data.title,content:x.data.content,attributes:x.data.attributes},b});
  await enforce(k,r,c,d,{...x,data:{...x.data,...next}},'advance',{stage,next,b});
  const keyChanged=editing&&businessKey(d,next.attributes);
  if(editing){x.data.title=next.title;x.data.content=next.content;x.data.attributes=next.attributes;if(next.verificationRequired)x.data.verificationRequired={...x.data.verificationRequired,...next.verificationRequired};
-  if(keyChanged&&keyChanged!==x.business_key){if(await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3 AND active AND id<>$4',[c.tenant,d.id,keyChanged,x.id]))fail('CONFLICT',{control:'unique'});x.business_key=keyChanged;}}
+  if(keyChanged&&keyChanged!==x.business_key){if(await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3 AND id<>$4',[c.tenant,d.id,keyChanged,x.id]))fail('CONFLICT',{control:'unique'});x.business_key=keyChanged;}}
  if(control(d,'verifiedChange').some(v=>v.verify===stage.id)&&x.data.verificationRequired?.[stage.id]){
   if(x.data.completed.some(y=>same(y,c))||same(x.data.creator,c))fail('PERMISSION_DENIED',{control:'verifiedChange'});delete x.data.verificationRequired[stage.id];
  }
@@ -403,9 +435,15 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   await save(k,r,u,c,x,o,actionId,{event:'EFFECT_REQUESTED',stage:stage.id,operationId,note:b.note});
   return {...await view(r,c,d,x,await r.object(x.id)),state:'EFFECT_READY'};
  }
- x.data.completed.push({stage:stage.id,...who(c),at:new Date(k.clock()).toISOString(),note:b.note,evidence:items});x.data.stageIndex++;
+ x.data.completed.push({stage:stage.id,...who(c),at:new Date(k.clock()).toISOString(),note:b.note,evidence:items});nextStage(d,x);
  if(x.data.stageIndex>=d.stages.length)x.data.status='COMPLETED';
  await save(k,r,u,c,x,o,actionId,{event:'ADVANCED',stage:stage.id});return {...await view(r,c,d,x,await r.object(x.id)),state:x.data.status};
+}
+// Next stage; effects that were already accepted before a return are not sent again.
+export function nextStage(d,x){x.data.stageIndex++;while(x.data.stageIndex<d.stages.length&&d.stages[x.data.stageIndex].kind==='effect'&&completedBy(x.data,d.stages[x.data.stageIndex].id))x.data.stageIndex++;}
+function approvedEnough(stage,approvals){
+ if(approvals.length<stage.quorum)return false;
+ return !stage.distinctRoles||stage.roles.every(role=>approvals.some(v=>v.roles?.includes(role)));
 }
 function purposeCheck(d,value){const p=control(d,'purpose')[0];if(p&&!p.allowed.includes(value))fail('PERMISSION_DENIED',{control:'purpose'});}
 

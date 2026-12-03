@@ -6,7 +6,7 @@ import {EnterpriseRepository} from '../adapters/enterprise.mjs';
 import {authority} from './security.mjs';
 import {checkAuthorityRecovery,checkCredentialRecovery} from './authority-recovery.mjs';
 import {SyntheticPort} from './worker.mjs';
-import {load,enforce,save,binding} from './lifecycle.mjs';
+import {load,enforce,save,binding,nextStage} from './lifecycle.mjs';
 
 // External effect worker: intent (UNKNOWN) -> one request to the reference system -> receipt.
 // Reconcile observes the same operation id; it never sends a second payload.
@@ -55,7 +55,7 @@ export async function lifecycleWork(k,credential,b){
     }
     await r.query("UPDATE enterprise_lifecycle_effects SET state='ACCEPTED',receipt=$4 WHERE tenant=$1 AND id=$2 AND stage=$3",[ctx.tenant,x.id,b.stage,JSON.stringify(receipt)]);await r.query("UPDATE outbox SET state='SUCCEEDED' WHERE operation_id=$1",[e.operation_id]);
     if(x.data.status==='ACTIVE'&&d.stages[x.data.stageIndex]?.id===b.stage){
-     x.data.completed.push({stage:b.stage,actor:ctx.actor,subject:ctx.subject,at:new Date(k.clock()).toISOString(),note:'外部連携先が受理',evidence:[{source:'reference:'+e.operation_id,label:'receipt'}]});x.data.stageIndex++;
+     x.data.completed.push({stage:b.stage,actor:ctx.actor,subject:ctx.subject,at:new Date(k.clock()).toISOString(),note:'外部連携先が受理',evidence:[{source:'reference:'+e.operation_id,label:'receipt'}]});nextStage(d,x);
      if(x.data.stageIndex>=d.stages.length)x.data.status='COMPLETED';
      await save(k,r,u,ctx,x,o,e.action_id,{event:'EFFECT_ACCEPTED',stage:b.stage,operationId:e.operation_id},{witness:false});
     }

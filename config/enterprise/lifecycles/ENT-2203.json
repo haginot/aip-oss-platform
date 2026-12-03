@@ -109,7 +109,8 @@
     {
       "type": "embargo",
       "counterexample": "未公表情報漏洩",
-      "until": "integration"
+      "until": "integration",
+      "participantsAttribute": "insiderList"
     },
     {
       "type": "notBefore",
@@ -139,8 +140,10 @@
       "dealStructure": "share-acquisition",
       "closingDate": "2000-04-01T00:00:00Z",
       "insiderList": [
-        "synthetic-insider-001",
-        "synthetic-insider-002"
+        "manager",
+        "reviewer",
+        "publisher",
+        "synthetic-insider-001"
       ],
       "transitionalAccessGrantees": [
         "synthetic-pmi-member-011"

@@ -127,7 +127,8 @@
         "recipientId",
         "programId",
         "fiscalYear"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "terminal",

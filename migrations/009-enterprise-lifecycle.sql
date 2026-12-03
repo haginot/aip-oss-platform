@@ -6,9 +6,10 @@ CREATE TABLE enterprise_lifecycle (
  business_key text, active boolean NOT NULL DEFAULT true,
  action_id text NOT NULL REFERENCES actions(id), PRIMARY KEY(tenant,id)
 );
--- A business key (for example an invoice or refund reference) may have only one
--- active case per lifecycle definition. Enforced by PostgreSQL, not by a read check.
-CREATE UNIQUE INDEX enterprise_lifecycle_active_key ON enterprise_lifecycle(tenant,definition,business_key) WHERE business_key IS NOT NULL AND active;
+-- A business key (for example an invoice or refund reference) may be held by one case
+-- per lifecycle definition. The engine releases it on cancellation, and on completion
+-- unless the definition keeps it for the whole history. Enforced by PostgreSQL.
+CREATE UNIQUE INDEX enterprise_lifecycle_business_key ON enterprise_lifecycle(tenant,definition,business_key) WHERE business_key IS NOT NULL;
 CREATE TABLE enterprise_lifecycle_effects (
  tenant text NOT NULL, id text NOT NULL, stage text NOT NULL,
  operation_id text NOT NULL UNIQUE, action_id text NOT NULL REFERENCES actions(id),

@@ -105,7 +105,8 @@
       "attributes": [
         "contractId",
         "purchaseOrderNo"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "immutableAfter",

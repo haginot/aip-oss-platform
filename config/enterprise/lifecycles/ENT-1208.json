@@ -109,7 +109,8 @@
         "extraction",
         "approval"
       ],
-      "attribute": "auditedParties"
+      "attribute": "auditedParties",
+      "hideFromRelated": true
     },
     {
       "type": "approvedVersion",

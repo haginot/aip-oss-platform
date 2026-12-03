@@ -85,7 +85,11 @@ export function eligible(env,x,stage,{avoid=[]}={}){
  for(const v of x.approvals)if(v.stage===stage.id&&v.current)excluded.add(v.actor);
  return PERFORMERS.filter(w=>!excluded.has(w));
 }
-const needsEvidence=(d,stage)=>controls(d,'evidenceRequired').some(c=>c.stage===stage.id||c.verifiedBy===stage.id);
+const needsEvidence=(d,stage)=>controls(d,'evidenceRequired').some(c=>c.stage===stage.id);
+// A different, still valid value of the attribute's type (dates stay dates).
+export function changed(d,name,value){const type=d.attributes[name]?.type;
+ if(type==='date'){const other='2001-02-03T00:00:00Z';return value===other?'2002-03-04T00:00:00Z':other;}
+ return typeof value==='number'?value+1:Array.isArray(value)?[...value,'changed-value']:typeof value==='boolean'?!value:String(value??'')+'-changed';}
 export async function perform(env,id,{avoid=[],actor,evidence,dispatch=true}={}){
  const d=env.d,x=await read(env,id),stage=d.stages.find(s=>s.id===x.stage.id);
  if(stage.kind==='approval'){
@@ -133,7 +137,9 @@ export const scenarios={
   const hidden=await read(env,id,OUTSIDER);assert.equal(hidden.embargoed,true);assert.equal(hidden.title,null);assert.equal(hidden.content,null);assert.ok(!JSON.stringify(hidden).includes(title));
   const listed=await env.f.call(OUTSIDER,'lifecycleList',{definition:d.id,purpose:purpose(d)});assert.ok(!JSON.stringify(listed).includes(title));
   await rejects(env.f.call(OUTSIDER,'lifecycleAdvance',{id,revision:x.revision,stage:x.stage.id,note:'早期公開'}),['PERMISSION_DENIED','INVALID_STATE']);
-  await perform(env,id);const after=await read(env,id,OUTSIDER);assert.equal(after.embargoed,false);assert.equal(after.title,title);
+  await perform(env,id);const after=await read(env,id,OUTSIDER);
+  if(c.permanent){assert.equal(after.embargoed,true);assert.equal(after.title,null);return;}
+  assert.equal(after.embargoed,false);assert.equal(after.title,title);
  },
  async notBefore(env,c){
   const d=env.d,id=await create(env,{overrides:{[c.attribute]:FUTURE}});const x=await walk(env,id,{until:firstOf(d,c.stages)});
@@ -154,7 +160,7 @@ export const scenarios={
  async immutableAfter(env,c){
   const d=env.d,id=await create(env),next=stageAfter(d,c.stage);const x=next?await walk(env,id,{until:next}):await walk(env,id);
   if(x.status!=='ACTIVE'){await rejects(env.f.call(PERFORMERS[0],'lifecycleAdvance',{id,revision:x.revision,stage:d.stages.at(-1).id,note:'締め後改変',content:'改変'}),'INVALID_STATE');return;}
-  const change=c.attributes?{attributes:Object.fromEntries(c.attributes.map(a=>[a,typeof x.attributes[a]==='number'?x.attributes[a]+1:Array.isArray(x.attributes[a])?[...x.attributes[a],'改変']:typeof x.attributes[a]==='boolean'?!x.attributes[a]:String(x.attributes[a]??'')+'改変']))}:{content:'確定後の改変'};
+  const change=c.attributes?{attributes:Object.fromEntries(c.attributes.map(a=>[a,changed(d,a,x.attributes[a])]))}:{content:'確定後の改変'};
   await rejects(env.f.call(eligible(env,x,d.stages.find(s=>s.id===x.stage.id))[0],'lifecycleAdvance',{id,revision:x.revision,stage:x.stage.id,note:'確定後の改変',...change}),['INVALID_STATE','PERMISSION_DENIED']);
   const y=await read(env,id);assert.equal(y.revision,x.revision);assert.equal(y.content,x.content);assert.deepEqual(y.attributes,x.attributes);
  },
@@ -181,6 +187,7 @@ export const scenarios={
   const d=env.d,first=randomUUID(),second=randomUUID(),attrs=attributes(d,first);
   await create(env,{id:first,attributes:attrs});
   await rejects(create(env,{id:second,attributes:{...attributes(d,second),...Object.fromEntries(c.attributes.map(a=>[a,attrs[a]]))}}),'CONFLICT');await absent(env,second);
+  if(c.includeCompleted){await walk(env,first);await rejects(create(env,{id:second,attributes:{...attributes(d,second),...Object.fromEntries(c.attributes.map(a=>[a,attrs[a]]))}}),'CONFLICT');await absent(env,second);await create(env);return;}
   const x=await read(env,first);await env.f.call(CREATOR,'lifecycleCancel',{id:first,revision:x.revision,reason:'重複のため取消'});
   await create(env,{id:second,attributes:{...attributes(d,second),...Object.fromEntries(c.attributes.map(a=>[a,attrs[a]]))}});assert.equal((await read(env,second)).status,'ACTIVE');
  },
@@ -214,10 +221,13 @@ export const scenarios={
   const fixed=await create(env);await walk(env,fixed,{until:stageAfter(d,protectedStage)});
  },
  async conflict(env,c){
-  const d=env.d,stage=firstOf(d,c.stages),related=PERFORMERS[0],id=await create(env,{overrides:{[c.attribute]:[related]}});
+  // The related party is neither the default reader (manager) nor the worker (publisher), so an information wall does not block the walk.
+  const d=env.d,stage=firstOf(d,c.stages),related=PERFORMERS[1],id=await create(env,{overrides:{[c.attribute]:[related]}});
   const x=await walk(env,id,{until:stage,avoid:[related]});const s=d.stages.find(y=>y.id===stage);
-  await rejects(s.kind==='approval'?env.f.call(related,'lifecycleApprove',{id,revision:x.revision,stage,decision:'APPROVE'}):perform(env,id,{actor:related}),'PERMISSION_DENIED');
+  // Behind an information wall the related party cannot even see the case (NOT_FOUND).
+  await rejects(s.kind==='approval'?env.f.call(related,'lifecycleApprove',{id,revision:x.revision,stage,decision:'APPROVE'}):perform(env,id,{actor:related}),c.hideFromRelated?'NOT_FOUND':'PERMISSION_DENIED');
   await unchanged(env,id,x);const y=await perform(env,id,{avoid:[related]});assert.ok(y.revision>x.revision);
+  if(c.hideFromRelated){await rejects(read(env,id,related),'NOT_FOUND');assert.ok(!JSON.stringify(await env.f.call(related,'lifecycleList',{definition:d.id,purpose:purpose(d)})).includes(id));}
  },
  async splitThreshold(env,c){
   const d=env.d,part=Math.floor(c.threshold/2)+1;await create(env,{overrides:{[c.attribute]:part}});
@@ -234,8 +244,7 @@ export const scenarios={
  async verifiedChange(env,c){
   const d=env.d,editStage=d.stages.slice(0,d.stages.findIndex(s=>s.id===c.verify)).reverse().find(s=>s.edit);assert.ok(editStage,'verifiedChange requires an editable stage before verification');
   const id=await create(env);let x=await walk(env,id,{until:editStage.id});const editor=eligible(env,x,editStage)[0];
-  const value=x.attributes[c.attribute],changed=Array.isArray(value)?[...value,'changed-value']:typeof value==='number'?value+1:String(value)+'-changed';
-  await env.f.call(editor,'lifecycleAdvance',{id,revision:x.revision,stage:editStage.id,note:'登録値の変更',attributes:{[c.attribute]:changed}});
+  await env.f.call(editor,'lifecycleAdvance',{id,revision:x.revision,stage:editStage.id,note:'登録値の変更',attributes:{[c.attribute]:changed(d,c.attribute,x.attributes[c.attribute])}});
   x=await walk(env,id,{until:c.verify,avoid:[editor]});
   await setRoles(env,CREATOR,[...new Set([...startRoles(d),...performerRoles(d)])]);
   try{await rejects(perform(env,id,{actor:editor}),'PERMISSION_DENIED');await rejects(perform(env,id,{actor:CREATOR}),'PERMISSION_DENIED');}finally{await setRoles(env,CREATOR,startRoles(d));}
@@ -265,12 +274,13 @@ export const scenarios={
  async grantWhileActive(env,c){
   const d=env.d,subject=`synthetic-grantee-${randomUUID().slice(0,6)}`,id=await create(env,{overrides:{[c.attribute]:[subject]}});
   await walk(env,id,{until:stageAfter(d,c.from)});assert.equal((await env.f.call('manager','lifecycleAccess',{id,subject})).allowed,true);
+  if(c.until){const z=await walk(env,id,{until:stageAfter(d,c.until)});assert.equal((await env.f.call('manager','lifecycleAccess',{id,subject})).allowed,false);if(z.status!=='ACTIVE')return;}
   const x=await read(env,id);if(x.status==='ACTIVE')await env.f.call(CREATOR,'lifecycleCancel',{id,revision:x.revision,reason:'終了'});
   assert.equal((await env.f.call('manager','lifecycleAccess',{id,subject})).allowed,false);
  },
  async match(env,c){
   const d=env.d,id=randomUUID(),right=d.fixture.attributes[c.right];
-  await rejects(create(env,{id,overrides:{[c.left]:typeof right==='number'?right+1:Array.isArray(right)?[...right,'mismatch']:String(right)+'-mismatch'}}),'INVALID_ARGUMENT');await absent(env,id);await create(env);
+  await rejects(create(env,{id,overrides:{[c.left]:changed(d,c.left,right)}}),'INVALID_ARGUMENT');await absent(env,id);await create(env);
  },
  async sum(env,c){
   const d=env.d,id=randomUUID();await rejects(create(env,{id,overrides:{[c.total]:(d.fixture.attributes[c.total]??0)+1}}),'INVALID_ARGUMENT');await absent(env,id);await create(env);
@@ -285,6 +295,25 @@ export const scenarios={
   if(c.stage===d.stages[0].id){await rejects(create(env,{id,overrides:{[c.sample]:picked}}),'INVALID_ARGUMENT');await absent(env,id);await create(env);return;}
   const x=await create(env,{id,overrides:{[c.sample]:picked}}).then(()=>walk(env,id,{until:c.stage}));await rejects(perform(env,id),'INVALID_ARGUMENT');await unchanged(env,id,x);
   const fixed=await create(env);await walk(env,fixed,{until:stageAfter(d,c.stage)});
+ },
+ async subset(env,c){
+  const d=env.d,id=randomUUID(),of=d.fixture.attributes[c.of]??[],value=Array.isArray(d.fixture.attributes[c.attribute])?[...[of].flat().slice(0,1),'not-in-list']:'not-in-list';
+  await rejects(create(env,{id,overrides:{[c.attribute]:value}}),'INVALID_ARGUMENT');await absent(env,id);await create(env);
+ },
+ async concurrency(env){
+  const d=env.d,id=await create(env),x=await read(env,id),stage=d.stages.find(s=>s.id===x.stage.id);
+  // Two people act on the same revision at once: exactly one wins, the other gets CONFLICT.
+  const actors=eligible(env,x,stage).slice(0,2);assert.equal(actors.length,2,'concurrency needs two eligible actors at the first stage');
+  const call=who=>stage.kind==='approval'?env.f.call(who,'lifecycleApprove',{id,revision:x.revision,stage:stage.id,decision:'APPROVE'})
+   :env.f.call(who,'lifecycleAdvance',{id,revision:x.revision,stage:stage.id,note:'同時操作',...(needsEvidence(d,stage)?{evidence:[{source:'synthetic://race',label:'根拠'}]}:{})});
+  const results=await Promise.allSettled(actors.map(call));
+  assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert.deepEqual(results.filter(r=>r.status==='rejected').map(r=>r.reason.code),['CONFLICT']);
+  assert.equal((await read(env,id)).revision,x.revision+1);
+  // A case cannot be cancelled while its external effect is pending; the send is completed or reconciled first.
+  const effect=d.stages.find(s=>s.kind==='effect');if(!effect)return;
+  const y=await create(env);await walk(env,y,{until:effect.id});await perform(env,y,{dispatch:false});const z=await read(env,y);
+  await rejects(env.f.call(CREATOR,'lifecycleCancel',{id:y,revision:z.revision,reason:'送信中の取消'}),'INVALID_STATE');
+  assert.equal((await env.f.kernel.enterpriseLifecycleWork(env.f.credentials[WORKER],{id:y,stage:effect.id,mode:'dispatch'})).state,'ACCEPTED');
  },
  async terminal(env){
   const d=env.d,id=await create(env);const x=await walk(env,id);assert.equal(x.status,'COMPLETED');

@@ -112,7 +112,8 @@
       "attributes": [
         "subscriptionId",
         "billingPeriod"
-      ]
+      ],
+      "includeCompleted": true
     },
     {
       "type": "limit",

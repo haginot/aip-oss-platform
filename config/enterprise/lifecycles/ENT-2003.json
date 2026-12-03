@@ -111,7 +111,8 @@
     {
       "type": "embargo",
       "counterexample": "健康情報の管理職全員への開示",
-      "until": "confirm"
+      "until": "confirm",
+      "permanent": true
     },
     {
       "type": "minimumGroup",

@@ -114,6 +114,10 @@
         "press-wire",
         "corporate-site"
       ]
+    },
+    {
+      "type": "concurrency",
+      "counterexample": "同時編集と配信中の取消"
     }
   ],
   "fixture": {
