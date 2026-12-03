@@ -102,6 +102,20 @@
         "ENT-2501..2506, ENT-601, ENT-605, ENT-801 and the 18 lifecycle suites with qualification or conflict controls (27/27 pass)"
       ],
       "status": "FIXED"
+    },
+    {
+      "id": "F-08",
+      "severity": "high",
+      "title": "Availability: with more concurrent commands than database pool connections, every command waited for the admission lock while holding a connection and all callers failed with DEADLINE_EXCEEDED",
+      "fixCommit": "362df61",
+      "regression": [
+        "tests/enterprise/ENT-703.test.mjs"
+      ],
+      "rerun": [
+        "ENT-703 capacity suite (16 concurrent sessions, zero errors)",
+        "full regression of 364 src-dependent suites"
+      ],
+      "status": "FIXED"
     }
   ]
 }
