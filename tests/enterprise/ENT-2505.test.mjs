@@ -20,7 +20,7 @@ const channelState=async(env,plan,channel)=>(await env.f.call(OWNER,'infoUpdateS
 
 test('ENT-2505 post-announcement updates contract',async t=>{
  const env=await informationEnvironment();
- await env.f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
+ await env.f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
  try{
   await t.test('ENT-2505 AC-01 approved obligations name channels, owners, deadlines and items, separately from permission to publish',async t=>{
    await t.test('positive ENT-2505 approved plan, prepared drafts and published channels after the official release',async()=>{

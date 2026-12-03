@@ -318,6 +318,8 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   if(b.kind==='consent'){if(!['GRANTED','WITHDRAWN'].includes(b.data.state)||b.key!==b.data.subject+':'+b.data.purpose)fail('INVALID_ARGUMENT');}
   if(b.kind==='qualification'){if(!Number.isFinite(Date.parse(b.data.expires))||b.key!==b.data.principal+':'+b.data.qualification)fail('INVALID_ARGUMENT');}
   if(b.kind==='relationship'&&b.key!==b.data.principal+':'+b.data.party)fail('INVALID_ARGUMENT');
+  // Segregation of duties: a registrar never records its own roles, qualifications or relationships (ENT-702 F-07).
+  if((b.kind==='role'?b.key:b.data.principal)===c.subject)fail('PERMISSION_DENIED');
   await r.query('INSERT INTO enterprise_lifecycle_registry VALUES($1,$2,$3,$4,$5) ON CONFLICT(tenant,kind,key) DO UPDATE SET data=EXCLUDED.data,action_id=EXCLUDED.action_id',[c.tenant,b.kind,b.key,JSON.stringify(b.data),actionId]);
   return {kind:b.kind,key:b.key,state:'RECORDED'};
  }

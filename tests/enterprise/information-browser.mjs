@@ -8,7 +8,7 @@ import {APPROVER} from './information-harness.mjs';
 export async function informationBrowser(){
  const scopes=['CONFIDENTIAL','STRICT','RESTRICTED'].map(classification=>({...baseScope,classification}));
  const local=await localEnvironment({fixtureOptions:{enterpriseScopes:scopes}});local.f.kernel.lifecyclePort=new SyntheticPort(local.effects.url);
- await local.f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver']}});
+ await local.f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver']}});
  const page=await browser({environment:local}),origin=local.gateway.origin;
  const env={f:local.f,effects:local.effects,scope:scopes[0],restart(){}};
  return {local,env,page,origin,

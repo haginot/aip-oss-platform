@@ -8,7 +8,7 @@ import {createUnit,transition,OWNER,APPROVER,WORKER} from './information-harness
 const VERSION='b'.repeat(64);
 test('ENT-2505 post-announcement updates browser',async t=>{
  const b=await informationBrowser(),{page}=b,env=b.env;
- await env.f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
+ await env.f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
  const openPlan=async id=>{await page.evaluate('document.querySelector("#plan-summary").textContent="";document.querySelector("#message").textContent=""');await page.fill('#plan-id',id);await page.click('#plan-open');await page.until('document.querySelector("#plan-summary").textContent.length>0||document.querySelector("#message").textContent.length>0');};
  const row=ch=>page.evaluate(`document.querySelector('#plan-targets tr[data-channel=${JSON.stringify(ch)}]')?.textContent??''`);
  try{

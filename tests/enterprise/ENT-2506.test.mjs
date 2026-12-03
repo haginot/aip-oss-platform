@@ -23,7 +23,7 @@ const announce=async(env,id)=>{await transition(env,id,'ANNOUNCEMENT_PLANNED');r
 
 test('ENT-2506 information state cross-flow contract',async t=>{
  const env=await informationEnvironment();
- await env.f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
+ await env.f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
  try{
   await t.test('ENT-2506 AC-01 considering→terminated, considering→partial announcement→completed and post-publication correction for members, outsiders and external destinations',async t=>{
    await t.test('positive ENT-2506 the three paths complete with the expected visibility',async()=>{

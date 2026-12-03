@@ -22,7 +22,7 @@ export async function informationEnvironment(){
  try{
   const scopes=['CONFIDENTIAL','STRICT','RESTRICTED'].map(classification=>({...baseScope,classification}));
   f=await enterpriseFixture(cluster,{fault,enterpriseScopes:scopes});effects=await referenceEffects(cluster);f.kernel.lifecyclePort=new SyntheticPort(effects.url);
-  await f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver']}});
+  await f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver']}});
   const env={cluster,f,effects,scope:scopes[0],inject(name){point=name;},
    restart(){f.kernel=new Kernel(f.state,new RecoveryJournal(f.journal.path),{fault});f.kernel.lifecyclePort=new SyntheticPort(effects.url);f.call=(who,operation,body={},key=randomUUID())=>f.kernel.enterprise(f.credentials[who],{operation,body,key});},
    async close(){await effects.close();await f.close();await cluster.close();}};

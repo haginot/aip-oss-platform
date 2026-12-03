@@ -10,7 +10,7 @@ const purposes=['deal-evaluation','board-report','forecast','public-disclosure']
 const proof=()=>({medium:'synthetic-official-site',versionDigest:VERSION,items:['announcementSummary'],confirmedAt:new Date().toISOString()});
 test('ENT-2506 information state cross-flow browser',async t=>{
  const b=await informationBrowser(),{page}=b,env=b.env;
- await env.f.call('publisher','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
+ await env.f.call('manager','lifecycleRegister',{kind:'role',key:APPROVER,data:{roles:['info-approver','channel-publisher']}});
  const clear='document.querySelector("#message").textContent=""';
  const openPlan=async id=>{await page.evaluate('document.querySelector("#plan-summary").textContent="";'+clear);await page.fill('#plan-id',id);await page.click('#plan-open');await page.until('document.querySelector("#plan-summary").textContent.length>0||document.querySelector("#message").textContent.length>0');};
  const row=ch=>page.evaluate(`document.querySelector('#plan-targets tr[data-channel=${JSON.stringify(ch)}]')?.textContent??''`);

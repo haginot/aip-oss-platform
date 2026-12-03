@@ -53,10 +53,12 @@ export async function lifecycleEnvironment(d){
 }
 export const startRoles=d=>d.stages[0].roles??[];
 export const performerRoles=d=>[...new Set([...d.stages.slice(1).flatMap(s=>s.roles??[]),...controls(d,'splitThreshold').map(c=>c.role),'owner'])];
-export async function setRoles(env,who,roles){await env.f.call('publisher','lifecycleRegister',{kind:'role',key:who,data:{roles}});}
+// The registrar is never the subject: self-registration is rejected (segregation of duties).
+export const registrar=who=>who==='publisher'?'manager':'publisher';
+export async function setRoles(env,who,roles){await env.f.call(registrar(who),'lifecycleRegister',{kind:'role',key:who,data:{roles}});}
 async function seedRoles(env){for(const who of PERFORMERS)await setRoles(env,who,performerRoles(env.d));await setRoles(env,CREATOR,startRoles(env.d));}
 export const consent=(env,subject,purpose,state)=>env.f.call('publisher','lifecycleRegister',{kind:'consent',key:subject+':'+purpose,data:{subject,purpose,state}});
-export const qualify=(env,principal,qualification,expires)=>env.f.call('publisher','lifecycleRegister',{kind:'qualification',key:principal+':'+qualification,data:{principal,qualification,expires}});
+export const qualify=(env,principal,qualification,expires)=>env.f.call(registrar(principal),'lifecycleRegister',{kind:'qualification',key:principal+':'+qualification,data:{principal,qualification,expires}});
 
 export function attributes(d,id,overrides={}){
  const a=structuredClone(d.fixture.attributes);
