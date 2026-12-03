@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2304",
+  "id": "ent-2304-business-inventory-review",
+  "version": "1.0.0",
+  "title": "企業別業務棚卸・適用審査",
+  "department": "業務改革・内部統制",
+  "governance": {
+    "owner": "業務改革部長",
+    "assignee": "エンタープライズアーキテクト（棚卸・定期更新）、業務アナリスト（業務列挙）、要件アナリスト（要件対応）",
+    "approvers": [
+      "導入先責任者",
+      "内部統制責任者（適用除外の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "business-inventory-review",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信はない。組織・法人・業務一覧・要件対応表・適用除外・不足Issueは合成データとして本基盤内に記録し、実在企業の業務情報やIssue管理システムには反映しない。対応済とは要件対応表（業務一覧と一致必須）のうち不足・適用除外以外の業務を指す。業種・法域・会社固有の判断は有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "定期更新の完了前は起案者または主管（業務改革部長）が理由を記録して取消できる。取消した棚卸の業務一覧・適用除外は無効とし、新しい棚卸案件で再実施する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再送し、版番号と監査ログで二重記録がないことを確認する。業務一覧と要件対応表が一致しない入力は保存されない。業務一覧の追加や承認後の適用除外の追加は拒否されるため、取消して新しい棚卸案件で業務列挙と受入をやり直す。"
+  },
+  "attributes": {
+    "organizationId": {
+      "type": "string",
+      "label": "組織/法人グループID（合成）",
+      "required": true
+    },
+    "legalEntities": {
+      "type": "strings",
+      "label": "対象法人（合成ID）",
+      "required": true
+    },
+    "enumeratedProcesses": {
+      "type": "strings",
+      "label": "業務一覧",
+      "required": true
+    },
+    "requirementMatrixProcesses": {
+      "type": "strings",
+      "label": "要件対応表の対象業務（業務一覧と一致必須）",
+      "required": true
+    },
+    "gapProcesses": {
+      "type": "strings",
+      "label": "不足がある業務",
+      "required": false
+    },
+    "exemptedProcesses": {
+      "type": "strings",
+      "label": "適用除外の業務",
+      "required": false
+    },
+    "gapIssueIds": {
+      "type": "strings",
+      "label": "不足Issue（合成ID）",
+      "required": false
+    },
+    "nextReviewDate": {
+      "type": "date",
+      "label": "次回定期更新期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "inventory",
+      "label": "組織/法人棚卸",
+      "kind": "start",
+      "roles": [
+        "enterprise-architect"
+      ]
+    },
+    {
+      "id": "enumerate",
+      "label": "業務列挙",
+      "kind": "task",
+      "roles": [
+        "business-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "mapping",
+      "label": "要件対応",
+      "kind": "task",
+      "roles": [
+        "requirements-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "gap-issues",
+      "label": "不足Issue",
+      "kind": "task",
+      "roles": [
+        "platform-engineer"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "label": "受入",
+      "kind": "approval",
+      "roles": [
+        "deployment-owner",
+        "internal-control"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "periodic-update",
+      "label": "定期更新",
+      "kind": "task",
+      "roles": [
+        "enterprise-architect"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "一覧にない業務を対応済とする",
+      "stage": "enumerate",
+      "attributes": [
+        "enumeratedProcesses"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "一覧にない業務を対応済とする",
+      "left": "requirementMatrixProcesses",
+      "right": "enumeratedProcesses"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "一覧にない業務を対応済とする",
+      "stage": "mapping"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "適用除外の無承認化",
+      "stages": [
+        "mapping",
+        "acceptance"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "適用除外の無承認化",
+      "stage": "acceptance",
+      "attributes": [
+        "exemptedProcesses"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "organizationId": "synthetic-org-group-01",
+      "legalEntities": [
+        "synthetic-entity-jp01",
+        "synthetic-entity-sg02"
+      ],
+      "enumeratedProcesses": [
+        "order-to-cash",
+        "procure-to-pay",
+        "record-to-report",
+        "hire-to-retire"
+      ],
+      "requirementMatrixProcesses": [
+        "order-to-cash",
+        "procure-to-pay",
+        "record-to-report",
+        "hire-to-retire"
+      ],
+      "gapProcesses": [
+        "hire-to-retire"
+      ],
+      "exemptedProcesses": [
+        "record-to-report"
+      ],
+      "gapIssueIds": [
+        "SYN-GAP-201"
+      ],
+      "nextReviewDate": "2099-12-31T00:00:00Z"
+    }
+  }
+}

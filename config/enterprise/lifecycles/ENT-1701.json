@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1701",
+  "id": "ent-1701-enterprise-risk-management",
+  "version": "1.0.0",
+  "title": "全社リスク管理",
+  "department": "リスク管理",
+  "governance": {
+    "owner": "リスク管理部長（CRO）",
+    "assignee": "リスク管理部のリスクアナリスト（評価・再評価）およびリスクオーナー（対策実施）",
+    "approvers": [
+      "リスク管理委員会（対応責任の割当）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "enterprise-risk-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。リスク登録簿は合成データ上の記録のみで、実在の取締役会・監督当局への報告は行わない。リスク評価基準・重要性判断・開示要否は導入先責任者と必要に応じて有資格の専門家による検証を前提とする。",
+    "cancellation": "評価前は登録者またはリスク管理部長（owner）が理由を記録して取消できる。評価後は取消せず、再評価工程で根拠を付けて結論を記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。リスク格付の引下げは再評価工程でのみ受け付け、根拠と実施者は履歴から復元できる。"
+  },
+  "attributes": {
+    "riskId": {
+      "type": "string",
+      "label": "リスクID（合成）",
+      "required": true
+    },
+    "riskCategory": {
+      "type": "string",
+      "label": "リスク分類",
+      "required": true
+    },
+    "riskRating": {
+      "type": "string",
+      "label": "リスク格付（low/medium/high/critical）",
+      "required": true
+    },
+    "riskOwner": {
+      "type": "string",
+      "label": "リスクオーナー（合成ID）",
+      "required": true
+    },
+    "treatmentPlan": {
+      "type": "string",
+      "label": "対策計画",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "register",
+      "label": "リスク登録",
+      "kind": "start",
+      "roles": [
+        "risk-reporter"
+      ]
+    },
+    {
+      "id": "assess",
+      "label": "評価",
+      "kind": "task",
+      "roles": [
+        "risk-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "assign",
+      "label": "対応責任割当",
+      "kind": "approval",
+      "roles": [
+        "risk-committee"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "treat",
+      "label": "対策",
+      "kind": "task",
+      "roles": [
+        "risk-owner"
+      ]
+    },
+    {
+      "id": "reassess",
+      "label": "再評価",
+      "kind": "task",
+      "roles": [
+        "risk-analyst"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "downgrade",
+      "counterexample": "重大リスクの恣意的格下げ",
+      "attribute": "riskRating",
+      "order": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "stage": "reassess"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "重大リスクの恣意的格下げ",
+      "stage": "reassess"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "重大リスクの恣意的格下げ",
+      "stages": [
+        "treat",
+        "reassess"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "riskId": "synthetic-risk-2026-042",
+      "riskCategory": "supply-chain-disruption",
+      "riskRating": "high",
+      "riskOwner": "synthetic-owner-procurement-01",
+      "treatmentPlan": "合成：主要部品の第二調達先を確保し在庫を4週間分に引き上げる"
+    }
+  }
+}

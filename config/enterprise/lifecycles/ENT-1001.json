@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1001",
+  "id": "ent-1001-account-opportunity",
+  "version": "1.0.0",
+  "title": "アカウント・商談管理",
+  "department": "営業",
+  "governance": {
+    "owner": "営業本部長",
+    "assignee": "アカウント担当営業（案件化・進捗更新）。リード受領は営業企画、担当割当と受注/失注判定は営業マネージャーが行う。",
+    "approvers": [
+      "営業マネージャー（担当割当・受注/失注判定）",
+      "営業企画責任者（競合顧客間の情報隔壁の登録）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "account-opportunity-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない（社内の商談記録のみ）。顧客・競合関係・金額・資料はすべて合成データで、実在の顧客やCRMには接続しない。競合関係の定義、情報隔壁の運用、保存期間は会社・業種固有の判断を含むため導入責任者の検証を要する。",
+    "cancellation": "受注/失注の判定前であれば、起票者または主管（owner権限）が理由を記録して取消できる。判定後は取消せず、必要に応じて新規案件として起票する。",
+    "recovery": "コマンド結果が不明な場合は同一操作キーで再送し、版番号で二重更新がないことを確認する。競合顧客の担当者の関与や他社資料の混入が判明した場合は、監査ログで該当工程を特定し、案件を取消して隔壁外の担当者で再起票する。"
+  },
+  "attributes": {
+    "accountId": {
+      "type": "string",
+      "label": "顧客アカウントID（合成）",
+      "required": true
+    },
+    "leadSource": {
+      "type": "string",
+      "label": "リード経路",
+      "required": true
+    },
+    "expectedAmount": {
+      "type": "integer",
+      "label": "見込金額（円）",
+      "required": true
+    },
+    "dealMaterials": {
+      "type": "strings",
+      "label": "商談で参照する資料（アカウントID:資料ID）",
+      "required": true
+    },
+    "competitorAccountStaff": {
+      "type": "strings",
+      "label": "競合顧客の担当者ID（情報隔壁の対象）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "lead-intake",
+      "label": "リード受領",
+      "kind": "start",
+      "roles": [
+        "sales-ops"
+      ]
+    },
+    {
+      "id": "assign",
+      "label": "担当割当",
+      "kind": "task",
+      "roles": [
+        "sales-manager"
+      ]
+    },
+    {
+      "id": "qualify",
+      "label": "案件化",
+      "kind": "task",
+      "roles": [
+        "account-executive"
+      ],
+      "edit": true
+    },
+    {
+      "id": "progress",
+      "label": "進捗",
+      "kind": "task",
+      "roles": [
+        "account-executive"
+      ],
+      "edit": true
+    },
+    {
+      "id": "close",
+      "label": "受注/失注",
+      "kind": "task",
+      "roles": [
+        "sales-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "conflict",
+      "counterexample": "顧客競合間の情報漏洩",
+      "stages": [
+        "assign",
+        "qualify",
+        "progress",
+        "close"
+      ],
+      "attribute": "competitorAccountStaff"
+    },
+    {
+      "type": "boundary",
+      "counterexample": "顧客競合間の情報漏洩",
+      "attribute": "dealMaterials",
+      "ownerAttribute": "accountId"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "accountId": "acct-syn-1001",
+      "leadSource": "web-form",
+      "expectedAmount": 4800000,
+      "dealMaterials": [
+        "acct-syn-1001:proposal-deck-01",
+        "acct-syn-1001:meeting-note-02"
+      ],
+      "competitorAccountStaff": [
+        "synthetic-rep-competitor-01"
+      ]
+    }
+  }
+}

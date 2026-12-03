@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1202",
+  "id": "ent-1202-receivables-cash-application",
+  "version": "1.0.0",
+  "title": "売掛・入金消込",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "経理部長（債権管理主管）",
+    "assignee": "債権管理担当者（請求照合・消込）および出納担当者（入金取込）",
+    "approvers": [
+      "債権管理責任者（督促承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "receivables-collection",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信なし。督促承認の記録までを扱い、督促状の発送・実口座の入金照会・実顧客への連絡は行わない（合成データのみ）。督促の時期と方法、消込規則、債権の時効管理など会社・法令固有の判断は導入先責任者と専門家の検証を要する。",
+    "cancellation": "督促承認前は起票者または経理部長が理由を記録して取消できる。顧客の入金・支払約束の確認、請求の取消、または誤消込の判明時は督促承認前に取消す。承認後は取消さず、督促撤回を新規案件で起票する。",
+    "recovery": "誤消込が判明した場合は本件を取消し、正しい顧客の入金で再起票して消込をやり直す。督促承認で差戻すと差異確認工程に戻る。障害時は同一操作IDで再実行し、二重記録・二重督促をしない。"
+  },
+  "attributes": {
+    "customerId": {
+      "type": "string",
+      "label": "顧客ID",
+      "required": true
+    },
+    "invoiceNumber": {
+      "type": "string",
+      "label": "請求書番号",
+      "required": true
+    },
+    "invoiceAmount": {
+      "type": "integer",
+      "label": "請求額（円）",
+      "required": true
+    },
+    "appliedDeposits": {
+      "type": "strings",
+      "label": "消込対象の入金（顧客ID:入金ID）",
+      "required": true
+    },
+    "appliedAmount": {
+      "type": "integer",
+      "label": "消込額（円）",
+      "required": true
+    },
+    "dunningAmount": {
+      "type": "integer",
+      "label": "督促対象額（未回収残・円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "invoice-match",
+      "label": "請求照合",
+      "kind": "start",
+      "roles": [
+        "ar-clerk"
+      ]
+    },
+    {
+      "id": "deposit-import",
+      "label": "入金取込",
+      "kind": "task",
+      "roles": [
+        "cashier"
+      ],
+      "edit": true
+    },
+    {
+      "id": "cash-application",
+      "label": "消込",
+      "kind": "task",
+      "roles": [
+        "ar-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "variance-review",
+      "label": "差異確認",
+      "kind": "task",
+      "roles": [
+        "ar-supervisor"
+      ]
+    },
+    {
+      "id": "dunning-approval",
+      "label": "督促承認",
+      "kind": "approval",
+      "roles": [
+        "ar-manager"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "別顧客入金の誤消込",
+      "attribute": "appliedDeposits",
+      "ownerAttribute": "customerId"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "別顧客入金の誤消込",
+      "stages": [
+        "cash-application",
+        "variance-review",
+        "dunning-approval"
+      ]
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重督促",
+      "attributes": [
+        "invoiceNumber"
+      ]
+    },
+    {
+      "type": "sum",
+      "counterexample": "二重督促",
+      "total": "invoiceAmount",
+      "parts": [
+        "appliedAmount",
+        "dunningAmount"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerId": "synthetic-customer-0042",
+      "invoiceNumber": "SYN-AR-2099-0001",
+      "invoiceAmount": 1100000,
+      "appliedDeposits": [
+        "synthetic-customer-0042:deposit-20990415-01"
+      ],
+      "appliedAmount": 1000000,
+      "dunningAmount": 100000
+    }
+  }
+}

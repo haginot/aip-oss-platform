@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2102",
+  "id": "ent-2102-human-rights-supply-chain",
+  "version": "1.0.0",
+  "title": "人権・サプライチェーン調査",
+  "department": "サステナビリティ",
+  "governance": {
+    "owner": "サステナビリティ推進部長（人権デューディリジェンスの主管）",
+    "assignee": "人権調査担当者（対象選定・調査回答の回収・所見記録）",
+    "approvers": [
+      "人権リスク判定責任者（調達部門から独立した評価者）"
+    ],
+    "classification": "STRICT",
+    "purpose": "human-rights-due-diligence",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP",
+      "VN"
+    ],
+    "externalEffect": "リスク判定後の改善要求のみを合成サプライヤーポータル（参照システム synthetic-supplier-portal）へ連携し、回答者を特定できる情報は登録・送信しない。実在のサプライヤー・労働者・調査回答は扱わず、全データは合成である。各国の労働法・人権関連規制・調査倫理への適合は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "改善要求の連携前は起案者または主管（owner権限）が理由を付して取消できる。結果待ちの間は取消できない。取消しても調査所見は削除されず、版履歴と監査ログに残る。",
+    "recovery": "改善要求の結果が不明な場合は同一操作IDで参照システムを照合し、二重送信しない。回答者を特定できる記載は登録を拒否し、匿名化して再登録する。集計は5件未満の回答者区分を秘匿する。リスク水準の引下げはリスク判定工程で根拠を付した場合に限る。"
+  },
+  "attributes": {
+    "supplierId": {
+      "type": "string",
+      "label": "対象サプライヤーID（合成）",
+      "required": true
+    },
+    "supplierCountry": {
+      "type": "string",
+      "label": "所在国コード",
+      "required": true
+    },
+    "respondentGroup": {
+      "type": "string",
+      "label": "回答者区分（集計単位）",
+      "required": true
+    },
+    "riskLevel": {
+      "type": "string",
+      "label": "リスク水準（low/medium/high/critical）",
+      "required": true
+    },
+    "adverseFindings": {
+      "type": "strings",
+      "label": "不利な調査所見",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "select",
+      "label": "対象選定",
+      "kind": "start",
+      "roles": [
+        "human-rights-lead"
+      ]
+    },
+    {
+      "id": "survey",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "survey-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "assess",
+      "label": "リスク判定",
+      "kind": "task",
+      "roles": [
+        "human-rights-assessor"
+      ],
+      "edit": true
+    },
+    {
+      "id": "request",
+      "label": "改善要求",
+      "kind": "effect",
+      "destination": "synthetic-supplier-portal"
+    },
+    {
+      "id": "confirm",
+      "label": "確認",
+      "kind": "task",
+      "roles": [
+        "human-rights-reviewer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "redaction",
+      "counterexample": "回答者特定",
+      "patterns": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "(?<!\\d)0\\d{1,4}-\\d{1,4}-\\d{4}(?!\\d)",
+        "回答者(?:ID|氏名|名)\\s*[:：]",
+        "従業員番号\\s*[:：]"
+      ],
+      "example": "回答者ID: synthetic-respondent-0042"
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "回答者特定",
+      "k": 5,
+      "attribute": "respondentGroup"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "不利情報の隠蔽",
+      "stage": "survey",
+      "attributes": [
+        "adverseFindings"
+      ]
+    },
+    {
+      "type": "downgrade",
+      "counterexample": "不利情報の隠蔽",
+      "attribute": "riskLevel",
+      "order": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "stage": "assess"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "根拠のないリスク判定",
+      "stage": "assess"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "supplierId": "synthetic-supplier-0001",
+      "supplierCountry": "VN",
+      "respondentGroup": "synthetic-site-a-line-workers",
+      "riskLevel": "medium",
+      "adverseFindings": [
+        "synthetic-finding-excessive-overtime"
+      ]
+    }
+  }
+}

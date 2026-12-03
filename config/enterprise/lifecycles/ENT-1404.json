@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1404",
+  "id": "ent-1404-inventory-stocktake",
+  "version": "1.0.0",
+  "title": "在庫・倉庫・棚卸",
+  "department": "物流・倉庫",
+  "governance": {
+    "owner": "物流部長",
+    "assignee": "入庫担当（入庫）、倉庫保管担当（保管・出庫）、在庫管理担当（引当・保管数量変更の独立確認）",
+    "approvers": [
+      "在庫管理責任者",
+      "経理部 棚卸資産担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "inventory-warehouse-control",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "引当済み数量の出庫指示を合成倉庫管理システム（参照システム）へ送信する。実倉庫の作業・実在庫・会計帳簿への反映は行わない。棚卸資産の評価や帳簿保存など会社・法域固有の判断は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "出庫指示前は入庫担当または主管が取消でき、取消により同一ロットの引当は解放される。出庫指示後は取消さず棚卸差異承認で確定する。差異を承認できない場合は主管が案件を取消し、再棚卸を新たな案件で行う。",
+    "recovery": "出庫指示の結果が不明な場合は同一操作IDで参照システムを照合し、二重出庫しない。保管で在庫数量を変更した案件は、変更者以外の在庫管理担当が引当時に確認するまで先へ進めない。"
+  },
+  "attributes": {
+    "lotId": {
+      "type": "string",
+      "label": "ロット番号",
+      "required": true
+    },
+    "itemCode": {
+      "type": "string",
+      "label": "品目コード",
+      "required": true
+    },
+    "locationId": {
+      "type": "string",
+      "label": "保管ロケーション",
+      "required": true
+    },
+    "onHandQuantity": {
+      "type": "integer",
+      "label": "実在庫数量",
+      "required": true
+    },
+    "allocatedQuantity": {
+      "type": "integer",
+      "label": "引当数量",
+      "required": true
+    },
+    "orderRef": {
+      "type": "string",
+      "label": "引当先受注番号",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "receipt",
+      "label": "入庫",
+      "kind": "start",
+      "roles": [
+        "warehouse-receiver"
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "保管",
+      "kind": "task",
+      "roles": [
+        "warehouse-keeper"
+      ],
+      "edit": true
+    },
+    {
+      "id": "allocation",
+      "label": "引当",
+      "kind": "task",
+      "roles": [
+        "inventory-controller"
+      ]
+    },
+    {
+      "id": "issue",
+      "label": "出庫",
+      "kind": "effect",
+      "roles": [
+        "warehouse-keeper"
+      ],
+      "destination": "synthetic-warehouse"
+    },
+    {
+      "id": "variance-approval",
+      "label": "棚卸差異承認",
+      "kind": "approval",
+      "roles": [
+        "inventory-manager",
+        "finance-controller"
+      ],
+      "quorum": 2
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "負在庫",
+      "attribute": "allocatedQuantity",
+      "limitAttribute": "onHandQuantity",
+      "stages": [
+        "allocation",
+        "issue"
+      ]
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重引当",
+      "attributes": [
+        "lotId"
+      ]
+    },
+    {
+      "type": "verifiedChange",
+      "counterexample": "無断差異調整",
+      "attribute": "onHandQuantity",
+      "verify": "allocation"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "無断差異調整",
+      "stages": [
+        "storage",
+        "variance-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "lotId": "SYN-LOT-1404-0001",
+      "itemCode": "SYN-ITEM-B200",
+      "locationId": "SYN-WH-A-01-03",
+      "onHandQuantity": 120,
+      "allocatedQuantity": 80,
+      "orderRef": "SYN-SO-1404-0001"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2204",
+  "id": "ent-2204-subsidiary-governance",
+  "version": "1.0.0",
+  "title": "海外・子会社運営",
+  "department": "グループ経営管理",
+  "governance": {
+    "owner": "グループ経営管理部長",
+    "assignee": "グループガバナンス担当者（法人/法域登録）、子会社経理担当者（報告）、グループ経理担当者（取引照合）",
+    "approvers": [
+      "グループ法務責任者",
+      "子会社取締役会（委譲権限の受諾）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "subsidiary-governance",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP",
+      "SG",
+      "DE"
+    ],
+    "externalEffect": "外部への送信はない。子会社の登録情報・委譲権限・報告・グループ内取引は合成データとして本基盤内に記録し、実在の子会社システムや海外拠点へデータを移転しない。越境移転の根拠（十分性認定・標準契約条項等）、各国会社法・税務上の判断は、有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "監査完了前は起案者または主管（グループ経営管理部長）が理由を記録して取消できる。権限委譲の承認後に取消した場合も委譲記録と監査ログは保持し、取消後の案件は全操作を拒否する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再送し、版番号と監査ログで二重報告がないことを確認する。移転先法域が承認済み一覧にない、または他の子会社の記録を参照した入力は保存されないため、報告内容を修正して再提出する。子会社IDや承認済み移転先を変える場合は取消して法人/法域登録からやり直す。"
+  },
+  "attributes": {
+    "subsidiaryId": {
+      "type": "string",
+      "label": "子会社ID（合成）",
+      "required": true
+    },
+    "subsidiaryCountry": {
+      "type": "string",
+      "label": "子会社の所在法域",
+      "required": true
+    },
+    "delegatedAuthorities": {
+      "type": "strings",
+      "label": "委譲する権限",
+      "required": true
+    },
+    "reportingPeriod": {
+      "type": "string",
+      "label": "報告期間",
+      "required": true
+    },
+    "transferDestination": {
+      "type": "string",
+      "label": "報告データの移転先法域",
+      "required": true
+    },
+    "approvedTransferCountries": {
+      "type": "strings",
+      "label": "移転根拠を確認済みの法域",
+      "required": true
+    },
+    "subsidiaryRecords": {
+      "type": "strings",
+      "label": "参照する子会社記録（子会社ID:記録ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "registration",
+      "label": "法人/法域登録",
+      "kind": "start",
+      "roles": [
+        "group-governance"
+      ]
+    },
+    {
+      "id": "delegation",
+      "label": "権限委譲",
+      "kind": "approval",
+      "roles": [
+        "group-legal",
+        "subsidiary-board"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "reporting",
+      "label": "報告",
+      "kind": "task",
+      "roles": [
+        "subsidiary-finance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "reconciliation",
+      "label": "取引照合",
+      "kind": "task",
+      "roles": [
+        "group-accounting"
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "監査",
+      "kind": "task",
+      "roles": [
+        "internal-audit"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "本社権限による子会社境界無視",
+      "stage": "delegation",
+      "attributes": [
+        "subsidiaryId"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "越境移転違反",
+      "stage": "delegation",
+      "attributes": [
+        "approvedTransferCountries"
+      ]
+    },
+    {
+      "type": "jurisdiction",
+      "counterexample": "越境移転違反",
+      "attribute": "transferDestination",
+      "allowed": [
+        "JP",
+        "SG",
+        "DE"
+      ],
+      "allowedAttribute": "approvedTransferCountries"
+    },
+    {
+      "type": "boundary",
+      "counterexample": "本社権限による子会社境界無視",
+      "attribute": "subsidiaryRecords",
+      "ownerAttribute": "subsidiaryId"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "subsidiaryId": "synthetic-sub-sg01",
+      "subsidiaryCountry": "SG",
+      "delegatedAuthorities": [
+        "local-procurement-under-threshold",
+        "local-hiring"
+      ],
+      "reportingPeriod": "2099-11",
+      "transferDestination": "JP",
+      "approvedTransferCountries": [
+        "JP",
+        "SG"
+      ],
+      "subsidiaryRecords": [
+        "synthetic-sub-sg01:monthly-report-2099-11",
+        "synthetic-sub-sg01:intercompany-ledger-2099-11"
+      ]
+    }
+  }
+}

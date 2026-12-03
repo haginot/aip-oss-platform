@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1007",
+  "id": "ent-1007-forecast-compensation",
+  "version": "1.0.0",
+  "title": "売上予測・営業報酬入力",
+  "department": "営業",
+  "governance": {
+    "owner": "営業本部長",
+    "assignee": "営業企画（案件集計）、営業マネージャー（予測レビュー）、営業部長（確定・報酬入力）",
+    "approvers": [
+      "人事部報酬担当（報酬入力承認、対象者本人・利害関係者を除く）"
+    ],
+    "classification": "STRICT",
+    "purpose": "sales-forecast-compensation",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない（給与計算への連携は本業務の範囲外）。営業担当者・案件・金額はすべて合成データ。報酬制度、賃金台帳等の労働法令上の保存期間、個人データの取扱いは会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "報酬入力承認の前は起票者または主管（owner権限）が理由を記録して取消できる。取消後は同一対象者・同一期間で再起票できる。承認後は取消せず、翌期間の調整として起票する。",
+    "recovery": "コマンド結果が不明な場合は同一操作キーで再送し、版番号で二重更新がないことを確認する。二重計上が判明した場合は重複案件を取消し、承認済みの分は翌期間の調整案件で是正する。"
+  },
+  "attributes": {
+    "payeeId": {
+      "type": "string",
+      "label": "報酬対象者ID（合成）",
+      "required": true
+    },
+    "forecastPeriod": {
+      "type": "string",
+      "label": "対象期間（例: 2026-Q4）",
+      "required": true
+    },
+    "opportunityIds": {
+      "type": "strings",
+      "label": "集計対象の案件ID",
+      "required": true
+    },
+    "forecastAmount": {
+      "type": "integer",
+      "label": "予測売上（円）",
+      "required": true
+    },
+    "commissionAmount": {
+      "type": "integer",
+      "label": "報酬入力額（円）",
+      "required": true
+    },
+    "compensationParties": {
+      "type": "strings",
+      "label": "報酬の利害関係者ID（対象者本人を含む）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "aggregate",
+      "label": "案件集計",
+      "kind": "start",
+      "roles": [
+        "sales-ops"
+      ]
+    },
+    {
+      "id": "forecast-review",
+      "label": "予測レビュー",
+      "kind": "task",
+      "roles": [
+        "sales-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "finalize",
+      "label": "確定",
+      "kind": "task",
+      "roles": [
+        "sales-director"
+      ],
+      "edit": true
+    },
+    {
+      "id": "compensation-approval",
+      "label": "報酬入力承認",
+      "kind": "approval",
+      "roles": [
+        "comp-approver"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "二重計上",
+      "attributes": [
+        "payeeId",
+        "forecastPeriod"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "本人による報酬承認",
+      "stages": [
+        "finalize",
+        "compensation-approval"
+      ],
+      "attribute": "compensationParties"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "本人による報酬承認",
+      "stages": [
+        "finalize",
+        "compensation-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "payeeId": "synthetic-rep-0042",
+      "forecastPeriod": "2026-Q4",
+      "opportunityIds": [
+        "opp-syn-0101",
+        "opp-syn-0102"
+      ],
+      "forecastAmount": 9600000,
+      "commissionAmount": 288000,
+      "compensationParties": [
+        "synthetic-rep-0042",
+        "synthetic-team-lead-07"
+      ]
+    }
+  }
+}

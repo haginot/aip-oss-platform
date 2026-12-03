@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2301",
+  "id": "ent-2301-store-service-operations",
+  "version": "1.0.0",
+  "title": "小売・飲食・サービス拠点",
+  "department": "店舗運営",
+  "governance": {
+    "owner": "店舗運営部長",
+    "assignee": "店舗スタッフ（予約/受注）、シフトリーダー（現場割当）、店長（例外処理）",
+    "approvers": [
+      "店長（例外処理の承認）",
+      "エリアマネージャー（店舗間の例外対応）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "store-reservation-service",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成の店舗POS（参照システム）へ提供指示を、合成の決済台帳（参照システム）へ精算結果を送信する。実在の顧客・実決済・実店舗システムは使わない。顧客の個人情報、食品表示・景品表示・決済に関する規制など業種固有の判断は、有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "提供指示の送信前は起案者または主管（店舗運営部長）が理由を記録して取消でき、取消と同時に予約枠を解放する。提供または精算の送信後は取消せず、例外処理で返金・再提供を記録する。",
+    "recovery": "提供指示・精算の結果が不明な場合は同一操作IDで参照システムを照合し、二重提供・二重課金をしない。同じ席・枠の予約が有効な間は新しい予約を拒否するため、別の枠を選ぶか先行予約の取消後に再登録する。他店舗の顧客記録を参照した入力は保存されない。"
+  },
+  "attributes": {
+    "storeId": {
+      "type": "string",
+      "label": "店舗ID（合成）",
+      "required": true
+    },
+    "reservedResource": {
+      "type": "string",
+      "label": "予約対象（店舗/席・設備）",
+      "required": true
+    },
+    "reservedSlot": {
+      "type": "string",
+      "label": "予約枠（開始日時）",
+      "required": true
+    },
+    "partySize": {
+      "type": "integer",
+      "label": "人数",
+      "required": true
+    },
+    "orderItems": {
+      "type": "strings",
+      "label": "受注内容",
+      "required": true
+    },
+    "customerRecordRefs": {
+      "type": "strings",
+      "label": "参照する顧客記録（店舗ID:記録ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "reservation",
+      "label": "予約/受注",
+      "kind": "start",
+      "roles": [
+        "store-staff"
+      ]
+    },
+    {
+      "id": "assignment",
+      "label": "現場割当",
+      "kind": "task",
+      "roles": [
+        "shift-lead"
+      ],
+      "edit": true
+    },
+    {
+      "id": "service",
+      "label": "提供",
+      "kind": "effect",
+      "destination": "synthetic-store-pos"
+    },
+    {
+      "id": "settlement",
+      "label": "精算",
+      "kind": "effect",
+      "destination": "synthetic-payment-ledger"
+    },
+    {
+      "id": "exception",
+      "label": "例外処理",
+      "kind": "task",
+      "roles": [
+        "store-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "店舗境界漏洩",
+      "attribute": "customerRecordRefs",
+      "ownerAttribute": "storeId"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重予約",
+      "attributes": [
+        "reservedResource",
+        "reservedSlot"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "storeId": "synthetic-store-a01",
+      "reservedResource": "synthetic-store-a01/table-04",
+      "reservedSlot": "2099-12-31T18:00+09:00",
+      "partySize": 4,
+      "orderItems": [
+        "course-a",
+        "drink-set"
+      ],
+      "customerRecordRefs": [
+        "synthetic-store-a01:customer-0007",
+        "synthetic-store-a01:reservation-0193"
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2002",
+  "id": "ent-2002-visitor-access",
+  "version": "1.0.0",
+  "title": "来訪者・物理アクセス",
+  "department": "総務・施設・安全衛生",
+  "governance": {
+    "owner": "総務部長（来訪者受付・物理セキュリティの主管）",
+    "assignee": "受付・警備担当者（本人確認・入退場記録）",
+    "approvers": [
+      "物理セキュリティ責任者（期間付許可）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "visitor-access-control",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "失効時に合成入退館システム（参照システム synthetic-access-control-system）へ来訪者IDの入館権限失効を連携する。実在の入館ゲート・カード発行・本人確認書類は扱わず、全データは合成である。個人情報の保存期間・本人確認方法・法令の適用は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "招待者または主管（owner権限）が理由を付して取消でき、取消と同時に入館権限は失われる。失効連携の結果待ちの間は取消できない。完了・取消後の案件は再利用せず、再来訪は新たな招待で本人確認からやり直す。",
+    "recovery": "失効連携の結果が不明な場合は同一操作IDで参照システムを照合し、二重送信しない。退場後も入館権限が残っていることを検出した場合は案件を取消して即時失効させ、入退館記録を確認して物理セキュリティ責任者へ報告する。"
+  },
+  "attributes": {
+    "visitorIds": {
+      "type": "strings",
+      "label": "来訪者ID（合成）",
+      "required": true
+    },
+    "visitorOrganization": {
+      "type": "string",
+      "label": "来訪者所属（合成）",
+      "required": true
+    },
+    "hostEmployee": {
+      "type": "string",
+      "label": "受入担当者ID（合成）",
+      "required": true
+    },
+    "visitZones": {
+      "type": "strings",
+      "label": "入館区域",
+      "required": true
+    },
+    "visitPurpose": {
+      "type": "string",
+      "label": "来訪目的",
+      "required": true
+    },
+    "permitFrom": {
+      "type": "date",
+      "label": "許可開始日時",
+      "required": true
+    },
+    "permitUntil": {
+      "type": "date",
+      "label": "許可終了日時",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "invite",
+      "label": "招待",
+      "kind": "start",
+      "roles": [
+        "visitor-host"
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "本人確認",
+      "kind": "task",
+      "roles": [
+        "reception-officer"
+      ]
+    },
+    {
+      "id": "permit",
+      "label": "期間付許可",
+      "kind": "approval",
+      "roles": [
+        "security-officer"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "entry",
+      "label": "入退場",
+      "kind": "task",
+      "roles": [
+        "reception-officer"
+      ]
+    },
+    {
+      "id": "revoke",
+      "label": "失効",
+      "kind": "effect",
+      "destination": "synthetic-access-control-system"
+    }
+  ],
+  "controls": [
+    {
+      "type": "identityVerified",
+      "counterexample": "代理招待悪用",
+      "verify": "identity",
+      "stages": [
+        "permit"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "代理招待悪用",
+      "attribute": "visitZones",
+      "allowed": [
+        "lobby",
+        "meeting-room",
+        "showroom"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "退場後の入館権限",
+      "attribute": "visitorIds",
+      "from": "permit"
+    },
+    {
+      "type": "validity",
+      "counterexample": "許可期間外の入館",
+      "attribute": "permitUntil",
+      "stages": [
+        "permit",
+        "entry"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "visitorIds": [
+        "synthetic-visitor-0001"
+      ],
+      "visitorOrganization": "合成取引先A",
+      "hostEmployee": "synthetic-employee-1001",
+      "visitZones": [
+        "lobby",
+        "meeting-room"
+      ],
+      "visitPurpose": "合成案件の打合せ",
+      "permitFrom": "2000-04-01T00:00:00Z",
+      "permitUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

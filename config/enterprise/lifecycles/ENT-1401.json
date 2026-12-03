@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1401",
+  "id": "ent-1401-vendor-onboarding",
+  "version": "1.0.0",
+  "title": "取引先登録・再審査",
+  "department": "調達・購買",
+  "governance": {
+    "owner": "調達部長",
+    "assignee": "購買担当者（申請）、取引先審査担当（適格性審査・定期再審査）、取引先マスタ管理者（登録時の振込口座の独立確認を含む）",
+    "approvers": [
+      "購買責任者",
+      "法務担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "vendor-onboarding-review",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "契約承認版の取引先情報（振込口座を含む）を合成取引先マスタ（参照システム）へ登録する。実在の取引先・口座・支払システムへの登録や送金は行わない。反社会的勢力排除・下請法・インボイス制度など会社・法域・業種固有の審査基準は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "登録前は申請者または主管が取消できる。登録後は取消せず、定期再審査で取引停止を判断し、情報の訂正は新規申請として審査し直す。",
+    "recovery": "マスタ登録結果が不明な場合は同一操作IDで参照システムを照合し、二重登録しない。振込口座を変更した案件は、変更者・申請者以外の担当者が登録時に独立確認するまで登録できない。"
+  },
+  "attributes": {
+    "vendorId": {
+      "type": "string",
+      "label": "取引先コード",
+      "required": true
+    },
+    "vendorName": {
+      "type": "string",
+      "label": "取引先名（合成）",
+      "required": true
+    },
+    "bankAccount": {
+      "type": "string",
+      "label": "振込口座（合成）",
+      "required": true
+    },
+    "relatedParties": {
+      "type": "strings",
+      "label": "利益相反の申告対象者",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "application",
+      "label": "申請",
+      "kind": "start",
+      "roles": [
+        "vendor-requester"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "label": "適格性審査",
+      "kind": "task",
+      "roles": [
+        "vendor-compliance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "contract",
+      "label": "契約",
+      "kind": "approval",
+      "roles": [
+        "procurement-manager",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "registration",
+      "label": "登録",
+      "kind": "effect",
+      "roles": [
+        "vendor-master-admin"
+      ],
+      "destination": "synthetic-vendor-master"
+    },
+    {
+      "id": "periodic-review",
+      "label": "定期再審査",
+      "kind": "task",
+      "roles": [
+        "vendor-compliance"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "conflict",
+      "counterexample": "利益相反",
+      "stages": [
+        "eligibility",
+        "contract",
+        "periodic-review"
+      ],
+      "attribute": "relatedParties"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "利益相反",
+      "stage": "application",
+      "attributes": [
+        "relatedParties"
+      ]
+    },
+    {
+      "type": "verifiedChange",
+      "counterexample": "口座変更詐欺",
+      "attribute": "bankAccount",
+      "verify": "registration"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "口座変更詐欺",
+      "approval": "contract",
+      "effect": "registration"
+    },
+    {
+      "type": "unique",
+      "counterexample": "同一取引先の重複登録",
+      "attributes": [
+        "vendorId"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "vendorId": "SYN-VENDOR-1401-0001",
+      "vendorName": "合成サプライヤーA（架空）",
+      "bankAccount": "SYN-BANK-001-ACCT-0000001",
+      "relatedParties": [
+        "synthetic-related-person-01"
+      ]
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-907",
+  "id": "ent-907-market-research",
+  "version": "1.0.0",
+  "title": "市場調査・競合分析",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（市場調査）",
+    "assignee": "市場調査アナリスト",
+    "approvers": [
+      "調査責任者（レビュー）",
+      "法務担当（資料取得の適法性）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "market-research",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "レビュー済みの分析結果を合成調査共有ポータル（参照システム）へ共有する。実在企業の資料・実送信は扱わない。営業秘密・不正競争防止法上の取得適法性は導入先の法務責任者による確認を要する。",
+    "cancellation": "共有前は起案者または主管が取消できる。不正取得の疑いがある資料が判明した場合は主管が取消し、当該資料を隔離・破棄する。",
+    "recovery": "共有結果が不明な場合は同一操作IDで参照システムを照合し二重共有しない。レビュー後に内容が変わった場合は共有を拒否し、取消して再起案する。出典のない資料・許可外の入手区分の資料は登録を拒否する。"
+  },
+  "attributes": {
+    "researchQuestion": {
+      "type": "string",
+      "label": "調査の問い",
+      "required": true
+    },
+    "sourceCategories": {
+      "type": "strings",
+      "label": "資料の入手区分",
+      "required": true
+    },
+    "sourceRefs": {
+      "type": "strings",
+      "label": "出典（合成ID）",
+      "required": true
+    },
+    "competitors": {
+      "type": "strings",
+      "label": "対象競合（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "question",
+      "label": "問い設定",
+      "kind": "start",
+      "roles": [
+        "research-analyst"
+      ]
+    },
+    {
+      "id": "collect",
+      "label": "適法な資料収集",
+      "kind": "task",
+      "roles": [
+        "market-researcher"
+      ],
+      "edit": true
+    },
+    {
+      "id": "analyze",
+      "label": "分析",
+      "kind": "task",
+      "roles": [
+        "market-researcher"
+      ],
+      "edit": true
+    },
+    {
+      "id": "review",
+      "label": "レビュー",
+      "kind": "approval",
+      "roles": [
+        "research-lead",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "share",
+      "label": "共有",
+      "kind": "effect",
+      "destination": "synthetic-research-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "出典不明",
+      "stage": "collect"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "出典不明",
+      "approval": "review",
+      "effect": "share"
+    },
+    {
+      "type": "audience",
+      "counterexample": "機密情報の不正取得",
+      "attribute": "sourceCategories",
+      "allowed": [
+        "public-filing",
+        "press-release",
+        "public-web",
+        "licensed-research-report",
+        "consented-customer-interview"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "機密情報の不正取得",
+      "patterns": [
+        "社外秘",
+        "極秘",
+        "部外秘",
+        "CONFIDENTIAL",
+        "Confidential"
+      ],
+      "example": "競合A社の社外秘資料（合成）より抜粋"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "researchQuestion": "合成市場における価格帯別シェアの推移",
+      "sourceCategories": [
+        "public-filing",
+        "licensed-research-report"
+      ],
+      "sourceRefs": [
+        "synthetic-source-001",
+        "synthetic-source-002"
+      ],
+      "competitors": [
+        "synthetic-competitor-a",
+        "synthetic-competitor-b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2205",
+  "id": "ent-2205-divestiture-service-exit",
+  "version": "1.0.0",
+  "title": "事業売却・サービス終了",
+  "department": "事業管理",
+  "governance": {
+    "owner": "事業管理部長",
+    "assignee": "事業企画担当者（対象確定）、法務担当者（保全義務・残存契約の確認）、記録管理責任者（完了確認）",
+    "approvers": [
+      "法務部長",
+      "対象事業部長"
+    ],
+    "classification": "RESTRICTED",
+    "purpose": "business-exit",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成のデータ処分台帳（参照システム）へ承認版の移管/削除指示を送信する。実データの移管・削除、顧客や承継先への実通知は行わない。公表前の事業売却はインサイダー情報に当たり得るためRESTRICTEDで扱う。保存義務・訴訟ホールド・契約承継の法的判断は、有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "移管/削除の送信前は起案者または主管（事業管理部長）が理由を記録して取消できる。送信後は取消せず、削除済みデータは復元できない前提で新しい是正案件を起案する。",
+    "recovery": "移管/削除の結果が不明な場合は同一操作IDで参照システムを照合し、二重に削除・移管しない。承認後に対象データ区分が変わった場合は送信を拒否するため、義務確認と通知承認からやり直す。残存契約の内訳が合わない入力は保存されないため、契約台帳を照合して修正する。"
+  },
+  "attributes": {
+    "serviceCode": {
+      "type": "string",
+      "label": "対象事業/サービス（合成ID）",
+      "required": true
+    },
+    "exitType": {
+      "type": "string",
+      "label": "区分（事業売却/サービス終了）",
+      "required": true
+    },
+    "transferDataClasses": {
+      "type": "strings",
+      "label": "承継先へ移管するデータ区分",
+      "required": true
+    },
+    "deletionDataClasses": {
+      "type": "strings",
+      "label": "削除するデータ区分",
+      "required": true
+    },
+    "activeContractCount": {
+      "type": "integer",
+      "label": "残存契約数",
+      "required": true
+    },
+    "transferredContractCount": {
+      "type": "integer",
+      "label": "承継先へ移管する契約数",
+      "required": true
+    },
+    "terminatedContractCount": {
+      "type": "integer",
+      "label": "合意解約する契約数",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "scope",
+      "label": "対象確定",
+      "kind": "start",
+      "roles": [
+        "business-planning"
+      ]
+    },
+    {
+      "id": "obligations",
+      "label": "義務確認",
+      "kind": "task",
+      "roles": [
+        "legal-counsel"
+      ],
+      "edit": true
+    },
+    {
+      "id": "notice-approval",
+      "label": "通知承認",
+      "kind": "approval",
+      "roles": [
+        "general-counsel",
+        "business-unit-head"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "transfer-deletion",
+      "label": "移管/削除",
+      "kind": "effect",
+      "destination": "synthetic-data-disposition-ledger"
+    },
+    {
+      "id": "completion",
+      "label": "完了",
+      "kind": "task",
+      "roles": [
+        "records-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "prohibited",
+      "counterexample": "保全データ削除",
+      "attribute": "deletionDataClasses",
+      "values": [
+        "legal-hold",
+        "statutory-retention",
+        "litigation-evidence",
+        "audit-trail"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "保全データ削除",
+      "approval": "notice-approval",
+      "effect": "transfer-deletion"
+    },
+    {
+      "type": "sum",
+      "counterexample": "残存契約の放置",
+      "total": "activeContractCount",
+      "parts": [
+        "transferredContractCount",
+        "terminatedContractCount"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "残存契約の放置",
+      "stage": "obligations"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "serviceCode": "synthetic-service-legacy-portal",
+      "exitType": "service-termination",
+      "transferDataClasses": [
+        "customer-contract-record"
+      ],
+      "deletionDataClasses": [
+        "service-usage-log",
+        "marketing-preference"
+      ],
+      "activeContractCount": 12,
+      "transferredContractCount": 7,
+      "terminatedContractCount": 5
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1402",
+  "id": "ent-1402-demand-supply-planning",
+  "version": "1.0.0",
+  "title": "需給・生産計画",
+  "department": "生産管理",
+  "governance": {
+    "owner": "生産管理部長",
+    "assignee": "需給計画担当（需要取込）、生産計画担当（能力/材料照合・指示）、製造課長（実績）",
+    "approvers": [
+      "生産管理課長",
+      "サプライチェーン管理責任者"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "demand-supply-planning",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "計画承認版の生産計画を合成製造実行システム（参照システム）へ製造指示として送信する。実工場・実取引先への指示や顧客への納期確約は行わない。受注確約の基準や下請取引に関わる会社・業種固有の判断は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "指示前は需要取込担当または主管が取消できる。指示後は取消せず、実績工程で計画との差異を記録し、新たな需要取込で是正する。",
+    "recovery": "指示結果が不明な場合は同一操作IDで参照システムを照合し、二重指示しない。材料または能力の不足が判明した場合は計画承認で差戻し、能力/材料照合で計画数量または所要能力を修正して再承認する。"
+  },
+  "attributes": {
+    "demandRef": {
+      "type": "string",
+      "label": "需要番号",
+      "required": true
+    },
+    "itemCode": {
+      "type": "string",
+      "label": "品目コード",
+      "required": true
+    },
+    "plannedQuantity": {
+      "type": "integer",
+      "label": "計画数量",
+      "required": true
+    },
+    "availableMaterialQuantity": {
+      "type": "integer",
+      "label": "引当可能な材料数量（製品換算）",
+      "required": true
+    },
+    "requiredCapacityHours": {
+      "type": "integer",
+      "label": "所要能力（時間）",
+      "required": true
+    },
+    "availableCapacityHours": {
+      "type": "integer",
+      "label": "利用可能能力（時間）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "需要取込",
+      "kind": "start",
+      "roles": [
+        "demand-planner"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "能力/材料照合",
+      "kind": "task",
+      "roles": [
+        "production-planner"
+      ],
+      "edit": true
+    },
+    {
+      "id": "plan-approval",
+      "label": "計画承認",
+      "kind": "approval",
+      "roles": [
+        "production-manager",
+        "supply-chain-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "instruct",
+      "label": "指示",
+      "kind": "effect",
+      "roles": [
+        "production-planner"
+      ],
+      "destination": "synthetic-mes"
+    },
+    {
+      "id": "actual",
+      "label": "実績",
+      "kind": "task",
+      "roles": [
+        "production-supervisor"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "欠品",
+      "attribute": "plannedQuantity",
+      "limitAttribute": "availableMaterialQuantity",
+      "stages": [
+        "check",
+        "instruct"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "欠品",
+      "stage": "check"
+    },
+    {
+      "type": "limit",
+      "counterexample": "能力超過を無視した自動確約",
+      "attribute": "requiredCapacityHours",
+      "limitAttribute": "availableCapacityHours",
+      "stages": [
+        "check",
+        "instruct"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "能力超過を無視した自動確約",
+      "stages": [
+        "check",
+        "plan-approval"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "能力超過を無視した自動確約",
+      "approval": "plan-approval",
+      "effect": "instruct"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "demandRef": "SYN-DEMAND-1402-0001",
+      "itemCode": "SYN-ITEM-A100",
+      "plannedQuantity": 800,
+      "availableMaterialQuantity": 1000,
+      "requiredCapacityHours": 120,
+      "availableCapacityHours": 160
+    }
+  }
+}

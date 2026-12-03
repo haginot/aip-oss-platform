@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1204",
+  "id": "ent-1204-treasury-transaction",
+  "version": "1.0.0",
+  "title": "資金繰り・財務取引",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "財務部長",
+    "assignee": "資金担当者（資金予測）、財務取引担当者（調達/運用案・実行依頼）、財務事務担当者（約定照合）",
+    "approvers": [
+      "財務部長（権限基準額以内の取引）",
+      "財務担当役員（CFO・権限基準額を超える取引）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "treasury-transaction",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "権限承認済みの取引指図を合成金融機関（参照システム）へ送信し、約定照合までを行う。実際の借入・預金・為替・デリバティブ取引や実金融機関への送信は行わない。職務権限基準額、取引可能な商品と相手先、外為法・会計処理など会社・法令固有の要件は導入先責任者と専門家の検証を要する。",
+    "cancellation": "実行依頼前は起票者または財務部長が理由を記録して取消できる。実行依頼後は取消さず、照合で不一致が判明した場合は金融機関への訂正依頼または反対取引を別案件で起票する。",
+    "recovery": "実行依頼の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。約定内容の不一致は照合工程で取引記録を書き換えず、相手方の訂正確認書を受けて記録する。"
+  },
+  "attributes": {
+    "entityCode": {
+      "type": "string",
+      "label": "会社コード",
+      "required": true
+    },
+    "transactionType": {
+      "type": "string",
+      "label": "取引種別（調達/運用）",
+      "required": true
+    },
+    "counterpartyId": {
+      "type": "string",
+      "label": "取引金融機関ID",
+      "required": true
+    },
+    "tradeAmount": {
+      "type": "integer",
+      "label": "取引金額（円換算・円）",
+      "required": true
+    },
+    "tradeCurrency": {
+      "type": "string",
+      "label": "取引通貨（ISO 4217）",
+      "required": true
+    },
+    "tradeMaturity": {
+      "type": "string",
+      "label": "満期日（YYYY-MM-DD）",
+      "required": true
+    },
+    "confirmedCurrency": {
+      "type": "string",
+      "label": "約定確認書の通貨",
+      "required": true
+    },
+    "confirmedMaturity": {
+      "type": "string",
+      "label": "約定確認書の満期日（YYYY-MM-DD）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "forecast",
+      "label": "資金予測",
+      "kind": "start",
+      "roles": [
+        "cash-analyst"
+      ]
+    },
+    {
+      "id": "proposal",
+      "label": "調達/運用案",
+      "kind": "task",
+      "roles": [
+        "treasury-dealer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "authority-approval",
+      "label": "権限承認",
+      "kind": "approval",
+      "roles": [
+        "treasurer",
+        "cfo"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "execution-request",
+      "label": "実行依頼",
+      "kind": "effect",
+      "roles": [
+        "treasury-dealer"
+      ],
+      "destination": "synthetic-bank"
+    },
+    {
+      "id": "confirmation",
+      "label": "照合",
+      "kind": "task",
+      "roles": [
+        "treasury-backoffice"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "segregation",
+      "counterexample": "権限外取引",
+      "stages": [
+        "proposal",
+        "authority-approval",
+        "confirmation"
+      ]
+    },
+    {
+      "type": "splitThreshold",
+      "counterexample": "権限外取引",
+      "attribute": "tradeAmount",
+      "threshold": 500000000,
+      "approval": "authority-approval",
+      "role": "cfo"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "通貨/満期の不一致",
+      "stage": "execution-request",
+      "attributes": [
+        "tradeCurrency",
+        "tradeMaturity",
+        "tradeAmount",
+        "counterpartyId"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "通貨/満期の不一致",
+      "left": "confirmedCurrency",
+      "right": "tradeCurrency"
+    },
+    {
+      "type": "match",
+      "counterexample": "通貨/満期の不一致",
+      "left": "confirmedMaturity",
+      "right": "tradeMaturity"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "entityCode": "synthetic-entity-01",
+      "transactionType": "short-term-borrowing",
+      "counterpartyId": "synthetic-bank-a",
+      "tradeAmount": 100000000,
+      "tradeCurrency": "JPY",
+      "tradeMaturity": "2099-06-30",
+      "confirmedCurrency": "JPY",
+      "confirmedMaturity": "2099-06-30"
+    }
+  }
+}

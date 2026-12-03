@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2003",
+  "id": "ent-2003-occupational-health",
+  "version": "1.0.0",
+  "title": "労働安全・健康配慮",
+  "department": "総務・施設・安全衛生",
+  "governance": {
+    "owner": "人事部長（産業保健・安全衛生の主管）",
+    "assignee": "産業保健スタッフ（保健師・衛生管理者。受付後の機密分離と確認）",
+    "approvers": [
+      "産業医（就業上の措置に関する有資格者判断）"
+    ],
+    "classification": "STRICT",
+    "purpose": "occupational-health-care",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信は行わない。健康情報は本案件内に留め、管理職へは診断名等を含まない就業上の措置のみを伝える前提とする。全データは合成である。労働安全衛生法・個人情報保護法上の取扱いと健康情報取扱規程の内容は導入先の主管部門・産業医・専門家の検証を要する。",
+    "cancellation": "事象受付者または主管（owner権限）が理由を付して取消できる。確認完了までは案件関与者以外に件名・内容・属性を表示せず、完了・取消後もSTRICT分類の閲覧権限者に限る。集計は5件未満の区分を秘匿する。",
+    "recovery": "管理職全員など承認外の開示先が指定された場合は登録を拒否し、開示先を産業医・産業保健スタッフ・就業措置担当に限定して再登録する。誤共有を検出した場合は案件を取消し、閲覧記録を監査ログで確認して本人と産業医へ報告する。"
+  },
+  "attributes": {
+    "employeeRef": {
+      "type": "string",
+      "label": "対象従業員ID（合成）",
+      "required": true
+    },
+    "department": {
+      "type": "string",
+      "label": "所属区分（集計単位）",
+      "required": true
+    },
+    "eventCategory": {
+      "type": "string",
+      "label": "事象区分",
+      "required": true
+    },
+    "disclosureRecipients": {
+      "type": "strings",
+      "label": "健康情報の開示先区分",
+      "required": true
+    },
+    "receivedAt": {
+      "type": "date",
+      "label": "受付日時",
+      "required": true
+    },
+    "measureSummary": {
+      "type": "string",
+      "label": "就業上の措置（診断名を含めない）",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "事象受付",
+      "kind": "start",
+      "roles": [
+        "health-intake-officer"
+      ]
+    },
+    {
+      "id": "separate",
+      "label": "機密分離",
+      "kind": "task",
+      "roles": [
+        "occupational-health-staff"
+      ],
+      "edit": true
+    },
+    {
+      "id": "judge",
+      "label": "有資格者判断",
+      "kind": "task",
+      "roles": [
+        "occupational-physician"
+      ]
+    },
+    {
+      "id": "measure",
+      "label": "措置",
+      "kind": "task",
+      "roles": [
+        "work-measures-officer"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "確認",
+      "kind": "task",
+      "roles": [
+        "occupational-health-staff"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "健康情報の管理職全員への開示",
+      "attribute": "disclosureRecipients",
+      "allowed": [
+        "occupational-physician",
+        "occupational-health-staff",
+        "work-measures-officer",
+        "direct-supervisor-measures-only"
+      ]
+    },
+    {
+      "type": "embargo",
+      "counterexample": "健康情報の管理職全員への開示",
+      "until": "confirm"
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "健康情報の管理職全員への開示",
+      "k": 5,
+      "attribute": "department"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "無資格者による就業上の判断",
+      "stage": "judge",
+      "qualification": "occupational-physician-license"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "employeeRef": "synthetic-employee-0001",
+      "department": "synthetic-dept-a",
+      "eventCategory": "長時間労働に伴う面接指導（合成）",
+      "disclosureRecipients": [
+        "occupational-physician",
+        "occupational-health-staff"
+      ],
+      "receivedAt": "2000-04-01T00:00:00Z",
+      "measureSummary": "時間外労働の制限（合成）"
+    }
+  }
+}

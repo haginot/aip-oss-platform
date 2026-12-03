@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1406",
+  "id": "ent-1406-nonconformance-capa",
+  "version": "1.0.0",
+  "title": "品質不適合・是正",
+  "department": "品質保証",
+  "governance": {
+    "owner": "品質保証部長",
+    "assignee": "検査員（検出）、倉庫保管担当（隔離）、品質技術担当（原因分析）、有資格の出荷判定検査員（効果確認）",
+    "approvers": [
+      "品質保証課長"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "quality-nonconformance-capa",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "不適合ロットの出荷保留（隔離）指示を合成倉庫管理システム（参照システム）へ送信する。実在庫の移動・実出荷の停止・顧客への連絡は行わない。特別採用（そのまま使用）の可否、製造物責任法や業界規格（ISO 9001・IATF 16949等）の要件は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "隔離指示前は検出者または主管が取消できる。隔離後は取消せず、是正承認で差戻して原因分析をやり直す。出荷保留の解除は、分析者・承認者と異なる有資格検査員が根拠付きで効果確認を完了した後に限る。",
+    "recovery": "隔離指示の結果が不明な場合は同一操作IDで参照システムを照合し、二重指示しない。隔離後に対象ロットの追加・変更が必要な場合は、本案件を変更せず新たな不適合案件として起票する。"
+  },
+  "attributes": {
+    "ncrId": {
+      "type": "string",
+      "label": "不適合番号",
+      "required": true
+    },
+    "itemCode": {
+      "type": "string",
+      "label": "品目コード",
+      "required": true
+    },
+    "affectedLots": {
+      "type": "strings",
+      "label": "隔離対象ロット",
+      "required": true
+    },
+    "disposition": {
+      "type": "string",
+      "label": "処置区分（rework・scrap・return-to-supplier）",
+      "required": true
+    },
+    "rootCauseCategory": {
+      "type": "string",
+      "label": "原因分類",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "detection",
+      "label": "検出",
+      "kind": "start",
+      "roles": [
+        "quality-inspector"
+      ]
+    },
+    {
+      "id": "quarantine",
+      "label": "隔離",
+      "kind": "effect",
+      "roles": [
+        "warehouse-keeper"
+      ],
+      "destination": "synthetic-warehouse"
+    },
+    {
+      "id": "analysis",
+      "label": "原因分析",
+      "kind": "task",
+      "roles": [
+        "quality-engineer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "capa-approval",
+      "label": "是正承認",
+      "kind": "approval",
+      "roles": [
+        "quality-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "effectiveness",
+      "label": "効果確認",
+      "kind": "task",
+      "roles": [
+        "release-inspector"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "不良品の再出荷",
+      "stage": "quarantine",
+      "attributes": [
+        "affectedLots"
+      ]
+    },
+    {
+      "type": "prohibited",
+      "counterexample": "不良品の再出荷",
+      "attribute": "disposition",
+      "values": [
+        "ship-as-is"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "自己検査のみで解除",
+      "stages": [
+        "analysis",
+        "capa-approval",
+        "effectiveness"
+      ]
+    },
+    {
+      "type": "qualification",
+      "counterexample": "自己検査のみで解除",
+      "stage": "effectiveness",
+      "qualification": "qa-release-inspector"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "自己検査のみで解除",
+      "stage": "effectiveness"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "ncrId": "SYN-NCR-1406-0001",
+      "itemCode": "SYN-ITEM-C300",
+      "affectedLots": [
+        "SYN-PLOT-0101",
+        "SYN-PLOT-0102"
+      ],
+      "disposition": "rework",
+      "rootCauseCategory": "process-parameter"
+    }
+  }
+}

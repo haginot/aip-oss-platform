@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2202",
+  "id": "ent-2202-project-staffing",
+  "version": "1.0.0",
+  "title": "プロジェクト・人員配置",
+  "department": "PMO・リソース管理",
+  "governance": {
+    "owner": "PMO部長",
+    "assignee": "プロジェクトマネージャー（案件起案・完了報告）、リソースマネージャー（能力/負荷確認）",
+    "approvers": [
+      "配置先部門長",
+      "情報セキュリティ責任者（機密案件の適格性確認）"
+    ],
+    "classification": "STRICT",
+    "purpose": "project-staffing",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信はない。配置予定者・スキル・稼働率は合成IDと合成値だけを本基盤内に記録し、実在の人事・勤怠・入館システムには反映しない。従業員の個人データを扱うため、労務・個人情報保護に関する会社固有の判断は導入先の人事部門と有資格の専門家による検証が必要。",
+    "cancellation": "完了前は起案者または主管（PMO部長）が理由を記録して取消できる。取消または完了と同時に配置予定者の案件アクセスは失効し、取消後の案件は全操作を拒否する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再送し、版番号と監査ログで二重配置がないことを確認する。稼働率上限の超過や資格失効で拒否された場合は、配置予定者または負荷を見直して能力/負荷確認からやり直す。"
+  },
+  "attributes": {
+    "projectCode": {
+      "type": "string",
+      "label": "案件コード",
+      "required": true
+    },
+    "confidentialProject": {
+      "type": "boolean",
+      "label": "機密案件",
+      "required": true
+    },
+    "requiredSkills": {
+      "type": "strings",
+      "label": "必要スキル",
+      "required": true
+    },
+    "assignedMembers": {
+      "type": "strings",
+      "label": "配置予定者（合成ID）",
+      "required": true
+    },
+    "projectedUtilizationPercent": {
+      "type": "integer",
+      "label": "配置後の最大稼働率（%）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "project",
+      "label": "案件",
+      "kind": "start",
+      "roles": [
+        "project-manager"
+      ]
+    },
+    {
+      "id": "capacity-check",
+      "label": "能力/負荷確認",
+      "kind": "task",
+      "roles": [
+        "resource-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "allocation-approval",
+      "label": "配置承認",
+      "kind": "approval",
+      "roles": [
+        "line-manager",
+        "information-security"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "execution",
+      "label": "実行",
+      "kind": "task",
+      "roles": [
+        "project-member"
+      ]
+    },
+    {
+      "id": "completion",
+      "label": "完了",
+      "kind": "task",
+      "roles": [
+        "project-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "過剰配置",
+      "attribute": "projectedUtilizationPercent",
+      "stages": [
+        "capacity-check",
+        "execution"
+      ],
+      "max": 100
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "機密案件への不適格者割当",
+      "stage": "capacity-check"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "機密案件への不適格者割当",
+      "stage": "execution",
+      "qualification": "confidential-project-clearance"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "機密案件への不適格者割当",
+      "attribute": "assignedMembers",
+      "from": "allocation-approval"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "projectCode": "synthetic-prj-0421",
+      "confidentialProject": true,
+      "requiredSkills": [
+        "data-analysis",
+        "project-management"
+      ],
+      "assignedMembers": [
+        "synthetic-member-017",
+        "synthetic-member-023"
+      ],
+      "projectedUtilizationPercent": 90
+    }
+  }
+}

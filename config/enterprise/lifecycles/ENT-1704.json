@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1704",
+  "id": "ent-1704-business-continuity",
+  "version": "1.0.0",
+  "title": "事業継続・災害対応",
+  "department": "危機管理",
+  "governance": {
+    "owner": "危機管理室長（緊急対策本部事務局長）",
+    "assignee": "危機管理室担当者（発動判断の起案・訓練評価）、安否確認担当者、代替業務の運用責任者",
+    "approvers": [
+      "緊急対策本部長（復旧宣言）"
+    ],
+    "classification": "STRICT",
+    "purpose": "business-continuity-response",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。安否・影響情報と緊急権限の付与は合成データ上の記録のみで、実在の社員への連絡・実システムの権限変更・行政機関への報告は行わない。個人の安否情報の取扱い（要配慮個人情報該当性、第三者提供の可否）は有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "誤発動の場合は起案者または危機管理室長（owner）が理由を記録して取消でき、取消と同時に緊急権限は失効する。復旧宣言後は取消せず、訓練評価で終結する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。緊急権限は案件が完了または取消された時点で自動的に失効し、残存の有無は権限照会で確認できる。"
+  },
+  "attributes": {
+    "incidentType": {
+      "type": "string",
+      "label": "事象の種類",
+      "required": true
+    },
+    "affectedSites": {
+      "type": "strings",
+      "label": "影響拠点（合成ID）",
+      "required": true
+    },
+    "safetyInfoSharedWith": {
+      "type": "strings",
+      "label": "安否情報の共有先",
+      "required": true
+    },
+    "emergencyGrantees": {
+      "type": "strings",
+      "label": "緊急権限の付与先（合成ID）",
+      "required": true
+    },
+    "unconfirmedCount": {
+      "type": "integer",
+      "label": "安否未確認者数（集計値のみ）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "activate",
+      "label": "発動判断",
+      "kind": "start",
+      "roles": [
+        "crisis-office"
+      ]
+    },
+    {
+      "id": "safety-check",
+      "label": "安否/影響確認",
+      "kind": "task",
+      "roles": [
+        "safety-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "alternate",
+      "label": "代替業務",
+      "kind": "task",
+      "roles": [
+        "bcp-operations-lead"
+      ],
+      "edit": true
+    },
+    {
+      "id": "recover",
+      "label": "復旧",
+      "kind": "approval",
+      "roles": [
+        "crisis-hq-head"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "drill-review",
+      "label": "訓練評価",
+      "kind": "task",
+      "roles": [
+        "crisis-office-reviewer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "grantWhileActive",
+      "counterexample": "緊急権限残存",
+      "attribute": "emergencyGrantees",
+      "from": "activate"
+    },
+    {
+      "type": "audience",
+      "counterexample": "個人安否情報の過剰共有",
+      "attribute": "safetyInfoSharedWith",
+      "allowed": [
+        "crisis-hq",
+        "hr-safety-desk",
+        "site-safety-lead"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "個人安否情報の過剰共有",
+      "patterns": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "(?:電話|TEL|Tel|tel|携帯)\\s*[:：]?\\s*\\+?[0-9][0-9-]{8,}",
+        "(?:社員番号|従業員番号|職員番号)\\s*[:：]?\\s*[A-Za-z0-9-]+",
+        "(?:負傷|けが|怪我|入院|死亡|行方不明)(?:者)?\\s*[:：]\\s*\\S"
+      ],
+      "example": "負傷者: 社員番号 SYN-000123 （右腕骨折）"
+    },
+    {
+      "type": "purpose",
+      "counterexample": "個人安否情報の過剰共有",
+      "allowed": [
+        "business-continuity-response"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "incidentType": "合成：首都直下地震を想定した事業継続訓練",
+      "affectedSites": [
+        "synthetic-site-tokyo-hq",
+        "synthetic-site-kawasaki-dc"
+      ],
+      "safetyInfoSharedWith": [
+        "crisis-hq",
+        "hr-safety-desk"
+      ],
+      "emergencyGrantees": [
+        "synthetic-staff-bcp-01",
+        "synthetic-staff-bcp-02"
+      ],
+      "unconfirmedCount": 0
+    }
+  }
+}

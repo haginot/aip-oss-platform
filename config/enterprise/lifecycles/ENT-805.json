@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-805",
+  "id": "ent-805-internal-communications",
+  "version": "1.0.0",
+  "title": "社内広報",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長（社内広報）",
+    "assignee": "社内広報担当",
+    "approvers": [
+      "人事・労務責任者",
+      "社内広報責任者"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "internal-communications",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの告知を、承認済みの配信対象グループに限り合成イントラ配信基盤（参照システム）へ配信する。実社員への配信は行わない。労務情報の周知範囲（就業規則・労使協定上の義務等）は導入先の人事・法務責任者による確認を要する。",
+    "cancellation": "配信前は起案者または主管が取消できる。配信後は取消せず、誤配信は配信基盤管理者への回収依頼と訂正告知の新規案件で対応する。",
+    "recovery": "配信結果が不明な場合は同一操作IDで参照システムを照合し二重配信しない。承認後に対象者または本文が変わった場合は配信を拒否し、取消して対象者選定から再実施する。"
+  },
+  "attributes": {
+    "recipientGroups": {
+      "type": "strings",
+      "label": "配信対象グループ",
+      "required": true
+    },
+    "containsLaborInfo": {
+      "type": "boolean",
+      "label": "労務情報を含む",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "企画",
+      "kind": "start",
+      "roles": [
+        "internal-comms"
+      ]
+    },
+    {
+      "id": "audience-selection",
+      "label": "対象者選定",
+      "kind": "task",
+      "roles": [
+        "internal-comms-lead"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "hr-labor",
+        "internal-comms-lead"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "distribute",
+      "label": "配信",
+      "kind": "effect",
+      "destination": "synthetic-intranet"
+    },
+    {
+      "id": "read-confirmation",
+      "label": "閲覧確認",
+      "kind": "task",
+      "roles": [
+        "internal-comms-analyst"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "労務情報の対象外配信",
+      "attribute": "recipientGroups",
+      "allowed": [
+        "hq-staff",
+        "plant-a-staff",
+        "sales-division",
+        "people-managers"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "労務情報の対象外配信",
+      "approval": "approval",
+      "effect": "distribute"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "対象者選定者による自己承認",
+      "stages": [
+        "audience-selection",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "recipientGroups": [
+        "plant-a-staff",
+        "people-managers"
+      ],
+      "containsLaborInfo": true
+    }
+  }
+}

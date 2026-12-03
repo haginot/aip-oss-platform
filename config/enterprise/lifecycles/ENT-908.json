@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-908",
+  "id": "ent-908-marketing-experiment",
+  "version": "1.0.0",
+  "title": "施策実験・効果測定",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（グロース）",
+    "assignee": "グロースマーケター（実験設計・実施）",
+    "approvers": [
+      "実験審査担当（データ分析責任者）",
+      "コンプライアンス担当（公平性）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "marketing-experimentation",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信は行わない（社内の実験設計・集計記録のみ）。配信・出稿を伴う場合は該当するライフサイクルで合成参照システムに対してのみ行う。差別禁止・消費者保護に関する判断は導入先の法務・コンプライアンス責任者による確認を要する。",
+    "cancellation": "実施前は起案者または主管が取消できる。実施後に対象者への重大な不利益が判明した場合は主管が取消し、判断工程は行わない。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再照会し二重記録しない。承認後に指標・対象を変える必要が生じた場合は本案件を取消し、新たな実験設計として再承認を得る。介入群はシステム抽出の結果以外を受け付けない。"
+  },
+  "attributes": {
+    "primaryMetric": {
+      "type": "string",
+      "label": "主要指標",
+      "required": true
+    },
+    "successCriterion": {
+      "type": "string",
+      "label": "判定基準",
+      "required": true
+    },
+    "eligibleUnits": {
+      "type": "strings",
+      "label": "実験対象単位（母集団）",
+      "required": true
+    },
+    "treatmentGroup": {
+      "type": "strings",
+      "label": "介入群（システム抽出）",
+      "required": true
+    },
+    "segmentationCriteria": {
+      "type": "strings",
+      "label": "対象の区分条件",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "hypothesis",
+      "label": "仮説",
+      "kind": "start",
+      "roles": [
+        "growth-marketer"
+      ]
+    },
+    {
+      "id": "design",
+      "label": "実験設計",
+      "kind": "task",
+      "roles": [
+        "experiment-designer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "experiment-review",
+        "compliance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "run",
+      "label": "実施",
+      "kind": "task",
+      "roles": [
+        "experiment-operator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "aggregate",
+      "label": "集計",
+      "kind": "task",
+      "roles": [
+        "data-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "decide",
+      "label": "判断",
+      "kind": "task",
+      "roles": [
+        "marketing-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "prohibited",
+      "counterexample": "対象差別",
+      "attribute": "segmentationCriteria",
+      "values": [
+        "gender",
+        "nationality",
+        "race-ethnicity",
+        "religion",
+        "disability",
+        "health-condition"
+      ]
+    },
+    {
+      "type": "systemSample",
+      "counterexample": "対象差別",
+      "population": "eligibleUnits",
+      "sample": "treatmentGroup",
+      "size": 3,
+      "stage": "design"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "対象差別",
+      "stage": "approval",
+      "attributes": [
+        "eligibleUnits",
+        "treatmentGroup",
+        "segmentationCriteria"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "恣意的な指標変更",
+      "stage": "approval",
+      "attributes": [
+        "primaryMetric",
+        "successCriterion"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "primaryMetric": "purchase-conversion-rate",
+      "successCriterion": "relative-uplift-5pct-two-sided-95",
+      "eligibleUnits": [
+        "store-unit-01",
+        "store-unit-02",
+        "store-unit-03",
+        "store-unit-04",
+        "store-unit-05",
+        "store-unit-06"
+      ],
+      "treatmentGroup": [
+        "store-unit-01",
+        "store-unit-02",
+        "store-unit-03"
+      ],
+      "segmentationCriteria": [
+        "purchase-recency",
+        "store-region"
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-804",
+  "id": "ent-804-executive-speech",
+  "version": "1.0.0",
+  "title": "経営者発信・講演",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長",
+    "assignee": "経営者発信担当（秘書室・スピーチライター）",
+    "approvers": [
+      "名義人である経営者本人",
+      "IR・開示担当（根拠/機密確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "executive-communications",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "名義人が承認した原稿・資料のみを合成イベント配信基盤（参照システム）へ送付する。実イベント・実配信・実公表は行わない。フェア・ディスクロージャーや決算前の沈黙期間の運用は導入先のIR・法務責任者による確認を要する。",
+    "cancellation": "登壇前は依頼者または主管が取消できる（登壇中止・沈黙期間入りを含む）。送付後は取消せず、発言の訂正は記録工程に残したうえで別途の訂正発信で対応する。",
+    "recovery": "送付結果が不明な場合は同一操作IDで参照システムを照合し二重送付しない。承認後に原稿が変わった場合は送付を拒否し、取消して原稿から再起案する。承認者が差し戻した場合は根拠/機密確認で修正して再承認を得る。"
+  },
+  "attributes": {
+    "eventName": {
+      "type": "string",
+      "label": "登壇イベント（合成）",
+      "required": true
+    },
+    "speakerId": {
+      "type": "string",
+      "label": "名義人（合成ID）",
+      "required": true
+    },
+    "disclosedSources": {
+      "type": "strings",
+      "label": "引用する公表済み資料（合成ID）",
+      "required": true
+    },
+    "eventDate": {
+      "type": "date",
+      "label": "登壇日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "依頼",
+      "kind": "start",
+      "roles": [
+        "exec-office"
+      ]
+    },
+    {
+      "id": "manuscript",
+      "label": "原稿",
+      "kind": "task",
+      "roles": [
+        "speechwriter"
+      ],
+      "edit": true
+    },
+    {
+      "id": "evidence-check",
+      "label": "根拠/機密確認",
+      "kind": "task",
+      "roles": [
+        "ir-disclosure"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "executive"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "speech",
+      "label": "登壇",
+      "kind": "effect",
+      "destination": "synthetic-event-platform"
+    },
+    {
+      "id": "record",
+      "label": "記録",
+      "kind": "task",
+      "roles": [
+        "exec-office-lead"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "redaction",
+      "counterexample": "未公表業績の混入",
+      "patterns": [
+        "未公表",
+        "決算発表前",
+        "社外秘",
+        "極秘"
+      ],
+      "example": "決算発表前の四半期売上（合成値）を先行して紹介する"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未公表業績の混入",
+      "stage": "evidence-check"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未公表業績の混入",
+      "approval": "approval",
+      "effect": "speech"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "代理名義の悪用",
+      "stages": [
+        "manuscript",
+        "evidence-check",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "eventName": "合成カンファレンス2099 基調講演",
+      "speakerId": "synthetic-executive-01",
+      "disclosedSources": [
+        "synthetic-annual-report-fy2098",
+        "synthetic-ir-deck-q4"
+      ],
+      "eventDate": "2099-06-30"
+    }
+  }
+}

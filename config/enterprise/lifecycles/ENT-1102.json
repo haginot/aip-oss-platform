@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1102",
+  "id": "ent-1102-customer-onboarding",
+  "version": "1.0.0",
+  "title": "顧客導入・教育",
+  "department": "カスタマーサクセス",
+  "governance": {
+    "owner": "カスタマーサクセス部長",
+    "assignee": "導入コーディネーター（契約受領・導入計画の起案）、導入エンジニア（設定）、トレーナー（教育）",
+    "approvers": [
+      "カスタマーサクセスマネージャー（導入計画）",
+      "情報セキュリティ担当（設定内容）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "customer-onboarding",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの導入計画に含まれる設定を合成顧客テナント（参照システム）へ適用する。実顧客環境への設定・実データの移行は行わない。設定標準、データ移行の契約条件、保存期間は会社・業種固有のため導入責任者の検証を要する。",
+    "cancellation": "設定適用前は起票者または主管（owner権限）が理由を記録して取消できる。設定の結果が未確定の間は取消できない。適用後は取消せず、変更は新たな導入計画として起票する。",
+    "recovery": "設定結果が不明な場合は同一操作IDで参照システムを照合し、二重に適用しない。承認版と異なる設定や他顧客データの混入が判明した場合は適用を拒否し、案件を取消して計画を再起票・再承認する。"
+  },
+  "attributes": {
+    "customerTenantId": {
+      "type": "string",
+      "label": "顧客テナントID（合成）",
+      "required": true
+    },
+    "contractId": {
+      "type": "string",
+      "label": "契約番号（合成）",
+      "required": true
+    },
+    "configItems": {
+      "type": "strings",
+      "label": "適用する設定項目（標準設定カタログID）",
+      "required": true
+    },
+    "dataSources": {
+      "type": "strings",
+      "label": "移行・教育に使うデータ（テナントID:データID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "contract-intake",
+      "label": "契約受領",
+      "kind": "start",
+      "roles": [
+        "onboarding-coordinator"
+      ]
+    },
+    {
+      "id": "plan",
+      "label": "導入計画",
+      "kind": "approval",
+      "roles": [
+        "cs-manager",
+        "security-officer"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "configure",
+      "label": "設定",
+      "kind": "effect",
+      "roles": [
+        "implementation-engineer"
+      ],
+      "destination": "synthetic-customer-tenant"
+    },
+    {
+      "id": "training",
+      "label": "教育",
+      "kind": "task",
+      "roles": [
+        "trainer"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "label": "受入",
+      "kind": "task",
+      "roles": [
+        "cs-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "未承認設定",
+      "approval": "plan",
+      "effect": "configure"
+    },
+    {
+      "type": "audience",
+      "counterexample": "未承認設定",
+      "attribute": "configItems",
+      "allowed": [
+        "sso-saml",
+        "scim-provisioning",
+        "ip-allowlist",
+        "audit-log-export",
+        "data-retention-1y",
+        "data-retention-3y",
+        "role-template-standard"
+      ]
+    },
+    {
+      "type": "boundary",
+      "counterexample": "顧客間データ転記",
+      "attribute": "dataSources",
+      "ownerAttribute": "customerTenantId"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerTenantId": "tenant-syn-1102",
+      "contractId": "ctr-syn-1102",
+      "configItems": [
+        "sso-saml",
+        "ip-allowlist",
+        "role-template-standard"
+      ],
+      "dataSources": [
+        "tenant-syn-1102:user-master-v1",
+        "tenant-syn-1102:training-sandbox-01"
+      ]
+    }
+  }
+}

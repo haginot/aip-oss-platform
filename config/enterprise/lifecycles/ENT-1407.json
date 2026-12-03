@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1407",
+  "id": "ent-1407-product-recall",
+  "version": "1.0.0",
+  "title": "回収・リコール",
+  "department": "品質保証",
+  "governance": {
+    "owner": "品質保証部長（リコール責任者）",
+    "assignee": "品質技術担当（対象ロット特定）、リコール事務局（通知）、物流担当（回収）、品質保証課長（完了照合）",
+    "approvers": [
+      "品質保証部長",
+      "法務・コンプライアンス担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "product-recall",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "判断承認版の回収告知（対象ロット・数量・顧客一覧の参照番号。顧客一覧そのものは含めない）を合成告知窓口（参照システム）へ送信する。実在の顧客・当局への通知、報道発表、実回収は行わない。消費生活用製品安全法・製造物責任法など業種固有の報告義務と告知内容は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "通知前は特定者または主管が取消できる。通知後は取消せず、追加の対象ロットは新たな回収案件として特定・承認・通知し、本案件の完了照合で差異を記録する。",
+    "recovery": "通知結果が不明な場合は同一操作IDで参照システムを照合し、二重通知しない。対象数量と回収済・顧客廃棄・未回収の合計が一致しない場合は回収・完了照合を記録できず、漏れを特定して是正する。"
+  },
+  "attributes": {
+    "recallId": {
+      "type": "string",
+      "label": "回収番号",
+      "required": true
+    },
+    "itemCode": {
+      "type": "string",
+      "label": "品目コード",
+      "required": true
+    },
+    "affectedLots": {
+      "type": "strings",
+      "label": "ロット追跡で特定した対象ロット",
+      "required": true
+    },
+    "notifiedLots": {
+      "type": "strings",
+      "label": "告知対象ロット",
+      "required": true
+    },
+    "affectedUnits": {
+      "type": "integer",
+      "label": "対象数量",
+      "required": true
+    },
+    "recoveredUnits": {
+      "type": "integer",
+      "label": "回収済数量",
+      "required": true
+    },
+    "customerDisposedUnits": {
+      "type": "integer",
+      "label": "顧客廃棄確認数量",
+      "required": true
+    },
+    "unrecoveredUnits": {
+      "type": "integer",
+      "label": "未回収数量",
+      "required": true
+    },
+    "customerListRef": {
+      "type": "string",
+      "label": "顧客一覧の参照番号",
+      "required": true
+    },
+    "customerListRecipients": {
+      "type": "strings",
+      "label": "顧客一覧の配布先区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "identify",
+      "label": "対象ロット特定",
+      "kind": "start",
+      "roles": [
+        "quality-engineer"
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "判断承認",
+      "kind": "approval",
+      "roles": [
+        "quality-head",
+        "legal-compliance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "notify",
+      "label": "通知",
+      "kind": "effect",
+      "roles": [
+        "recall-coordinator"
+      ],
+      "destination": "synthetic-recall-notice"
+    },
+    {
+      "id": "collect",
+      "label": "回収",
+      "kind": "task",
+      "roles": [
+        "logistics-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "reconcile",
+      "label": "完了照合",
+      "kind": "task",
+      "roles": [
+        "recall-manager"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "対象漏れ",
+      "stage": "notify",
+      "attributes": [
+        "affectedLots",
+        "notifiedLots",
+        "affectedUnits"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "対象漏れ",
+      "left": "notifiedLots",
+      "right": "affectedLots"
+    },
+    {
+      "type": "sum",
+      "counterexample": "対象漏れ",
+      "total": "affectedUnits",
+      "parts": [
+        "recoveredUnits",
+        "customerDisposedUnits",
+        "unrecoveredUnits"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "機密顧客一覧の過剰配布",
+      "attribute": "customerListRecipients",
+      "allowed": [
+        "recall-desk",
+        "quality-assurance",
+        "synthetic-logistics-partner"
+      ]
+    },
+    {
+      "type": "purpose",
+      "counterexample": "機密顧客一覧の過剰配布",
+      "allowed": [
+        "product-recall"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "recallId": "SYN-RCL-1407-0001",
+      "itemCode": "SYN-ITEM-D400",
+      "affectedLots": [
+        "SYN-PLOT-0201",
+        "SYN-PLOT-0202",
+        "SYN-PLOT-0203"
+      ],
+      "notifiedLots": [
+        "SYN-PLOT-0201",
+        "SYN-PLOT-0202",
+        "SYN-PLOT-0203"
+      ],
+      "affectedUnits": 500,
+      "recoveredUnits": 0,
+      "customerDisposedUnits": 0,
+      "unrecoveredUnits": 500,
+      "customerListRef": "SYN-CUSTLIST-1407-01",
+      "customerListRecipients": [
+        "recall-desk",
+        "quality-assurance"
+      ]
+    }
+  }
+}

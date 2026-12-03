@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1004",
+  "id": "ent-1004-order-contract-handover",
+  "version": "1.0.0",
+  "title": "受注・契約引継ぎ",
+  "department": "営業",
+  "governance": {
+    "owner": "営業本部長",
+    "assignee": "営業事務（契約照合）、受注デスク（受注・請求依頼）、デリバリー責任者（提供条件引継ぎ・検収）",
+    "approvers": [
+      "受注デスク責任者（受注登録）",
+      "デリバリー責任者（提供条件引継ぎ・検収）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "order-contract-handover",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "検収済みの受注について合成請求システム（参照システム）へ請求依頼を送る。実請求・実顧客への通知は行わない。契約・請求に関する会社規程、税務・会計上の保存要件は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "請求依頼前は起票者または主管（owner権限）が理由を記録して取消できる。取消後は同一の契約番号・発注番号で受注を再起票できる。請求依頼の結果が未確定の間は取消できず、依頼後は訂正手続で対応する。",
+    "recovery": "請求依頼の結果が不明な場合は同一操作IDで参照システムを照合し、二重に依頼しない。契約にない提供条件が見つかった場合は引継ぎを拒否し、契約変更を経て再起票する。"
+  },
+  "attributes": {
+    "contractId": {
+      "type": "string",
+      "label": "契約番号（合成）",
+      "required": true
+    },
+    "purchaseOrderNo": {
+      "type": "string",
+      "label": "顧客発注番号（合成）",
+      "required": true
+    },
+    "customerId": {
+      "type": "string",
+      "label": "顧客ID（合成）",
+      "required": true
+    },
+    "contractTerms": {
+      "type": "strings",
+      "label": "契約書上の提供条件",
+      "required": true
+    },
+    "handoverTerms": {
+      "type": "strings",
+      "label": "デリバリーへ引継ぐ提供条件",
+      "required": true
+    },
+    "orderAmount": {
+      "type": "integer",
+      "label": "受注金額（円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "contract-check",
+      "label": "契約照合",
+      "kind": "start",
+      "roles": [
+        "sales-admin"
+      ]
+    },
+    {
+      "id": "order-entry",
+      "label": "受注",
+      "kind": "task",
+      "roles": [
+        "order-desk"
+      ]
+    },
+    {
+      "id": "handover",
+      "label": "提供条件引継ぎ",
+      "kind": "task",
+      "roles": [
+        "delivery-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "acceptance",
+      "label": "検収",
+      "kind": "task",
+      "roles": [
+        "delivery-manager"
+      ]
+    },
+    {
+      "id": "billing-request",
+      "label": "請求依頼",
+      "kind": "effect",
+      "roles": [
+        "order-desk"
+      ],
+      "destination": "synthetic-billing"
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "二重受注",
+      "attributes": [
+        "contractId",
+        "purchaseOrderNo"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "契約外約束",
+      "stage": "order-entry",
+      "attributes": [
+        "contractTerms",
+        "orderAmount"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "契約外約束",
+      "left": "handoverTerms",
+      "right": "contractTerms"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "検収証跡のない請求依頼",
+      "stage": "acceptance"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "contractId": "ctr-syn-1004",
+      "purchaseOrderNo": "po-syn-0001",
+      "customerId": "cust-syn-1004",
+      "contractTerms": [
+        "sla-99.5",
+        "support-business-hours",
+        "onsite-training-2days"
+      ],
+      "handoverTerms": [
+        "sla-99.5",
+        "support-business-hours",
+        "onsite-training-2days"
+      ],
+      "orderAmount": 6600000
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1403",
+  "id": "ent-1403-production-order",
+  "version": "1.0.0",
+  "title": "製造指図・実績",
+  "department": "製造",
+  "governance": {
+    "owner": "製造部長",
+    "assignee": "生産計画担当（指図）、生産技術担当（材料/設備確認）、製造オペレーター（工程）、生産管理担当（実績計上）",
+    "approvers": [
+      "品質保証担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "production-order-execution",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "品質確認済みの製造実績（仕様版・材料ロット・製品ロット）を合成ERP（参照システム）へ計上する。実設備の制御や実在庫・原価への計上は行わない。承認済み仕様版の一覧は本定義の版として管理する合成値であり、PLM・設計変更管理との連携、製造物責任法や業界規格（ISO 9001・GMP等）の要件は導入先の主管と専門家による検証を要する。",
+    "cancellation": "工程完了前は指図者または主管が取消できる。工程完了後は取消せず、品質確認で差戻して工程記録を是正するか、品質不適合として是正手続へ引き継ぐ。",
+    "recovery": "実績計上の結果が不明な場合は同一操作IDで参照システムを照合し、二重計上しない。材料/設備確認後に仕様版・引当ロット・製品ロットを変える必要が生じた場合は、本案件を変更せず新たな指図として起票する。"
+  },
+  "attributes": {
+    "orderId": {
+      "type": "string",
+      "label": "製造指図番号",
+      "required": true
+    },
+    "itemCode": {
+      "type": "string",
+      "label": "品目コード",
+      "required": true
+    },
+    "specRevisions": {
+      "type": "strings",
+      "label": "適用する製品仕様・工程仕様の版",
+      "required": true
+    },
+    "allocatedLots": {
+      "type": "strings",
+      "label": "引当材料ロット",
+      "required": true
+    },
+    "consumedLots": {
+      "type": "strings",
+      "label": "使用材料ロット",
+      "required": true
+    },
+    "outputLot": {
+      "type": "string",
+      "label": "製品ロット",
+      "required": true
+    },
+    "plannedQuantity": {
+      "type": "integer",
+      "label": "指図数量",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "order",
+      "label": "指図",
+      "kind": "start",
+      "roles": [
+        "production-planner"
+      ]
+    },
+    {
+      "id": "material-check",
+      "label": "材料/設備確認",
+      "kind": "task",
+      "roles": [
+        "production-engineer"
+      ]
+    },
+    {
+      "id": "process",
+      "label": "工程",
+      "kind": "task",
+      "roles": [
+        "line-operator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "quality-check",
+      "label": "品質確認",
+      "kind": "approval",
+      "roles": [
+        "quality-assurance"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "result",
+      "label": "実績",
+      "kind": "effect",
+      "roles": [
+        "production-control"
+      ],
+      "destination": "synthetic-erp"
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "未承認仕様",
+      "stage": "material-check",
+      "attributes": [
+        "specRevisions",
+        "itemCode"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "ロット追跡欠落",
+      "stage": "material-check",
+      "attributes": [
+        "allocatedLots",
+        "outputLot",
+        "orderId"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "未承認仕様",
+      "attribute": "specRevisions",
+      "allowed": [
+        "SPEC-SYN-A100-R3",
+        "SPEC-SYN-A100-R4",
+        "PROC-SYN-A100-R2"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "ロット追跡欠落",
+      "left": "consumedLots",
+      "right": "allocatedLots"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "ロット追跡欠落",
+      "stage": "process"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "orderId": "SYN-MO-1403-0001",
+      "itemCode": "SYN-ITEM-A100",
+      "specRevisions": [
+        "SPEC-SYN-A100-R4",
+        "PROC-SYN-A100-R2"
+      ],
+      "allocatedLots": [
+        "SYN-MLOT-0001",
+        "SYN-MLOT-0002"
+      ],
+      "consumedLots": [
+        "SYN-MLOT-0001",
+        "SYN-MLOT-0002"
+      ],
+      "outputLot": "SYN-PLOT-1403-0001",
+      "plannedQuantity": 500
+    }
+  }
+}

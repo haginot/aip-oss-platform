@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1205",
+  "id": "ent-1205-tax-filing-preparation",
+  "version": "1.0.0",
+  "title": "税務申告準備",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "経理部長（税務主管）",
+    "assignee": "税務担当者（資料集計・申告調整の差異確認）",
+    "approvers": [
+      "有資格の税務専門家（税理士・専門家レビュー）",
+      "税務責任者または財務担当役員（CFO）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "tax-filing-preparation",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認版の申告データを合成の電子申告受付（参照システム）へ送信し、受付結果を提出証跡として保存する。実際の税務署・e-Tax・eLTAXへの申告は行わない。税目・申告期限・適用法域・税務判断は会社・法令固有であり、導入先責任者と税理士等の有資格専門家の検証を要し、本定義は税務判断を代替しない。",
+    "cancellation": "提出前は起票者または経理部長が理由を記録して取消できる。提出後は取消さず、誤りが判明した場合は修正申告または更正の請求の準備を新規案件として起票する。",
+    "recovery": "提出結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。二重提出はしない。承認で差戻すと専門家レビュー工程に戻り再審査する。"
+  },
+  "attributes": {
+    "entityCode": {
+      "type": "string",
+      "label": "会社コード",
+      "required": true
+    },
+    "taxType": {
+      "type": "string",
+      "label": "税目",
+      "required": true
+    },
+    "taxJurisdiction": {
+      "type": "string",
+      "label": "申告先の法域（ISO国コード）",
+      "required": true
+    },
+    "entityTaxJurisdictions": {
+      "type": "strings",
+      "label": "会社が納税義務を負う法域",
+      "required": true
+    },
+    "returnTaxPeriod": {
+      "type": "string",
+      "label": "申告対象の事業年度（開始/終了）",
+      "required": true
+    },
+    "closedFiscalPeriod": {
+      "type": "string",
+      "label": "確定決算の事業年度（開始/終了）",
+      "required": true
+    },
+    "taxableIncome": {
+      "type": "integer",
+      "label": "所得金額（円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "aggregate",
+      "label": "資料集計",
+      "kind": "start",
+      "roles": [
+        "tax-staff"
+      ]
+    },
+    {
+      "id": "variance",
+      "label": "差異確認",
+      "kind": "task",
+      "roles": [
+        "tax-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "expert-review",
+      "label": "専門家レビュー",
+      "kind": "task",
+      "roles": [
+        "tax-advisor"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "tax-manager",
+        "cfo"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "filing-evidence",
+      "label": "提出証跡",
+      "kind": "effect",
+      "roles": [
+        "tax-filer"
+      ],
+      "destination": "synthetic-e-filing"
+    }
+  ],
+  "controls": [
+    {
+      "type": "jurisdiction",
+      "counterexample": "適用法域/期間の誤り",
+      "attribute": "taxJurisdiction",
+      "allowed": [
+        "JP"
+      ],
+      "allowedAttribute": "entityTaxJurisdictions"
+    },
+    {
+      "type": "match",
+      "counterexample": "適用法域/期間の誤り",
+      "left": "returnTaxPeriod",
+      "right": "closedFiscalPeriod"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "無審査申告",
+      "stage": "expert-review",
+      "qualification": "certified-tax-accountant"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "無審査申告",
+      "stages": [
+        "variance",
+        "expert-review",
+        "approval"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "無審査申告",
+      "approval": "approval",
+      "effect": "filing-evidence"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "entityCode": "synthetic-entity-01",
+      "taxType": "corporate-income-tax",
+      "taxJurisdiction": "JP",
+      "entityTaxJurisdictions": [
+        "JP"
+      ],
+      "returnTaxPeriod": "2098-04-01/2099-03-31",
+      "closedFiscalPeriod": "2098-04-01/2099-03-31",
+      "taxableIncome": 85000000
+    }
+  }
+}

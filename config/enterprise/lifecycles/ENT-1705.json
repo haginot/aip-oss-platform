@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1705",
+  "id": "ent-1705-insurance-incident-claim",
+  "version": "1.0.0",
+  "title": "保険・事故・損害対応",
+  "department": "リスク管理",
+  "governance": {
+    "owner": "リスク管理部長（保険管理の所管）",
+    "assignee": "リスク管理部の保険担当者（事故受付後の証拠保全・終結）および損害査定担当者（責任評価）",
+    "approvers": [
+      "保険管理責任者",
+      "法務担当"
+    ],
+    "classification": "STRICT",
+    "purpose": "insurance-claim-handling",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "審査で承認された保険金請求・補償内容を合成の保険会社窓口（参照システム）へ送信する。実在の保険会社・被害者への請求や支払は行わない。過失割合・法的責任・保険約款の解釈と、負傷者の健康情報の取扱いは有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "保全前は受付者またはリスク管理部長（owner）が理由を記録して取消できる。保全後は証拠保持のため取消せず、請求しない場合も終結工程で結論を記録する。",
+    "recovery": "請求送信の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。同一事故の請求は一件のみ受け付け、保全済みの証拠参照は変更できない。"
+  },
+  "attributes": {
+    "accidentRef": {
+      "type": "string",
+      "label": "事故番号（合成）",
+      "required": true
+    },
+    "accidentType": {
+      "type": "string",
+      "label": "事故の種類",
+      "required": true
+    },
+    "policyRef": {
+      "type": "string",
+      "label": "保険証券番号（合成）",
+      "required": true
+    },
+    "evidenceRefs": {
+      "type": "strings",
+      "label": "保全した証拠（合成ID）",
+      "required": true
+    },
+    "estimatedLossJpy": {
+      "type": "integer",
+      "label": "査定損害額（円）",
+      "required": true
+    },
+    "claimAmountJpy": {
+      "type": "integer",
+      "label": "請求額（円）",
+      "required": true
+    },
+    "liabilityAssessment": {
+      "type": "string",
+      "label": "責任評価",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "事故受付",
+      "kind": "start",
+      "roles": [
+        "incident-reporter"
+      ]
+    },
+    {
+      "id": "preserve",
+      "label": "保全",
+      "kind": "task",
+      "roles": [
+        "insurance-officer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "liability",
+      "label": "責任評価",
+      "kind": "task",
+      "roles": [
+        "claims-adjuster"
+      ],
+      "edit": true
+    },
+    {
+      "id": "review",
+      "label": "保険/補償審査",
+      "kind": "approval",
+      "roles": [
+        "insurance-manager",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "close",
+      "label": "終結",
+      "kind": "effect",
+      "roles": [
+        "insurance-officer"
+      ],
+      "destination": "synthetic-insurer-claims"
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "虚偽請求",
+      "attribute": "claimAmountJpy",
+      "stages": [
+        "close"
+      ],
+      "limitAttribute": "estimatedLossJpy"
+    },
+    {
+      "type": "unique",
+      "counterexample": "虚偽請求",
+      "attributes": [
+        "accidentRef"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "重要証拠の消去",
+      "stage": "preserve",
+      "attributes": [
+        "evidenceRefs"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "重要証拠の消去",
+      "stage": "preserve"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "虚偽請求",
+      "approval": "review",
+      "effect": "close"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "accidentRef": "synthetic-accident-2026-031",
+      "accidentType": "合成：倉庫内フォークリフト接触による荷物の損壊（人身被害なし）",
+      "policyRef": "synthetic-policy-property-01",
+      "evidenceRefs": [
+        "synthetic-cctv-clip-0412",
+        "synthetic-damage-photo-0413"
+      ],
+      "estimatedLossJpy": 1200000,
+      "claimAmountJpy": 1000000,
+      "liabilityAssessment": "合成：自社の過失による物損。第三者への賠償なし"
+    }
+  }
+}

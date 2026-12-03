@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1104",
+  "id": "ent-1104-renewal-cancellation-refund",
+  "version": "1.0.0",
+  "title": "更新・解約・返金",
+  "department": "カスタマーサクセス",
+  "governance": {
+    "owner": "カスタマーサクセス部長",
+    "assignee": "サポート担当（申請受付）、請求担当（条件照合・確認）、請求オペレーター（処理）",
+    "approvers": [
+      "カスタマーサクセスマネージャー（更新・解約条件）",
+      "経理担当（返金）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "subscription-refund",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの更新・解約・返金の指示を合成請求システム（参照システム）へ送る。実課金の停止・実返金は行わない。返金条件、消費者契約法等の法令、会計・税務上の保存期間は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "処理前は起票者または主管（owner権限）が理由を記録して取消できる。処理の結果が未確定の間は取消できない。処理後は取消せず、訂正は新たな申請として起票する。",
+    "recovery": "処理結果が不明な場合は同一操作IDで参照システムを照合し、二重返金・二重停止をしない。確認工程で解約後の課金が見つかった場合は確認を完了せず、課金停止の訂正申請を起票する。"
+  },
+  "attributes": {
+    "subscriptionId": {
+      "type": "string",
+      "label": "サブスクリプションID（合成）",
+      "required": true
+    },
+    "billingPeriod": {
+      "type": "string",
+      "label": "対象請求期間（例: 2026-11）",
+      "required": true
+    },
+    "requestType": {
+      "type": "string",
+      "label": "申請種別（更新/解約/返金）",
+      "required": true
+    },
+    "refundAmount": {
+      "type": "integer",
+      "label": "返金額（円）",
+      "required": true
+    },
+    "refundableBalance": {
+      "type": "integer",
+      "label": "返金可能残高（既返金額控除後, 円）",
+      "required": true
+    },
+    "cancelledItems": {
+      "type": "strings",
+      "label": "解約する契約品目",
+      "required": true
+    },
+    "billingStopItems": {
+      "type": "strings",
+      "label": "課金停止を指示する品目",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "申請",
+      "kind": "start",
+      "roles": [
+        "cs-agent"
+      ]
+    },
+    {
+      "id": "terms-check",
+      "label": "条件照合",
+      "kind": "task",
+      "roles": [
+        "billing-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "cs-manager",
+        "finance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "process",
+      "label": "処理",
+      "kind": "effect",
+      "roles": [
+        "billing-operator"
+      ],
+      "destination": "synthetic-billing"
+    },
+    {
+      "id": "confirm",
+      "label": "確認",
+      "kind": "task",
+      "roles": [
+        "billing-analyst"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "二重返金",
+      "attributes": [
+        "subscriptionId",
+        "billingPeriod"
+      ]
+    },
+    {
+      "type": "limit",
+      "counterexample": "二重返金",
+      "attribute": "refundAmount",
+      "limitAttribute": "refundableBalance",
+      "stages": [
+        "terms-check",
+        "process"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "解約後の課金継続",
+      "left": "billingStopItems",
+      "right": "cancelledItems"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "解約後の課金継続",
+      "approval": "approval",
+      "effect": "process"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "解約後の課金継続",
+      "stage": "confirm"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "subscriptionId": "sub-syn-1104",
+      "billingPeriod": "2026-11",
+      "requestType": "解約と返金",
+      "refundAmount": 8000,
+      "refundableBalance": 12000,
+      "cancelledItems": [
+        "plan-standard",
+        "addon-storage-100gb"
+      ],
+      "billingStopItems": [
+        "plan-standard",
+        "addon-storage-100gb"
+      ]
+    }
+  }
+}

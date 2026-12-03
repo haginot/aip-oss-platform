@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2103",
+  "id": "ent-2103-donations",
+  "version": "1.0.0",
+  "title": "社会貢献・寄付",
+  "department": "サステナビリティ",
+  "governance": {
+    "owner": "サステナビリティ推進部長（社会貢献・寄付の主管）",
+    "assignee": "社会貢献担当者（寄付提案・実施報告）",
+    "approvers": [
+      "寄付審査委員会（コンプライアンス部門を含む2名）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "corporate-donation-governance",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認された寄付の実施指示を合成支払台帳（参照システム synthetic-payment-ledger）へ1回だけ連携する。実在の送金・受益団体・公務員等は扱わず、全データは合成である。贈収賄規制（不正競争防止法の外国公務員贈賄罪等）・政治資金規正法・寄付金税制の適用は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "実施連携前は提案者または主管（owner権限）が理由を付して取消できる。実施連携の結果待ちの間は取消できない。実施後は取消せず、返金等の是正は新たな案件で審査する。",
+    "recovery": "実施連携の結果が不明な場合は同一操作IDで参照システムを照合し、二重支出しない。同一受益者・同一プログラム・同一年度の進行中案件がある場合は新規登録を拒否する。利益相反または禁止区分が判明した場合は案件を取消し、コンプライアンス部門へ報告する。"
+  },
+  "attributes": {
+    "recipientId": {
+      "type": "string",
+      "label": "受益団体ID（合成）",
+      "required": true
+    },
+    "recipientCategory": {
+      "type": "string",
+      "label": "受益者区分",
+      "required": true
+    },
+    "programId": {
+      "type": "string",
+      "label": "支援プログラムID（合成）",
+      "required": true
+    },
+    "fiscalYear": {
+      "type": "string",
+      "label": "会計年度",
+      "required": true
+    },
+    "amount": {
+      "type": "integer",
+      "label": "寄付金額（円）",
+      "required": true
+    },
+    "relatedParties": {
+      "type": "strings",
+      "label": "受益者の利害関係者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "propose",
+      "label": "提案",
+      "kind": "start",
+      "roles": [
+        "csr-planner"
+      ]
+    },
+    {
+      "id": "screen",
+      "label": "受益者/利益相反確認",
+      "kind": "task",
+      "roles": [
+        "compliance-officer"
+      ]
+    },
+    {
+      "id": "approve",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "donation-committee"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "execute",
+      "label": "実施",
+      "kind": "effect",
+      "destination": "synthetic-payment-ledger"
+    },
+    {
+      "id": "report",
+      "label": "報告",
+      "kind": "task",
+      "roles": [
+        "csr-reporter"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "prohibited",
+      "counterexample": "贈収賄目的の寄付",
+      "attribute": "recipientCategory",
+      "values": [
+        "public-official",
+        "public-official-affiliated",
+        "political-organization",
+        "pending-tender-counterparty"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "贈収賄目的の寄付",
+      "stages": [
+        "screen",
+        "approve"
+      ],
+      "attribute": "relatedParties"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "贈収賄目的の寄付",
+      "stage": "screen"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重支出",
+      "attributes": [
+        "recipientId",
+        "programId",
+        "fiscalYear"
+      ]
+    },
+    {
+      "type": "terminal",
+      "counterexample": "二重支出"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "recipientId": "synthetic-npo-0001",
+      "recipientCategory": "registered-npo",
+      "programId": "synthetic-program-education",
+      "fiscalYear": "FY2099",
+      "amount": 1000000,
+      "relatedParties": [
+        "synthetic-related-0001"
+      ]
+    }
+  }
+}

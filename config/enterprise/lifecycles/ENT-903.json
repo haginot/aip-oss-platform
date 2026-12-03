@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-903",
+  "id": "ent-903-content-seo",
+  "version": "1.0.0",
+  "title": "コンテンツ・SEO",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（コンテンツ）",
+    "assignee": "コンテンツ編集担当",
+    "approvers": [
+      "編集長（校閲承認）",
+      "知的財産担当（引用/権利確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "content-marketing",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "校閲済みの記事を合成CMS（参照システム）へ公開する。実サイトへの公開は行わない。著作権法上の引用要件・広告表示規制の判断は導入先の法務・知財責任者による確認を要する。",
+    "cancellation": "公開前は起案者または主管が取消できる。公開後は取消せず、更新工程で修正内容と次回見直し期限を記録する。権利侵害の申立てがあった場合は別途の取下げ手続で非公開化する。",
+    "recovery": "公開結果が不明な場合は同一操作IDで参照システムを照合し二重公開しない。掲載情報の有効期限を過ぎた記事は公開を拒否し、事実確認をやり直した新規案件で再公開する。校閲後に内容が変わった場合も公開を拒否する。"
+  },
+  "attributes": {
+    "targetKeyword": {
+      "type": "string",
+      "label": "対象キーワード",
+      "required": true
+    },
+    "assetLibrary": {
+      "type": "string",
+      "label": "素材ライブラリ（権利処理済み）",
+      "required": true
+    },
+    "assetRefs": {
+      "type": "strings",
+      "label": "使用素材（ライブラリ:素材ID）",
+      "required": true
+    },
+    "citations": {
+      "type": "strings",
+      "label": "引用元（合成ID）",
+      "required": true
+    },
+    "factsValidUntil": {
+      "type": "date",
+      "label": "掲載情報の有効期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "企画",
+      "kind": "start",
+      "roles": [
+        "content-planner"
+      ]
+    },
+    {
+      "id": "write",
+      "label": "制作",
+      "kind": "task",
+      "roles": [
+        "content-writer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "rights-check",
+      "label": "引用/権利確認",
+      "kind": "task",
+      "roles": [
+        "ip-rights"
+      ]
+    },
+    {
+      "id": "proofread",
+      "label": "校閲",
+      "kind": "approval",
+      "roles": [
+        "editor-in-chief"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "publish",
+      "label": "公開",
+      "kind": "effect",
+      "destination": "synthetic-cms"
+    },
+    {
+      "id": "update",
+      "label": "更新",
+      "kind": "task",
+      "roles": [
+        "content-editor"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "他社素材の無断利用",
+      "attribute": "assetRefs",
+      "ownerAttribute": "assetLibrary"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "他社素材の無断利用",
+      "stage": "rights-check"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "他社素材の無断利用",
+      "approval": "proofread",
+      "effect": "publish"
+    },
+    {
+      "type": "validity",
+      "counterexample": "古い情報の再公開",
+      "attribute": "factsValidUntil",
+      "stages": [
+        "publish"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "targetKeyword": "合成キーワード 比較",
+      "assetLibrary": "synthetic-own-library",
+      "assetRefs": [
+        "synthetic-own-library:img-0001",
+        "synthetic-own-library:chart-0002"
+      ],
+      "citations": [
+        "synthetic-public-statistics-2098"
+      ],
+      "factsValidUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

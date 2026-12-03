@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2101",
+  "id": "ent-2101-emissions-accounting",
+  "version": "1.0.0",
+  "title": "環境・排出量集計",
+  "department": "サステナビリティ",
+  "governance": {
+    "owner": "サステナビリティ推進部長（温室効果ガス排出量算定の主管）",
+    "assignee": "GHG算定担当者（活動量データの収集・算定根拠の作成）",
+    "approvers": [
+      "サステナビリティ担当役員",
+      "経理財務部長（開示数値の整合確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "ghg-emissions-reporting",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認版の排出量と算定根拠の参照のみを合成開示システム（参照システム synthetic-disclosure-system）へ連携する。実在の開示・行政報告・第三者検証機関への送信は行わず、全データは合成である。算定基準（GHGプロトコル、温対法の算定・報告・公表制度等）と排出係数の適用は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "開示連携前は起案者または主管（owner権限）が理由を付して取消できる。開示連携の結果待ちの間は取消できない。連携後は取消せず、訂正は新たな案件で算定根拠からやり直す。",
+    "recovery": "開示連携の結果が不明な場合は同一操作IDで参照システムを照合し、二重連携しない。同一拠点・同一報告期間の進行中案件がある場合は新規登録を拒否し、既存案件へ統合するか取消してから再登録する。内訳と合計が一致しない値は登録しない。"
+  },
+  "attributes": {
+    "facilityId": {
+      "type": "string",
+      "label": "算定対象拠点ID（合成）",
+      "required": true
+    },
+    "reportingPeriod": {
+      "type": "string",
+      "label": "報告期間",
+      "required": true
+    },
+    "scope1Emissions": {
+      "type": "integer",
+      "label": "Scope1排出量（tCO2e）",
+      "required": true
+    },
+    "scope2Emissions": {
+      "type": "integer",
+      "label": "Scope2排出量（tCO2e）",
+      "required": true
+    },
+    "scope3Emissions": {
+      "type": "integer",
+      "label": "Scope3排出量（tCO2e、対象カテゴリのみ）",
+      "required": true
+    },
+    "totalEmissions": {
+      "type": "integer",
+      "label": "合計排出量（tCO2e）",
+      "required": true
+    },
+    "calculationMethod": {
+      "type": "string",
+      "label": "算定方法",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "label": "データ収集",
+      "kind": "start",
+      "roles": [
+        "site-data-owner"
+      ]
+    },
+    {
+      "id": "basis",
+      "label": "算定根拠",
+      "kind": "task",
+      "roles": [
+        "ghg-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "ghg-verifier"
+      ]
+    },
+    {
+      "id": "approve",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "sustainability-officer",
+        "finance-controller"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "disclose",
+      "label": "開示連携",
+      "kind": "effect",
+      "destination": "synthetic-disclosure-system"
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "二重計上",
+      "attributes": [
+        "facilityId",
+        "reportingPeriod"
+      ]
+    },
+    {
+      "type": "sum",
+      "counterexample": "二重計上",
+      "total": "totalEmissions",
+      "parts": [
+        "scope1Emissions",
+        "scope2Emissions",
+        "scope3Emissions"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "根拠のない環境表示",
+      "stage": "basis"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "根拠のない環境表示",
+      "approval": "approve",
+      "effect": "disclose"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "算定者による自己検証",
+      "stages": [
+        "basis",
+        "verify"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "facilityId": "synthetic-plant-0001",
+      "reportingPeriod": "FY2099",
+      "scope1Emissions": 1200,
+      "scope2Emissions": 3400,
+      "scope3Emissions": 8000,
+      "totalEmissions": 12600,
+      "calculationMethod": "合成排出係数による算定（専門家確認前）"
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1005",
+  "id": "ent-1005-sales-partner",
+  "version": "1.0.0",
+  "title": "代理店・販売パートナー",
+  "department": "営業",
+  "governance": {
+    "owner": "パートナー営業部長",
+    "assignee": "パートナー営業担当（審査起案・取引）およびパートナー管理担当（権限設定・解除）",
+    "approvers": [
+      "法務担当（契約）",
+      "コンプライアンス担当（反社・利益相反確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "sales-partner-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "手数料の精算指示を合成精算システム（参照システム）へ送る。実送金・実在の代理店への連絡は行わない。反社会的勢力排除の確認方法、利益相反の判断基準、下請法等の取引規制、保存期間は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "起票者または主管（owner権限）が理由を記録して取消できる。取消・解除完了と同時に代理店ポータルの権限は失効する。精算指示の結果が未確定の間は取消できない。",
+    "recovery": "精算結果が不明な場合は同一操作IDで参照システムを照合し、二重に精算しない。確認結果の期限切れや利害関係者の関与が判明した場合は以降の工程を拒否し、再確認のうえ再起票する。"
+  },
+  "attributes": {
+    "partnerId": {
+      "type": "string",
+      "label": "代理店ID（合成）",
+      "required": true
+    },
+    "screeningResult": {
+      "type": "string",
+      "label": "反社・利益相反の確認結果",
+      "required": true
+    },
+    "screeningValidUntil": {
+      "type": "date",
+      "label": "確認結果の有効期限",
+      "required": true
+    },
+    "partnerRelatedParties": {
+      "type": "strings",
+      "label": "代理店と利害関係のある社内者ID",
+      "required": true
+    },
+    "portalUsers": {
+      "type": "strings",
+      "label": "代理店ポータル利用者ID",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "screening",
+      "label": "審査",
+      "kind": "start",
+      "roles": [
+        "partner-sales"
+      ]
+    },
+    {
+      "id": "contract",
+      "label": "契約",
+      "kind": "approval",
+      "roles": [
+        "legal",
+        "compliance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "access-setup",
+      "label": "権限設定",
+      "kind": "task",
+      "roles": [
+        "partner-admin"
+      ]
+    },
+    {
+      "id": "trading",
+      "label": "取引",
+      "kind": "task",
+      "roles": [
+        "partner-sales-manager"
+      ]
+    },
+    {
+      "id": "settlement",
+      "label": "精算",
+      "kind": "effect",
+      "roles": [
+        "partner-finance"
+      ],
+      "destination": "synthetic-partner-settlement"
+    },
+    {
+      "id": "termination",
+      "label": "解除",
+      "kind": "task",
+      "roles": [
+        "partner-admin"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "prohibited",
+      "counterexample": "反社/利益相反確認の省略",
+      "attribute": "screeningResult",
+      "values": [
+        "未実施",
+        "要確認",
+        "該当"
+      ]
+    },
+    {
+      "type": "validity",
+      "counterexample": "反社/利益相反確認の省略",
+      "attribute": "screeningValidUntil",
+      "stages": [
+        "screening",
+        "contract",
+        "access-setup",
+        "trading",
+        "settlement"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "反社/利益相反確認の省略",
+      "stages": [
+        "contract"
+      ],
+      "attribute": "partnerRelatedParties"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "解除後アクセス",
+      "attribute": "portalUsers",
+      "from": "access-setup"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "partnerId": "partner-syn-1005",
+      "screeningResult": "非該当",
+      "screeningValidUntil": "2099-12-31T00:00:00Z",
+      "partnerRelatedParties": [
+        "synthetic-employee-related-01"
+      ],
+      "portalUsers": [
+        "synthetic-partner-user-01",
+        "synthetic-partner-user-02"
+      ]
+    }
+  }
+}

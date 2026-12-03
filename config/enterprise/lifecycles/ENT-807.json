@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-807",
+  "id": "ent-807-reputation-monitoring",
+  "version": "1.0.0",
+  "title": "評判・報道モニタリング",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長",
+    "assignee": "広報モニタリング担当",
+    "approvers": [
+      "広報部長（対応判断）",
+      "法務担当（個人情報・権利侵害の判断）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "reputation-monitoring",
+    "retention": "P1Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "出典確認・分類済みの検知結果を合成通知基盤（参照システム）経由で社内対応窓口にのみ通知する。公開チャネルへの自動投稿・自動公表は行わず、実在の投稿者情報は扱わない。個人情報の収集範囲は導入先の個人情報保護責任者による確認を要する。",
+    "cancellation": "通知前は収集者または主管が取消できる（誤検知・重複を含む）。通知後に誤検知と判明した場合は対応判断で対応不要と記録し、公表は行わない。",
+    "recovery": "通知結果が不明な場合は同一操作IDで参照システムを照合し二重通知しない。個人の連絡先等を含む収集物は登録を拒否し、出典識別子と要約のみで再登録する。"
+  },
+  "attributes": {
+    "sourceId": {
+      "type": "string",
+      "label": "出典識別子（合成）",
+      "required": true
+    },
+    "sourceType": {
+      "type": "string",
+      "label": "媒体種別",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "label": "分類",
+      "required": true
+    },
+    "notifyTargets": {
+      "type": "strings",
+      "label": "通知先窓口",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "label": "収集",
+      "kind": "start",
+      "roles": [
+        "monitoring-analyst"
+      ]
+    },
+    {
+      "id": "source-check",
+      "label": "出典確認",
+      "kind": "task",
+      "roles": [
+        "monitoring-reviewer"
+      ]
+    },
+    {
+      "id": "classify",
+      "label": "分類",
+      "kind": "task",
+      "roles": [
+        "monitoring-reviewer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "notify",
+      "label": "担当通知",
+      "kind": "effect",
+      "destination": "synthetic-notification-hub"
+    },
+    {
+      "id": "decide",
+      "label": "対応判断",
+      "kind": "task",
+      "roles": [
+        "pr-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "誤検知からの自動公表",
+      "stage": "source-check"
+    },
+    {
+      "type": "audience",
+      "counterexample": "誤検知からの自動公表",
+      "attribute": "notifyTargets",
+      "allowed": [
+        "pr-duty-desk",
+        "legal-duty-desk",
+        "cs-escalation-desk"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "第三者個人情報の過剰収集",
+      "patterns": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "(?<![\\w-])0\\d{1,4}-\\d{1,4}-\\d{4}(?![\\w-])"
+      ],
+      "example": "投稿者の連絡先 synthetic.poster@example.invalid 000-0000-0000"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "sourceId": "synthetic-article-0001",
+      "sourceType": "news-site",
+      "category": "product-quality",
+      "notifyTargets": [
+        "pr-duty-desk"
+      ]
+    }
+  }
+}

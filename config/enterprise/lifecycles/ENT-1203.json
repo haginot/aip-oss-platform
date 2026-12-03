@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1203",
+  "id": "ent-1203-payables-payment-execution",
+  "version": "1.0.0",
+  "title": "買掛・支払実行管理",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "財務部長",
+    "assignee": "買掛担当者（承認済請求の登録・支払計画）および出納担当者（口座照合・支払指図）",
+    "approvers": [
+      "財務責任者（支払承認者1）",
+      "経理責任者（支払承認者2）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "accounts-payable-payment",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "二者承認済みの支払指図を合成銀行（参照システム）へ送信し、受理結果を同一操作IDで照合する。実送金・実口座・実取引先は使用しない。振込規則、口座確認の手順、源泉徴収や下請法等の会社・法令固有の要件は導入先責任者と専門家の検証を要する。",
+    "cancellation": "支払指図の送信前は起票者または財務部長が理由を記録して取消できる。送信後は取消さず、結果不明時は照合で確定させる。誤送金が判明した場合は組戻し依頼を別案件で起票する。",
+    "recovery": "送金結果が不明な場合は同一操作IDで合成銀行を照合し、未着が確認された場合のみ同一操作IDで再送する。新たな操作IDでの再送や同一請求の別案件起票による二重送金はしない。"
+  },
+  "attributes": {
+    "vendorId": {
+      "type": "string",
+      "label": "取引先ID",
+      "required": true
+    },
+    "invoiceNumber": {
+      "type": "string",
+      "label": "取引先請求書番号",
+      "required": true
+    },
+    "paymentAmount": {
+      "type": "integer",
+      "label": "支払額（円）",
+      "required": true
+    },
+    "payeeAccount": {
+      "type": "string",
+      "label": "振込先口座（取引先マスタ登録口座）",
+      "required": true
+    },
+    "paymentDate": {
+      "type": "date",
+      "label": "支払予定日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "approved-invoice",
+      "label": "承認済請求",
+      "kind": "start",
+      "roles": [
+        "ap-clerk"
+      ]
+    },
+    {
+      "id": "payment-plan",
+      "label": "支払計画",
+      "kind": "task",
+      "roles": [
+        "ap-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "account-check",
+      "label": "口座照合",
+      "kind": "task",
+      "roles": [
+        "treasury-verifier"
+      ]
+    },
+    {
+      "id": "dual-approval",
+      "label": "二者承認",
+      "kind": "approval",
+      "roles": [
+        "treasury-manager",
+        "accounting-manager"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "result-reconciliation",
+      "label": "結果照合",
+      "kind": "effect",
+      "roles": [
+        "treasury-operator"
+      ],
+      "destination": "synthetic-bank"
+    }
+  ],
+  "controls": [
+    {
+      "type": "verifiedChange",
+      "counterexample": "口座差替え",
+      "attribute": "payeeAccount",
+      "verify": "account-check"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "口座差替え",
+      "stage": "account-check"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "口座差替え",
+      "approval": "dual-approval",
+      "effect": "result-reconciliation"
+    },
+    {
+      "type": "unique",
+      "counterexample": "二重送金",
+      "attributes": [
+        "vendorId",
+        "invoiceNumber"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "支払計画者による自己承認",
+      "stages": [
+        "payment-plan",
+        "dual-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "vendorId": "synthetic-vendor-0007",
+      "invoiceNumber": "SYN-AP-INV-2099-0001",
+      "paymentAmount": 330000,
+      "payeeAccount": "SYNTHETIC-ACCT-V0007-01",
+      "paymentDate": "2099-04-30"
+    }
+  }
+}

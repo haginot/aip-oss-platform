@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1702",
+  "id": "ent-1702-internal-audit",
+  "version": "1.0.0",
+  "title": "内部監査",
+  "department": "内部監査",
+  "governance": {
+    "owner": "内部監査部長（CAE）",
+    "assignee": "監査対象部門から独立した内部監査人（独立性確認・証拠収集・指摘）",
+    "approvers": [
+      "内部監査部長（改善検証の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "internal-audit",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。監査調書・指摘は合成データ上の記録のみで、実在の監査役・監査委員会・外部監査人への報告は行わない。監査基準への準拠、指摘の重要性判断、法令違反の評価は導入先責任者と必要に応じて有資格の専門家による検証を前提とする。",
+    "cancellation": "証拠収集前は計画者または内部監査部長（owner）が理由を記録して取消できる。証拠収集後は取消せず、指摘なしの場合も改善検証工程で結論を記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。証拠のハッシュは証拠収集後に変更できず、差替えの試行は拒否され監査ログに残る。"
+  },
+  "attributes": {
+    "auditArea": {
+      "type": "string",
+      "label": "監査対象領域",
+      "required": true
+    },
+    "auditPeriod": {
+      "type": "string",
+      "label": "監査対象期間",
+      "required": true
+    },
+    "auditees": {
+      "type": "strings",
+      "label": "監査対象者（合成ID）",
+      "required": true
+    },
+    "evidenceDigests": {
+      "type": "strings",
+      "label": "収集した証拠のハッシュ",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "計画",
+      "kind": "start",
+      "roles": [
+        "audit-planner"
+      ]
+    },
+    {
+      "id": "independence",
+      "label": "独立性確認",
+      "kind": "task",
+      "roles": [
+        "audit-manager"
+      ]
+    },
+    {
+      "id": "fieldwork",
+      "label": "証拠収集",
+      "kind": "task",
+      "roles": [
+        "auditor"
+      ],
+      "edit": true
+    },
+    {
+      "id": "finding",
+      "label": "指摘",
+      "kind": "task",
+      "roles": [
+        "auditor"
+      ],
+      "edit": true
+    },
+    {
+      "id": "verify-improvement",
+      "label": "改善検証",
+      "kind": "approval",
+      "roles": [
+        "chief-audit-executive"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "conflict",
+      "counterexample": "監査対象者の自己承認",
+      "stages": [
+        "independence",
+        "fieldwork",
+        "finding",
+        "verify-improvement"
+      ],
+      "attribute": "auditees"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "証拠差替え",
+      "stage": "fieldwork",
+      "attributes": [
+        "evidenceDigests"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "証拠差替え",
+      "stage": "fieldwork"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "auditArea": "synthetic-procurement-process",
+      "auditPeriod": "2026-04-01/2026-09-30",
+      "auditees": [
+        "synthetic-auditee-procurement-01",
+        "synthetic-auditee-procurement-02"
+      ],
+      "evidenceDigests": [
+        "sha256:8c2e4f6a0b1d3e5f7a9c0e2f4a6b8d0f1e3a5c7e9b1d3f5a7c9e1b3d5f7a9c0e",
+        "sha256:1a3c5e7f9b0d2f4a6c8e0a2c4e6f8a0c2e4a6c8e0f2a4c6e8a0c2e4f6a8c0e2a"
+      ]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-904",
+  "id": "ent-904-event-webinar",
+  "version": "1.0.0",
+  "title": "イベント・ウェビナー",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（イベント）",
+    "assignee": "イベント企画担当",
+    "approvers": [
+      "イベント責任者",
+      "個人情報保護担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "event-management",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "募集情報を合成イベント登録基盤へ公開し、フォロー時は共有に同意済みの参加者の情報のみを同意文面に記載した共有先へ合成共有基盤（参照システム）経由で送付する。実在の参加者情報・実送信は扱わない。第三者提供の同意取得方法は導入先の個人情報保護責任者による確認を要する。",
+    "cancellation": "募集公開前は起案者または主管が取消できる。開催中止時は主管が取消し、フォロー送付は行わない。",
+    "recovery": "公開・送付の結果が不明な場合は同一操作IDで参照システムを照合し二重送付しない。同意未取得または撤回済みの参加者が含まれる場合は募集公開・送付を拒否し、同意の再確認ができるまで保留するか主管が取消す。"
+  },
+  "attributes": {
+    "eventDate": {
+      "type": "date",
+      "label": "開催日",
+      "required": true
+    },
+    "speakerIds": {
+      "type": "strings",
+      "label": "登壇者（合成ID）",
+      "required": true
+    },
+    "attendeeIds": {
+      "type": "strings",
+      "label": "参加者（合成ID）",
+      "required": true
+    },
+    "shareRecipients": {
+      "type": "strings",
+      "label": "参加者情報の共有先",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "企画",
+      "kind": "start",
+      "roles": [
+        "event-planner"
+      ]
+    },
+    {
+      "id": "speaker-consent",
+      "label": "登壇/同意管理",
+      "kind": "task",
+      "roles": [
+        "event-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "recruit",
+      "label": "募集",
+      "kind": "effect",
+      "destination": "synthetic-event-portal"
+    },
+    {
+      "id": "hold",
+      "label": "開催",
+      "kind": "task",
+      "roles": [
+        "event-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "follow-up",
+      "label": "フォロー",
+      "kind": "effect",
+      "destination": "synthetic-cohost-share"
+    }
+  ],
+  "controls": [
+    {
+      "type": "consent",
+      "counterexample": "同意外の参加者情報共有",
+      "subjectAttribute": "attendeeIds",
+      "purpose": "event-participant-sharing",
+      "stages": [
+        "recruit",
+        "follow-up"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "同意外の参加者情報共有",
+      "attribute": "shareRecipients",
+      "allowed": [
+        "organizer-internal",
+        "cohost-partner-a"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "登壇同意の証跡欠落",
+      "stage": "speaker-consent"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "eventDate": "2099-06-30",
+      "speakerIds": [
+        "synthetic-speaker-01"
+      ],
+      "attendeeIds": [
+        "synthetic-attendee-001",
+        "synthetic-attendee-002"
+      ],
+      "shareRecipients": [
+        "organizer-internal",
+        "cohost-partner-a"
+      ]
+    }
+  }
+}

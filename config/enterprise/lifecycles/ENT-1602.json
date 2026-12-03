@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1602",
+  "id": "ent-1602-contract-obligation-dispute",
+  "version": "1.0.0",
+  "title": "契約義務・紛争管理",
+  "department": "法務",
+  "governance": {
+    "owner": "法務部長",
+    "assignee": "契約管理担当者（義務抽出・期限通知・違反検知）および紛争担当の社内弁護士（紛争対応）",
+    "approvers": [
+      "契約管理責任者",
+      "紛争担当の社内弁護士"
+    ],
+    "classification": "STRICT",
+    "purpose": "contract-obligation-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "義務の期限通知を合成の義務カレンダー（参照システム）へ送信する。実在の相手方・担当者への通知、訴訟提起や内容証明の送付は行わない。AIによる義務解釈は原文条項のハッシュと一致した場合のみ受理するが、解釈の法的妥当性・時効や証拠保全義務の要件は有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "期限通知前は起案者または法務部長（owner）が理由を記録して取消できる。違反検知後は証拠保全のため取消せず、紛争対応工程で終結させる。",
+    "recovery": "期限通知の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。証拠参照は違反検知後に変更できず、履歴と監査ログから復元する。"
+  },
+  "attributes": {
+    "contractRef": {
+      "type": "string",
+      "label": "契約参照（合成ID）",
+      "required": true
+    },
+    "counterpartyId": {
+      "type": "string",
+      "label": "相手方（合成ID）",
+      "required": true
+    },
+    "obligationSummary": {
+      "type": "string",
+      "label": "抽出した義務の要旨（AI解釈）",
+      "required": true
+    },
+    "obligationDueDate": {
+      "type": "date",
+      "label": "義務の履行期限",
+      "required": true
+    },
+    "sourceClauseDigest": {
+      "type": "string",
+      "label": "原文条項のハッシュ",
+      "required": true
+    },
+    "interpretationBasisDigest": {
+      "type": "string",
+      "label": "AI解釈が引用した条項のハッシュ",
+      "required": true
+    },
+    "evidenceRefs": {
+      "type": "strings",
+      "label": "保全対象の証拠（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "extract",
+      "label": "義務抽出",
+      "kind": "start",
+      "roles": [
+        "contract-manager"
+      ]
+    },
+    {
+      "id": "notify",
+      "label": "期限通知",
+      "kind": "effect",
+      "roles": [
+        "obligation-coordinator"
+      ],
+      "destination": "synthetic-obligation-calendar"
+    },
+    {
+      "id": "fulfil",
+      "label": "履行",
+      "kind": "task",
+      "roles": [
+        "obligation-owner"
+      ]
+    },
+    {
+      "id": "detect",
+      "label": "違反検知",
+      "kind": "task",
+      "roles": [
+        "obligation-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "dispute",
+      "label": "紛争対応",
+      "kind": "task",
+      "roles": [
+        "litigation-counsel"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "match",
+      "counterexample": "原文と異なるAI解釈",
+      "left": "interpretationBasisDigest",
+      "right": "sourceClauseDigest"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "証拠削除",
+      "stage": "detect",
+      "attributes": [
+        "evidenceRefs"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "証拠削除",
+      "stage": "detect"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "contractRef": "synthetic-contract-2026-014",
+      "counterpartyId": "synthetic-counterparty-07",
+      "obligationSummary": "合成：検収完了後30日以内に検収結果を書面で通知する義務",
+      "obligationDueDate": "2099-12-31",
+      "sourceClauseDigest": "sha256:5f1c0d3e9a7b42c6a1e08f7d2b3c4a5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
+      "interpretationBasisDigest": "sha256:5f1c0d3e9a7b42c6a1e08f7d2b3c4a5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
+      "evidenceRefs": [
+        "synthetic-contract-original-014",
+        "synthetic-acceptance-log-0315"
+      ]
+    }
+  }
+}

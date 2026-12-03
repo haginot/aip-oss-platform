@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2104",
+  "id": "ent-2104-non-financial-assurance",
+  "version": "1.0.0",
+  "title": "非財務開示・保証",
+  "department": "サステナビリティ",
+  "governance": {
+    "owner": "サステナビリティ推進部長（非財務情報開示の主管）",
+    "assignee": "非財務データ担当者（指標値の収集）",
+    "approvers": [
+      "開示委員会（IR部門・経理部門を含む2名）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "non-financial-disclosure-assurance",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "根拠レビューと承認を経た版の指標値のみを合成開示ポータル（参照システム synthetic-disclosure-portal）へ連携する。実在の統合報告書・有価証券報告書・保証報告書への公表は行わず、全データは合成である。開示基準（SSBJ基準等）と保証業務の基準への適合は導入先の主管部門・保証提供者・専門家の検証を要する。",
+    "cancellation": "開示連携前は起案者または主管（owner権限）が理由を付して取消できる。結果待ちの間は取消できない。開示後は取消せず、訂正は新たな案件で収集から根拠レビューをやり直す。",
+    "recovery": "開示連携の結果が不明な場合は同一操作IDで参照システムを照合し、二重開示しない。承認後に値が変わった場合は承認が失効するため、根拠レビューと承認をやり直す。IR開示値と一致しない値は登録を拒否し、指標定義時のIR参照値は変更できない。"
+  },
+  "attributes": {
+    "metricId": {
+      "type": "string",
+      "label": "指標ID（合成）",
+      "required": true
+    },
+    "metricDefinition": {
+      "type": "string",
+      "label": "指標定義",
+      "required": true
+    },
+    "reportingPeriod": {
+      "type": "string",
+      "label": "報告期間",
+      "required": true
+    },
+    "irReferenceValue": {
+      "type": "integer",
+      "label": "IR開示値（参照）",
+      "required": true
+    },
+    "irSourceRef": {
+      "type": "string",
+      "label": "IR出典（合成）",
+      "required": true
+    },
+    "disclosedValue": {
+      "type": "integer",
+      "label": "開示予定値",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "define",
+      "label": "指標定義",
+      "kind": "start",
+      "roles": [
+        "disclosure-lead"
+      ]
+    },
+    {
+      "id": "collect",
+      "label": "収集",
+      "kind": "task",
+      "roles": [
+        "data-steward"
+      ],
+      "edit": true
+    },
+    {
+      "id": "review",
+      "label": "根拠レビュー",
+      "kind": "task",
+      "roles": [
+        "assurance-reviewer"
+      ]
+    },
+    {
+      "id": "approve",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "disclosure-committee"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "disclose",
+      "label": "開示",
+      "kind": "effect",
+      "destination": "synthetic-disclosure-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "IR数値との不一致",
+      "stage": "define",
+      "attributes": [
+        "irReferenceValue"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "IR数値との不一致",
+      "left": "disclosedValue",
+      "right": "irReferenceValue"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未保証値の保証済表示",
+      "stage": "review"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "未保証値の保証済表示",
+      "stages": [
+        "collect",
+        "review"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未保証値の保証済表示",
+      "approval": "approve",
+      "effect": "disclose"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "metricId": "synthetic-metric-consolidated-headcount",
+      "metricDefinition": "連結従業員数（期末、合成定義）",
+      "reportingPeriod": "FY2099",
+      "irReferenceValue": 12000,
+      "irSourceRef": "synthetic-ir-report-fy2099-p12",
+      "disclosedValue": 12000
+    }
+  }
+}

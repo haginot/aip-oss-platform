@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1405",
+  "id": "ent-1405-shipping-trade",
+  "version": "1.0.0",
+  "title": "配送・輸出入",
+  "department": "物流・貿易",
+  "governance": {
+    "owner": "物流部長",
+    "assignee": "出荷担当（出荷指示）、輸出管理担当（規制/書類確認）、配送管理担当（配送・受領）、物流課長（例外処理）",
+    "approvers": [
+      "輸出管理責任者（規制/書類確認の判断）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "shipping-trade-compliance",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP",
+      "SG"
+    ],
+    "externalEffect": "規制/書類確認済みの出荷情報を合成運送会社（参照システム）へ配送依頼として送信する。実貨物の輸送・通関申告・実在の取引先への連絡は行わない。仕向国と禁止当事者の一覧は合成値であり、外為法・輸出貿易管理令・米国再輸出規制・仕向国法令などの適用判断は、導入先の主管と輸出管理の専門家による検証を要する。",
+    "cancellation": "配送依頼前は出荷担当または主管が取消できる。配送依頼後は取消せず、受領と例外処理で返送・再配送を記録する。",
+    "recovery": "配送依頼の結果が不明な場合は同一操作IDで参照システムを照合し、二重配送しない。誤配送が判明した場合は受領の配達証跡に記録し、例外処理で回収を手配し、再配送は新たな出荷指示として規制/書類確認からやり直す。"
+  },
+  "attributes": {
+    "shipmentId": {
+      "type": "string",
+      "label": "出荷番号",
+      "required": true
+    },
+    "consigneeId": {
+      "type": "string",
+      "label": "荷受人コード",
+      "required": true
+    },
+    "deliveryRefs": {
+      "type": "strings",
+      "label": "配送先（荷受人の登録住所参照）",
+      "required": true
+    },
+    "destinationCountry": {
+      "type": "string",
+      "label": "仕向国（ISOコード）",
+      "required": true
+    },
+    "screenedParties": {
+      "type": "strings",
+      "label": "審査対象当事者（荷受人・最終需要者）",
+      "required": true
+    },
+    "exportClassification": {
+      "type": "string",
+      "label": "該非判定区分（合成）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "instruction",
+      "label": "出荷指示",
+      "kind": "start",
+      "roles": [
+        "shipping-clerk"
+      ]
+    },
+    {
+      "id": "compliance",
+      "label": "規制/書類確認",
+      "kind": "task",
+      "roles": [
+        "export-control-officer"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "配送",
+      "kind": "effect",
+      "roles": [
+        "logistics-coordinator"
+      ],
+      "destination": "synthetic-carrier"
+    },
+    {
+      "id": "receipt",
+      "label": "受領",
+      "kind": "task",
+      "roles": [
+        "logistics-coordinator"
+      ]
+    },
+    {
+      "id": "exception",
+      "label": "例外処理",
+      "kind": "task",
+      "roles": [
+        "logistics-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "prohibited",
+      "counterexample": "制裁/輸出管理未確認",
+      "attribute": "screenedParties",
+      "values": [
+        "SYN-DENIED-PARTY-001",
+        "SYN-DENIED-PARTY-002"
+      ]
+    },
+    {
+      "type": "jurisdiction",
+      "counterexample": "制裁/輸出管理未確認",
+      "attribute": "destinationCountry",
+      "allowed": [
+        "JP",
+        "SG",
+        "AU",
+        "US",
+        "DE"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "制裁/輸出管理未確認",
+      "stage": "compliance"
+    },
+    {
+      "type": "boundary",
+      "counterexample": "誤配送",
+      "attribute": "deliveryRefs",
+      "ownerAttribute": "consigneeId"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "誤配送",
+      "stage": "receipt"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "shipmentId": "SYN-SHP-1405-0001",
+      "consigneeId": "SYN-CUST-0077",
+      "deliveryRefs": [
+        "SYN-CUST-0077:addr-01"
+      ],
+      "destinationCountry": "SG",
+      "screenedParties": [
+        "SYN-CUST-0077",
+        "SYN-ENDUSER-0042"
+      ],
+      "exportClassification": "SYN-NOT-LISTED"
+    }
+  }
+}

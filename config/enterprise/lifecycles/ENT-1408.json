@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1408",
+  "id": "ent-1408-equipment-maintenance",
+  "version": "1.0.0",
+  "title": "保守・設備点検",
+  "department": "設備保全",
+  "governance": {
+    "owner": "設備保全部長",
+    "assignee": "保全計画担当（計画）、保全監督者（資格確認）、有資格の保全技術者（点検）",
+    "approvers": [
+      "製造課長（作業許可・復帰承認）",
+      "安全衛生管理者（作業許可）",
+      "設備保全課長（復帰承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "equipment-maintenance-inspection",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部システムへの送信は行わない。作業許可・点検結果・復帰承認は合成データとして本システム内に記録するのみで、実設備の停止・ロックアウト・運転再開は制御しない。労働安全衛生法上の資格・検査記録の保存期間や会社の作業許可基準は、導入先の主管と専門家による検証を要する。",
+    "cancellation": "点検前は計画者または主管が取消できる。点検後は取消せず、復帰承認で差戻して再点検する。復帰承認が完了するまで設備は停止中として扱う。",
+    "recovery": "資格の期限切れで点検を記録できない場合は資格更新後に同じ案件で記録する。作業許可の期限が切れた場合は本案件を取消し、新たな計画として作業許可を取り直す。"
+  },
+  "attributes": {
+    "equipmentId": {
+      "type": "string",
+      "label": "設備番号",
+      "required": true
+    },
+    "workType": {
+      "type": "string",
+      "label": "作業区分",
+      "required": true
+    },
+    "technicianQualification": {
+      "type": "string",
+      "label": "必要資格区分",
+      "required": true
+    },
+    "permitValidUntil": {
+      "type": "date",
+      "label": "作業許可の有効期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "計画",
+      "kind": "start",
+      "roles": [
+        "maintenance-planner"
+      ]
+    },
+    {
+      "id": "qualification-check",
+      "label": "資格確認",
+      "kind": "task",
+      "roles": [
+        "maintenance-supervisor"
+      ]
+    },
+    {
+      "id": "permit",
+      "label": "作業許可",
+      "kind": "approval",
+      "roles": [
+        "area-manager",
+        "safety-officer"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "inspection",
+      "label": "点検",
+      "kind": "task",
+      "roles": [
+        "maintenance-technician"
+      ]
+    },
+    {
+      "id": "return-approval",
+      "label": "復帰承認",
+      "kind": "approval",
+      "roles": [
+        "area-manager",
+        "maintenance-manager"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "qualification",
+      "counterexample": "無資格作業",
+      "stage": "inspection",
+      "qualification": "certified-maintenance-technician"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "無資格作業",
+      "stage": "qualification-check"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "故障設備の無断復帰",
+      "stages": [
+        "permit",
+        "inspection",
+        "return-approval"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "故障設備の無断復帰",
+      "stage": "inspection"
+    },
+    {
+      "type": "validity",
+      "counterexample": "作業許可期限切れでの作業",
+      "attribute": "permitValidUntil",
+      "stages": [
+        "inspection"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "equipmentId": "SYN-EQ-1408-0001",
+      "workType": "periodic-inspection",
+      "technicianQualification": "certified-maintenance-technician",
+      "permitValidUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-803",
+  "id": "ent-803-crisis-communications",
+  "version": "1.0.0",
+  "title": "危機広報",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長（危機対策本部 広報責任者）",
+    "assignee": "危機広報担当（事象受付・統一見解の起案）",
+    "approvers": [
+      "危機対策本部長",
+      "法務担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "crisis-communications",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "緊急承認済みの統一見解のみを合成ニュースルーム（参照システム）へ公表する。実公表・実報道機関への送信は行わない。適時開示や監督当局への報告要否は導入先の法務・開示責任者による確認を要する。",
+    "cancellation": "公表前は起案者または主管が取消できる（誤報・事象終息を含む）。公表後は取消せず、続報・訂正は本案件の完了後に同一事象IDで新規起案し、統一見解との整合を承認で確認する。",
+    "recovery": "公表結果が不明な場合は同一操作IDで参照システムを照合し二重公表しない。緊急権限の有効期限を過ぎた場合は緊急承認・公表を拒否し、案件を取消して通常の承認経路で再起案する。緊急権限は案件の完了・取消で自動的に失効する。"
+  },
+  "attributes": {
+    "incidentId": {
+      "type": "string",
+      "label": "事象ID（合成）",
+      "required": true
+    },
+    "severity": {
+      "type": "string",
+      "label": "深刻度",
+      "required": true
+    },
+    "emergencyGrantees": {
+      "type": "strings",
+      "label": "緊急権限の付与対象（合成ID）",
+      "required": true
+    },
+    "emergencyAuthorityUntil": {
+      "type": "date",
+      "label": "緊急権限の有効期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "incident-intake",
+      "label": "事象受付",
+      "kind": "start",
+      "roles": [
+        "crisis-pr"
+      ]
+    },
+    {
+      "id": "command-center",
+      "label": "対策本部",
+      "kind": "task",
+      "roles": [
+        "crisis-command"
+      ]
+    },
+    {
+      "id": "unified-statement",
+      "label": "統一見解",
+      "kind": "task",
+      "roles": [
+        "crisis-pr-lead"
+      ],
+      "edit": true
+    },
+    {
+      "id": "emergency-approval",
+      "label": "緊急承認",
+      "kind": "approval",
+      "roles": [
+        "crisis-command",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "publish",
+      "label": "公表",
+      "kind": "effect",
+      "destination": "synthetic-crisis-newsroom"
+    },
+    {
+      "id": "retrospective",
+      "label": "振り返り",
+      "kind": "task",
+      "roles": [
+        "crisis-command"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "unique",
+      "counterexample": "相矛盾する発表",
+      "attributes": [
+        "incidentId"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "相矛盾する発表",
+      "approval": "emergency-approval",
+      "effect": "publish"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "緊急権限の恒久化",
+      "attribute": "emergencyGrantees",
+      "from": "command-center"
+    },
+    {
+      "type": "validity",
+      "counterexample": "緊急権限の恒久化",
+      "attribute": "emergencyAuthorityUntil",
+      "stages": [
+        "emergency-approval",
+        "publish"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "incidentId": "synthetic-incident-0001",
+      "severity": "high",
+      "emergencyGrantees": [
+        "synthetic-crisis-member-01",
+        "synthetic-crisis-member-02"
+      ],
+      "emergencyAuthorityUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

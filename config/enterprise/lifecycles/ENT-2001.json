@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2001",
+  "id": "ent-2001-facility-operations",
+  "version": "1.0.0",
+  "title": "施設・オフィス運営",
+  "department": "総務・施設・安全衛生",
+  "governance": {
+    "owner": "総務部長（施設・オフィス運営の主管）",
+    "assignee": "総務部ファシリティ担当者（利用申請の受付・手配・点検・精算）",
+    "approvers": [
+      "総務部 施設管理課長",
+      "情報セキュリティ管理者（機密区域を含む申請の区域承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "facility-operations",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認版の利用区域・期間・人数のみを合成施設管理システム（参照システム synthetic-facility-system）へ手配連携する。実在の入退室装置・予約システム・支払いには接続せず、全データは合成である。機密区域の区分、法令・社内規程の適用は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "手配連携前は申請者または主管（owner権限）が理由を付して取消できる。手配連携の結果待ち（送信待ち・結果不明）の間は取消できない。手配後は取消せず、点検で利用実績を承認区域と照合し、精算で是正する。",
+    "recovery": "手配結果が不明な場合は同一操作IDで参照システムを照合し、二重手配しない。点検で承認外区域への入室記録を検出した場合は入退室ログの照合結果を根拠として記録し、情報セキュリティ管理者へ報告して区域権限を停止・見直す。"
+  },
+  "attributes": {
+    "facilityId": {
+      "type": "string",
+      "label": "施設ID（合成）",
+      "required": true
+    },
+    "accessZones": {
+      "type": "strings",
+      "label": "利用区域",
+      "required": true
+    },
+    "useStart": {
+      "type": "date",
+      "label": "利用開始日時",
+      "required": true
+    },
+    "useEnd": {
+      "type": "date",
+      "label": "利用終了日時",
+      "required": true
+    },
+    "participants": {
+      "type": "integer",
+      "label": "利用人数",
+      "required": true
+    },
+    "estimatedCost": {
+      "type": "integer",
+      "label": "見込費用（円）",
+      "required": true
+    },
+    "costCenter": {
+      "type": "string",
+      "label": "負担部門コード（合成）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "利用申請",
+      "kind": "start",
+      "roles": [
+        "facility-requester"
+      ]
+    },
+    {
+      "id": "approve",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "facility-manager",
+        "security-officer"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "arrange",
+      "label": "手配",
+      "kind": "effect",
+      "destination": "synthetic-facility-system"
+    },
+    {
+      "id": "inspect",
+      "label": "点検",
+      "kind": "task",
+      "roles": [
+        "facility-inspector"
+      ]
+    },
+    {
+      "id": "settle",
+      "label": "精算",
+      "kind": "task",
+      "roles": [
+        "facility-accountant"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "機密区域への無承認入室",
+      "approval": "approve",
+      "effect": "arrange"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "機密区域への無承認入室",
+      "stage": "inspect",
+      "attributes": [
+        "accessZones"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "機密区域への無承認入室",
+      "attribute": "accessZones",
+      "allowed": [
+        "general-office",
+        "meeting-room",
+        "training-room",
+        "project-room-restricted"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "機密区域への無承認入室",
+      "stage": "inspect"
+    },
+    {
+      "type": "limit",
+      "counterexample": "決裁上限を超える精算",
+      "attribute": "estimatedCost",
+      "max": 300000,
+      "stages": [
+        "settle"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "facilityId": "synthetic-building-a",
+      "accessZones": [
+        "meeting-room",
+        "project-room-restricted"
+      ],
+      "useStart": "2099-12-01T00:00:00Z",
+      "useEnd": "2099-12-02T00:00:00Z",
+      "participants": 12,
+      "estimatedCost": 120000,
+      "costCenter": "synthetic-cc-1001"
+    }
+  }
+}

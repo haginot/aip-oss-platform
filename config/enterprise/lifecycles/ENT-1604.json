@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1604",
+  "id": "ent-1604-whistleblowing-investigation",
+  "version": "1.0.0",
+  "title": "通報・内部調査",
+  "department": "コンプライアンス",
+  "governance": {
+    "owner": "コンプライアンス部長（内部通報制度の統括責任者）",
+    "assignee": "通報窓口担当者（匿名受付）および利益相反のない調査担当者（調査）",
+    "approvers": [
+      "コンプライアンス委員会（調査結果の判断）"
+    ],
+    "classification": "STRICT",
+    "purpose": "whistleblowing-investigation",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。是正措置は合成データ上の記録のみで、実在の社員・取引先・行政機関への通知や処分は行わない。通報者保護・不利益取扱い禁止・行政通報への対応など公益通報者保護法上の判断は、有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "受付直後の重複・誤登録はコンプライアンス部長（owner）または受付者が理由を記録して取消できる。調査開始後は取消せず、判断工程で『調査終了（事実なし）』として結論を記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。通報内容は判断・是正完了まで関与者以外に表示せず、通報者を特定できる情報は登録時点で拒否する。"
+  },
+  "attributes": {
+    "reportChannel": {
+      "type": "string",
+      "label": "受付経路",
+      "required": true
+    },
+    "allegationCategory": {
+      "type": "string",
+      "label": "通報の類型",
+      "required": true
+    },
+    "respondents": {
+      "type": "strings",
+      "label": "被調査者・利害関係者（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "匿名受付",
+      "kind": "start",
+      "roles": [
+        "whistleblowing-desk"
+      ]
+    },
+    {
+      "id": "conflict-screen",
+      "label": "利益相反排除",
+      "kind": "task",
+      "roles": [
+        "compliance-officer"
+      ]
+    },
+    {
+      "id": "investigate",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "investigator"
+      ]
+    },
+    {
+      "id": "decide",
+      "label": "判断",
+      "kind": "approval",
+      "roles": [
+        "compliance-committee"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "remediate",
+      "label": "是正",
+      "kind": "task",
+      "roles": [
+        "compliance-officer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "redaction",
+      "counterexample": "通報者特定",
+      "patterns": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "(?:電話|TEL|Tel|tel|携帯)\\s*[:：]?\\s*\\+?[0-9][0-9-]{8,}",
+        "(?:社員番号|従業員番号|職員番号)\\s*[:：]?\\s*[A-Za-z0-9-]+",
+        "(?:通報者|申告者)の?(?:氏名|名前|連絡先|所属)\\s*[:：]"
+      ],
+      "example": "通報者連絡先 synthetic.reporter@example.invalid"
+    },
+    {
+      "type": "embargo",
+      "counterexample": "被調査者への閲覧権限",
+      "until": "remediate"
+    },
+    {
+      "type": "conflict",
+      "counterexample": "被調査者への閲覧権限",
+      "stages": [
+        "conflict-screen",
+        "investigate",
+        "decide",
+        "remediate"
+      ],
+      "attribute": "respondents"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "調査担当者による判断の自己承認",
+      "stages": [
+        "investigate",
+        "decide"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "reportChannel": "anonymous-web-form",
+      "allegationCategory": "procurement-kickback",
+      "respondents": [
+        "synthetic-respondent-a1",
+        "synthetic-related-party-b2"
+      ]
+    }
+  }
+}

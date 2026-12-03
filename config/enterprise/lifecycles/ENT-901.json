@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-901",
+  "id": "ent-901-campaign-budget",
+  "version": "1.0.0",
+  "title": "施策企画・予算",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長",
+    "assignee": "施策オーナー（マーケティング担当）",
+    "approvers": [
+      "マーケティング部長（施策承認）",
+      "経理・予算管理担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "campaign-budget-control",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信は行わない（社内の予算統制と実績記録のみ）。発注・出稿は別のライフサイクル（広告制作・出稿等）で合成参照システムに対してのみ行う。決裁権限額・会計処理は導入先の経理・財務責任者による確認を要する。",
+    "cancellation": "実行前は起案者または主管が取消できる。実行後は取消せず、未使用予算の返上を効果検証で記録する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再照会し二重計上しない。承認後に訴求内容または予算額を変える必要が生じた場合は本案件を取消し、新規申請で再承認を得る。実績が承認予算を超える記録は拒否する。"
+  },
+  "attributes": {
+    "kpi": {
+      "type": "string",
+      "label": "KPI（指標と目標値）",
+      "required": true
+    },
+    "appealMessage": {
+      "type": "string",
+      "label": "訴求内容",
+      "required": true
+    },
+    "budgetAmount": {
+      "type": "integer",
+      "label": "予算額（円）",
+      "required": true
+    },
+    "actualSpend": {
+      "type": "integer",
+      "label": "実績支出（円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "objective",
+      "label": "目的/KPI設定",
+      "kind": "start",
+      "roles": [
+        "campaign-planner"
+      ]
+    },
+    {
+      "id": "budget-request",
+      "label": "予算申請",
+      "kind": "task",
+      "roles": [
+        "campaign-owner"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "marketing-director",
+        "finance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "execute",
+      "label": "実行",
+      "kind": "task",
+      "roles": [
+        "campaign-owner"
+      ],
+      "edit": true
+    },
+    {
+      "id": "evaluate",
+      "label": "効果検証",
+      "kind": "task",
+      "roles": [
+        "marketing-analyst"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "予算超過",
+      "attribute": "actualSpend",
+      "limitAttribute": "budgetAmount",
+      "stages": [
+        "execute",
+        "evaluate"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "予算超過",
+      "stage": "approval",
+      "attributes": [
+        "budgetAmount"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "承認後の訴求変更",
+      "stage": "approval",
+      "attributes": [
+        "appealMessage"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "予算申請者による自己承認",
+      "stages": [
+        "budget-request",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "kpi": "購入転換率2.0%以上（合成）",
+      "appealMessage": "合成キャンペーンの訴求文：初回送料無料",
+      "budgetAmount": 3000000,
+      "actualSpend": 0
+    }
+  }
+}

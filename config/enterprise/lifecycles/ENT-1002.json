@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1002",
+  "id": "ent-1002-quotation-discount",
+  "version": "1.0.0",
+  "title": "見積・値引き",
+  "department": "営業",
+  "governance": {
+    "owner": "営業本部長",
+    "assignee": "営業担当（要件起案）、価格管理担当（原価/価格照合）、営業事務（見積送付・有効期限管理）",
+    "approvers": [
+      "営業部長（値引例外）",
+      "管理会計担当（原価・粗利の確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "sales-quotation",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの見積を合成CRM（参照システム）へ送付する。実顧客への送付・実価格の提示は行わない。値引権限、原価計算の方法、取引規制（下請法等）、保存期間は会社・業種・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "見積送付前は起票者または主管（owner権限）が理由を記録して取消できる。送付結果が未確定の間は取消できない。送付後は取消せず、失効または改訂見積の新規起票で対応する。",
+    "recovery": "送付結果が不明な場合は同一操作IDで参照システムを照合し、二重送付しない。承認版と異なる内容は送付を拒否し、案件を取消して改訂見積として再起票・再承認する。"
+  },
+  "attributes": {
+    "customerId": {
+      "type": "string",
+      "label": "顧客ID（合成）",
+      "required": true
+    },
+    "listPrice": {
+      "type": "integer",
+      "label": "定価合計（円）",
+      "required": true
+    },
+    "discountAmount": {
+      "type": "integer",
+      "label": "値引額（円）",
+      "required": true
+    },
+    "netQuoteAmount": {
+      "type": "integer",
+      "label": "提示価格（値引後, 円）",
+      "required": true
+    },
+    "totalCost": {
+      "type": "integer",
+      "label": "原価合計（円）",
+      "required": true
+    },
+    "quoteValidUntil": {
+      "type": "date",
+      "label": "見積有効期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "requirements",
+      "label": "要件",
+      "kind": "start",
+      "roles": [
+        "sales-rep"
+      ]
+    },
+    {
+      "id": "cost-price-check",
+      "label": "原価/価格照合",
+      "kind": "task",
+      "roles": [
+        "pricing-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "exception-approval",
+      "label": "例外承認",
+      "kind": "approval",
+      "roles": [
+        "sales-director",
+        "finance-controller"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "send-quote",
+      "label": "見積送付",
+      "kind": "effect",
+      "roles": [
+        "sales-ops"
+      ],
+      "destination": "synthetic-crm"
+    },
+    {
+      "id": "validity-management",
+      "label": "有効期限管理",
+      "kind": "task",
+      "roles": [
+        "sales-ops"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "赤字値引き",
+      "attribute": "totalCost",
+      "limitAttribute": "netQuoteAmount",
+      "stages": [
+        "cost-price-check",
+        "send-quote"
+      ]
+    },
+    {
+      "type": "sum",
+      "counterexample": "赤字値引き",
+      "total": "listPrice",
+      "parts": [
+        "netQuoteAmount",
+        "discountAmount"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "赤字値引き",
+      "stages": [
+        "cost-price-check",
+        "exception-approval"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認後条件変更",
+      "approval": "exception-approval",
+      "effect": "send-quote"
+    },
+    {
+      "type": "validity",
+      "counterexample": "有効期限切れ見積の送付や受諾",
+      "attribute": "quoteValidUntil",
+      "stages": [
+        "send-quote",
+        "validity-management"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerId": "cust-syn-1002",
+      "listPrice": 1200000,
+      "discountAmount": 180000,
+      "netQuoteAmount": 1020000,
+      "totalCost": 850000,
+      "quoteValidUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

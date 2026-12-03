@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-806",
+  "id": "ent-806-brand-asset-license",
+  "version": "1.0.0",
+  "title": "ブランド・商標素材",
+  "department": "広報・PR・ブランド",
+  "governance": {
+    "owner": "ブランド管理部長",
+    "assignee": "ブランド素材管理担当",
+    "approvers": [
+      "ブランド管理責任者",
+      "知的財産・法務担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "brand-asset-licensing",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP",
+      "US",
+      "SG"
+    ],
+    "externalEffect": "利用許諾済みの素材を合成ブランドポータル（参照システム）経由で許諾先へ配布する。実素材・実ライセンシーへの配布は行わない。商標の登録地域・使用許諾条件は導入先の知的財産・法務責任者による確認を要する。",
+    "cancellation": "配布前は登録者または主管が取消できる。配布後は取消せず、失効工程で利用停止を記録する。権利上の問題が判明した場合は主管が取消し、利用許諾先のアクセスは即時に終了する。",
+    "recovery": "配布結果が不明な場合は同一操作IDで参照システムを照合し二重配布しない。許諾期限切れまたは許諾地域外の場合は利用許諾・配布を拒否し、権利確認からやり直す新規案件で再許諾する。"
+  },
+  "attributes": {
+    "assetId": {
+      "type": "string",
+      "label": "素材ID（合成）",
+      "required": true
+    },
+    "licensees": {
+      "type": "strings",
+      "label": "利用許諾先（合成ID）",
+      "required": true
+    },
+    "usageRegion": {
+      "type": "string",
+      "label": "利用地域",
+      "required": true
+    },
+    "licensedRegions": {
+      "type": "strings",
+      "label": "許諾地域",
+      "required": true
+    },
+    "licenseExpiresAt": {
+      "type": "date",
+      "label": "許諾期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "register",
+      "label": "素材登録",
+      "kind": "start",
+      "roles": [
+        "brand-staff"
+      ]
+    },
+    {
+      "id": "rights-check",
+      "label": "権利確認",
+      "kind": "task",
+      "roles": [
+        "ip-legal"
+      ]
+    },
+    {
+      "id": "license-grant",
+      "label": "利用許諾",
+      "kind": "approval",
+      "roles": [
+        "brand-manager",
+        "ip-legal"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "distribute",
+      "label": "配布",
+      "kind": "effect",
+      "destination": "synthetic-brand-portal"
+    },
+    {
+      "id": "expire",
+      "label": "失効",
+      "kind": "task",
+      "roles": [
+        "brand-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "validity",
+      "counterexample": "期限切れ",
+      "attribute": "licenseExpiresAt",
+      "stages": [
+        "license-grant",
+        "distribute"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "期限切れ",
+      "attribute": "licensees",
+      "from": "license-grant"
+    },
+    {
+      "type": "jurisdiction",
+      "counterexample": "地域外ライセンス利用",
+      "attribute": "usageRegion",
+      "allowed": [
+        "JP",
+        "US",
+        "SG"
+      ],
+      "allowedAttribute": "licensedRegions"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "権利証跡のない素材の許諾",
+      "stage": "rights-check"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "assetId": "synthetic-asset-0001",
+      "licensees": [
+        "synthetic-licensee-01"
+      ],
+      "usageRegion": "JP",
+      "licensedRegions": [
+        "JP",
+        "SG"
+      ],
+      "licenseExpiresAt": "2099-12-31T00:00:00Z"
+    }
+  }
+}

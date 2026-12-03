@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-902",
+  "id": "ent-902-ad-placement",
+  "version": "1.0.0",
+  "title": "広告制作・出稿",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（広告宣伝）",
+    "assignee": "広告制作担当",
+    "approvers": [
+      "メディアプランニング責任者",
+      "法務担当（表示根拠・権利）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "ad-placement",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済み広告の出稿指示と停止指示を合成広告ネットワーク（参照システム）へ送信する。実媒体への出稿・実課金は行わない。景品表示法・業界自主基準への該当性は導入先の法務責任者による確認を要する。",
+    "cancellation": "出稿前は制作者または主管が取消できる。出稿後は取消せず、停止工程で停止指示を送信して終了する。終了後の再出稿は新規案件として根拠/権利審査と媒体承認からやり直す。",
+    "recovery": "出稿・停止の結果が不明な場合は同一操作IDで参照システムを照合し二重出稿・二重停止しない。承認版と異なる表示内容は出稿を拒否し、取消して制作から再起案する。"
+  },
+  "attributes": {
+    "creativeId": {
+      "type": "string",
+      "label": "広告素材ID（合成）",
+      "required": true
+    },
+    "adClaims": {
+      "type": "strings",
+      "label": "表示上の主張",
+      "required": true
+    },
+    "mediaPlan": {
+      "type": "strings",
+      "label": "出稿媒体",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "produce",
+      "label": "制作",
+      "kind": "start",
+      "roles": [
+        "ad-creative"
+      ]
+    },
+    {
+      "id": "claim-review",
+      "label": "根拠/権利審査",
+      "kind": "task",
+      "roles": [
+        "ad-compliance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "media-approval",
+      "label": "媒体承認",
+      "kind": "approval",
+      "roles": [
+        "media-planning",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "reserve",
+      "label": "予約",
+      "kind": "task",
+      "roles": [
+        "media-buyer"
+      ]
+    },
+    {
+      "id": "place",
+      "label": "出稿",
+      "kind": "effect",
+      "destination": "synthetic-ad-network"
+    },
+    {
+      "id": "stop",
+      "label": "停止",
+      "kind": "effect",
+      "destination": "synthetic-ad-network"
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "根拠のない表示",
+      "stage": "claim-review"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "根拠のない表示",
+      "approval": "media-approval",
+      "effect": "place"
+    },
+    {
+      "type": "terminal",
+      "counterexample": "停止後の再出稿"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "creativeId": "synthetic-creative-0001",
+      "adClaims": [
+        "当社従来品比で20%軽量（合成）"
+      ],
+      "mediaPlan": [
+        "synthetic-search-ads",
+        "synthetic-display-ads"
+      ]
+    }
+  }
+}

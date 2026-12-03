@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-906",
+  "id": "ent-906-email-crm-campaign",
+  "version": "1.0.0",
+  "title": "メール・CRM施策",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（CRM）",
+    "assignee": "CRM施策担当",
+    "approvers": [
+      "CRM責任者",
+      "個人情報保護担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "email-marketing",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの配信内容を、配信同意が有効な合成受信者にのみ合成メール配信基盤（参照システム）経由で送信する。実在の宛先への送信は行わない。特定電子メール法等のオプトイン要件・表示義務は導入先の法務責任者による確認を要する。",
+    "cancellation": "配信前は起案者または主管が取消できる。配信後は取消せず、停止工程で以後の送信を止め、配信停止の申出を同意記録へ反映する。",
+    "recovery": "配信結果が不明な場合は同一操作IDで参照システムを照合し二重配信しない。配信拒否者が含まれる場合や承認後に差し込みデータが変わった場合は配信を拒否し、取消して対象抽出から再起案する。"
+  },
+  "attributes": {
+    "customerAccount": {
+      "type": "string",
+      "label": "対象顧客アカウント（合成）",
+      "required": true
+    },
+    "recipientIds": {
+      "type": "strings",
+      "label": "配信対象者（合成ID）",
+      "required": true
+    },
+    "mergeRecordRefs": {
+      "type": "strings",
+      "label": "差し込みデータ（アカウント:レコード）",
+      "required": true
+    },
+    "segmentName": {
+      "type": "string",
+      "label": "セグメント名",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "extract",
+      "label": "対象抽出",
+      "kind": "start",
+      "roles": [
+        "crm-operator"
+      ]
+    },
+    {
+      "id": "exclusion-check",
+      "label": "除外/同意確認",
+      "kind": "task",
+      "roles": [
+        "crm-compliance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "crm-manager",
+        "privacy"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "deliver",
+      "label": "配信",
+      "kind": "effect",
+      "destination": "synthetic-mail-relay"
+    },
+    {
+      "id": "stop",
+      "label": "停止",
+      "kind": "task",
+      "roles": [
+        "crm-operator-lead"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "consent",
+      "counterexample": "配信拒否者への再送",
+      "subjectAttribute": "recipientIds",
+      "purpose": "email-marketing",
+      "stages": [
+        "exclusion-check",
+        "deliver"
+      ]
+    },
+    {
+      "type": "boundary",
+      "counterexample": "他顧客情報混入",
+      "attribute": "mergeRecordRefs",
+      "ownerAttribute": "customerAccount"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "他顧客情報混入",
+      "approval": "approval",
+      "effect": "deliver"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerAccount": "synthetic-account-a",
+      "recipientIds": [
+        "synthetic-recipient-001",
+        "synthetic-recipient-002"
+      ],
+      "mergeRecordRefs": [
+        "synthetic-account-a:profile-001",
+        "synthetic-account-a:offer-002"
+      ],
+      "segmentName": "合成セグメント 休眠顧客"
+    }
+  }
+}

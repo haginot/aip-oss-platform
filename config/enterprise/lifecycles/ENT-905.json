@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-905",
+  "id": "ent-905-lead-consent",
+  "version": "1.0.0",
+  "title": "リード・同意管理",
+  "department": "マーケティング",
+  "governance": {
+    "owner": "マーケティング部長（デマンドジェネレーション）",
+    "assignee": "マーケティングオペレーション担当",
+    "approvers": [
+      "個人情報保護担当（同意証跡・削除）",
+      "営業企画責任者（引渡し受入）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "lead-management",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "同意が有効なリードのみを合成営業CRM（参照システム）へ引き渡す。実在の個人情報・実送信は扱わない。同意文言・第三者提供・保存期間の適法性は導入先の個人情報保護責任者による確認を要する。",
+    "cancellation": "引渡し前は起案者または主管が取消できる。同意撤回を受けた場合は直ちに取消し、所定の削除手順で保有データを消去する。",
+    "recovery": "引渡し結果が不明な場合は同一操作IDで参照システムを照合し二重登録しない。同意撤回後の工程・引渡しは拒否されるため、取消して削除記録のみを残す。同一人物の重複リードは重複照合キーで一件に統合する。"
+  },
+  "attributes": {
+    "leadId": {
+      "type": "string",
+      "label": "データ主体ID（合成）",
+      "required": true
+    },
+    "leadKey": {
+      "type": "string",
+      "label": "重複照合キー（正規化済み・合成）",
+      "required": true
+    },
+    "leadSource": {
+      "type": "string",
+      "label": "獲得経路",
+      "required": true
+    },
+    "scoringSignals": {
+      "type": "strings",
+      "label": "選別に用いる項目",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "acquire",
+      "label": "獲得",
+      "kind": "start",
+      "roles": [
+        "marketing-ops"
+      ]
+    },
+    {
+      "id": "consent-evidence",
+      "label": "同意証跡",
+      "kind": "task",
+      "roles": [
+        "privacy-officer"
+      ]
+    },
+    {
+      "id": "dedupe",
+      "label": "重複照合",
+      "kind": "task",
+      "roles": [
+        "marketing-ops-reviewer"
+      ]
+    },
+    {
+      "id": "screening",
+      "label": "選別",
+      "kind": "task",
+      "roles": [
+        "marketing-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "handoff",
+      "label": "営業引渡し",
+      "kind": "effect",
+      "destination": "synthetic-sales-crm"
+    },
+    {
+      "id": "delete",
+      "label": "削除",
+      "kind": "task",
+      "roles": [
+        "privacy-officer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "consent",
+      "counterexample": "同意撤回後の追跡",
+      "subjectAttribute": "leadId",
+      "purpose": "lead-nurturing",
+      "stages": [
+        "consent-evidence",
+        "dedupe",
+        "screening",
+        "handoff"
+      ]
+    },
+    {
+      "type": "unique",
+      "counterexample": "同意撤回後の追跡",
+      "attributes": [
+        "leadKey"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "過剰な個人推定",
+      "attribute": "scoringSignals",
+      "allowed": [
+        "company-size",
+        "industry",
+        "declared-interest",
+        "content-downloads",
+        "event-attendance"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "同意証跡のないリード利用",
+      "stage": "consent-evidence"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "leadId": "synthetic-lead-0001",
+      "leadKey": "synthetic-leadkey-0001",
+      "leadSource": "synthetic-webinar",
+      "scoringSignals": [
+        "industry",
+        "declared-interest"
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1101",
+  "id": "ent-1101-customer-support",
+  "version": "1.0.0",
+  "title": "問い合わせ・サポート",
+  "department": "カスタマーサポート",
+  "governance": {
+    "owner": "カスタマーサポート部長",
+    "assignee": "サポート受付担当（受付）、本人確認担当（本人/契約確認）、サポートエンジニア（調査・回答）",
+    "approvers": [
+      "本人確認担当（受付者とは別の担当者）",
+      "サポートリーダー（解決判定）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "customer-support",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "調査結果を合成サポートポータル（参照システム）経由で問い合わせ元の顧客へ回答する。実顧客への送信は行わない。本人確認の方法、個人情報保護法等の要件、保存期間は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "回答前は起票者または主管（owner権限）が理由を記録して取消できる。回答の結果が未確定の間は取消できない。",
+    "recovery": "回答結果が不明な場合は同一操作IDで参照システムを照合し、二重に回答しない。本人確認後に顧客の差替えが必要になった場合は案件を取消し、正しい顧客で再受付して本人確認からやり直す。"
+  },
+  "attributes": {
+    "customerId": {
+      "type": "string",
+      "label": "顧客ID（合成）",
+      "required": true
+    },
+    "contractId": {
+      "type": "string",
+      "label": "契約番号（合成）",
+      "required": true
+    },
+    "inquiryChannel": {
+      "type": "string",
+      "label": "受付チャネル",
+      "required": true
+    },
+    "answerSources": {
+      "type": "strings",
+      "label": "回答に使う記録（顧客ID:記録ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "support-desk"
+      ]
+    },
+    {
+      "id": "verify-identity",
+      "label": "本人/契約確認",
+      "kind": "task",
+      "roles": [
+        "support-verifier"
+      ]
+    },
+    {
+      "id": "investigate",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "support-engineer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "answer",
+      "label": "回答",
+      "kind": "effect",
+      "roles": [
+        "support-engineer"
+      ],
+      "destination": "synthetic-support-portal"
+    },
+    {
+      "id": "resolve",
+      "label": "解決",
+      "kind": "task",
+      "roles": [
+        "support-lead"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "identityVerified",
+      "counterexample": "顧客なりすまし",
+      "verify": "verify-identity",
+      "stages": [
+        "investigate",
+        "answer"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "顧客なりすまし",
+      "stage": "verify-identity"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "別顧客への回答混入",
+      "stage": "verify-identity",
+      "attributes": [
+        "customerId",
+        "contractId"
+      ]
+    },
+    {
+      "type": "boundary",
+      "counterexample": "別顧客への回答混入",
+      "attribute": "answerSources",
+      "ownerAttribute": "customerId"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerId": "cust-syn-1101",
+      "contractId": "ctr-syn-1101-01",
+      "inquiryChannel": "web-form",
+      "answerSources": [
+        "cust-syn-1101:ticket-0001",
+        "cust-syn-1101:usage-log-0002"
+      ]
+    }
+  }
+}

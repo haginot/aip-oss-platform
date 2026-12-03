@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1208",
+  "id": "ent-1208-audit-evidence-provision",
+  "version": "1.0.0",
+  "title": "監査対応・財務証明",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "経理部長（監査対応主管）",
+    "assignee": "監査対応窓口担当者（依頼受付・対象確認）および証拠抽出担当者",
+    "approvers": [
+      "経理部長（提供内容の確認）",
+      "法務担当（開示範囲・秘匿情報の確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "audit-evidence-provision",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認版の証拠パッケージを合成の監査人ポータル（参照システム）へ提供する。実在の監査法人・監査人への提供は行わない。提供可能な情報の範囲、個人情報・秘匿特権情報の扱い、監査契約上の守秘条件など会社・法令固有の判断は導入先責任者と専門家の検証を要する。",
+    "cancellation": "提供前は起票者または経理部長が理由を記録して取消できる。監査人による依頼の取下げや範囲変更の際は取消して再受付する。提供後は取消さず、誤提供が判明した場合は監査人への回収・削除依頼を別案件で起票する。",
+    "recovery": "提供結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。二重提供はしない。承認で差戻すと証拠抽出工程に戻り再抽出する。"
+  },
+  "attributes": {
+    "auditRequestId": {
+      "type": "string",
+      "label": "監査依頼番号",
+      "required": true
+    },
+    "auditorId": {
+      "type": "string",
+      "label": "監査人ID（合成）",
+      "required": true
+    },
+    "auditPeriod": {
+      "type": "string",
+      "label": "対象期間（開始/終了）",
+      "required": true
+    },
+    "auditedParties": {
+      "type": "strings",
+      "label": "監査対象の担当者・部門（証拠の作成者）",
+      "required": true
+    },
+    "disclosureCategories": {
+      "type": "strings",
+      "label": "提供する証拠区分",
+      "required": true
+    },
+    "evidenceItemCount": {
+      "type": "integer",
+      "label": "提供件数",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "依頼受付",
+      "kind": "start",
+      "roles": [
+        "audit-liaison"
+      ]
+    },
+    {
+      "id": "scope-check",
+      "label": "対象確認",
+      "kind": "task",
+      "roles": [
+        "audit-coordinator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "extraction",
+      "label": "証拠抽出",
+      "kind": "task",
+      "roles": [
+        "evidence-custodian"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "audit-response-manager",
+        "legal-reviewer"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "delivery",
+      "label": "提供",
+      "kind": "effect",
+      "roles": [
+        "audit-coordinator"
+      ],
+      "destination": "synthetic-auditor-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "conflict",
+      "counterexample": "監査対象への証拠改変権限",
+      "stages": [
+        "scope-check",
+        "extraction",
+        "approval"
+      ],
+      "attribute": "auditedParties"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "監査対象への証拠改変権限",
+      "approval": "approval",
+      "effect": "delivery"
+    },
+    {
+      "type": "audience",
+      "counterexample": "過剰開示",
+      "attribute": "disclosureCategories",
+      "allowed": [
+        "trial-balance",
+        "general-ledger",
+        "journal-entries",
+        "subledger",
+        "bank-confirmation",
+        "receivable-confirmation",
+        "fixed-asset-register",
+        "inventory-count",
+        "contract-summary"
+      ]
+    },
+    {
+      "type": "redaction",
+      "counterexample": "過剰開示",
+      "patterns": [
+        "(個人番号|マイナンバー)\\s*[:：]?\\s*[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}"
+      ],
+      "example": "個人番号: 0000-0000-0000"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "auditRequestId": "SYN-AUD-REQ-2099-001",
+      "auditorId": "synthetic-audit-firm-01",
+      "auditPeriod": "2098-04-01/2099-03-31",
+      "auditedParties": [
+        "synthetic-process-owner-ap-01",
+        "synthetic-process-owner-ar-01"
+      ],
+      "disclosureCategories": [
+        "trial-balance",
+        "general-ledger",
+        "bank-confirmation"
+      ],
+      "evidenceItemCount": 25
+    }
+  }
+}

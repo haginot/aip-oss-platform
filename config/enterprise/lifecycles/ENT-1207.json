@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1207",
+  "id": "ent-1207-fixed-asset-inventory-valuation",
+  "version": "1.0.0",
+  "title": "固定資産・棚卸評価",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "経理部長（固定資産・棚卸資産主管）",
+    "assignee": "管財担当者（取得連携・台帳登録・棚卸）および固定資産会計担当者（償却案）",
+    "approvers": [
+      "管財責任者",
+      "経理責任者"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "asset-valuation",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信なし。取得・台帳・償却・棚卸・除却は合成の資産台帳データ上の記録としてのみ保持し、実会計システム・廃棄業者・償却資産申告への連携は行わない。償却方法・耐用年数・評価方法・除却基準など会社・法令固有の判断は導入先責任者と公認会計士・税理士等の専門家の検証を要する。",
+    "cancellation": "除却承認前は起票者または経理部長が理由を記録して取消できる。除却承認後は取消さず、誤除却が判明した場合は資産の再計上を別案件で起票する。",
+    "recovery": "障害時は同一操作IDで再実行し、二重計上しない。除却承認で差戻すと棚卸工程に戻り、現物確認の根拠を添付して再実施する。台帳確定後に計算規則の誤りが判明した場合は本件を取消し、承認済みの規則で再起票する。"
+  },
+  "attributes": {
+    "assetId": {
+      "type": "string",
+      "label": "資産番号",
+      "required": true
+    },
+    "assetCategory": {
+      "type": "string",
+      "label": "資産区分",
+      "required": true
+    },
+    "siteCode": {
+      "type": "string",
+      "label": "設置場所",
+      "required": true
+    },
+    "acquisitionDate": {
+      "type": "date",
+      "label": "取得日",
+      "required": true
+    },
+    "acquisitionCost": {
+      "type": "integer",
+      "label": "取得価額（円）",
+      "required": true
+    },
+    "calculationRule": {
+      "type": "string",
+      "label": "償却計算規則（方法/耐用月数）",
+      "required": true
+    },
+    "bookValue": {
+      "type": "integer",
+      "label": "帳簿価額（円）",
+      "required": true
+    },
+    "disposalReason": {
+      "type": "string",
+      "label": "除却理由",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "acquisition-sync",
+      "label": "取得連携",
+      "kind": "start",
+      "roles": [
+        "asset-clerk"
+      ]
+    },
+    {
+      "id": "register",
+      "label": "台帳",
+      "kind": "task",
+      "roles": [
+        "asset-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "depreciation-plan",
+      "label": "償却案",
+      "kind": "task",
+      "roles": [
+        "depreciation-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "stocktake",
+      "label": "棚卸",
+      "kind": "task",
+      "roles": [
+        "stocktake-staff"
+      ]
+    },
+    {
+      "id": "disposal-approval",
+      "label": "除却承認",
+      "kind": "approval",
+      "roles": [
+        "asset-manager",
+        "accounting-manager"
+      ],
+      "quorum": 2
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "計算規則の未承認変更",
+      "stage": "register",
+      "attributes": [
+        "calculationRule"
+      ]
+    },
+    {
+      "type": "verifiedChange",
+      "counterexample": "計算規則の未承認変更",
+      "attribute": "calculationRule",
+      "verify": "depreciation-plan"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "無断除却",
+      "stage": "stocktake"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "無断除却",
+      "stages": [
+        "stocktake",
+        "disposal-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "assetId": "SYN-FA-000123",
+      "assetCategory": "tools-furniture-fixtures",
+      "siteCode": "synthetic-site-01",
+      "acquisitionDate": "2096-04-01",
+      "acquisitionCost": 1800000,
+      "calculationRule": "straight-line/60m",
+      "bookValue": 720000,
+      "disposalReason": "破損により使用不能（合成データ）"
+    }
+  }
+}

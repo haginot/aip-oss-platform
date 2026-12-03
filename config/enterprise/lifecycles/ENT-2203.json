@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2203",
+  "id": "ent-2203-merger-integration",
+  "version": "1.0.0",
+  "title": "M&A・組織再編",
+  "department": "経営企画（M&A）",
+  "governance": {
+    "owner": "経営企画部長（M&A主管）",
+    "assignee": "M&A担当者（案件起案）、コンプライアンス担当（情報隔壁・インサイダーリスト管理）、PMI責任者（統合）",
+    "approvers": [
+      "法務部長",
+      "取締役会事務局（取締役会決議の記録）"
+    ],
+    "classification": "RESTRICTED",
+    "purpose": "m-and-a-integration",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成のグループ権限レジストリ（参照システム）へ承認版の統制再設定を送信する。実在の権限・ID管理システムへの反映、実在企業の情報、実際の開示は行わない。インサイダー取引規制・競争法上の届出や統合前の情報交換制限など法域固有の判断は、有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "統制再設定の送信前は起案者または主管が理由を記録して取消できる。取消すると統合期間の暫定アクセスは即時に失効し、案件内容は情報隔壁の参加者以外に引き続き非開示とする。送信後は取消せず、新しい再編案件で是正する。",
+    "recovery": "統制再設定の結果が不明な場合は同一操作IDで参照システムを照合し、二重に権限を再設定しない。承認後に内容が変わった場合は送信を拒否するため、承認からやり直す。クロージング前の統合は拒否されるので、クロージング日を確認してから再実行する。"
+  },
+  "attributes": {
+    "dealCode": {
+      "type": "string",
+      "label": "案件コードネーム",
+      "required": true
+    },
+    "targetEntity": {
+      "type": "string",
+      "label": "対象会社（合成ID）",
+      "required": true
+    },
+    "dealStructure": {
+      "type": "string",
+      "label": "取引スキーム",
+      "required": true
+    },
+    "closingDate": {
+      "type": "date",
+      "label": "クロージング日",
+      "required": true
+    },
+    "insiderList": {
+      "type": "strings",
+      "label": "インサイダーリスト（合成ID）",
+      "required": true
+    },
+    "transitionalAccessGrantees": {
+      "type": "strings",
+      "label": "統合期間の暫定アクセス対象（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "deal",
+      "label": "案件",
+      "kind": "start",
+      "roles": [
+        "corporate-development"
+      ]
+    },
+    {
+      "id": "info-barrier",
+      "label": "情報隔壁",
+      "kind": "task",
+      "roles": [
+        "compliance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "due-diligence",
+      "label": "DD",
+      "kind": "task",
+      "roles": [
+        "due-diligence-lead"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "legal",
+        "board-office"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "integration",
+      "label": "統合",
+      "kind": "task",
+      "roles": [
+        "pmi-lead"
+      ]
+    },
+    {
+      "id": "control-reset",
+      "label": "統制再設定",
+      "kind": "effect",
+      "destination": "synthetic-group-entitlement-registry"
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "未公表情報漏洩",
+      "until": "integration"
+    },
+    {
+      "type": "notBefore",
+      "counterexample": "買収前の権限統合",
+      "attribute": "closingDate",
+      "stages": [
+        "integration"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "買収前の権限統合",
+      "attribute": "transitionalAccessGrantees",
+      "from": "integration"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認版と異なる統制再設定",
+      "approval": "approval",
+      "effect": "control-reset"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "dealCode": "synthetic-deal-orion",
+      "targetEntity": "synthetic-target-co-07",
+      "dealStructure": "share-acquisition",
+      "closingDate": "2000-04-01T00:00:00Z",
+      "insiderList": [
+        "synthetic-insider-001",
+        "synthetic-insider-002"
+      ],
+      "transitionalAccessGrantees": [
+        "synthetic-pmi-member-011"
+      ]
+    }
+  }
+}

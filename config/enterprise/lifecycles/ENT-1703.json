@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1703",
+  "id": "ent-1703-internal-control-testing",
+  "version": "1.0.0",
+  "title": "内部統制評価",
+  "department": "内部統制",
+  "governance": {
+    "owner": "内部統制推進部長",
+    "assignee": "統制から独立した評価担当者（サンプル抽出・評価）および統制オーナー（統制定義・是正）",
+    "approvers": [
+      "内部統制推進部長（不備の重要度判定）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "internal-control-assessment",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。評価結果は合成データ上の記録のみで、実在の監査法人・監督当局への提出や内部統制報告書の作成は行わない。サンプル数・不備の重要度・開示すべき重要な不備の判断は、導入先責任者と監査人など有資格の専門家による検証を前提とする。",
+    "cancellation": "サンプル抽出前は統制オーナーまたは内部統制推進部長（owner）が理由を記録して取消できる。抽出後は取消せず、評価・不備判定を経て結論を記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。サンプルは案件IDから決定的に再計算でき、母集団・抽出結果は確定後に変更できない。"
+  },
+  "attributes": {
+    "controlId": {
+      "type": "string",
+      "label": "統制ID（合成）",
+      "required": true
+    },
+    "controlDescription": {
+      "type": "string",
+      "label": "統制の内容",
+      "required": true
+    },
+    "population": {
+      "type": "strings",
+      "label": "母集団（合成の取引ID）",
+      "required": true
+    },
+    "sample": {
+      "type": "strings",
+      "label": "抽出サンプル（システム決定）",
+      "required": false
+    },
+    "deficiencySeverity": {
+      "type": "string",
+      "label": "不備の重要度",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "define",
+      "label": "統制定義",
+      "kind": "start",
+      "roles": [
+        "control-owner"
+      ]
+    },
+    {
+      "id": "sample",
+      "label": "サンプル抽出",
+      "kind": "task",
+      "roles": [
+        "control-tester"
+      ],
+      "edit": true
+    },
+    {
+      "id": "evaluate",
+      "label": "評価",
+      "kind": "task",
+      "roles": [
+        "control-tester"
+      ],
+      "edit": true
+    },
+    {
+      "id": "deficiency",
+      "label": "不備",
+      "kind": "approval",
+      "roles": [
+        "icfr-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "remediate",
+      "label": "是正",
+      "kind": "task",
+      "roles": [
+        "remediation-owner"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "都合のよいサンプル選別",
+      "stage": "define",
+      "attributes": [
+        "population"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "都合のよいサンプル選別",
+      "stage": "sample",
+      "attributes": [
+        "sample"
+      ]
+    },
+    {
+      "type": "systemSample",
+      "counterexample": "都合のよいサンプル選別",
+      "population": "population",
+      "sample": "sample",
+      "size": 3,
+      "stage": "sample"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "統制オーナーによる自己評価",
+      "stages": [
+        "evaluate"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "controlId": "synthetic-ctl-ap-03",
+      "controlDescription": "合成：100万円以上の支払は経理課長が請求書と発注書を照合して承認する",
+      "population": [
+        "synthetic-txn-0001",
+        "synthetic-txn-0002",
+        "synthetic-txn-0003",
+        "synthetic-txn-0004",
+        "synthetic-txn-0005",
+        "synthetic-txn-0006",
+        "synthetic-txn-0007",
+        "synthetic-txn-0008",
+        "synthetic-txn-0009",
+        "synthetic-txn-0010",
+        "synthetic-txn-0011",
+        "synthetic-txn-0012"
+      ],
+      "deficiencySeverity": "none-identified"
+    }
+  }
+}

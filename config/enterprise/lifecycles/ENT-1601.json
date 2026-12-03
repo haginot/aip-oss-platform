@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1601",
+  "id": "ent-1601-legal-consultation",
+  "version": "1.0.0",
+  "title": "法律相談・法務審査",
+  "department": "法務",
+  "governance": {
+    "owner": "法務部長",
+    "assignee": "法務担当者（社内弁護士・法務スタッフ。守秘分類・調査・回答案作成）",
+    "approvers": [
+      "有資格の弁護士（社内弁護士または外部顧問弁護士）"
+    ],
+    "classification": "STRICT",
+    "purpose": "legal-advice",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "専門家レビュー済みの回答を合成の回答受付窓口（参照システム）へ送付する。実在の相談者・弁護士・案件への送付は行わない。秘匿特権の成否・保存期間・法域ごとの扱いは、有資格の専門家と導入先責任者による検証を前提とし、本定義は法的判断を代替しない。",
+    "cancellation": "回答送付前は相談者または法務部長（owner）が理由を記録して取消できる。送付後は取消せず、訂正が必要な場合は新規相談として起案する。",
+    "recovery": "回答送付の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。二重送付はしない。"
+  },
+  "attributes": {
+    "matterType": {
+      "type": "string",
+      "label": "相談類型",
+      "required": true
+    },
+    "requestingDepartment": {
+      "type": "string",
+      "label": "相談部署（合成ID）",
+      "required": true
+    },
+    "privilegeStatus": {
+      "type": "string",
+      "label": "守秘・秘匿特権区分",
+      "required": true
+    },
+    "privilegedDistribution": {
+      "type": "strings",
+      "label": "回答の共有先（秘匿特権を維持できる範囲）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "consult",
+      "label": "相談",
+      "kind": "start",
+      "roles": [
+        "legal-requester"
+      ]
+    },
+    {
+      "id": "classify",
+      "label": "守秘分類",
+      "kind": "task",
+      "roles": [
+        "legal-counsel"
+      ],
+      "edit": true
+    },
+    {
+      "id": "research",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "legal-counsel"
+      ],
+      "edit": true
+    },
+    {
+      "id": "expert-review",
+      "label": "専門家レビュー",
+      "kind": "approval",
+      "roles": [
+        "qualified-attorney"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "answer",
+      "label": "回答",
+      "kind": "effect",
+      "roles": [
+        "legal-counsel"
+      ],
+      "destination": "synthetic-legal-advice-desk"
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "秘匿特権/法務機密の共有漏れ",
+      "attribute": "privilegedDistribution",
+      "allowed": [
+        "requesting-department-head",
+        "legal-department",
+        "external-counsel"
+      ]
+    },
+    {
+      "type": "embargo",
+      "counterexample": "秘匿特権/法務機密の共有漏れ",
+      "until": "research"
+    },
+    {
+      "type": "purpose",
+      "counterexample": "秘匿特権/法務機密の共有漏れ",
+      "allowed": [
+        "legal-advice"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "回答起案者による専門家レビューの自己承認",
+      "stages": [
+        "research",
+        "expert-review"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "専門家レビュー前または改変後の回答送付",
+      "approval": "expert-review",
+      "effect": "answer"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "matterType": "contract-liability-review",
+      "requestingDepartment": "synthetic-sales-division",
+      "privilegeStatus": "attorney-client-privileged",
+      "privilegedDistribution": [
+        "requesting-department-head",
+        "legal-department"
+      ]
+    }
+  }
+}

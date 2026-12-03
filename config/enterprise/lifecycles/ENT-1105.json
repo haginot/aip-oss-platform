@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1105",
+  "id": "ent-1105-complaint-escalation",
+  "version": "1.0.0",
+  "title": "苦情・顧客エスカレーション",
+  "department": "カスタマーサポート",
+  "governance": {
+    "owner": "お客様相談室長",
+    "assignee": "相談窓口担当（受付）、品質管理担当（証拠保全）、対応責任者（責任者割当・終結通知）",
+    "approvers": [
+      "カスタマーサービス部長（対応方針）",
+      "コンプライアンス担当（報復・不利益取扱いの確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "complaint-escalation",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの回答・終結通知を合成顧客ポータル（参照システム）経由で申出人へ送る。実顧客への送信は行わない。苦情対応の規格（ISO 10002 等）や業界規程、個人情報の取扱い、保存期間は会社・業種・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "取消は起票者または主管（owner権限）のみが理由を記録して行える。取消は削除ではなく終了扱いで、保全証跡・履歴・監査ログは保全期限まで保持する。終結通知の結果が未確定の間は取消できない。",
+    "recovery": "終結通知の結果が不明な場合は同一操作IDで参照システムを照合し、二重に送信しない。苦情対象者の関与や申出人への不利益措置が判明した場合は承認を差し戻し、別の責任者で対応をやり直す。"
+  },
+  "attributes": {
+    "complainantRef": {
+      "type": "string",
+      "label": "申出人ID（合成）",
+      "required": true
+    },
+    "complaintSummary": {
+      "type": "string",
+      "label": "苦情の要旨",
+      "required": true
+    },
+    "severity": {
+      "type": "string",
+      "label": "重大度",
+      "required": true
+    },
+    "implicatedStaff": {
+      "type": "strings",
+      "label": "苦情の対象となった従業員ID",
+      "required": true
+    },
+    "responseMeasures": {
+      "type": "strings",
+      "label": "対応措置",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "cs-agent"
+      ]
+    },
+    {
+      "id": "preserve-evidence",
+      "label": "証拠保全",
+      "kind": "task",
+      "roles": [
+        "cs-quality"
+      ]
+    },
+    {
+      "id": "assign-owner",
+      "label": "責任者割当",
+      "kind": "task",
+      "roles": [
+        "cs-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "response-approval",
+      "label": "対応承認",
+      "kind": "approval",
+      "roles": [
+        "cs-director",
+        "compliance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "close",
+      "label": "終結",
+      "kind": "effect",
+      "roles": [
+        "cs-manager"
+      ],
+      "destination": "synthetic-customer-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "不都合な苦情削除",
+      "stage": "preserve-evidence"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "不都合な苦情削除",
+      "stage": "preserve-evidence",
+      "attributes": [
+        "complainantRef",
+        "complaintSummary",
+        "severity"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "報復的対応",
+      "stages": [
+        "assign-owner",
+        "response-approval"
+      ],
+      "attribute": "implicatedStaff"
+    },
+    {
+      "type": "prohibited",
+      "counterexample": "報復的対応",
+      "attribute": "responseMeasures",
+      "values": [
+        "契約解除",
+        "サービス利用制限",
+        "苦情取下げ要求",
+        "申出人情報の開示"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "報復的対応",
+      "approval": "response-approval",
+      "effect": "close"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "complainantRef": "complainant-syn-1105",
+      "complaintSummary": "合成データ: 窓口対応の遅延と説明不足に関する申出",
+      "severity": "高",
+      "implicatedStaff": [
+        "synthetic-staff-0517"
+      ],
+      "responseMeasures": [
+        "謝罪と経緯説明",
+        "再発防止策の提示"
+      ]
+    }
+  }
+}

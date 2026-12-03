@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1606",
+  "id": "ent-1606-corporate-governance-filing",
+  "version": "1.0.0",
+  "title": "法人・株主・機関運営",
+  "department": "ガバナンス",
+  "governance": {
+    "owner": "取締役会事務局長（総務・法務担当役員の所管）",
+    "assignee": "取締役会事務局担当者（法定事項登録、手続、期限確認）",
+    "approvers": [
+      "取締役（決議。定足数2）",
+      "司法書士または弁護士（専門家審査）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "corporate-governance-filing",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP",
+      "SG",
+      "US"
+    ],
+    "externalEffect": "決議どおりの届出データを合成の商業登記窓口（参照システム）へ送信する。実在の法務局・海外登記機関への申請や実在法人の登記は行わない。決議機関の権限、法域ごとの登記・届出要件と期限の判断は、各法域の有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "決議前は起案者または事務局長（owner）が理由を記録して取消できる。決議後・届出後は取消せず、誤りは新たな決議・更正手続として起案する。",
+    "recovery": "届出の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。決議後に内容が変わった場合は届出を拒否し、再決議を求める。"
+  },
+  "attributes": {
+    "entityId": {
+      "type": "string",
+      "label": "対象法人（合成ID）",
+      "required": true
+    },
+    "statutoryMatter": {
+      "type": "string",
+      "label": "法定事項",
+      "required": true
+    },
+    "competentBody": {
+      "type": "string",
+      "label": "法令・定款上の決議機関",
+      "required": true
+    },
+    "resolvingBody": {
+      "type": "string",
+      "label": "決議した機関",
+      "required": true
+    },
+    "entityJurisdiction": {
+      "type": "string",
+      "label": "設立準拠法域",
+      "required": true
+    },
+    "requirementJurisdictions": {
+      "type": "strings",
+      "label": "適用した要件チェックリストの法域",
+      "required": true
+    },
+    "filingDueDate": {
+      "type": "date",
+      "label": "届出期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "register",
+      "label": "法定事項登録",
+      "kind": "start",
+      "roles": [
+        "board-secretariat"
+      ]
+    },
+    {
+      "id": "resolve",
+      "label": "決議",
+      "kind": "approval",
+      "roles": [
+        "board-director"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "expert-review",
+      "label": "専門家審査",
+      "kind": "task",
+      "roles": [
+        "corporate-law-expert"
+      ]
+    },
+    {
+      "id": "file",
+      "label": "手続",
+      "kind": "effect",
+      "roles": [
+        "filing-officer"
+      ],
+      "destination": "synthetic-commercial-registry"
+    },
+    {
+      "id": "deadline-check",
+      "label": "期限確認",
+      "kind": "task",
+      "roles": [
+        "filing-officer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "match",
+      "counterexample": "権限のない決議",
+      "left": "resolvingBody",
+      "right": "competentBody"
+    },
+    {
+      "type": "jurisdiction",
+      "counterexample": "法域別要件の混同",
+      "attribute": "entityJurisdiction",
+      "allowed": [
+        "JP",
+        "SG",
+        "US"
+      ],
+      "allowedAttribute": "requirementJurisdictions"
+    },
+    {
+      "type": "qualification",
+      "counterexample": "無資格者による専門家審査",
+      "stage": "expert-review",
+      "qualification": "corporate-law-expert"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "決議内容と異なる届出",
+      "approval": "resolve",
+      "effect": "file"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "entityId": "synthetic-entity-jp-01",
+      "statutoryMatter": "representative-director-change-registration",
+      "competentBody": "board-of-directors",
+      "resolvingBody": "board-of-directors",
+      "entityJurisdiction": "JP",
+      "requirementJurisdictions": [
+        "JP"
+      ],
+      "filingDueDate": "2099-12-31"
+    }
+  }
+}

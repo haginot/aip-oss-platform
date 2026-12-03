@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1605",
+  "id": "ent-1605-anti-bribery-coi-declaration",
+  "version": "1.0.0",
+  "title": "贈収賄・利益相反申告",
+  "department": "コンプライアンス",
+  "governance": {
+    "owner": "コンプライアンス部長",
+    "assignee": "申告者（社員）およびコンプライアンス審査担当者（相手方・金額審査、記録、再評価）",
+    "approvers": [
+      "コンプライアンス承認者",
+      "コンプライアンス部長（同一申告者の未完了申告の合計額が閾値を超える場合）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "anti-bribery-coi-review",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP",
+      "US",
+      "GB"
+    ],
+    "externalEffect": "外部への送信は行わない。贈答・接待・利益相反の記録は合成データ上の台帳記録のみで、実在の相手方・公務員・取引先への連絡や支払は行わない。公務員該当性、閾値の金額、不正競争防止法・FCPA・UK Bribery Act 等の適用判断は有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "承認前は申告者またはコンプライアンス部長（owner）が理由を記録して取消できる。承認後は取消せず、事後の変更は再評価工程で記録する。",
+    "recovery": "コマンドが中断した場合は同一操作IDで再実行し、版番号で二重更新を防ぐ。閾値判定は同一申告者の未完了申告を合算して承認時に再計算する。"
+  },
+  "attributes": {
+    "counterpartyId": {
+      "type": "string",
+      "label": "相手方（合成ID）",
+      "required": true
+    },
+    "counterpartyType": {
+      "type": "string",
+      "label": "相手方区分",
+      "required": true
+    },
+    "benefitType": {
+      "type": "string",
+      "label": "供与・受領の種類",
+      "required": true
+    },
+    "amountJpy": {
+      "type": "integer",
+      "label": "金額（円）",
+      "required": true
+    },
+    "businessPurpose": {
+      "type": "string",
+      "label": "業務上の目的",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "declare",
+      "label": "申告",
+      "kind": "start",
+      "roles": [
+        "employee-declarant"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "相手方/金額審査",
+      "kind": "task",
+      "roles": [
+        "compliance-reviewer"
+      ]
+    },
+    {
+      "id": "approve",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "compliance-approver"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "record",
+      "label": "記録",
+      "kind": "task",
+      "roles": [
+        "compliance-reviewer"
+      ]
+    },
+    {
+      "id": "reassess",
+      "label": "再評価",
+      "kind": "task",
+      "roles": [
+        "compliance-reviewer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "splitThreshold",
+      "counterexample": "分割申請による閾値回避",
+      "attribute": "amountJpy",
+      "threshold": 50000,
+      "approval": "approve",
+      "role": "compliance-head"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "審査者による承認の兼任",
+      "stages": [
+        "review",
+        "approve"
+      ]
+    },
+    {
+      "type": "prohibited",
+      "counterexample": "現金・金券による供与",
+      "attribute": "benefitType",
+      "values": [
+        "cash",
+        "cash-equivalent-gift-card"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "counterpartyId": "synthetic-counterparty-agency-12",
+      "counterpartyType": "private-business-partner",
+      "benefitType": "business-meal",
+      "amountJpy": 8000,
+      "businessPurpose": "合成：新製品説明会後の会食"
+    }
+  }
+}

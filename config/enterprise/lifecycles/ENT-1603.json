@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1603",
+  "id": "ent-1603-regulation-change",
+  "version": "1.0.0",
+  "title": "規程・法改正対応",
+  "department": "コンプライアンス",
+  "governance": {
+    "owner": "コンプライアンス部長",
+    "assignee": "コンプライアンス担当者（法令・規程の変更検知、影響評価、改定案作成）",
+    "approvers": [
+      "規程所管部門長",
+      "法務担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "regulatory-change-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの改定版規程を合成の社内ポータル（参照システム）へ周知する。実在の社員・取引先への周知や実在法令の解釈公表は行わない。施行日・経過措置・適用範囲の法的判断は有資格の専門家と導入先責任者による検証を前提とする。",
+    "cancellation": "周知前は起案者またはコンプライアンス部長（owner）が理由を記録して取消できる。周知後は取消せず、改定内容の誤りは新しい改定案件として起案する。",
+    "recovery": "周知の結果が不明な場合は同一操作IDで参照システムを照合し、未着の場合のみ同一操作IDで再送する。改定承認後の改定版・施行日は変更できず、変更が必要な場合は差戻しまたは新規案件とする。"
+  },
+  "attributes": {
+    "regulationId": {
+      "type": "string",
+      "label": "対象規程（合成ID）",
+      "required": true
+    },
+    "changeSource": {
+      "type": "string",
+      "label": "変更の契機（合成の法改正・通達）",
+      "required": true
+    },
+    "revisedVersion": {
+      "type": "string",
+      "label": "改定版の版番号",
+      "required": true
+    },
+    "appliedVersion": {
+      "type": "string",
+      "label": "業務で適用する版番号",
+      "required": true
+    },
+    "effectiveDate": {
+      "type": "date",
+      "label": "施行日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "detect",
+      "label": "変更検知",
+      "kind": "start",
+      "roles": [
+        "regulatory-monitor"
+      ]
+    },
+    {
+      "id": "impact",
+      "label": "影響評価",
+      "kind": "task",
+      "roles": [
+        "compliance-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approve-revision",
+      "label": "改定承認",
+      "kind": "approval",
+      "roles": [
+        "regulation-owner",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "announce",
+      "label": "周知",
+      "kind": "effect",
+      "roles": [
+        "compliance-analyst"
+      ],
+      "destination": "synthetic-intranet-portal"
+    },
+    {
+      "id": "apply-check",
+      "label": "適用確認",
+      "kind": "task",
+      "roles": [
+        "internal-control"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "notBefore",
+      "counterexample": "未施行規則の適用",
+      "attribute": "effectiveDate",
+      "stages": [
+        "apply-check"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "未施行規則の適用",
+      "stage": "approve-revision",
+      "attributes": [
+        "revisedVersion",
+        "effectiveDate"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "旧版規程使用",
+      "approval": "approve-revision",
+      "effect": "announce"
+    },
+    {
+      "type": "match",
+      "counterexample": "旧版規程使用",
+      "left": "appliedVersion",
+      "right": "revisedVersion"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "regulationId": "synthetic-reg-information-handling",
+      "changeSource": "合成：架空の個人情報取扱いガイドライン改正",
+      "revisedVersion": "v3.0",
+      "appliedVersion": "v3.0",
+      "effectiveDate": "2026-04-01"
+    }
+  }
+}

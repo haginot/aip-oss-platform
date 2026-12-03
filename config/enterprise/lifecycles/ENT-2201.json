@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2201",
+  "id": "ent-2201-strategy-execution",
+  "version": "1.0.0",
+  "title": "戦略から実行・評価",
+  "department": "経営企画",
+  "governance": {
+    "owner": "経営企画部長",
+    "assignee": "経営企画担当者（戦略・全社予算枠の起案、再配分）",
+    "approvers": [
+      "CFO（全社予算総額・人員上限の承認）",
+      "経営会議事務局（経営会議決議の記録）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "strategy-budget-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信はない。戦略・全社予算枠・部門配分・人員計画は合成データとして本基盤内に記録するだけで、実在の会計・予算・人事システムには反映しない。予算規程・決裁権限・会計上の取扱いなど会社固有の判断は、導入先の主管部門と有資格の専門家による検証が必要。",
+    "cancellation": "再配分の完了前は起案者または主管（経営企画部長）が理由を記録して取消できる。予算承認後の取消も監査ログに残り、取消後の案件は全操作を拒否する。再開する場合は新しい戦略案件として起案する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再送し、版番号と監査ログで二重記録がないことを確認する。全社予算総額と部門配分合計の不一致、または人員上限超過の入力は保存されないため、配分を修正して再提出する。全社枠の変更が必要な場合は取消して予算承認からやり直す。"
+  },
+  "attributes": {
+    "strategyTheme": {
+      "type": "string",
+      "label": "中期戦略テーマ",
+      "required": true
+    },
+    "fiscalYear": {
+      "type": "string",
+      "label": "対象年度",
+      "required": true
+    },
+    "companyBudgetTotal": {
+      "type": "integer",
+      "label": "全社予算総額（百万円）",
+      "required": true
+    },
+    "salesBudget": {
+      "type": "integer",
+      "label": "営業部門配分（百万円）",
+      "required": true
+    },
+    "productBudget": {
+      "type": "integer",
+      "label": "製品開発部門配分（百万円）",
+      "required": true
+    },
+    "operationsBudget": {
+      "type": "integer",
+      "label": "業務運営部門配分（百万円）",
+      "required": true
+    },
+    "companyHeadcountCap": {
+      "type": "integer",
+      "label": "全社人員上限（名）",
+      "required": true
+    },
+    "deptHeadcountPlanTotal": {
+      "type": "integer",
+      "label": "部門人員計画の合計（名）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "strategy",
+      "label": "戦略",
+      "kind": "start",
+      "roles": [
+        "corporate-planning"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "予算",
+      "kind": "approval",
+      "roles": [
+        "cfo",
+        "executive-committee"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "dept-targets",
+      "label": "部門目標",
+      "kind": "task",
+      "roles": [
+        "department-head"
+      ],
+      "edit": true
+    },
+    {
+      "id": "execution",
+      "label": "実行",
+      "kind": "task",
+      "roles": [
+        "department-head"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "評価",
+      "kind": "task",
+      "roles": [
+        "performance-evaluator"
+      ]
+    },
+    {
+      "id": "reallocation",
+      "label": "再配分",
+      "kind": "task",
+      "roles": [
+        "corporate-planning"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "部門最適による全社制約違反",
+      "stage": "budget",
+      "attributes": [
+        "companyBudgetTotal",
+        "companyHeadcountCap"
+      ]
+    },
+    {
+      "type": "sum",
+      "counterexample": "部門最適による全社制約違反",
+      "total": "companyBudgetTotal",
+      "parts": [
+        "salesBudget",
+        "productBudget",
+        "operationsBudget"
+      ]
+    },
+    {
+      "type": "limit",
+      "counterexample": "部門最適による全社制約違反",
+      "attribute": "deptHeadcountPlanTotal",
+      "stages": [
+        "dept-targets",
+        "reallocation"
+      ],
+      "limitAttribute": "companyHeadcountCap"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "目標設定部門による自己評価",
+      "stages": [
+        "dept-targets",
+        "evaluation"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "strategyTheme": "合成中期戦略テーマA（業務デジタル化）",
+      "fiscalYear": "FY2099",
+      "companyBudgetTotal": 1200,
+      "salesBudget": 500,
+      "productBudget": 400,
+      "operationsBudget": 300,
+      "companyHeadcountCap": 350,
+      "deptHeadcountPlanTotal": 340
+    }
+  }
+}

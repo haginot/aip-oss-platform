@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2302",
+  "id": "ent-2302-professional-engagement",
+  "version": "1.0.0",
+  "title": "専門サービス・受託事業",
+  "department": "プロフェッショナルサービス",
+  "governance": {
+    "owner": "プロフェッショナルサービス事業部長",
+    "assignee": "エンゲージメントマネージャー（案件審査・見積）、コンサルタント（工数）、顧客窓口担当（検収）",
+    "approvers": [
+      "品質審査担当",
+      "エンゲージメントパートナー"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "professional-engagement",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成の請求台帳（参照システム）へ成果物審査で承認された版の請求を送信する。実在の顧客への請求・実送金・実際の成果物送付は行わない。下請法・守秘義務契約・職業倫理規程など契約や業種固有の判断は、有資格の専門家と導入先責任者による検証が必要。",
+    "cancellation": "請求の送信前は起案者または主管（事業部長）が理由を記録して取消できる。請求送信後は取消せず、赤伝（取消請求）を新しい案件で起票する。",
+    "recovery": "請求の結果が不明な場合は同一操作IDで参照システムを照合し、二重請求しない。成果物審査の後に内容が変わった場合は請求を拒否するため、成果物審査からやり直す。検収根拠がない場合は顧客の検収書を添付して再実行する。"
+  },
+  "attributes": {
+    "clientId": {
+      "type": "string",
+      "label": "顧客ID（合成）",
+      "required": true
+    },
+    "engagementCode": {
+      "type": "string",
+      "label": "案件コード",
+      "required": true
+    },
+    "estimateAmount": {
+      "type": "integer",
+      "label": "見積金額（円）",
+      "required": true
+    },
+    "loggedHours": {
+      "type": "integer",
+      "label": "実績工数（時間）",
+      "required": true
+    },
+    "invoiceAmount": {
+      "type": "integer",
+      "label": "請求金額（円）",
+      "required": true
+    },
+    "deliverableSources": {
+      "type": "strings",
+      "label": "成果物の参照資料（顧客ID:資料ID）",
+      "required": true
+    },
+    "conflictedStaff": {
+      "type": "strings",
+      "label": "競合顧客の担当者（合成ID）",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "案件審査",
+      "kind": "start",
+      "roles": [
+        "engagement-manager"
+      ]
+    },
+    {
+      "id": "estimate",
+      "label": "見積",
+      "kind": "task",
+      "roles": [
+        "engagement-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "effort",
+      "label": "工数",
+      "kind": "task",
+      "roles": [
+        "consultant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "deliverable-review",
+      "label": "成果物審査",
+      "kind": "approval",
+      "roles": [
+        "quality-reviewer",
+        "engagement-partner"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "acceptance",
+      "label": "検収",
+      "kind": "task",
+      "roles": [
+        "client-liaison"
+      ]
+    },
+    {
+      "id": "billing",
+      "label": "請求",
+      "kind": "effect",
+      "destination": "synthetic-billing-ledger"
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "顧客間機密漏洩",
+      "attribute": "deliverableSources",
+      "ownerAttribute": "clientId"
+    },
+    {
+      "type": "conflict",
+      "counterexample": "顧客間機密漏洩",
+      "stages": [
+        "effort",
+        "deliverable-review"
+      ],
+      "attribute": "conflictedStaff"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未検収請求",
+      "stage": "acceptance"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未検収請求",
+      "approval": "deliverable-review",
+      "effect": "billing"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "clientId": "synthetic-client-a",
+      "engagementCode": "synthetic-eng-2099-031",
+      "estimateAmount": 4800000,
+      "loggedHours": 320,
+      "invoiceAmount": 4800000,
+      "deliverableSources": [
+        "synthetic-client-a:requirements-v2",
+        "synthetic-client-a:interview-notes-03"
+      ],
+      "conflictedStaff": [
+        "synthetic-consultant-c07"
+      ]
+    }
+  }
+}

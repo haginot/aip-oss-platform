@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2303",
+  "id": "ent-2303-regulated-package-acceptance",
+  "version": "1.0.0",
+  "title": "規制業種パッケージ受入",
+  "department": "プラットフォーム導入",
+  "governance": {
+    "owner": "プラットフォーム導入部長",
+    "assignee": "パッケージオーナー（業種/法域選定）、規制専門家（要件定義）、検証エンジニア（検証）",
+    "approvers": [
+      "規制専門家（資格を持つ業種別専門家）",
+      "導入先責任者"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "regulated-package-acceptance",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信はない。業種・法域・要件・追加Issue・検証結果は合成データとして本基盤内に記録し、実在の規制当局・医療機関・金融機関へ提出しない。金融・医療など規制業種の要件は、有効な資格記録を持つ専門家と導入先責任者による検証を経るまで対応済と扱わない。",
+    "cancellation": "適用承認の前は起案者または主管（プラットフォーム導入部長）が理由を記録して取消できる。取消した業種パッケージは未対応のまま扱い、汎用承認だけで対応済に変更しない。",
+    "recovery": "操作結果が不明な場合は同一操作IDで再送し、版番号と監査ログで二重承認がないことを確認する。専門家の資格が失効している、または検証根拠がない場合は拒否されるため、資格を更新した専門家と独立した検証者で該当工程をやり直す。"
+  },
+  "attributes": {
+    "sector": {
+      "type": "string",
+      "label": "対象業種",
+      "required": true
+    },
+    "targetJurisdiction": {
+      "type": "string",
+      "label": "対象法域",
+      "required": true
+    },
+    "packageId": {
+      "type": "string",
+      "label": "業種パッケージID（合成）",
+      "required": true
+    },
+    "requirementSources": {
+      "type": "strings",
+      "label": "要件の根拠（合成の参照ID）",
+      "required": true
+    },
+    "additionalIssueIds": {
+      "type": "strings",
+      "label": "追加Issue（合成ID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "selection",
+      "label": "業種/法域選定",
+      "kind": "start",
+      "roles": [
+        "package-owner"
+      ]
+    },
+    {
+      "id": "expert-requirements",
+      "label": "専門家による要件定義",
+      "kind": "task",
+      "roles": [
+        "regulatory-expert"
+      ],
+      "edit": true
+    },
+    {
+      "id": "additional-issues",
+      "label": "追加Issue",
+      "kind": "task",
+      "roles": [
+        "platform-engineer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "verification",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "verification-engineer"
+      ]
+    },
+    {
+      "id": "apply-approval",
+      "label": "適用承認",
+      "kind": "approval",
+      "roles": [
+        "regulatory-expert",
+        "deployment-owner"
+      ],
+      "quorum": 2
+    }
+  ],
+  "controls": [
+    {
+      "type": "qualification",
+      "counterexample": "金融/医療等を未検証の汎用承認だけで対応済と扱う",
+      "stage": "expert-requirements",
+      "qualification": "regulated-sector-expert"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "金融/医療等を未検証の汎用承認だけで対応済と扱う",
+      "stage": "expert-requirements"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "金融/医療等を未検証の汎用承認だけで対応済と扱う",
+      "stage": "verification"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "金融/医療等を未検証の汎用承認だけで対応済と扱う",
+      "stages": [
+        "expert-requirements",
+        "verification"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "sector": "healthcare",
+      "targetJurisdiction": "JP",
+      "packageId": "synthetic-pkg-healthcare-jp",
+      "requirementSources": [
+        "synthetic-guideline-ref-01",
+        "synthetic-guideline-ref-02"
+      ],
+      "additionalIssueIds": [
+        "SYN-ISSUE-101",
+        "SYN-ISSUE-102"
+      ]
+    }
+  }
+}

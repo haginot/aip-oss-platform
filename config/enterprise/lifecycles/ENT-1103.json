@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1103",
+  "id": "ent-1103-incident-customer-sla",
+  "version": "1.0.0",
+  "title": "障害顧客対応・SLA",
+  "department": "カスタマーサポート",
+  "governance": {
+    "owner": "カスタマーサポート部長（障害対応責任者）",
+    "assignee": "インシデントコマンダー（影響特定）、サポートエンジニア（対応）、SRE（復旧）、CSマネージャー（報告）",
+    "approvers": [
+      "カスタマーサクセスマネージャー（通知内容・通知先）",
+      "法務担当（機密情報・契約上の通知義務）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "incident-customer-sla",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "障害報告を合成顧客ポータル（参照システム）経由で、承認済みの影響顧客にのみ送る。実顧客への通知は行わない。SLAの起算・除外条件、契約上の通知義務、保存期間は契約・業種・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "報告前は起票者または主管（owner権限）が理由（誤検知等）を記録して取消できる。報告の結果が未確定の間は取消できない。",
+    "recovery": "報告結果が不明な場合は同一操作IDで参照システムを照合し、二重に通知しない。影響範囲やSLA起算時刻の訂正が必要な場合は案件を取消し、訂正内容で再起票して通知承認からやり直す。"
+  },
+  "attributes": {
+    "incidentId": {
+      "type": "string",
+      "label": "障害ID（合成）",
+      "required": true
+    },
+    "affectedCustomers": {
+      "type": "strings",
+      "label": "影響を特定した顧客ID",
+      "required": true
+    },
+    "notifyCustomers": {
+      "type": "strings",
+      "label": "通知先の顧客ID",
+      "required": true
+    },
+    "slaClockStartedAt": {
+      "type": "string",
+      "label": "SLA起算時刻（UTC, ISO 8601）",
+      "required": true
+    },
+    "slaTargetMinutes": {
+      "type": "integer",
+      "label": "SLA復旧目標（分）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "impact",
+      "label": "影響特定",
+      "kind": "start",
+      "roles": [
+        "incident-commander"
+      ]
+    },
+    {
+      "id": "notice-approval",
+      "label": "通知承認",
+      "kind": "approval",
+      "roles": [
+        "cs-manager",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "respond",
+      "label": "対応",
+      "kind": "task",
+      "roles": [
+        "support-engineer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "restore",
+      "label": "復旧",
+      "kind": "task",
+      "roles": [
+        "sre"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "報告",
+      "kind": "effect",
+      "roles": [
+        "cs-manager"
+      ],
+      "destination": "synthetic-customer-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "影響外顧客への機密通知",
+      "stage": "notice-approval",
+      "attributes": [
+        "affectedCustomers",
+        "notifyCustomers"
+      ]
+    },
+    {
+      "type": "match",
+      "counterexample": "影響外顧客への機密通知",
+      "left": "notifyCustomers",
+      "right": "affectedCustomers"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "SLA時計の改変",
+      "stage": "notice-approval",
+      "attributes": [
+        "slaClockStartedAt",
+        "slaTargetMinutes"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "SLA時計の改変",
+      "stage": "restore"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "incidentId": "inc-syn-1103",
+      "affectedCustomers": [
+        "cust-syn-0301",
+        "cust-syn-0302"
+      ],
+      "notifyCustomers": [
+        "cust-syn-0301",
+        "cust-syn-0302"
+      ],
+      "slaClockStartedAt": "2026-11-30T01:00:00Z",
+      "slaTargetMinutes": 240
+    }
+  }
+}

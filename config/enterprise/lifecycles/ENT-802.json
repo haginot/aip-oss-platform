@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-802",
+  "id": "ent-802-media-inquiry",
+  "version": "1.0.0",
+  "title": "メディア取材・問い合わせ",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長",
+    "assignee": "広報担当者（メディア窓口・回答案作成）",
+    "approvers": [
+      "広報部長（回答責任者）",
+      "法務担当（機密・開示範囲の判断）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "media-inquiry-response",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認済みの回答のみを合成メディア受信箱（参照システム）へ送信する。実在の記者・媒体への送信や実公表は行わない。開示範囲・業界規制に関する判断は導入先の広報・法務責任者による確認を要する。",
+    "cancellation": "回答送信前は起案者または主管が取消できる（取材辞退・回答期限切れを含む）。送信後は取消せず、訂正・補足は新たな問い合わせ案件として起案し承認を経て送信する。",
+    "recovery": "回答の送信結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する。二重回答はしない。承認後に回答内容が変わった場合は送信を拒否し、取消して回答案から再起案する。"
+  },
+  "attributes": {
+    "mediaOutlet": {
+      "type": "string",
+      "label": "媒体（合成ID）",
+      "required": true
+    },
+    "reporterId": {
+      "type": "string",
+      "label": "記者（合成ID）",
+      "required": true
+    },
+    "inquiryTopics": {
+      "type": "strings",
+      "label": "問い合わせ論点",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "pr-desk"
+      ]
+    },
+    {
+      "id": "reporter-check",
+      "label": "記者確認",
+      "kind": "task",
+      "roles": [
+        "pr-desk-lead"
+      ]
+    },
+    {
+      "id": "draft-answer",
+      "label": "回答案",
+      "kind": "task",
+      "roles": [
+        "pr-writer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "pr-manager",
+        "legal"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "respond",
+      "label": "回答",
+      "kind": "effect",
+      "destination": "synthetic-media-inbox"
+    },
+    {
+      "id": "record",
+      "label": "記録",
+      "kind": "task",
+      "roles": [
+        "pr-desk-lead"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "redaction",
+      "counterexample": "機密回答",
+      "patterns": [
+        "社外秘",
+        "極秘",
+        "未公表",
+        "関係者限り"
+      ],
+      "example": "社外秘：未公表の新製品価格（合成値）"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "機密回答",
+      "approval": "approval",
+      "effect": "respond"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未確認情報の断定",
+      "stage": "draft-answer"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "回答案作成者による自己承認",
+      "stages": [
+        "draft-answer",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "mediaOutlet": "synthetic-media-outlet-01",
+      "reporterId": "synthetic-reporter-001",
+      "inquiryTopics": [
+        "product-roadmap",
+        "sustainability"
+      ]
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1003",
+  "id": "ent-1003-proposal-bidding",
+  "version": "1.0.0",
+  "title": "提案・入札",
+  "department": "営業",
+  "governance": {
+    "owner": "営業本部長（公共・法人営業）",
+    "assignee": "入札担当（募集確認・提出・結果記録）および提案書作成担当（提案）",
+    "approvers": [
+      "営業部長（参加判断）",
+      "法務担当（法務審査）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "proposal-bidding",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "法務審査済みの提案書を合成調達ポータル（参照システム）へ提出する。実際の入札・実在の発注機関への提出は行わない。入札参加資格、官公需や独占禁止法上の制約、保存期間は法域・業種固有のため導入責任者の検証を要する。",
+    "cancellation": "提出前は起票者または主管（owner権限）が理由を記録して取消（辞退）できる。提出結果が未確定の間は取消できない。提出後は取消せず、発注機関の手続に従う。",
+    "recovery": "提出結果が不明な場合は同一操作IDで参照システムを照合し、二重提出しない。提出期限を過ぎた案件は提出を拒否し、辞退として取消す。実績の根拠に疑義がある場合は法務審査で差し戻す。"
+  },
+  "attributes": {
+    "tenderId": {
+      "type": "string",
+      "label": "公募案件番号（合成）",
+      "required": true
+    },
+    "issuerId": {
+      "type": "string",
+      "label": "発注機関ID（合成）",
+      "required": true
+    },
+    "submissionDeadline": {
+      "type": "date",
+      "label": "提出期限",
+      "required": true
+    },
+    "bidAmount": {
+      "type": "integer",
+      "label": "入札金額（円）",
+      "required": true
+    },
+    "claimedTrackRecords": {
+      "type": "strings",
+      "label": "提案書に記載する実績ID",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "call-review",
+      "label": "募集確認",
+      "kind": "start",
+      "roles": [
+        "bid-coordinator"
+      ]
+    },
+    {
+      "id": "go-decision",
+      "label": "参加判断",
+      "kind": "approval",
+      "roles": [
+        "sales-director"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "proposal",
+      "label": "提案",
+      "kind": "task",
+      "roles": [
+        "proposal-writer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "legal-review",
+      "label": "法務審査",
+      "kind": "approval",
+      "roles": [
+        "legal"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "submit",
+      "label": "提出",
+      "kind": "effect",
+      "roles": [
+        "bid-manager"
+      ],
+      "destination": "synthetic-procurement-portal"
+    },
+    {
+      "id": "result",
+      "label": "結果",
+      "kind": "task",
+      "roles": [
+        "bid-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "deadline",
+      "counterexample": "提出期限超過",
+      "attribute": "submissionDeadline",
+      "stages": [
+        "submit"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "虚偽実績",
+      "stage": "proposal"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "虚偽実績",
+      "stages": [
+        "proposal",
+        "legal-review"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "虚偽実績",
+      "approval": "legal-review",
+      "effect": "submit"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "tenderId": "tender-syn-1003",
+      "issuerId": "issuer-syn-0007",
+      "submissionDeadline": "2099-12-31T00:00:00Z",
+      "bidAmount": 18500000,
+      "claimedTrackRecords": [
+        "record-syn-2024-011",
+        "record-syn-2025-004"
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1106",
+  "id": "ent-1106-customer-feedback",
+  "version": "1.0.0",
+  "title": "顧客要望・活用支援",
+  "department": "カスタマーサクセス",
+  "governance": {
+    "owner": "カスタマーサクセス部長",
+    "assignee": "カスタマーサクセス担当（要望収集）、CSオペレーション（同意/契約確認）、プロダクトオーナー（開発連携）、CSリーダー（回答）",
+    "approvers": [
+      "プロダクトマネージャー（評価・回答内容）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "customer-feedback",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "評価済みの回答を合成顧客ポータル（参照システム）経由で要望元の顧客へ送る。実顧客への送信・実開発チケットの作成は行わない。ロードマップの開示方針、守秘義務契約、個人情報の取扱い、保存期間は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "回答前は起票者または主管（owner権限）が理由を記録して取消できる。顧客が共有への同意を撤回した場合は共有工程が拒否されるため、案件を取消して非共有の要望として記録し直す。回答の結果が未確定の間は取消できない。",
+    "recovery": "回答結果が不明な場合は同一操作IDで参照システムを照合し、二重に回答しない。確約済みでない機能を含む回答案は送付を拒否し、評価で差し戻して修正版を再承認する。"
+  },
+  "attributes": {
+    "customerOrgId": {
+      "type": "string",
+      "label": "顧客組織ID（合成）",
+      "required": true
+    },
+    "customerSegment": {
+      "type": "string",
+      "label": "顧客区分（集計用）",
+      "required": true
+    },
+    "requestTopic": {
+      "type": "string",
+      "label": "要望テーマ",
+      "required": true
+    },
+    "referencedFeatures": {
+      "type": "strings",
+      "label": "回答で言及する機能（確約済みロードマップID）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "label": "要望収集",
+      "kind": "start",
+      "roles": [
+        "csm"
+      ]
+    },
+    {
+      "id": "consent-check",
+      "label": "同意/契約確認",
+      "kind": "task",
+      "roles": [
+        "cs-ops"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "label": "評価",
+      "kind": "approval",
+      "roles": [
+        "product-manager"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "dev-handoff",
+      "label": "開発連携",
+      "kind": "task",
+      "roles": [
+        "product-owner"
+      ]
+    },
+    {
+      "id": "reply",
+      "label": "回答",
+      "kind": "effect",
+      "roles": [
+        "cs-lead"
+      ],
+      "destination": "synthetic-customer-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "未確約機能の約束",
+      "approval": "evaluate",
+      "effect": "reply"
+    },
+    {
+      "type": "audience",
+      "counterexample": "未確約機能の約束",
+      "attribute": "referencedFeatures",
+      "allowed": [
+        "rm-2027q1-audit-export",
+        "rm-2027q1-scim-provisioning",
+        "rm-2027q2-usage-dashboard",
+        "no-feature-reference"
+      ]
+    },
+    {
+      "type": "consent",
+      "counterexample": "機密要望の共有",
+      "subjectAttribute": "customerOrgId",
+      "purpose": "product-feedback-sharing",
+      "stages": [
+        "consent-check",
+        "evaluate",
+        "dev-handoff"
+      ]
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "機密要望の共有",
+      "k": 3,
+      "attribute": "customerSegment"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "customerOrgId": "cust-syn-1106",
+      "customerSegment": "manufacturing-enterprise",
+      "requestTopic": "監査ログの長期保管",
+      "referencedFeatures": [
+        "rm-2027q1-audit-export"
+      ]
+    }
+  }
+}

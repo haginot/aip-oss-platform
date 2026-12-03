@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-2004",
+  "id": "ent-2004-real-estate-sites",
+  "version": "1.0.0",
+  "title": "不動産・拠点管理",
+  "department": "総務・施設・安全衛生",
+  "governance": {
+    "owner": "総務部長（不動産・拠点管理の主管）",
+    "assignee": "不動産担当者（要件整理・物件比較・契約管理・更新/撤退判断）",
+    "approvers": [
+      "法務部 契約審査担当",
+      "投資委員会（経営企画部）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "real-estate-portfolio-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "法務/投資審査で承認された版の契約条件のみを合成契約管理台帳（参照システム synthetic-lease-registry）へ登録する。実在の物件・貸主・契約締結・賃料支払いには接続せず、全データは合成である。借地借家法等の法令解釈、契約条項、会計処理は導入先の主管部門と専門家の検証を要する。",
+    "cancellation": "契約登録前は起案者または主管（owner権限）が理由を付して取消できる。契約登録の結果待ちの間は取消できない。契約登録後は取消せず、更新/撤退工程で判断を記録する。",
+    "recovery": "契約登録の結果が不明な場合は同一操作IDで参照システムを照合し、二重登録しない。更新/解約通知期限を過ぎると更新/撤退を完了できないため、法務と協議のうえ案件を取消し、現契約の扱いを新たな案件で再審査する。承認上限額を超える条件は新たな投資審査を要する。"
+  },
+  "attributes": {
+    "siteCode": {
+      "type": "string",
+      "label": "拠点コード（合成）",
+      "required": true
+    },
+    "propertyRef": {
+      "type": "string",
+      "label": "物件ID（合成）",
+      "required": true
+    },
+    "landlord": {
+      "type": "string",
+      "label": "貸主（合成）",
+      "required": true
+    },
+    "contractAmount": {
+      "type": "integer",
+      "label": "契約総額（円）",
+      "required": true
+    },
+    "approvedLimit": {
+      "type": "integer",
+      "label": "投資審査の承認上限額（円）",
+      "required": true
+    },
+    "leaseStart": {
+      "type": "date",
+      "label": "契約開始日",
+      "required": true
+    },
+    "leaseEnd": {
+      "type": "date",
+      "label": "契約満了日",
+      "required": true
+    },
+    "renewalNoticeDeadline": {
+      "type": "date",
+      "label": "更新/解約通知期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "requirement",
+      "label": "要件",
+      "kind": "start",
+      "roles": [
+        "site-planner"
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "比較",
+      "kind": "task",
+      "roles": [
+        "real-estate-analyst"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "法務/投資審査",
+      "kind": "approval",
+      "roles": [
+        "legal-counsel",
+        "investment-committee"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "contract",
+      "label": "契約",
+      "kind": "effect",
+      "destination": "synthetic-lease-registry"
+    },
+    {
+      "id": "renewal",
+      "label": "更新/撤退",
+      "kind": "task",
+      "roles": [
+        "real-estate-manager"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "比較根拠のない拠点選定",
+      "stage": "compare"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認額超過",
+      "approval": "review",
+      "effect": "contract"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "承認額超過",
+      "stage": "contract",
+      "attributes": [
+        "approvedLimit"
+      ]
+    },
+    {
+      "type": "limit",
+      "counterexample": "承認額超過",
+      "attribute": "contractAmount",
+      "limitAttribute": "approvedLimit",
+      "stages": [
+        "contract",
+        "renewal"
+      ]
+    },
+    {
+      "type": "deadline",
+      "counterexample": "更新期限漏れ",
+      "attribute": "renewalNoticeDeadline",
+      "stages": [
+        "renewal"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "siteCode": "synthetic-site-0001",
+      "propertyRef": "synthetic-property-a",
+      "landlord": "合成貸主A",
+      "contractAmount": 36000000,
+      "approvedLimit": 40000000,
+      "leaseStart": "2027-04-01",
+      "leaseEnd": "2100-03-31",
+      "renewalNoticeDeadline": "2099-12-31T00:00:00Z"
+    }
+  }
+}

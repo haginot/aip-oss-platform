@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1206",
+  "id": "ent-1206-intercompany-consolidation",
+  "version": "1.0.0",
+  "title": "連結・グループ間取引",
+  "department": "財務・経理・税務",
+  "governance": {
+    "owner": "経理部長（連結決算主管）",
+    "assignee": "連結担当者（各社収集・照合・相殺・連結調整）",
+    "approvers": [
+      "連結決算責任者",
+      "財務担当役員（CFO）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "group-consolidation",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信なし。相殺消去と連結調整は合成の連結データ上の記録としてのみ保持し、実連結システム・子会社・監査法人への連携は行わない。連結範囲、適用する会計基準、海外子会社の法域や通貨換算など会社・法令固有の判断は導入先責任者と専門家の検証を要する。",
+    "cancellation": "承認前は起票者または経理部長が理由を記録して取消できる。照合で残高が一致しない組合せは相殺せず取消し、各社で修正した残高を再収集して起票し直す。承認後は取消さず、翌期の連結調整で対応する。",
+    "recovery": "障害時は同一操作IDで再実行し、二重計上しない。承認で差戻すと連結調整工程に戻り再調整する。収集済みの残高と明細は事後に変更できないため、誤りは取消と再収集で是正する。"
+  },
+  "attributes": {
+    "consolidationPeriod": {
+      "type": "string",
+      "label": "連結会計期間（YYYY-MM）",
+      "required": true
+    },
+    "reportingEntity": {
+      "type": "string",
+      "label": "報告会社",
+      "required": true
+    },
+    "counterpartyEntity": {
+      "type": "string",
+      "label": "取引相手のグループ会社",
+      "required": true
+    },
+    "intercompanyRecords": {
+      "type": "strings",
+      "label": "報告会社の内部取引明細（会社:明細ID）",
+      "required": true
+    },
+    "reportedBalance": {
+      "type": "integer",
+      "label": "報告会社の内部取引残高（円）",
+      "required": true
+    },
+    "counterpartyBalance": {
+      "type": "integer",
+      "label": "相手会社の確認残高（円）",
+      "required": true
+    },
+    "eliminationAmount": {
+      "type": "integer",
+      "label": "相殺消去額（円）",
+      "required": true
+    },
+    "consolidationAdjustment": {
+      "type": "integer",
+      "label": "連結調整額（未実現利益消去等・円）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "label": "各社収集",
+      "kind": "start",
+      "roles": [
+        "consolidation-staff"
+      ]
+    },
+    {
+      "id": "reconcile",
+      "label": "照合",
+      "kind": "task",
+      "roles": [
+        "consolidation-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "elimination",
+      "label": "相殺",
+      "kind": "task",
+      "roles": [
+        "consolidation-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "adjustment",
+      "label": "連結調整",
+      "kind": "task",
+      "roles": [
+        "consolidation-accountant"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "consolidation-controller",
+        "cfo"
+      ],
+      "quorum": 1
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "不一致の強制相殺",
+      "stage": "collect",
+      "attributes": [
+        "reportedBalance",
+        "counterpartyBalance",
+        "intercompanyRecords"
+      ]
+    },
+    {
+      "type": "boundary",
+      "counterexample": "法人境界越境",
+      "attribute": "intercompanyRecords",
+      "ownerAttribute": "reportingEntity"
+    },
+    {
+      "type": "match",
+      "counterexample": "不一致の強制相殺",
+      "left": "reportedBalance",
+      "right": "counterpartyBalance"
+    },
+    {
+      "type": "match",
+      "counterexample": "不一致の強制相殺",
+      "left": "eliminationAmount",
+      "right": "reportedBalance"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "相殺起票者による自己承認",
+      "stages": [
+        "elimination",
+        "approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "consolidationPeriod": "2099-03",
+      "reportingEntity": "synthetic-entity-a",
+      "counterpartyEntity": "synthetic-entity-b",
+      "intercompanyRecords": [
+        "synthetic-entity-a:ic-0001",
+        "synthetic-entity-a:ic-0002"
+      ],
+      "reportedBalance": 52000000,
+      "counterpartyBalance": 52000000,
+      "eliminationAmount": 52000000,
+      "consolidationAdjustment": 1200000
+    }
+  }
+}

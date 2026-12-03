@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1006",
+  "id": "ent-1006-new-business-alliance",
+  "version": "1.0.0",
+  "title": "新規事業・提携",
+  "department": "経営企画",
+  "governance": {
+    "owner": "経営企画本部長（新規事業担当役員）",
+    "assignee": "新規事業担当（仮説・調査）、実証責任者（実証）、新規事業責任者（継続/撤退判断）",
+    "approvers": [
+      "投資委員会",
+      "財務責任者（CFO室）"
+    ],
+    "classification": "RESTRICTED",
+    "purpose": "new-business-investment",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部への送信は行わない。提携候補・投資額・DD資料はすべて合成データで、実在企業の情報は扱わない。インサイダー情報への該当性、秘密保持契約の範囲、保存期間は会社・法域固有のため導入責任者の検証を要する。",
+    "cancellation": "継続/撤退の判断前でも起票者または主管（owner権限）が理由を記録して取消できる。取消・完了と同時にDD資料室の閲覧権限は失効する。",
+    "recovery": "コマンド結果が不明な場合は同一操作キーで再送し、版番号で二重更新がないことを確認する。承認額を超える支出が必要になった場合は実証を止め、案件を取消して増額分を含めて再審査する。"
+  },
+  "attributes": {
+    "initiativeCode": {
+      "type": "string",
+      "label": "新規事業案件コード（合成）",
+      "required": true
+    },
+    "partnerCompanyId": {
+      "type": "string",
+      "label": "提携候補ID（合成）",
+      "required": true
+    },
+    "approvedAmount": {
+      "type": "integer",
+      "label": "承認投資額（円）",
+      "required": true
+    },
+    "committedAmount": {
+      "type": "integer",
+      "label": "実証の支出確定額（円）",
+      "required": true
+    },
+    "dataRoomUsers": {
+      "type": "strings",
+      "label": "DD資料室の閲覧者ID",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "hypothesis",
+      "label": "仮説",
+      "kind": "start",
+      "roles": [
+        "bizdev"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "bizdev-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "investment-review",
+      "label": "投資審査",
+      "kind": "approval",
+      "roles": [
+        "investment-committee",
+        "cfo-office"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "poc",
+      "label": "実証",
+      "kind": "task",
+      "roles": [
+        "poc-lead"
+      ],
+      "edit": true
+    },
+    {
+      "id": "go-no-go",
+      "label": "継続/撤退",
+      "kind": "task",
+      "roles": [
+        "bizdev-head"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "limit",
+      "counterexample": "承認額超過",
+      "attribute": "committedAmount",
+      "limitAttribute": "approvedAmount",
+      "stages": [
+        "poc",
+        "go-no-go"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "承認額超過",
+      "stage": "investment-review",
+      "attributes": [
+        "approvedAmount"
+      ]
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "機密DD資料の流出",
+      "attribute": "dataRoomUsers",
+      "from": "hypothesis"
+    },
+    {
+      "type": "embargo",
+      "counterexample": "機密DD資料の流出",
+      "until": "go-no-go"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "initiativeCode": "nbd-syn-1006",
+      "partnerCompanyId": "partner-co-syn-0042",
+      "approvedAmount": 30000000,
+      "committedAmount": 12000000,
+      "dataRoomUsers": [
+        "synthetic-dd-analyst-01",
+        "synthetic-dd-advisor-02"
+      ]
+    }
+  }
+}
