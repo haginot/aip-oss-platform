@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1801",
+  "id": "ent-1801-security-incident-response",
+  "version": "1.0.0",
+  "title": "セキュリティ事故対応",
+  "department": "情報セキュリティ（CSIRT）",
+  "governance": {
+    "owner": "情報セキュリティ部長（CSIRT責任者）",
+    "assignee": "CSIRTインシデントハンドラー（トリアージ・調査・報告作成）",
+    "approvers": [
+      "インシデントコマンダー（封じ込め判断）",
+      "CISO室"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "security-incident-response",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成インシデント報告先（参照システム synthetic-incident-report）へ承認済みの事故報告を送信する。監督官庁・取引先・本人への実報告や実通知、実システムの隔離・復旧操作は行わない。漏えい等報告の要否・期限など個人情報保護法上の判断と、フォレンジック・封じ込めの具体的なセキュリティ判断は、導入企業の責任者と法務・セキュリティ専門家による検証が必要。",
+    "cancellation": "報告送信前に誤検知と判定された場合に限り、起票者またはCSIRT責任者が理由を記録して取消できる。取消・完了と同時に緊急アクセスは失効し、保全済み証拠は保全期限まで削除しない。報告送信後は取消せず追補報告で訂正する。",
+    "recovery": "報告送信の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重報告しない）。復旧工程が失敗した場合は封じ込めを維持したまま復旧手順を再実行し、保全済み証拠ハッシュは変更しない。"
+  },
+  "attributes": {
+    "severity": {
+      "type": "string",
+      "label": "重大度",
+      "required": true
+    },
+    "affectedSystems": {
+      "type": "strings",
+      "label": "影響システム",
+      "required": true
+    },
+    "evidenceDigests": {
+      "type": "strings",
+      "label": "初動保全証拠ハッシュ",
+      "required": true
+    },
+    "evidenceLocations": {
+      "type": "strings",
+      "label": "証拠保管場所",
+      "required": true
+    },
+    "emergencyAccessGrantees": {
+      "type": "strings",
+      "label": "緊急アクセス付与先",
+      "required": true
+    },
+    "emergencyAccessScopes": {
+      "type": "strings",
+      "label": "緊急アクセス範囲",
+      "required": true
+    },
+    "personalDataInvolved": {
+      "type": "boolean",
+      "label": "個人データの関与",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "detect",
+      "label": "検知",
+      "kind": "start",
+      "roles": [
+        "soc-analyst"
+      ]
+    },
+    {
+      "id": "triage",
+      "label": "トリアージ",
+      "kind": "task",
+      "roles": [
+        "incident-handler"
+      ],
+      "edit": true
+    },
+    {
+      "id": "containment-approval",
+      "label": "封じ込め承認",
+      "kind": "approval",
+      "roles": [
+        "incident-commander",
+        "ciso-office"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "investigate",
+      "label": "調査",
+      "kind": "task",
+      "roles": [
+        "forensic-investigator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "recover",
+      "label": "復旧",
+      "kind": "task",
+      "roles": [
+        "system-recovery"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "報告",
+      "kind": "effect",
+      "roles": [
+        "incident-handler"
+      ],
+      "destination": "synthetic-incident-report"
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "証拠破壊",
+      "stage": "detect",
+      "attributes": [
+        "evidenceDigests",
+        "evidenceLocations"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "過剰な緊急アクセス",
+      "stage": "containment-approval",
+      "attributes": [
+        "emergencyAccessGrantees",
+        "emergencyAccessScopes"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "証拠破壊",
+      "stage": "investigate"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "過剰な緊急アクセス",
+      "attribute": "emergencyAccessGrantees",
+      "from": "containment-approval"
+    },
+    {
+      "type": "audience",
+      "counterexample": "過剰な緊急アクセス",
+      "attribute": "emergencyAccessScopes",
+      "allowed": [
+        "affected-host-readonly",
+        "security-log-readonly",
+        "edr-console-isolation"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "severity": "high",
+      "affectedSystems": [
+        "synthetic-web-01",
+        "synthetic-db-02"
+      ],
+      "evidenceDigests": [
+        "sha256:synthetic-disk-image-0001",
+        "sha256:synthetic-memory-dump-0002"
+      ],
+      "evidenceLocations": [
+        "synthetic-evidence-vault/case-0001"
+      ],
+      "emergencyAccessGrantees": [
+        "synthetic-responder-01"
+      ],
+      "emergencyAccessScopes": [
+        "affected-host-readonly",
+        "security-log-readonly"
+      ],
+      "personalDataInvolved": false
+    }
+  }
+}

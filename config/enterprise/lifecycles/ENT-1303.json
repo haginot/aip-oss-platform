@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1303",
+  "id": "ent-1303-engineering-change",
+  "version": "1.0.0",
+  "title": "製品仕様・設計変更",
+  "department": "製品開発",
+  "governance": {
+    "owner": "製品開発部長",
+    "assignee": "設計担当者（設計）・構成管理担当（版管理・通知）",
+    "approvers": [
+      "設計レビュー担当（設計者以外）",
+      "品質保証責任者",
+      "生産技術責任者"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "engineering-change-control",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "変更承認と同一内容の仕様版（品番・改訂記号・適用ロット）だけを合成の製造指示先（参照システム）へ通知する。実工場・実サプライヤーへの送信は行わない。",
+    "cancellation": "通知前は起案者または主管が取消できる。通知後は取消さず、新しい設計変更案件で改訂する。同一品番で進行中の変更がある間は新規起票できず、旧案件を取消すか完了してから起票する。",
+    "recovery": "通知結果が不明な場合は同一操作IDで参照システムを照合し、二重通知しない。製品安全・規格適合・顧客承認の要否など業種固有の判断は導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "partNumber": {
+      "type": "string",
+      "label": "品番（合成）",
+      "required": true
+    },
+    "specRevision": {
+      "type": "string",
+      "label": "仕様改訂記号",
+      "required": true
+    },
+    "supersededRevision": {
+      "type": "string",
+      "label": "置換される旧改訂記号",
+      "required": true
+    },
+    "effectivityLot": {
+      "type": "string",
+      "label": "適用開始ロット",
+      "required": true
+    },
+    "changeReason": {
+      "type": "string",
+      "label": "変更理由",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "requirements",
+      "label": "要件",
+      "kind": "start",
+      "roles": [
+        "product-planner"
+      ]
+    },
+    {
+      "id": "design",
+      "label": "設計",
+      "kind": "task",
+      "roles": [
+        "design-engineer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "design-review",
+      "label": "レビュー",
+      "kind": "task",
+      "roles": [
+        "design-reviewer"
+      ]
+    },
+    {
+      "id": "change-approval",
+      "label": "変更承認",
+      "kind": "approval",
+      "roles": [
+        "quality-assurance",
+        "production-engineering"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "version-control",
+      "label": "版管理",
+      "kind": "task",
+      "roles": [
+        "configuration-manager"
+      ]
+    },
+    {
+      "id": "notify",
+      "label": "通知",
+      "kind": "effect",
+      "roles": [
+        "configuration-manager"
+      ],
+      "destination": "synthetic-manufacturing-instruction"
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "旧版仕様の製造投入",
+      "approval": "change-approval",
+      "effect": "notify"
+    },
+    {
+      "type": "unique",
+      "counterexample": "旧版仕様の製造投入",
+      "attributes": [
+        "partNumber"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "旧版仕様の製造投入",
+      "stage": "version-control"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "設計者による自己レビュー",
+      "stages": [
+        "design",
+        "design-review"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "partNumber": "PN-SYN-0001",
+      "specRevision": "C",
+      "supersededRevision": "B",
+      "effectivityLot": "LOT-SYN-0001",
+      "changeReason": "合成データ 締結部材の公差見直し"
+    }
+  }
+}

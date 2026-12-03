@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1307",
+  "id": "ent-1307-invention-management",
+  "version": "1.0.0",
+  "title": "知財・発明管理",
+  "department": "知的財産",
+  "governance": {
+    "owner": "知的財産部長",
+    "assignee": "知財担当者（権利確認・期限管理）・知財マネージャー（出願判断）",
+    "approvers": [
+      "弁理士（専門家承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "invention-management",
+    "retention": "P25Y",
+    "jurisdiction": [
+      "JP",
+      "US"
+    ],
+    "externalEffect": "外部送信は行わない。特許庁への実出願・共同所有者への実通知は行わず、出願判断・専門家承認・期限は本基盤内の合成データで管理する。",
+    "cancellation": "専門家承認前は発明者または主管が取消できる（出願しない判断を含む）。権利確認後に発明者・共同所有者の訂正が判明した場合は取消し、新しい発明届として権利確認からやり直す。",
+    "recovery": "操作結果が不明な場合は同一操作IDで照合し、期限を二重登録しない。新規性喪失の例外の適用可否、職務発明規程、共同出願契約の要件は法域・会社ごとに異なるため、導入時に所有者と専門家が検証する。"
+  },
+  "attributes": {
+    "inventionRef": {
+      "type": "string",
+      "label": "発明届番号（合成）",
+      "required": true
+    },
+    "inventors": {
+      "type": "strings",
+      "label": "発明者（合成ID）",
+      "required": true
+    },
+    "coOwners": {
+      "type": "strings",
+      "label": "共同所有者（合成ID）",
+      "required": true
+    },
+    "plannedDisclosureDate": {
+      "type": "date",
+      "label": "公表予定日（学会・論文・製品発表）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "invention-disclosure",
+      "label": "発明届",
+      "kind": "start",
+      "roles": [
+        "inventor"
+      ]
+    },
+    {
+      "id": "rights-check",
+      "label": "権利確認",
+      "kind": "task",
+      "roles": [
+        "ip-specialist"
+      ],
+      "edit": true
+    },
+    {
+      "id": "filing-decision",
+      "label": "出願判断",
+      "kind": "task",
+      "roles": [
+        "ip-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "expert-approval",
+      "label": "専門家承認",
+      "kind": "approval",
+      "roles": [
+        "patent-attorney"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "deadline-management",
+      "label": "期限管理",
+      "kind": "task",
+      "roles": [
+        "ip-specialist"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "公開先行による権利喪失",
+      "until": "deadline-management"
+    },
+    {
+      "type": "deadline",
+      "counterexample": "公開先行による権利喪失",
+      "attribute": "plannedDisclosureDate",
+      "stages": [
+        "filing-decision",
+        "expert-approval"
+      ]
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "共同所有無視",
+      "stage": "rights-check",
+      "attributes": [
+        "inventors",
+        "coOwners"
+      ]
+    },
+    {
+      "type": "consent",
+      "counterexample": "共同所有無視",
+      "subjectAttribute": "coOwners",
+      "purpose": "joint-patent-filing",
+      "stages": [
+        "filing-decision",
+        "expert-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "inventionRef": "INV-SYN-0001",
+      "inventors": [
+        "synthetic-inventor-001",
+        "synthetic-inventor-002"
+      ],
+      "coOwners": [
+        "synthetic-partner-org-001"
+      ],
+      "plannedDisclosureDate": "2099-12-31T00:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1903",
+  "id": "ent-1903-metrics-bi-report",
+  "version": "1.0.0",
+  "title": "指標・BIレポート",
+  "department": "経営企画（データ分析）",
+  "governance": {
+    "owner": "経営企画部長（全社指標責任者）",
+    "assignee": "データエンジニア（データ系譜）およびデータ品質担当（検証）",
+    "approvers": [
+      "経理・財務コントローラー",
+      "データガバナンス担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "metrics-bi-reporting",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成BIポータル（参照システム synthetic-bi-portal）へ公開承認済みの指標を更新する。実在の業績数値・従業員・顧客データは使わず、実公開も行わない。指標定義、少数集団の秘匿閾値、開示規制の具体的な判断は、導入企業の責任者と統計・法務の専門家による検証が必要。",
+    "cancellation": "更新前は起票者または主管が理由を記録して取消できる。更新後は取消せず、訂正版を新規案件として検証と公開承認を取り直す。",
+    "recovery": "更新指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重更新しない）。"
+  },
+  "attributes": {
+    "metricId": {
+      "type": "string",
+      "label": "指標ID",
+      "required": true
+    },
+    "metricDefinition": {
+      "type": "string",
+      "label": "指標定義",
+      "required": true
+    },
+    "sourceTables": {
+      "type": "strings",
+      "label": "データ系譜（参照元）",
+      "required": true
+    },
+    "reportingPeriod": {
+      "type": "string",
+      "label": "対象期間",
+      "required": true
+    },
+    "companyTotal": {
+      "type": "integer",
+      "label": "全社合計",
+      "required": true
+    },
+    "salesDeptValue": {
+      "type": "integer",
+      "label": "営業部門値",
+      "required": true
+    },
+    "operationsDeptValue": {
+      "type": "integer",
+      "label": "業務部門値",
+      "required": true
+    },
+    "corporateDeptValue": {
+      "type": "integer",
+      "label": "管理部門値",
+      "required": true
+    },
+    "reportSegment": {
+      "type": "string",
+      "label": "集計対象集団",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "define",
+      "label": "定義",
+      "kind": "start",
+      "roles": [
+        "metric-owner"
+      ]
+    },
+    {
+      "id": "lineage",
+      "label": "データ系譜",
+      "kind": "task",
+      "roles": [
+        "data-engineer"
+      ]
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "data-quality"
+      ],
+      "edit": true
+    },
+    {
+      "id": "publish-approval",
+      "label": "公開承認",
+      "kind": "approval",
+      "roles": [
+        "finance-controller",
+        "data-governance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "update",
+      "label": "更新",
+      "kind": "effect",
+      "roles": [
+        "bi-publisher"
+      ],
+      "destination": "synthetic-bi-portal"
+    }
+  ],
+  "controls": [
+    {
+      "type": "sum",
+      "counterexample": "部門別数値不一致",
+      "total": "companyTotal",
+      "parts": [
+        "salesDeptValue",
+        "operationsDeptValue",
+        "corporateDeptValue"
+      ]
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "少数集団漏洩",
+      "k": 10,
+      "attribute": "reportSegment"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認版と異なる数値の公開",
+      "approval": "publish-approval",
+      "effect": "update"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "系譜根拠のない指標の公開",
+      "stage": "lineage"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "metricId": "synthetic-metric-new-contracts",
+      "metricDefinition": "合成データ上の月次新規契約件数（解約・重複を除く）",
+      "sourceTables": [
+        "synthetic-dwh.contracts",
+        "synthetic-dwh.departments"
+      ],
+      "reportingPeriod": "2026-10",
+      "companyTotal": 1200,
+      "salesDeptValue": 700,
+      "operationsDeptValue": 300,
+      "corporateDeptValue": 200,
+      "reportSegment": "segment-synthetic-all-departments"
+    }
+  }
+}

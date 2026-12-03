@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1501",
+  "id": "ent-1501-it-service-request",
+  "version": "1.0.0",
+  "title": "IT問い合わせ・サービス要求",
+  "department": "情報システム（サービスデスク）",
+  "governance": {
+    "owner": "情報システム部長",
+    "assignee": "サービスデスク担当者（対応・検証・完了）",
+    "approvers": [
+      "本人確認担当（申請者以外のサービスデスク員）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "it-service-request",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "申請者以外が本人確認と権利確認を証跡付きで完了した要求だけを、合成のID管理基盤（参照システム）へ送信してアクセス復旧等を実行する。実在アカウントの変更・実パスワードの発行は行わない。",
+    "cancellation": "対応前は申請者または主管が取消できる。対象アカウントや連絡先を変える場合は取消して新しい要求として本人確認からやり直す。対応後は取消さず、誤った復旧は新しい要求（アクセス停止）として起票する。",
+    "recovery": "送信結果が不明な場合は同一操作IDで参照システムを照合し、二重実行しない。本人確認の方法（登録済み連絡先への折返し、上長確認等）は会社規程ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "requesterRef": {
+      "type": "string",
+      "label": "申請者（合成社員ID）",
+      "required": true
+    },
+    "targetAccount": {
+      "type": "string",
+      "label": "対象アカウント（合成）",
+      "required": true
+    },
+    "requestType": {
+      "type": "string",
+      "label": "要求種別",
+      "required": true
+    },
+    "verificationMethod": {
+      "type": "string",
+      "label": "本人確認方法",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "service-requester"
+      ]
+    },
+    {
+      "id": "rights-check",
+      "label": "権利確認",
+      "kind": "task",
+      "roles": [
+        "identity-verifier"
+      ]
+    },
+    {
+      "id": "fulfil",
+      "label": "対応",
+      "kind": "effect",
+      "roles": [
+        "service-desk-agent"
+      ],
+      "destination": "synthetic-identity-provider"
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "service-desk-agent"
+      ]
+    },
+    {
+      "id": "close",
+      "label": "完了",
+      "kind": "task",
+      "roles": [
+        "service-desk-agent"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "identityVerified",
+      "counterexample": "本人未確認のアクセス復旧",
+      "verify": "rights-check",
+      "stages": [
+        "fulfil"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "本人未確認のアクセス復旧",
+      "stage": "rights-check"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "requesterRef": "synthetic-employee-0001",
+      "targetAccount": "synthetic-account-0001",
+      "requestType": "access-recovery",
+      "verificationMethod": "registered-phone-callback"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1804",
+  "id": "ent-1804-third-party-risk",
+  "version": "1.0.0",
+  "title": "委託先・第三者リスク",
+  "department": "情報セキュリティ（委託先管理）",
+  "governance": {
+    "owner": "情報セキュリティ部長（委託先管理責任者）",
+    "assignee": "委託先リスク評価担当（範囲確認・再評価）",
+    "approvers": [
+      "情報セキュリティ審査担当",
+      "法務（契約・個人データ委託）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "third-party-risk-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成契約管理先（参照システム synthetic-contract-registry）へ審査済みの委託範囲・開示データ区分・再委託先を含む契約条件を送信する。実在の委託先・再委託先への実開示や実契約締結は行わない。委託先・再委託先の監督義務、越境移転の要否、契約条項の具体的な判断は、導入企業の責任者と法務・セキュリティ専門家による検証が必要。",
+    "cancellation": "契約送信前は依頼者または主管が理由を記録して取消できる。契約送信後は取消せず、再評価工程で委託終了または是正を記録する。再委託先や開示データ区分の追加・変更は新規依頼として審査をやり直す。",
+    "recovery": "契約送信の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重締結しない）。"
+  },
+  "attributes": {
+    "vendorId": {
+      "type": "string",
+      "label": "委託先ID",
+      "required": true
+    },
+    "serviceScope": {
+      "type": "string",
+      "label": "委託業務範囲",
+      "required": true
+    },
+    "disclosedDataCategories": {
+      "type": "strings",
+      "label": "開示データ区分",
+      "required": true
+    },
+    "subprocessors": {
+      "type": "strings",
+      "label": "再委託先",
+      "required": true
+    },
+    "processingCountries": {
+      "type": "strings",
+      "label": "処理国",
+      "required": true
+    },
+    "riskRating": {
+      "type": "string",
+      "label": "リスク評価（low/medium/high）",
+      "required": true
+    },
+    "reassessmentDue": {
+      "type": "date",
+      "label": "次回再評価予定日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "依頼",
+      "kind": "start",
+      "roles": [
+        "business-requester"
+      ]
+    },
+    {
+      "id": "scope-check",
+      "label": "データ/委託範囲確認",
+      "kind": "task",
+      "roles": [
+        "vendor-risk-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "review",
+      "label": "審査",
+      "kind": "approval",
+      "roles": [
+        "security-review",
+        "legal-review"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "contract",
+      "label": "契約",
+      "kind": "effect",
+      "roles": [
+        "procurement"
+      ],
+      "destination": "synthetic-contract-registry"
+    },
+    {
+      "id": "reassessment",
+      "label": "再評価",
+      "kind": "task",
+      "roles": [
+        "vendor-risk-analyst"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "再委託先への無承認開示",
+      "stage": "contract",
+      "attributes": [
+        "subprocessors",
+        "disclosedDataCategories"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "再委託先への無承認開示",
+      "approval": "review",
+      "effect": "contract"
+    },
+    {
+      "type": "audience",
+      "counterexample": "再委託先への無承認開示",
+      "attribute": "subprocessors",
+      "allowed": [
+        "synthetic-subproc-hosting",
+        "synthetic-subproc-backup",
+        "synthetic-subproc-support"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "vendorId": "synthetic-vendor-0001",
+      "serviceScope": "合成コールセンター業務の一次受付",
+      "disclosedDataCategories": [
+        "customer-contact",
+        "inquiry-history"
+      ],
+      "subprocessors": [
+        "synthetic-subproc-hosting"
+      ],
+      "processingCountries": [
+        "JP"
+      ],
+      "riskRating": "medium",
+      "reassessmentDue": "2027-12-01"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1502",
+  "id": "ent-1502-account-access-lifecycle",
+  "version": "1.0.0",
+  "title": "アカウント・権限ライフサイクル",
+  "department": "情報システム（ID管理）",
+  "governance": {
+    "owner": "情報システム部長",
+    "assignee": "ID管理担当者（付与・失効）・権限棚卸担当（棚卸）",
+    "approvers": [
+      "対象者の所属長",
+      "システム・データ所有者"
+    ],
+    "classification": "STRICT",
+    "purpose": "identity-access-lifecycle",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "権限審査で承認された権限だけを合成のID管理基盤（参照システム）へ付与し、終了時は同じ基盤へ失効を送信する。実在アカウントへの付与・失効は行わない。",
+    "cancellation": "付与前は人事連携の起票者または主管が取消できる。退職・異動で案件を取消または完了した時点で本案件が付与したアクセスは無効と扱い、付与済みの場合は失効工程または新しい失効案件で参照システムへ反映する。",
+    "recovery": "付与・失効の結果が不明な場合は同一操作IDで参照システムを照合し、二重付与・失効漏れを防ぐ。兼務の可否や相反する権限の組合せ（職務分離ルール）は会社・業種ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "employeeRef": {
+      "type": "string",
+      "label": "対象者（合成社員ID）",
+      "required": true
+    },
+    "hrEvent": {
+      "type": "string",
+      "label": "人事イベント（入社・異動・兼務）",
+      "required": true
+    },
+    "grantees": {
+      "type": "strings",
+      "label": "付与対象アカウント（合成ID）",
+      "required": true
+    },
+    "entitlements": {
+      "type": "strings",
+      "label": "付与権限",
+      "required": true
+    },
+    "employmentEndDate": {
+      "type": "date",
+      "label": "雇用・兼務の終了日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "hr-sync",
+      "label": "入社/異動連携",
+      "kind": "start",
+      "roles": [
+        "hr-integration"
+      ]
+    },
+    {
+      "id": "access-review",
+      "label": "権限審査",
+      "kind": "approval",
+      "roles": [
+        "line-manager",
+        "system-owner"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "grant",
+      "label": "付与",
+      "kind": "effect",
+      "roles": [
+        "iam-operator"
+      ],
+      "destination": "synthetic-identity-provider"
+    },
+    {
+      "id": "inventory",
+      "label": "棚卸",
+      "kind": "task",
+      "roles": [
+        "access-certifier"
+      ],
+      "edit": true
+    },
+    {
+      "id": "revoke",
+      "label": "失効",
+      "kind": "effect",
+      "roles": [
+        "iam-operator"
+      ],
+      "destination": "synthetic-identity-provider"
+    }
+  ],
+  "controls": [
+    {
+      "type": "grantWhileActive",
+      "counterexample": "退職後権限",
+      "attribute": "grantees",
+      "from": "grant"
+    },
+    {
+      "type": "validity",
+      "counterexample": "退職後権限",
+      "attribute": "employmentEndDate",
+      "stages": [
+        "grant"
+      ]
+    },
+    {
+      "type": "conflict",
+      "counterexample": "兼務による職務分離違反",
+      "stages": [
+        "access-review"
+      ],
+      "attribute": "grantees"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "兼務による職務分離違反",
+      "stages": [
+        "access-review",
+        "inventory"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "employeeRef": "synthetic-employee-0101",
+      "hrEvent": "hire",
+      "grantees": [
+        "synthetic-account-0101"
+      ],
+      "entitlements": [
+        "erp-viewer",
+        "expense-submitter"
+      ],
+      "employmentEndDate": "2099-12-31T00:00:00Z"
+    }
+  }
+}

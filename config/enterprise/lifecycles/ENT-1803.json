@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1803",
+  "id": "ent-1803-privacy-rights-request",
+  "version": "1.0.0",
+  "title": "個人情報権利請求",
+  "department": "プライバシー（個人情報保護）",
+  "governance": {
+    "owner": "個人情報保護管理者（プライバシー室長）",
+    "assignee": "プライバシー窓口担当（受付）および本人確認担当",
+    "approvers": [
+      "プライバシー法務（法的保全・例外審査）",
+      "データ保護責任者（DPO）"
+    ],
+    "classification": "STRICT",
+    "purpose": "privacy-rights-request",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成個人データ保管先（参照システム synthetic-personal-data-store）へ例外審査で承認された範囲の削除・開示指示を送信する。実在の本人・個人データ・実システムへの削除や開示は行わない。本人確認の水準、対応期限、法的保全・法定保存義務による例外の判断は、個人情報保護法等に基づき導入企業の責任者と法務・プライバシー専門家による検証が必要。",
+    "cancellation": "対応指示の送信前に、本人による請求撤回、本人確認不成立、または法的保全による全部例外が確定した場合に、受付担当または主管が理由を記録して取消できる。送信後は取消せず、証跡工程で結果を記録する。",
+    "recovery": "対応指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重削除・二重開示しない）。本人確認後に対象本人や請求種別を変更する必要が生じた場合は、本案件を取消して新規受付からやり直す。"
+  },
+  "attributes": {
+    "requestType": {
+      "type": "string",
+      "label": "請求種別（erasure/disclosure/correction）",
+      "required": true
+    },
+    "subjectRef": {
+      "type": "string",
+      "label": "本人参照ID（仮名）",
+      "required": true
+    },
+    "verificationMethod": {
+      "type": "string",
+      "label": "本人確認方法",
+      "required": true
+    },
+    "erasureCategories": {
+      "type": "strings",
+      "label": "削除・開示対象区分",
+      "required": true
+    },
+    "targetSystems": {
+      "type": "strings",
+      "label": "対象システム",
+      "required": true
+    },
+    "responseDue": {
+      "type": "date",
+      "label": "回答期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "label": "受付",
+      "kind": "start",
+      "roles": [
+        "privacy-intake"
+      ]
+    },
+    {
+      "id": "identity-check",
+      "label": "本人確認",
+      "kind": "task",
+      "roles": [
+        "identity-verifier"
+      ]
+    },
+    {
+      "id": "target-search",
+      "label": "対象検索",
+      "kind": "task",
+      "roles": [
+        "privacy-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "exception-review",
+      "label": "例外審査",
+      "kind": "approval",
+      "roles": [
+        "privacy-counsel",
+        "dpo"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "fulfil",
+      "label": "対応",
+      "kind": "effect",
+      "roles": [
+        "privacy-operations"
+      ],
+      "destination": "synthetic-personal-data-store"
+    },
+    {
+      "id": "record",
+      "label": "証跡",
+      "kind": "task",
+      "roles": [
+        "privacy-auditor"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "なりすまし削除",
+      "stage": "identity-check",
+      "attributes": [
+        "subjectRef",
+        "requestType"
+      ]
+    },
+    {
+      "type": "identityVerified",
+      "counterexample": "なりすまし削除",
+      "verify": "identity-check",
+      "stages": [
+        "fulfil"
+      ]
+    },
+    {
+      "type": "prohibited",
+      "counterexample": "法的保全無視",
+      "attribute": "erasureCategories",
+      "values": [
+        "litigation-hold-records",
+        "regulatory-investigation-records",
+        "statutory-retention-records"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "法的保全無視",
+      "approval": "exception-review",
+      "effect": "fulfil"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "対応証跡の欠落",
+      "stage": "record"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "requestType": "erasure",
+      "subjectRef": "synthetic-subject-0001",
+      "verificationMethod": "registered-account-mfa-and-synthetic-document-check",
+      "erasureCategories": [
+        "marketing-profile",
+        "newsletter-subscription"
+      ],
+      "targetSystems": [
+        "synthetic-crm",
+        "synthetic-mail-platform"
+      ],
+      "responseDue": "2099-12-31T00:00:00Z"
+    }
+  }
+}

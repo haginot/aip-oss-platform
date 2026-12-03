@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1306",
+  "id": "ent-1306-vulnerability-remediation",
+  "version": "1.0.0",
+  "title": "脆弱性・依存部品対応",
+  "department": "製品セキュリティ（PSIRT）",
+  "governance": {
+    "owner": "製品セキュリティ部長（PSIRT責任者）",
+    "assignee": "セキュリティアナリスト（影響分析・検証）・開発者（修正）・リリースエンジニア（配布）",
+    "approvers": [
+      "PSIRTリード（優先度・修正方針の承認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "vulnerability-remediation",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "優先度判断で承認された修正方針（部品・修正版）と同一の内容だけを合成のパッチ配布先（参照システム）へ配布する。実利用者への配布・実アドバイザリの公開は行わない。",
+    "cancellation": "配布前は起票者または主管が取消できる（誤報・対象外と判定した場合）。配布後は取消さず、検証で不備が見つかれば新しい修正案件として起票する。悪用手順や攻撃コードは案件本文に記載せず、権限を限定した証跡保管先を参照する。",
+    "recovery": "配布結果が不明な場合は同一操作IDで参照システムを照合し、二重配布しない。協調的開示の時期と公的機関への届出要否は製品・契約ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "advisoryRef": {
+      "type": "string",
+      "label": "脆弱性管理番号（合成）",
+      "required": true
+    },
+    "component": {
+      "type": "string",
+      "label": "対象部品",
+      "required": true
+    },
+    "affectedVersion": {
+      "type": "string",
+      "label": "影響を受ける版",
+      "required": true
+    },
+    "fixedVersion": {
+      "type": "string",
+      "label": "修正版",
+      "required": true
+    },
+    "severity": {
+      "type": "string",
+      "label": "深刻度",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "notification",
+      "label": "通知",
+      "kind": "start",
+      "roles": [
+        "psirt-intake"
+      ]
+    },
+    {
+      "id": "impact-analysis",
+      "label": "影響分析",
+      "kind": "task",
+      "roles": [
+        "security-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "priority",
+      "label": "優先度",
+      "kind": "approval",
+      "roles": [
+        "psirt-lead"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "fix",
+      "label": "修正",
+      "kind": "task",
+      "roles": [
+        "developer"
+      ]
+    },
+    {
+      "id": "distribute",
+      "label": "配布",
+      "kind": "effect",
+      "roles": [
+        "release-engineer"
+      ],
+      "destination": "synthetic-patch-distribution"
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "security-analyst"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "embargo",
+      "counterexample": "悪用詳細の過剰共有",
+      "until": "verify"
+    },
+    {
+      "type": "redaction",
+      "counterexample": "悪用詳細の過剰共有",
+      "patterns": [
+        "(?:\\\\x[0-9a-fA-F]{2}){8,}",
+        "\\$\\{jndi:",
+        "<script\\b",
+        "(?:\\.\\./){4,}",
+        "/bin/(?:ba)?sh\\s+-[ci]",
+        "[Uu][Nn][Ii][Oo][Nn]\\s+[Ss][Ee][Ll][Ee][Cc][Tt]"
+      ],
+      "example": "\\x90\\x90\\x90\\x90\\x90\\x90\\x90\\x90"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未修正版の再配布",
+      "approval": "priority",
+      "effect": "distribute"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未修正版の再配布",
+      "stage": "fix"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "未修正版の再配布",
+      "stages": [
+        "fix",
+        "verify"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "advisoryRef": "VULN-SYN-0001",
+      "component": "synthetic-lib-parser",
+      "affectedVersion": "1.2.3",
+      "fixedVersion": "1.2.4",
+      "severity": "high"
+    }
+  }
+}

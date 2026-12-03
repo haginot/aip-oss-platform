@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1305",
+  "id": "ent-1305-software-release",
+  "version": "1.0.0",
+  "title": "ソフトウェアリリース",
+  "department": "プラットフォーム運用",
+  "governance": {
+    "owner": "プラットフォーム運用部長",
+    "assignee": "リリースマネージャー（候補登録）・リリースエンジニア（段階展開・切戻し）",
+    "approvers": [
+      "変更審査委員（品質保証）",
+      "変更審査委員（サービス運用責任者）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "software-release",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "変更審査で承認された成果物（成果物要約値・版・展開リング）と同一の内容だけを合成の配布チャネル（参照システム）へ段階展開する。実環境・実利用者への配布は行わない。",
+    "cancellation": "段階展開前は起案者または主管が取消できる。成果物を差し替える場合は取消して新しい候補として試験・審査をやり直す。展開後は取消さず、監視結果に基づき切戻し工程で前版への復帰を記録する。",
+    "recovery": "展開結果が不明な場合は同一操作IDで参照システムを照合し、二重展開しない。展開リングの割合・監視閾値・切戻し判断基準はサービスごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "artifactDigest": {
+      "type": "string",
+      "label": "成果物要約値（合成）",
+      "required": true
+    },
+    "releaseVersion": {
+      "type": "string",
+      "label": "リリース版",
+      "required": true
+    },
+    "rolloutRings": {
+      "type": "strings",
+      "label": "展開リング",
+      "required": true
+    },
+    "rollbackVersion": {
+      "type": "string",
+      "label": "切戻し先の版",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "candidate",
+      "label": "候補",
+      "kind": "start",
+      "roles": [
+        "release-manager"
+      ]
+    },
+    {
+      "id": "test",
+      "label": "試験",
+      "kind": "task",
+      "roles": [
+        "qa-engineer"
+      ]
+    },
+    {
+      "id": "change-review",
+      "label": "変更審査",
+      "kind": "approval",
+      "roles": [
+        "change-advisory-board"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "staged-rollout",
+      "label": "段階展開",
+      "kind": "effect",
+      "roles": [
+        "release-engineer"
+      ],
+      "destination": "synthetic-release-channel"
+    },
+    {
+      "id": "monitor",
+      "label": "監視",
+      "kind": "task",
+      "roles": [
+        "sre"
+      ]
+    },
+    {
+      "id": "rollback",
+      "label": "切戻し",
+      "kind": "task",
+      "roles": [
+        "release-engineer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未検証成果物",
+      "stage": "test"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "未検証成果物",
+      "stages": [
+        "test",
+        "change-review"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認対象と配布物の不一致",
+      "approval": "change-review",
+      "effect": "staged-rollout"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "artifactDigest": "synthetic-artifact-digest-0001",
+      "releaseVersion": "2099.4.0",
+      "rolloutRings": [
+        "canary",
+        "ring-1"
+      ],
+      "rollbackVersion": "2099.3.2"
+    }
+  }
+}

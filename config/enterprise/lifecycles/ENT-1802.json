@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1802",
+  "id": "ent-1802-information-asset-classification",
+  "version": "1.0.0",
+  "title": "情報資産・機密分類",
+  "department": "情報セキュリティ（情報資産管理）",
+  "governance": {
+    "owner": "情報セキュリティ部長（情報資産管理責任者）",
+    "assignee": "情報資産管理担当（棚卸・所有者指定）および分類担当者（分類・再審査）",
+    "approvers": [
+      "CISO室（取扱規則）",
+      "データ所有部門長"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "information-asset-classification",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部システムへの反映は行わず、分類結果と取扱規則は本基盤内の合成記録としてのみ保持する。実在の情報資産・保管場所・利用者は使わない。機密区分の定義、区分ごとの取扱規則と承認要否の具体的な水準は、導入企業の情報セキュリティ責任者と専門家による検証が必要。",
+    "cancellation": "取扱規則の承認前は起票者または主管が理由を記録して取消できる。承認後は取消せず、再審査工程では区分の維持または引上げのみを記録する。区分の引下げは新規案件の分類工程で根拠を付け、取扱規則の承認を取り直す。",
+    "recovery": "コマンドが中断した場合は同一冪等キーで再実行し、版番号の一致を確認して二重記録しない。再起動後は永続化された履歴と監査ログから現在工程を復元して継続する。"
+  },
+  "attributes": {
+    "assetId": {
+      "type": "string",
+      "label": "情報資産ID",
+      "required": true
+    },
+    "assetOwner": {
+      "type": "string",
+      "label": "資産所有者（役職ID）",
+      "required": true
+    },
+    "classificationLevel": {
+      "type": "string",
+      "label": "機密区分（public/internal/confidential/strict）",
+      "required": true
+    },
+    "handlingRules": {
+      "type": "strings",
+      "label": "取扱規則",
+      "required": true
+    },
+    "storageLocations": {
+      "type": "strings",
+      "label": "保管場所",
+      "required": true
+    },
+    "nextReviewOn": {
+      "type": "date",
+      "label": "次回再審査予定日",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "inventory",
+      "label": "棚卸",
+      "kind": "start",
+      "roles": [
+        "asset-inventory"
+      ]
+    },
+    {
+      "id": "owner-assignment",
+      "label": "所有者指定",
+      "kind": "task",
+      "roles": [
+        "asset-governance"
+      ],
+      "edit": true
+    },
+    {
+      "id": "classify",
+      "label": "分類",
+      "kind": "task",
+      "roles": [
+        "classification-officer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "handling-rules",
+      "label": "取扱規則",
+      "kind": "approval",
+      "roles": [
+        "ciso-office",
+        "data-owner-head"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "re-review",
+      "label": "再審査",
+      "kind": "task",
+      "roles": [
+        "classification-officer"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "downgrade",
+      "counterexample": "分類の引下げによる承認回避",
+      "attribute": "classificationLevel",
+      "order": [
+        "public",
+        "internal",
+        "confidential",
+        "strict"
+      ],
+      "stage": "classify"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "分類の引下げによる承認回避",
+      "stages": [
+        "classify",
+        "handling-rules"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "根拠のない分類判定",
+      "stage": "classify"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "assetId": "synthetic-asset-0001",
+      "assetOwner": "synthetic-role-sales-manager",
+      "classificationLevel": "confidential",
+      "handlingRules": [
+        "encrypt-at-rest",
+        "need-to-know-access",
+        "no-external-sharing"
+      ],
+      "storageLocations": [
+        "synthetic-fileshare/sales"
+      ],
+      "nextReviewOn": "2027-12-01"
+    }
+  }
+}

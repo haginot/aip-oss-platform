@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1902",
+  "id": "ent-1902-master-data-change",
+  "version": "1.0.0",
+  "title": "データ品質・マスター変更",
+  "department": "データガバナンス（マスターデータ管理）",
+  "governance": {
+    "owner": "データガバナンス部長（マスターデータ管理責任者）",
+    "assignee": "データスチュワード（問題検知）およびMDM分析担当（変更案作成）",
+    "approvers": [
+      "データ所有部門長",
+      "データガバナンス担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "master-data-change",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成MDMハブ（参照システム synthetic-mdm-hub）へ承認済みの統合・変更内容を送信する。実在の企業・顧客マスターや下流システムへの反映は行わない。名寄せ判定基準（法人番号等の識別子）や下流システムとの整合基準の具体的な判断は、導入企業の責任者と業務・データ管理の専門家による検証が必要。",
+    "cancellation": "反映前は起票者または主管が理由を記録して取消できる。反映後は取消せず、照合で誤統合や下流不整合が見つかった場合は逆統合・再同期を新規変更案として承認を取り直す。",
+    "recovery": "反映指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重反映しない）。照合の不一致は証拠を付けて記録し、下流の再同期は新規案件で行う。"
+  },
+  "attributes": {
+    "entityType": {
+      "type": "string",
+      "label": "対象区分（corporate/customer）",
+      "required": true
+    },
+    "legalEntityId": {
+      "type": "string",
+      "label": "名寄せ先の法人・顧客ID",
+      "required": true
+    },
+    "mergeSourceRecords": {
+      "type": "strings",
+      "label": "統合元レコード（法人・顧客ID:レコードID）",
+      "required": true
+    },
+    "survivorRecord": {
+      "type": "string",
+      "label": "存続レコード",
+      "required": true
+    },
+    "downstreamRecords": {
+      "type": "strings",
+      "label": "下流反映対象レコード",
+      "required": true
+    },
+    "reconciliationSample": {
+      "type": "strings",
+      "label": "照合サンプル（システム抽出）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "detect",
+      "label": "問題検知",
+      "kind": "start",
+      "roles": [
+        "data-steward"
+      ]
+    },
+    {
+      "id": "owner-confirmation",
+      "label": "所有者確認",
+      "kind": "task",
+      "roles": [
+        "data-owner"
+      ]
+    },
+    {
+      "id": "proposal",
+      "label": "変更案",
+      "kind": "task",
+      "roles": [
+        "mdm-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "data-owner",
+        "data-governance"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "apply",
+      "label": "反映",
+      "kind": "effect",
+      "roles": [
+        "mdm-operator"
+      ],
+      "destination": "synthetic-mdm-hub"
+    },
+    {
+      "id": "reconcile",
+      "label": "照合",
+      "kind": "task",
+      "roles": [
+        "data-quality"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "企業/顧客の誤統合",
+      "attribute": "mergeSourceRecords",
+      "ownerAttribute": "legalEntityId"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "企業/顧客の誤統合",
+      "stages": [
+        "proposal",
+        "approval"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "下流不整合",
+      "approval": "approval",
+      "effect": "apply"
+    },
+    {
+      "type": "systemSample",
+      "counterexample": "下流不整合",
+      "population": "downstreamRecords",
+      "sample": "reconciliationSample",
+      "size": 3,
+      "stage": "reconcile"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "下流不整合",
+      "stage": "reconcile"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "entityType": "corporate",
+      "legalEntityId": "synthetic-corp-0001",
+      "mergeSourceRecords": [
+        "synthetic-corp-0001:crm-0001",
+        "synthetic-corp-0001:erp-0002"
+      ],
+      "survivorRecord": "synthetic-corp-0001:mdm-0001",
+      "downstreamRecords": [
+        "erp:synthetic-0001",
+        "crm:synthetic-0002",
+        "billing:synthetic-0003",
+        "dwh:synthetic-0004",
+        "support:synthetic-0005",
+        "ec:synthetic-0006"
+      ],
+      "reconciliationSample": [
+        "erp:synthetic-0001",
+        "crm:synthetic-0002",
+        "billing:synthetic-0003"
+      ]
+    }
+  }
+}

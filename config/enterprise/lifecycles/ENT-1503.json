@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1503",
+  "id": "ent-1503-endpoint-management",
+  "version": "1.0.0",
+  "title": "端末・ソフトウェア管理",
+  "department": "情報システム（端末管理）",
+  "governance": {
+    "owner": "情報システム部長",
+    "assignee": "IT資産管理担当（調達連携・返却/消去）・端末管理者（配備・更新）",
+    "approvers": [
+      "IT資産管理責任者（消去証明の確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "endpoint-asset-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "管理フリート（MDM登録済み）に属する端末だけを宛先として、合成のMDM（参照システム）へ配備指示を送信する。実端末への配布・実ソフトウェアの配信は行わない。",
+    "cancellation": "配備前は申請者または主管が取消できる。配備後は取消さず、返却/消去工程で申請者以外が消去証明を添付して完了する。",
+    "recovery": "配備結果が不明な場合は同一操作IDで参照システムを照合し、二重配備しない。消去方式と消去証明の要件、管理フリートの判定基準は会社・業種ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "managedFleet": {
+      "type": "string",
+      "label": "管理フリート（MDMテナント）",
+      "required": true
+    },
+    "deviceRefs": {
+      "type": "strings",
+      "label": "対象端末（フリート:資産番号）",
+      "required": true
+    },
+    "softwarePackages": {
+      "type": "strings",
+      "label": "配布ソフトウェア",
+      "required": true
+    },
+    "dataClassification": {
+      "type": "string",
+      "label": "端末で扱う情報区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "申請",
+      "kind": "start",
+      "roles": [
+        "device-requester"
+      ]
+    },
+    {
+      "id": "procurement-link",
+      "label": "調達連携",
+      "kind": "task",
+      "roles": [
+        "it-asset-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "deploy",
+      "label": "配備",
+      "kind": "effect",
+      "roles": [
+        "endpoint-admin"
+      ],
+      "destination": "synthetic-mdm"
+    },
+    {
+      "id": "update",
+      "label": "更新",
+      "kind": "task",
+      "roles": [
+        "endpoint-admin"
+      ],
+      "edit": true
+    },
+    {
+      "id": "return-wipe",
+      "label": "返却/消去",
+      "kind": "task",
+      "roles": [
+        "it-asset-manager"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "boundary",
+      "counterexample": "未管理端末への機密配布",
+      "attribute": "deviceRefs",
+      "ownerAttribute": "managedFleet"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "消去証明欠落",
+      "stage": "return-wipe"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "消去証明欠落",
+      "stages": [
+        "return-wipe"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "managedFleet": "synthetic-corp-fleet",
+      "deviceRefs": [
+        "synthetic-corp-fleet:LT-0001"
+      ],
+      "softwarePackages": [
+        "synthetic-office-suite",
+        "synthetic-vpn-client"
+      ],
+      "dataClassification": "confidential"
+    }
+  }
+}

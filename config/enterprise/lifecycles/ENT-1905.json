@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1905",
+  "id": "ent-1905-ai-agent-operations",
+  "version": "1.0.0",
+  "title": "AIエージェント運用",
+  "department": "AI推進（エージェント運用）",
+  "governance": {
+    "owner": "AI推進室長（AIエージェント運用責任者）",
+    "assignee": "エージェント運用担当（権限/予算設定・実行・監視・停止）",
+    "approvers": [
+      "AIガバナンス委員会",
+      "情報セキュリティ審査担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "ai-agent-operations",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成エージェント実行基盤（参照システム synthetic-agent-runtime）へ承認済みの権限・予算による実行開始指示と停止指示を送信する。実在のツール・外部サービス・決済への操作は行わない。ツール権限の範囲、予算上限、停止基準など具体的なセキュリティ・業務判断は、導入企業の責任者と専門家による検証が必要。",
+    "cancellation": "実行開始前は起票者または主管が理由を記録して取消できる。取消または停止の完了後は、本案件からの予約処理・外部指示はすべて拒否され、エージェント実行主体のアクセスも失効する。",
+    "recovery": "実行・停止指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重実行しない）。停止指示の結果が不明な間は取消せず、照合を優先する。"
+  },
+  "attributes": {
+    "agentId": {
+      "type": "string",
+      "label": "エージェントID",
+      "required": true
+    },
+    "agentPrincipals": {
+      "type": "strings",
+      "label": "エージェント実行主体",
+      "required": true
+    },
+    "toolScopes": {
+      "type": "strings",
+      "label": "許可ツール",
+      "required": true
+    },
+    "monthlyBudgetJpy": {
+      "type": "integer",
+      "label": "月次予算（円）",
+      "required": true
+    },
+    "scheduledJobs": {
+      "type": "strings",
+      "label": "予約処理",
+      "required": true
+    },
+    "testSuite": {
+      "type": "string",
+      "label": "試験シナリオ",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "setup",
+      "label": "権限/予算設定",
+      "kind": "start",
+      "roles": [
+        "agent-owner"
+      ]
+    },
+    {
+      "id": "test",
+      "label": "試験",
+      "kind": "task",
+      "roles": [
+        "agent-qa"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "ai-governance-board",
+        "security-review"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "execute",
+      "label": "実行",
+      "kind": "effect",
+      "roles": [
+        "agent-operator"
+      ],
+      "destination": "synthetic-agent-runtime"
+    },
+    {
+      "id": "monitor",
+      "label": "監視",
+      "kind": "task",
+      "roles": [
+        "agent-operator"
+      ]
+    },
+    {
+      "id": "stop",
+      "label": "停止",
+      "kind": "effect",
+      "roles": [
+        "agent-operator"
+      ],
+      "destination": "synthetic-agent-runtime"
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "ツール権限逸脱",
+      "attribute": "toolScopes",
+      "allowed": [
+        "synthetic-ticket-read",
+        "synthetic-ticket-comment",
+        "synthetic-kb-search",
+        "synthetic-calendar-read"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "ツール権限逸脱",
+      "approval": "approval",
+      "effect": "execute"
+    },
+    {
+      "type": "limit",
+      "counterexample": "予算上限超過",
+      "attribute": "monthlyBudgetJpy",
+      "stages": [
+        "execute"
+      ],
+      "max": 300000
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "停止後の予約処理実行",
+      "attribute": "agentPrincipals",
+      "from": "execute"
+    },
+    {
+      "type": "terminal",
+      "counterexample": "停止後の予約処理実行"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "agentId": "synthetic-agent-ticket-triage",
+      "agentPrincipals": [
+        "synthetic-agent-principal-01"
+      ],
+      "toolScopes": [
+        "synthetic-ticket-read",
+        "synthetic-ticket-comment",
+        "synthetic-kb-search"
+      ],
+      "monthlyBudgetJpy": 120000,
+      "scheduledJobs": [
+        "synthetic-job-hourly-triage"
+      ],
+      "testSuite": "synthetic-triage-regression-v1"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1302",
+  "id": "ent-1302-research-experiment",
+  "version": "1.0.0",
+  "title": "研究・実験管理",
+  "department": "研究開発",
+  "governance": {
+    "owner": "研究開発本部長",
+    "assignee": "研究責任者（計画）・実験担当者（実験・記録）",
+    "approvers": [
+      "研究倫理審査委員",
+      "安全管理責任者（バイオ・化学安全）",
+      "再現性レビュー担当（記録者以外）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "research-experiment-management",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "外部送信は行わない。審査・実験記録・再現性レビューは本基盤内の合成データで完結し、実在の試料・被験者・規制当局への届出は扱わない。",
+    "cancellation": "倫理/安全審査の承認前は研究責任者または主管が取消できる。承認後に計画（規制区分・封じ込めレベル）を変える場合は取消して新しい計画として再審査する。記録済みの結果は取消後も改変せず保全する。",
+    "recovery": "操作結果が不明な場合は同一操作IDで照合し、記録を二重登録しない。規制区分（遺伝子組換え・病原体・人を対象とする研究等）と審査要件は法令・機関規程ごとに異なるため導入時に所有者が検証する。人を対象とする研究データを扱う場合はSTRICT分類への見直しが必要。"
+  },
+  "attributes": {
+    "protocolId": {
+      "type": "string",
+      "label": "実験計画番号（合成）",
+      "required": true
+    },
+    "regulatedCategories": {
+      "type": "strings",
+      "label": "規制区分",
+      "required": true
+    },
+    "containmentLevel": {
+      "type": "string",
+      "label": "封じ込め・安全レベル",
+      "required": true
+    },
+    "resultSummary": {
+      "type": "string",
+      "label": "実験結果（記録工程で確定）",
+      "required": true
+    },
+    "rawDataDigest": {
+      "type": "string",
+      "label": "生データ要約値（記録工程で確定）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "label": "計画",
+      "kind": "start",
+      "roles": [
+        "principal-investigator"
+      ]
+    },
+    {
+      "id": "ethics-safety-review",
+      "label": "倫理/安全審査",
+      "kind": "approval",
+      "roles": [
+        "ethics-committee",
+        "safety-officer"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "experiment",
+      "label": "実験",
+      "kind": "task",
+      "roles": [
+        "researcher"
+      ],
+      "edit": true
+    },
+    {
+      "id": "record",
+      "label": "記録",
+      "kind": "task",
+      "roles": [
+        "researcher"
+      ],
+      "edit": true
+    },
+    {
+      "id": "reproducibility-review",
+      "label": "再現性レビュー",
+      "kind": "task",
+      "roles": [
+        "reproducibility-reviewer"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "immutableAfter",
+      "counterexample": "規制対象の無審査実験",
+      "stage": "ethics-safety-review",
+      "attributes": [
+        "protocolId",
+        "regulatedCategories",
+        "containmentLevel"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "規制対象の無審査実験",
+      "stages": [
+        "ethics-safety-review",
+        "experiment"
+      ],
+      "includeCreator": false
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "実験結果改ざん",
+      "stage": "record",
+      "attributes": [
+        "resultSummary",
+        "rawDataDigest"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "実験結果改ざん",
+      "stage": "record"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "実験結果改ざん",
+      "stages": [
+        "record",
+        "reproducibility-review"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "protocolId": "PRT-SYN-0001",
+      "regulatedCategories": [
+        "recombinant-dna-class1",
+        "chemical-hazard-low"
+      ],
+      "containmentLevel": "BSL-1",
+      "resultSummary": "合成測定値 収率72パーセント（記録工程で確定）",
+      "rawDataDigest": "synthetic-raw-data-0001"
+    }
+  }
+}

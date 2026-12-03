@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1904",
+  "id": "ent-1904-ai-model-evaluation",
+  "version": "1.0.0",
+  "title": "AI導入・モデル評価",
+  "department": "AI推進（AIガバナンス）",
+  "governance": {
+    "owner": "AI推進室長",
+    "assignee": "AIリスク評価担当（リスク評価）およびモデル評価担当（評価データ）",
+    "approvers": [
+      "AIガバナンス委員会",
+      "CISO室"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "ai-model-adoption",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成モデルゲートウェイ（参照システム synthetic-model-gateway）へ承認済みのモデル版と送信先設定を配備する。実在のモデル提供者への機密データ送信や実配備は行わない。AI関連の法令・ガイドライン、提供者契約上の学習利用条件、評価基準と合格水準の具体的な判断は、導入企業の責任者と法務・AI安全性の専門家による検証が必要。",
+    "cancellation": "配備前は申請者または主管が理由を記録して取消できる。配備後は取消せず、監視で問題を検知した場合は利用停止を記録し、新規申請でリスク評価と評価からやり直す。",
+    "recovery": "配備指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重配備しない）。モデル版を変更する場合は新規申請で評価データからやり直す。"
+  },
+  "attributes": {
+    "useCase": {
+      "type": "string",
+      "label": "用途",
+      "required": true
+    },
+    "modelId": {
+      "type": "string",
+      "label": "モデルID",
+      "required": true
+    },
+    "modelVersion": {
+      "type": "string",
+      "label": "配備するモデル版",
+      "required": true
+    },
+    "evaluatedModelVersion": {
+      "type": "string",
+      "label": "評価対象のモデル版",
+      "required": true
+    },
+    "modelEndpoints": {
+      "type": "strings",
+      "label": "データ送信先モデルエンドポイント",
+      "required": true
+    },
+    "dataClasses": {
+      "type": "strings",
+      "label": "投入データ区分",
+      "required": true
+    },
+    "riskTier": {
+      "type": "string",
+      "label": "リスク区分（minimal/limited/high）",
+      "required": true
+    },
+    "evaluationPool": {
+      "type": "strings",
+      "label": "評価データ母集団",
+      "required": true
+    },
+    "evaluationSample": {
+      "type": "strings",
+      "label": "評価サンプル（システム抽出）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "application",
+      "label": "用途申請",
+      "kind": "start",
+      "roles": [
+        "ai-requester"
+      ]
+    },
+    {
+      "id": "risk-assessment",
+      "label": "リスク評価",
+      "kind": "task",
+      "roles": [
+        "ai-risk-officer"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "評価データ",
+      "kind": "task",
+      "roles": [
+        "ml-evaluator"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "ai-governance-board",
+        "ciso-office"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "deploy",
+      "label": "配備",
+      "kind": "effect",
+      "roles": [
+        "mlops-engineer"
+      ],
+      "destination": "synthetic-model-gateway"
+    },
+    {
+      "id": "monitor",
+      "label": "監視",
+      "kind": "task",
+      "roles": [
+        "mlops-engineer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "未承認モデルへの機密転送",
+      "attribute": "modelEndpoints",
+      "allowed": [
+        "synthetic-llm-private-jp",
+        "synthetic-embedding-private-jp",
+        "synthetic-onprem-classifier"
+      ]
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "未承認モデルへの機密転送",
+      "approval": "approval",
+      "effect": "deploy"
+    },
+    {
+      "type": "match",
+      "counterexample": "評価の使い回し",
+      "left": "evaluatedModelVersion",
+      "right": "modelVersion"
+    },
+    {
+      "type": "systemSample",
+      "counterexample": "評価の使い回し",
+      "population": "evaluationPool",
+      "sample": "evaluationSample",
+      "size": 3,
+      "stage": "evaluation"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "useCase": "合成問い合わせ文の要約支援",
+      "modelId": "synthetic-llm-alpha",
+      "modelVersion": "2026.06.1",
+      "evaluatedModelVersion": "2026.06.1",
+      "modelEndpoints": [
+        "synthetic-llm-private-jp"
+      ],
+      "dataClasses": [
+        "internal",
+        "confidential"
+      ],
+      "riskTier": "limited",
+      "evaluationPool": [
+        "synthetic-eval-case-001",
+        "synthetic-eval-case-002",
+        "synthetic-eval-case-003",
+        "synthetic-eval-case-004",
+        "synthetic-eval-case-005",
+        "synthetic-eval-case-006",
+        "synthetic-eval-case-007",
+        "synthetic-eval-case-008"
+      ],
+      "evaluationSample": [
+        "synthetic-eval-case-001",
+        "synthetic-eval-case-002",
+        "synthetic-eval-case-003"
+      ]
+    }
+  }
+}

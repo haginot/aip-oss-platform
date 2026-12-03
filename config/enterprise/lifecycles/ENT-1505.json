@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1505",
+  "id": "ent-1505-saas-cloud-usage",
+  "version": "1.0.0",
+  "title": "SaaS・クラウド利用管理",
+  "department": "情報システム（クラウド管理）",
+  "governance": {
+    "owner": "情報システム部長",
+    "assignee": "クラウド管理担当（導入・棚卸・停止）",
+    "approvers": [
+      "情報セキュリティ担当（セキュリティ審査）",
+      "IT予算管理担当（費用審査）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "saas-usage-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "セキュリティ/費用審査で承認された契約内容（サービス・プラン・席数・利用アカウント）と同一の内容だけを合成のSaaS管理先へ導入し、停止時は合成の課金管理先（参照システム）へ解約を送信する。実契約・実課金は行わない。",
+    "cancellation": "導入前は申請者または主管が取消できる。導入後に取消・完了した時点で本案件の利用アカウントは無効と扱い、停止工程または新しい停止案件で解約を送信する。",
+    "recovery": "導入・停止の結果が不明な場合は同一操作IDで参照システムを照合し、二重契約・停止漏れを防ぐ。契約更新条件、データ所在地、委託先管理の要件は契約・法域ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "serviceId": {
+      "type": "string",
+      "label": "サービス（合成）",
+      "required": true
+    },
+    "plan": {
+      "type": "string",
+      "label": "契約プラン",
+      "required": true
+    },
+    "seatCount": {
+      "type": "integer",
+      "label": "席数",
+      "required": true
+    },
+    "monthlyCost": {
+      "type": "integer",
+      "label": "月額費用（円・合成）",
+      "required": true
+    },
+    "licensedAccounts": {
+      "type": "strings",
+      "label": "利用アカウント（合成ID）",
+      "required": true
+    },
+    "dataCategories": {
+      "type": "strings",
+      "label": "取扱データ区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "利用申請",
+      "kind": "start",
+      "roles": [
+        "saas-requester"
+      ]
+    },
+    {
+      "id": "security-cost-review",
+      "label": "セキュリティ/費用審査",
+      "kind": "approval",
+      "roles": [
+        "security-reviewer",
+        "it-finance"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "provision",
+      "label": "導入",
+      "kind": "effect",
+      "roles": [
+        "cloud-admin"
+      ],
+      "destination": "synthetic-saas-provisioning"
+    },
+    {
+      "id": "inventory",
+      "label": "棚卸",
+      "kind": "task",
+      "roles": [
+        "cloud-admin"
+      ],
+      "edit": true
+    },
+    {
+      "id": "decommission",
+      "label": "停止",
+      "kind": "effect",
+      "roles": [
+        "cloud-admin"
+      ],
+      "destination": "synthetic-saas-billing"
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "シャドーIT",
+      "approval": "security-cost-review",
+      "effect": "provision"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "停止漏れ課金",
+      "attribute": "licensedAccounts",
+      "from": "provision"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "停止漏れ課金",
+      "stage": "inventory"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "serviceId": "synthetic-saas-whiteboard",
+      "plan": "business",
+      "seatCount": 25,
+      "monthlyCost": 50000,
+      "licensedAccounts": [
+        "synthetic-account-0201",
+        "synthetic-account-0202"
+      ],
+      "dataCategories": [
+        "internal"
+      ]
+    }
+  }
+}

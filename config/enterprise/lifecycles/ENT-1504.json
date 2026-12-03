@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1504",
+  "id": "ent-1504-it-change-incident",
+  "version": "1.0.0",
+  "title": "IT変更・障害管理",
+  "department": "情報システム（運用）",
+  "governance": {
+    "owner": "情報システム部長（運用責任者）",
+    "assignee": "変更実施者（変更・切戻し）・運用監視担当（監視）",
+    "approvers": [
+      "変更諮問委員会（運用責任者）",
+      "変更諮問委員会（サービスオーナー）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "it-change-management",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "承認された変更記録と同一の内容だけを、承認済み変更枠の中で合成の構成管理対象（参照システム）へ適用する。実システムへの変更は行わない。",
+    "cancellation": "変更前は起票者または主管が取消できる。変更後は取消さず、監視結果に基づき切戻し工程で記録する。緊急変更も本フローで起票・承認してから実施し、事後登録は認めない。同一CIの別変更は先行案件の完了または取消後に起票する。",
+    "recovery": "変更結果が不明な場合は同一操作IDで参照システムを照合し、二重適用しない。緊急変更の承認体制（緊急CAB）、変更凍結期間、変更枠の運用は会社ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "targetCi": {
+      "type": "string",
+      "label": "対象構成アイテム（CI）",
+      "required": true
+    },
+    "changeType": {
+      "type": "string",
+      "label": "変更区分（標準・通常・緊急）",
+      "required": true
+    },
+    "changeWindowStart": {
+      "type": "date",
+      "label": "承認済み変更枠の開始",
+      "required": true
+    },
+    "changeWindowEnd": {
+      "type": "date",
+      "label": "承認済み変更枠の終了",
+      "required": true
+    },
+    "rollbackPlan": {
+      "type": "string",
+      "label": "切戻し手順",
+      "required": true
+    },
+    "incidentRef": {
+      "type": "string",
+      "label": "関連障害（合成）",
+      "required": false
+    }
+  },
+  "stages": [
+    {
+      "id": "ticket",
+      "label": "起票",
+      "kind": "start",
+      "roles": [
+        "change-requester"
+      ]
+    },
+    {
+      "id": "impact-assessment",
+      "label": "影響評価",
+      "kind": "task",
+      "roles": [
+        "change-analyst"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "change-advisory-board"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "change",
+      "label": "変更",
+      "kind": "effect",
+      "roles": [
+        "change-implementer"
+      ],
+      "destination": "synthetic-change-target"
+    },
+    {
+      "id": "monitor",
+      "label": "監視",
+      "kind": "task",
+      "roles": [
+        "sre"
+      ]
+    },
+    {
+      "id": "rollback",
+      "label": "切戻し",
+      "kind": "task",
+      "roles": [
+        "change-implementer"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "緊急変更の無記録",
+      "approval": "approval",
+      "effect": "change"
+    },
+    {
+      "type": "segregation",
+      "counterexample": "変更実施者による自己承認",
+      "stages": [
+        "approval",
+        "change"
+      ]
+    },
+    {
+      "type": "unique",
+      "counterexample": "同時変更競合",
+      "attributes": [
+        "targetCi"
+      ]
+    },
+    {
+      "type": "notBefore",
+      "counterexample": "同時変更競合",
+      "attribute": "changeWindowStart",
+      "stages": [
+        "change"
+      ]
+    },
+    {
+      "type": "deadline",
+      "counterexample": "同時変更競合",
+      "attribute": "changeWindowEnd",
+      "stages": [
+        "change"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "targetCi": "synthetic-ci-db-01",
+      "changeType": "emergency",
+      "changeWindowStart": "2000-04-01T00:00:00Z",
+      "changeWindowEnd": "2099-12-31T00:00:00Z",
+      "rollbackPlan": "合成手順 設定値を前版へ戻し接続数を確認する",
+      "incidentRef": "INC-SYN-0001"
+    }
+  }
+}

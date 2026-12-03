@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1506",
+  "id": "ent-1506-backup-restore-drill",
+  "version": "1.0.0",
+  "title": "バックアップ・復旧訓練",
+  "department": "情報システム（基盤運用）",
+  "governance": {
+    "owner": "情報システム部長（事業継続責任者）",
+    "assignee": "基盤運用担当（バックアップ・隔離復元）・復元検証担当（検証）",
+    "approvers": [
+      "事業継続（BCP）責任者（訓練範囲と改善策の確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "backup-restore-drill",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成の対象データを合成のバックアップ保管先へ取得し、隔離された合成の復元環境（参照システム）へのみ復元する。本番環境・実データへの復元は行わない。",
+    "cancellation": "隔離復元の前は起案者または主管が取消できる。復元後は取消さず、検証で削除済情報・失効権限が残っていないことを証跡で確認してから改善工程で完了する。保存期限を過ぎたスナップショットは復元せず破棄を確認する。",
+    "recovery": "取得・復元の結果が不明な場合は同一操作IDで参照システムを照合し、二重復元しない。削除要求・権限失効の再適用手順とバックアップ保存期間は法令・会社規程ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "targetSystems": {
+      "type": "strings",
+      "label": "対象システム",
+      "required": true
+    },
+    "snapshotRef": {
+      "type": "string",
+      "label": "スナップショット（合成）",
+      "required": true
+    },
+    "snapshotRetentionUntil": {
+      "type": "date",
+      "label": "スナップショット保存期限",
+      "required": true
+    },
+    "restoreTargets": {
+      "type": "strings",
+      "label": "復元先",
+      "required": true
+    },
+    "deletionLedgerVersion": {
+      "type": "string",
+      "label": "再適用する削除・失効台帳の版",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "scope-definition",
+      "label": "対象定義",
+      "kind": "start",
+      "roles": [
+        "bcp-coordinator"
+      ]
+    },
+    {
+      "id": "backup",
+      "label": "バックアップ",
+      "kind": "effect",
+      "roles": [
+        "infra-operator"
+      ],
+      "destination": "synthetic-backup-vault"
+    },
+    {
+      "id": "isolated-restore",
+      "label": "隔離復元",
+      "kind": "effect",
+      "roles": [
+        "infra-operator"
+      ],
+      "destination": "synthetic-isolated-restore-env"
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "restore-verifier"
+      ]
+    },
+    {
+      "id": "improve",
+      "label": "改善",
+      "kind": "task",
+      "roles": [
+        "bcp-coordinator"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "audience",
+      "counterexample": "削除済情報や失効権限の復活",
+      "attribute": "restoreTargets",
+      "allowed": [
+        "isolated-restore-sandbox",
+        "isolated-forensic-vault"
+      ]
+    },
+    {
+      "type": "deadline",
+      "counterexample": "削除済情報や失効権限の復活",
+      "attribute": "snapshotRetentionUntil",
+      "stages": [
+        "isolated-restore"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "削除済情報や失効権限の復活",
+      "stage": "verify"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "targetSystems": [
+        "synthetic-hr-db",
+        "synthetic-file-share"
+      ],
+      "snapshotRef": "SNAP-SYN-0001",
+      "snapshotRetentionUntil": "2099-12-31T00:00:00Z",
+      "restoreTargets": [
+        "isolated-restore-sandbox"
+      ],
+      "deletionLedgerVersion": "ledger-v0042"
+    }
+  }
+}

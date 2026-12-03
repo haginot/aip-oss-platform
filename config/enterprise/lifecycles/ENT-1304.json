@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1304",
+  "id": "ent-1304-code-review",
+  "version": "1.0.0",
+  "title": "開発・コードレビュー",
+  "department": "ソフトウェア開発",
+  "governance": {
+    "owner": "ソフトウェア開発部長",
+    "assignee": "開発者（実装）・QA担当（検証）・メンテナー（統合）",
+    "approvers": [
+      "コードレビュアー（実装者以外）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "code-review",
+    "retention": "P7Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "レビュー承認時と同一内容で検証証跡のある変更だけを、合成のソースリポジトリ（参照システム）の主ブランチへ統合する。実リポジトリ・実CIへの書込みは行わない。",
+    "cancellation": "統合前は起票者または主管が取消できる。統合後は取消さず、打消し変更を新しい要求として起票する。レビュー後に変更を加える場合は案件を取消して再レビューを受ける。",
+    "recovery": "統合結果が不明な場合は同一操作IDで参照システムを照合し、二重統合しない。秘密情報らしき文字列は登録時に拒否し、混入が疑われる鍵は別途失効・再発行する。検出パターンは自社の鍵形式に合わせて導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "repository": {
+      "type": "string",
+      "label": "対象リポジトリ（合成）",
+      "required": true
+    },
+    "branch": {
+      "type": "string",
+      "label": "作業ブランチ",
+      "required": true
+    },
+    "changeRef": {
+      "type": "string",
+      "label": "変更セット識別子（合成）",
+      "required": true
+    },
+    "changeType": {
+      "type": "string",
+      "label": "変更区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "requirement",
+      "label": "要求",
+      "kind": "start",
+      "roles": [
+        "product-owner"
+      ]
+    },
+    {
+      "id": "implement",
+      "label": "実装",
+      "kind": "task",
+      "roles": [
+        "developer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "code-review",
+      "label": "レビュー",
+      "kind": "approval",
+      "roles": [
+        "code-reviewer"
+      ],
+      "quorum": 1
+    },
+    {
+      "id": "verify",
+      "label": "検証",
+      "kind": "task",
+      "roles": [
+        "qa-engineer"
+      ]
+    },
+    {
+      "id": "integrate",
+      "label": "統合",
+      "kind": "effect",
+      "roles": [
+        "maintainer"
+      ],
+      "destination": "synthetic-source-repository"
+    }
+  ],
+  "controls": [
+    {
+      "type": "segregation",
+      "counterexample": "自己承認",
+      "stages": [
+        "implement",
+        "code-review"
+      ],
+      "includeCreator": false
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "自己承認",
+      "approval": "code-review",
+      "effect": "integrate"
+    },
+    {
+      "type": "redaction",
+      "counterexample": "秘密情報のコミット",
+      "patterns": [
+        "sk-(?:test|live)-[A-Za-z0-9]{16,}",
+        "AKIA[0-9A-Z]{16}",
+        "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+        "gh[pousr]_[A-Za-z0-9]{36,}",
+        "xox[abposr]-[A-Za-z0-9-]{10,}",
+        "(?:[Pp]assword|PASSWORD|[Ss]ecret|SECRET|[Aa]pi[_-]?[Kk]ey|API_KEY)\\s*[:=]\\s*\\S{8,}"
+      ],
+      "example": "sk-test-SYNTHETIC0000000000"
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "未検証変更の統合",
+      "stage": "verify"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "repository": "synthetic-repo-billing",
+      "branch": "feature/synthetic-0001",
+      "changeRef": "CHG-SYN-0001",
+      "changeType": "feature"
+    }
+  }
+}

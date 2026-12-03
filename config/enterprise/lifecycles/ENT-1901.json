@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1901",
+  "id": "ent-1901-data-use-request",
+  "version": "1.0.0",
+  "title": "データ利用・提供申請",
+  "department": "データガバナンス",
+  "governance": {
+    "owner": "データガバナンス部長",
+    "assignee": "データ利用申請者（目的申告）およびプライバシー分析担当（権利/同意確認）",
+    "approvers": [
+      "データ保護責任者（DPO）",
+      "データ所有部門長"
+    ],
+    "classification": "STRICT",
+    "purpose": "data-use-request",
+    "retention": "P3Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成データ提供環境（参照システム synthetic-data-room）へ承認済みデータセットの提供指示と利用期限到来時の失効指示を送信する。実在の個人データや実利用者への提供は行わない。同意・利用目的の範囲、第三者提供や仮名加工情報の扱い、再識別防止の最小集団サイズなど個人情報保護法上の判断は、導入企業の責任者と法務・プライバシー専門家による検証が必要。",
+    "cancellation": "提供前は申請者または主管が理由を記録して取消できる。提供後に取消した場合も提供先のアクセスは即時失効し、提供済みデータの削除確認を期限失効と同じ手順で記録する。",
+    "recovery": "提供・失効指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重提供しない）。同意撤回が判明した場合は提供を停止し、同意記録を確認してから再開する。"
+  },
+  "attributes": {
+    "requesterDepartment": {
+      "type": "string",
+      "label": "申請部門",
+      "required": true
+    },
+    "declaredPurpose": {
+      "type": "string",
+      "label": "申告目的",
+      "required": true
+    },
+    "datasetIds": {
+      "type": "strings",
+      "label": "提供データセット",
+      "required": true
+    },
+    "dataSubjects": {
+      "type": "strings",
+      "label": "対象本人（仮名ID）",
+      "required": true
+    },
+    "recipients": {
+      "type": "strings",
+      "label": "提供先利用者",
+      "required": true
+    },
+    "subjectCohort": {
+      "type": "string",
+      "label": "集計対象集団",
+      "required": true
+    },
+    "useUntil": {
+      "type": "date",
+      "label": "利用期限",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "purpose-declaration",
+      "label": "目的申告",
+      "kind": "start",
+      "roles": [
+        "data-requester"
+      ]
+    },
+    {
+      "id": "rights-consent-check",
+      "label": "権利/同意確認",
+      "kind": "task",
+      "roles": [
+        "privacy-analyst"
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "承認",
+      "kind": "approval",
+      "roles": [
+        "dpo",
+        "data-owner-head"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "provide",
+      "label": "提供",
+      "kind": "effect",
+      "roles": [
+        "data-steward"
+      ],
+      "destination": "synthetic-data-room"
+    },
+    {
+      "id": "expire",
+      "label": "期限失効",
+      "kind": "effect",
+      "roles": [
+        "data-steward"
+      ],
+      "destination": "synthetic-data-room"
+    }
+  ],
+  "controls": [
+    {
+      "type": "purpose",
+      "counterexample": "目的外再利用",
+      "allowed": [
+        "data-use-request",
+        "privacy-audit"
+      ]
+    },
+    {
+      "type": "consent",
+      "counterexample": "目的外再利用",
+      "subjectAttribute": "dataSubjects",
+      "purpose": "internal-statistical-analysis",
+      "stages": [
+        "rights-consent-check",
+        "provide"
+      ]
+    },
+    {
+      "type": "minimumGroup",
+      "counterexample": "集計からの個人再識別",
+      "k": 10,
+      "attribute": "subjectCohort"
+    },
+    {
+      "type": "grantWhileActive",
+      "counterexample": "期限後の継続利用",
+      "attribute": "recipients",
+      "from": "provide"
+    },
+    {
+      "type": "approvedVersion",
+      "counterexample": "承認範囲外のデータ提供",
+      "approval": "approval",
+      "effect": "provide"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "requesterDepartment": "synthetic-marketing-analytics",
+      "declaredPurpose": "合成データによる解約要因の統計分析",
+      "datasetIds": [
+        "synthetic-dataset-churn-2026q3"
+      ],
+      "dataSubjects": [
+        "synthetic-subject-0001",
+        "synthetic-subject-0002",
+        "synthetic-subject-0003"
+      ],
+      "recipients": [
+        "synthetic-analyst-01"
+      ],
+      "subjectCohort": "cohort-synthetic-all-members",
+      "useUntil": "2099-12-31T00:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1805",
+  "id": "ent-1805-access-secret-review",
+  "version": "1.0.0",
+  "title": "アクセス・秘密情報棚卸",
+  "department": "情報セキュリティ（ID・秘密情報管理）",
+  "governance": {
+    "owner": "情報セキュリティ部長（ID・秘密情報管理責任者）",
+    "assignee": "ID管理担当（対象抽出・失効/更新の実施）",
+    "approvers": [
+      "認証情報の所有者（所有者確認）",
+      "ID監査担当（反映確認）"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "access-secret-review",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成IAM（参照システム synthetic-iam）へ失効/更新指示を送信する。実在のアカウント・鍵・秘密値は扱わず、案件には秘密値そのものを記録せず参照IDのみを記録する。秘密値の検出規則、失効・ローテーションの周期や猶予期間など具体的なセキュリティ判断は、導入企業の責任者とセキュリティ専門家による検証が必要。",
+    "cancellation": "失効/更新指示の送信前は起票者または主管が理由を記録して取消できる。送信後は取消せず、反映確認で結果を記録する。失効済みの認証情報は本案件で再有効化せず、必要な場合は新規発行として別案件で扱う。",
+    "recovery": "失効/更新指示の結果が不明な場合は同一操作IDで参照システムを照合し、未着が確認された場合のみ同一操作IDで再送する（二重失効・二重発行しない）。反映確認で失効済み認証情報の利用成功が検出された場合は、証拠を付けて記録し新規案件で即時失効を再実施する。"
+  },
+  "attributes": {
+    "systemId": {
+      "type": "string",
+      "label": "対象システム",
+      "required": true
+    },
+    "credentialIds": {
+      "type": "strings",
+      "label": "棚卸対象の認証情報ID",
+      "required": true
+    },
+    "credentialOwner": {
+      "type": "string",
+      "label": "所有者（役職ID）",
+      "required": true
+    },
+    "action": {
+      "type": "string",
+      "label": "処置（revoke/rotate）",
+      "required": true
+    },
+    "revokedCredentialIds": {
+      "type": "strings",
+      "label": "失効対象の認証情報ID",
+      "required": true
+    },
+    "secretStoreRefs": {
+      "type": "strings",
+      "label": "秘密情報保管先の参照",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "extract",
+      "label": "対象抽出",
+      "kind": "start",
+      "roles": [
+        "iam-analyst"
+      ]
+    },
+    {
+      "id": "owner-confirmation",
+      "label": "所有者確認",
+      "kind": "task",
+      "roles": [
+        "credential-owner"
+      ]
+    },
+    {
+      "id": "revoke-rotate",
+      "label": "失効/更新",
+      "kind": "effect",
+      "roles": [
+        "iam-operator"
+      ],
+      "destination": "synthetic-iam"
+    },
+    {
+      "id": "reflection-check",
+      "label": "反映確認",
+      "kind": "task",
+      "roles": [
+        "iam-auditor"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "redaction",
+      "counterexample": "秘密値のログ漏洩",
+      "patterns": [
+        "AKIA[0-9A-Z]{16}",
+        "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+        "(?:[Pp]ass(?:word|wd)|[Ss]ecret|[Tt]oken|[Aa][Pp][Ii][_-]?[Kk]ey)\\s*[:=]\\s*\\S{6,}",
+        "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}",
+        "gh[pousr]_[A-Za-z0-9]{30,}"
+      ],
+      "example": "api_key=SYNTHETIC-EXAMPLE-0000"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "失効後再利用",
+      "stage": "revoke-rotate",
+      "attributes": [
+        "revokedCredentialIds",
+        "credentialIds"
+      ]
+    },
+    {
+      "type": "evidenceRequired",
+      "counterexample": "失効後再利用",
+      "stage": "reflection-check"
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "systemId": "synthetic-billing-app",
+      "credentialIds": [
+        "synthetic-cred-0001",
+        "synthetic-cred-0002"
+      ],
+      "credentialOwner": "synthetic-role-billing-lead",
+      "action": "rotate",
+      "revokedCredentialIds": [
+        "synthetic-cred-0001"
+      ],
+      "secretStoreRefs": [
+        "synthetic-vault/billing-app/db-credential"
+      ]
+    }
+  }
+}

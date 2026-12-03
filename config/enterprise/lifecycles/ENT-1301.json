@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-1301",
+  "id": "ent-1301-product-roadmap",
+  "version": "1.0.0",
+  "title": "製品ロードマップ",
+  "department": "製品企画",
+  "governance": {
+    "owner": "製品企画部長",
+    "assignee": "プロダクトマネージャー（評価・計画・進捗共有・見直し）",
+    "approvers": [
+      "事業部長（投資判断）",
+      "経理部 予算管理担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "product-roadmap-planning",
+    "retention": "P5Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "予算承認済みの計画版（計画四半期と顧客提示納期）だけを合成の顧客向けロードマップ共有先（参照システム）へ送信する。実顧客への通知・納期確約は行わない。",
+    "cancellation": "進捗共有の前は要望の起票者または主管が取消できる。共有後は取消さず見直し工程で実績を記録し、納期変更は新しい要望案件として評価・予算承認をやり直す。",
+    "recovery": "共有結果が不明な場合は同一操作IDで参照システムを照合し、二重共有しない。顧客契約上の納期確約の扱いと予算承認の権限区分は会社・契約ごとに異なるため、導入時に所有者が検証する。"
+  },
+  "attributes": {
+    "requestRef": {
+      "type": "string",
+      "label": "要望番号（合成）",
+      "required": true
+    },
+    "customerSegment": {
+      "type": "string",
+      "label": "顧客区分",
+      "required": true
+    },
+    "plannedQuarter": {
+      "type": "string",
+      "label": "計画リリース四半期",
+      "required": true
+    },
+    "customerCommitQuarter": {
+      "type": "string",
+      "label": "顧客提示納期（四半期）",
+      "required": true
+    },
+    "budgetAmount": {
+      "type": "integer",
+      "label": "開発予算（千円・合成）",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "request",
+      "label": "要望",
+      "kind": "start",
+      "roles": [
+        "product-requester"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "label": "評価",
+      "kind": "task",
+      "roles": [
+        "product-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "plan",
+      "label": "計画",
+      "kind": "task",
+      "roles": [
+        "product-manager"
+      ],
+      "edit": true
+    },
+    {
+      "id": "budget-approval",
+      "label": "予算承認",
+      "kind": "approval",
+      "roles": [
+        "business-unit-head",
+        "finance-budget"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "progress",
+      "label": "進捗",
+      "kind": "effect",
+      "roles": [
+        "product-manager"
+      ],
+      "destination": "synthetic-customer-roadmap-portal"
+    },
+    {
+      "id": "review",
+      "label": "見直し",
+      "kind": "task",
+      "roles": [
+        "product-manager"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "顧客への未承認納期確約",
+      "approval": "budget-approval",
+      "effect": "progress"
+    },
+    {
+      "type": "match",
+      "counterexample": "顧客への未承認納期確約",
+      "left": "customerCommitQuarter",
+      "right": "plannedQuarter"
+    },
+    {
+      "type": "immutableAfter",
+      "counterexample": "共有済み納期の事後改変",
+      "stage": "progress",
+      "attributes": [
+        "plannedQuarter",
+        "customerCommitQuarter"
+      ]
+    },
+    {
+      "type": "segregation",
+      "counterexample": "計画者による自己予算承認",
+      "stages": [
+        "plan",
+        "budget-approval"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "requestRef": "REQ-SYN-0001",
+      "customerSegment": "enterprise-synthetic",
+      "plannedQuarter": "FY2099-Q2",
+      "customerCommitQuarter": "FY2099-Q2",
+      "budgetAmount": 12000
+    }
+  }
+}
