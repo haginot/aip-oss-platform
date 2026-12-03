@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "issueId": "ENT-801",
+  "id": "ent-801-press-release",
+  "version": "1.0.0",
+  "title": "プレスリリース",
+  "department": "広報・PR",
+  "governance": {
+    "owner": "広報部長",
+    "assignee": "広報担当者（起案・訂正）",
+    "approvers": [
+      "法務担当",
+      "IR担当"
+    ],
+    "classification": "CONFIDENTIAL",
+    "purpose": "press-release",
+    "retention": "P10Y",
+    "jurisdiction": [
+      "JP"
+    ],
+    "externalEffect": "合成プレス配信先（参照システム）へ承認版を送信する。実配信・実公表は行わない。",
+    "cancellation": "配信前は起案者または主管が取消できる。配信後は取消せず訂正工程で対応する。",
+    "recovery": "配信結果が不明な場合は同一操作IDで参照システムを照合し、二重配信しない。"
+  },
+  "attributes": {
+    "embargoUntil": {
+      "type": "date",
+      "label": "解禁日時",
+      "required": true
+    },
+    "channels": {
+      "type": "strings",
+      "label": "配信先区分",
+      "required": true
+    }
+  },
+  "stages": [
+    {
+      "id": "draft",
+      "label": "起案",
+      "kind": "start",
+      "roles": [
+        "pr"
+      ]
+    },
+    {
+      "id": "fact-check",
+      "label": "事実確認",
+      "kind": "task",
+      "roles": [
+        "pr-reviewer"
+      ],
+      "edit": true
+    },
+    {
+      "id": "approval",
+      "label": "法務/IR承認",
+      "kind": "approval",
+      "roles": [
+        "legal",
+        "ir"
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "release",
+      "label": "解禁",
+      "kind": "task",
+      "roles": [
+        "ir"
+      ]
+    },
+    {
+      "id": "distribute",
+      "label": "配信",
+      "kind": "effect",
+      "destination": "synthetic-press-wire"
+    },
+    {
+      "id": "correct",
+      "label": "訂正",
+      "kind": "task",
+      "roles": [
+        "pr"
+      ],
+      "edit": true
+    }
+  ],
+  "controls": [
+    {
+      "type": "approvedVersion",
+      "counterexample": "未承認版の公開",
+      "approval": "approval",
+      "effect": "distribute"
+    },
+    {
+      "type": "embargo",
+      "counterexample": "解禁前漏洩",
+      "until": "release"
+    },
+    {
+      "type": "notBefore",
+      "counterexample": "解禁前漏洩",
+      "attribute": "embargoUntil",
+      "stages": [
+        "release"
+      ]
+    },
+    {
+      "type": "audience",
+      "counterexample": "承認外の配信先",
+      "attribute": "channels",
+      "allowed": [
+        "press-wire",
+        "corporate-site"
+      ]
+    }
+  ],
+  "fixture": {
+    "attributes": {
+      "embargoUntil": "2000-04-01T00:00:00Z",
+      "channels": [
+        "press-wire",
+        "corporate-site"
+      ]
+    }
+  }
+}

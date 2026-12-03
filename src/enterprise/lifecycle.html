@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>業務ライフサイクル</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 16px;color:#132e3b}label{display:block;margin:10px 0}input,select,textarea,button{font:inherit;padding:8px}input,textarea{min-width:min(360px,100%)}textarea{min-height:5em}button{margin:4px;cursor:pointer}section{padding:16px;border:1px solid #ccc;margin:16px 0}dt{font-weight:bold}dd{margin:0 0 8px}#message{white-space:pre-wrap;color:#7e2700}.done{color:#1c6b33}.current{font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>業務ライフサイクル</h1><a href="/login">ログイン</a> / <a href="/">業務一覧</a><p id="identity"></p><p role="status" id="message"></p>
+<main id="workspace" hidden>
+<section><h2>業務の選択</h2><label>業務 <select id="definition"></select></label><dl id="governance"></dl><ul id="controls"></ul></section>
+<section><h2>新規起案</h2><form id="create"><label>案件ID <input id="new-id" required></label><label>件名 <input id="title" required maxlength="200"></label><label>内容 <textarea id="content" required maxlength="20000"></textarea></label><fieldset id="attributes"><legend>業務属性</legend></fieldset><button>起案を保存</button></form></section>
+<section><h2>案件一覧</h2><button id="reload">再読込</button><div id="cases"></div><label>案件ID <input id="target"></label><button id="open">開く</button></section>
+<section id="detail" hidden><h2>案件</h2><p id="status"></p><ol id="stages"></ol><h3 id="case-title"></h3><pre id="case-content"></pre><dl id="case-attributes"></dl>
+<h3>現在の工程</h3><form id="advance"><label>記録・所見 <textarea id="note" required></textarea></label><label>根拠の出典（任意） <input id="evidence-source"></label><label>根拠の名称（任意） <input id="evidence-label"></label><label>内容の修正（修正可能な工程のみ・任意） <textarea id="edit-content"></textarea></label><button id="advance-submit">工程を完了</button></form>
+<button id="approve">承認</button><button id="return">差戻し</button><button id="dispatch">外部連携を実行</button><button id="reconcile">外部結果を照合</button>
+<label>取消理由 <input id="cancel-reason"></label><button id="cancel">案件を取消</button>
+<h3>承認</h3><ul id="approvals"></ul><h3>外部連携</h3><ul id="effects"></ul><h3>永続履歴</h3><ol id="history"></ol></section></main>
+<script type="module" src="/lifecycle.mjs"></script></html>
