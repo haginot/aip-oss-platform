@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "purpose": "FINDINGS_FIXED_DURING_CLAUDE_TAKEOVER_NOT_ACCEPTANCE",
+  "note": "Each finding lists the fixing commit and the regression evidence that was re-run after the fix. ENT-702 checks that every commit exists and every regression file is present.",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "title": "Release test overwrote the protected historical adapter trace (V322 'materialized inputs changed')",
+      "fixCommit": "49bfe3e",
+      "regression": [
+        "tests/release/output-policy.test.mjs",
+        "tests/release/adapter.test.mjs"
+      ],
+      "rerun": [
+        "adapter-replacement release suite (fixed vs unfixed copies)",
+        "tests/release/current-input-audit.test.mjs"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "title": "TAKT runtime archive inspection used the tar 7 event API against the bundled tar 8 (\"parser.on is not a function\")",
+      "fixCommit": "466fd09",
+      "regression": [
+        "tests/enterprise/rejected-regeneration.test.mjs"
+      ],
+      "rerun": [
+        "rejected-regeneration groups: runtime distribution integrity, R1a archived/composed declarations, historical distribution bindings (148/166 pass; 18 remaining failures depend on a TAKT registry fingerprint API absent from TAKT 0.76.1)"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-03",
+      "severity": "critical",
+      "title": "A lifecycle stage completion that also edits values could clear a conflict, deadline or validity control in the same command",
+      "fixCommit": "7c015d4",
+      "regression": [
+        "tests/enterprise/ENT-702.test.mjs",
+        "tests/enterprise/lifecycle-harness.mjs"
+      ],
+      "rerun": [
+        "all 95 lifecycle contract suites",
+        "changed lifecycle browser suites"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-04",
+      "severity": "high",
+      "title": "Duplicate business keys were accepted again after the first case completed (double payment, refund, order, claim)",
+      "fixCommit": "7c015d4",
+      "regression": [
+        "tests/enterprise/lifecycle-harness.mjs",
+        "tests/enterprise/ENT-1203.test.mjs",
+        "tests/enterprise/ENT-1104.test.mjs"
+      ],
+      "rerun": [
+        "ENT-1203, ENT-1104, ENT-1004, ENT-2101, ENT-2103, ENT-1202, ENT-1007, ENT-1705 contract suites"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-05",
+      "severity": "high",
+      "title": "Related parties (whistleblowing respondents, auditees, implicated staff) could read the case they are excluded from",
+      "fixCommit": "7c015d4",
+      "regression": [
+        "tests/enterprise/lifecycle-harness.mjs",
+        "tests/enterprise/ENT-1604.test.mjs",
+        "tests/enterprise/ENT-1702.test.mjs"
+      ],
+      "rerun": [
+        "ENT-1604, ENT-1702, ENT-1208, ENT-1105, ENT-1001 contract and browser suites"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-06",
+      "severity": "medium",
+      "title": "RETURN after an external effect sent the case back to the effect stage, which could not be completed again",
+      "fixCommit": "7c015d4",
+      "regression": [
+        "tests/enterprise/ENT-1404.test.mjs"
+      ],
+      "rerun": [
+        "all 95 lifecycle contract suites"
+      ],
+      "status": "FIXED"
+    },
+    {
+      "id": "F-07",
+      "severity": "critical",
+      "title": "Any principal with records authority could register lifecycle roles, qualifications or relationships for itself and then approve its own cases",
+      "fixCommit": "a66ee4d",
+      "regression": [
+        "tests/enterprise/ENT-702.test.mjs"
+      ],
+      "rerun": [
+        "ENT-702 contract suite",
+        "ENT-2501..2506, ENT-601, ENT-605, ENT-801 and the 18 lifecycle suites with qualification or conflict controls (27/27 pass)"
+      ],
+      "status": "FIXED"
+    }
+  ]
+}
