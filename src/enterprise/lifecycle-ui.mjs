@@ -85,4 +85,5 @@ await guard(async()=>{
  for(const d of definitions){const option=document.createElement('option');option.value=d.id;option.textContent=d.issueId+' '+d.title;$('definition').append(option);}
  const wanted=new URLSearchParams(location.search).get('definition');if(wanted&&definitions.some(d=>d.id===wanted))$('definition').value=wanted;
  renderDefinition();await loadCases();
+ const wantedCase=new URLSearchParams(location.search).get('case');if(wantedCase){$('target').value=wantedCase;await show(wantedCase);}
 });

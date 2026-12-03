@@ -7,9 +7,9 @@ import {exact,fail,digest} from '../contracts.mjs';
 import {id,scope,classifications} from './contracts.mjs';
 import {authorize} from './security.mjs';
 
-export const lifecyclePermissions={lifecycleDefinitions:'read',lifecycleRead:'read',lifecycleList:'search',lifecycleReport:'search',lifecycleAccess:'read',
+export const lifecyclePermissions={lifecycleDefinitions:'read',lifecycleRead:'read',lifecycleList:'search',lifecycleReport:'search',lifecycleAccess:'read',lifecycleInbox:'search',
  lifecycleCreate:'action',lifecycleAdvance:'action',lifecycleApprove:'approve',lifecycleCancel:'action',lifecycleRegister:'records'};
-export const lifecycleReads=['lifecycleDefinitions','lifecycleRead','lifecycleList','lifecycleReport','lifecycleAccess'];
+export const lifecycleReads=['lifecycleDefinitions','lifecycleRead','lifecycleList','lifecycleReport','lifecycleAccess','lifecycleInbox'];
 export const lifecycleCaseOps=new Set(['lifecycleRead','lifecycleAccess','lifecycleCreate','lifecycleAdvance','lifecycleApprove','lifecycleCancel']);
 
 const STAGE_KINDS=['start','task','approval','effect'];
@@ -293,6 +293,27 @@ export async function lifecycle(k,u,r,c,op,b,actionId){
   if(b.kind==='relationship'&&b.key!==b.data.principal+':'+b.data.party)fail('INVALID_ARGUMENT');
   await r.query('INSERT INTO enterprise_lifecycle_registry VALUES($1,$2,$3,$4,$5) ON CONFLICT(tenant,kind,key) DO UPDATE SET data=EXCLUDED.data,action_id=EXCLUDED.action_id',[c.tenant,b.kind,b.key,JSON.stringify(b.data),actionId]);
   return {kind:b.kind,key:b.key,state:'RECORDED'};
+ }
+ if(op==='lifecycleInbox'){
+  // Cross-department inbox (ENT-601). Only cases inside the caller's scopes and
+  // classification are considered; counts are computed from the visible rows only.
+  exact(b,['department'],[]);if(b.department!==undefined)text(b.department,80);
+  const own=await roles(r,c),rows=await r.query('SELECT l.*,o.enterprise_scope FROM enterprise_lifecycle l JOIN objects o ON o.id=l.id WHERE l.tenant=$1 ORDER BY l.id',[c.tenant]);
+  const actionable=[],mine=[],returned=[];
+  for(const x of rows){
+   if(!c.scopes.some(s=>digest(s)===digest(x.enterprise_scope))||!visible(c,x.enterprise_scope.classification))continue;
+   const d=lifecycleDefinitions.get(x.definition);if(!d||d.version!==x.version||b.department&&d.department!==b.department)continue;
+   const stage=d.stages[x.data.stageIndex],redact=await hidden(r,c,d,x)||control(d,'purpose').length>0;
+   const item={id:x.id,definition:d.id,issueId:d.issueId,department:d.department,title:redact?null:x.data.title,status:x.data.status,stage:stage?.label??null,revision:x.revision};
+   const creator=same(x.data.creator,c),last=x.data.history.at(-1)?.event;
+   if(creator)mine.push(item);
+   if(x.data.status!=='ACTIVE'||!stage)continue;
+   if(last==='RETURNED'&&(creator||stage.roles?.some(role=>own.includes(role))))returned.push(item);
+   const holder=stage.kind==='start'?creator:stage.roles?.length?stage.roles.some(role=>own.includes(role)):true;
+   const voted=stage.kind==='approval'&&x.data.approvals.some(v=>v.stage===stage.id&&same(v,c)&&v.binding===binding(x.data));
+   if(holder&&!voted&&!(stage.kind==='approval'&&creator))actionable.push(item);
+  }
+  return {actionable,mine,returned,counts:{actionable:actionable.length,mine:mine.length,returned:returned.length}};
  }
  if(op==='lifecycleList'||op==='lifecycleReport'){
   exact(b,op==='lifecycleList'?['definition','purpose']:['definition','groupBy','purpose'],op==='lifecycleList'?['definition']:['definition','groupBy']);const d=lifecycleDefinition(b.definition);

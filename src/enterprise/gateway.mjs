@@ -22,6 +22,7 @@ export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-loca
  const assuranceHtml=await readFile(new URL('./assurance.html',import.meta.url)),assuranceJs=await readFile(new URL('./assurance-ui.mjs',import.meta.url));
  const procurementHtml=await readFile(new URL('./procurement.html',import.meta.url)),procurementJs=await readFile(new URL('./procurement-ui.mjs',import.meta.url));
  const lifecycleHtml=await readFile(new URL('./lifecycle.html',import.meta.url)),lifecycleJs=await readFile(new URL('./lifecycle-ui.mjs',import.meta.url));
+ const inboxHtml=await readFile(new URL('./inbox.html',import.meta.url)),inboxJs=await readFile(new URL('./inbox-ui.mjs',import.meta.url));
  const invoiceHtml=await readFile(new URL('./invoice.html',import.meta.url)),invoiceJs=await readFile(new URL('./invoice-ui.mjs',import.meta.url));
  const procurementReadHtml=await readFile(new URL('./procurement-public-read.html',import.meta.url)),procurementReadJs=await readFile(new URL('./procurement-public-read-ui.mjs',import.meta.url));
  const publicReadHtml=await readFile(new URL('./invoice-public-read.html',import.meta.url)),publicReadJs=await readFile(new URL('./invoice-public-read-ui.mjs',import.meta.url));
@@ -42,6 +43,7 @@ export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-loca
    if(req.method==='GET'&&['/admin','/admin.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/admin'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/admin'?adminHtml:adminJs);return;}
    if(req.method==='GET'&&['/controls','/controls.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/controls'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/controls'?controlsHtml:controlsJs);return;}
    if(req.method==='GET'&&['/assurance','/assurance.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/assurance'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/assurance'?assuranceHtml:assuranceJs);return;}
+   if(req.method==='GET'&&['/inbox','/inbox.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/inbox'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/inbox'?inboxHtml:inboxJs);return;}
    if(req.method==='GET'&&['/lifecycle','/lifecycle.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/lifecycle'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/lifecycle'?lifecycleHtml:lifecycleJs);return;}
    if(req.method==='GET'&&['/procurement','/procurement.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/procurement'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/procurement'?procurementHtml:procurementJs);return;}
    if(req.method==='GET'&&['/invoice','/invoice.mjs'].includes(url.pathname)){res.setHeader('content-type',url.pathname==='/invoice'?'text/html; charset=utf-8':'text/javascript');res.end(url.pathname==='/invoice'?invoiceHtml:invoiceJs);return;}

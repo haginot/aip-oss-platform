@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>申請・承認Inbox</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 16px;color:#132e3b}label{display:block;margin:10px 0}select,input,button{font:inherit;padding:8px}button{margin:4px;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:8px;text-align:left}[role=tab][aria-selected=true]{font-weight:bold;text-decoration:underline}#message{white-space:pre-wrap;color:#7e2700}.badge{display:inline-block;min-width:1.5em;padding:0 6px;border-radius:9px;background:#7e2700;color:white;text-align:center}</style>
+<h1>申請・承認Inbox <span class="badge" id="inbox-count" aria-label="対応待ち件数">0</span></h1><a href="/login">ログイン</a> / <a href="/">業務一覧</a> / <a href="/lifecycle">業務ライフサイクル</a><p id="identity"></p><p role="status" id="message"></p>
+<main id="workspace" hidden>
+<label>部門 <select id="department"><option value="">すべての部門</option></select></label>
+<div role="tablist"><button role="tab" id="tab-actionable" data-list="actionable" aria-selected="true">対応待ち <span id="count-actionable">0</span></button><button role="tab" id="tab-mine" data-list="mine" aria-selected="false">自分の申請 <span id="count-mine">0</span></button><button role="tab" id="tab-returned" data-list="returned" aria-selected="false">差戻し <span id="count-returned">0</span></button></div>
+<table><thead><tr><th>業務</th><th>件名</th><th>工程</th><th>状態</th><th>詳細</th></tr></thead><tbody id="items"></tbody></table>
+<label>案件IDで開く <input id="target"></label><button id="open">開く</button>
+</main><script type="module" src="/inbox.mjs"></script></html>
