@@ -49,6 +49,9 @@ export async function startCluster({baseDirectory=tmpdir(),owner}={}) {
       try{command('pg_ctl',['-D',data,'status']);status=0;}catch(error){status=error.status;}
       assert.equal(status,3,'cluster shutdown not confirmed');
       assert(!existsSync(pidPath),'cluster postmaster file remains');
+      // pg_ctl confirms the stop when the pid file is gone; on a loaded host the postmaster
+      // may still be exiting for a moment. Wait (bounded) before asserting it is gone.
+      if(pid)for(const until=Date.now()+5000;Date.now()<until;){try{process.kill(pid,0);}catch(error){if(error.code==='ESRCH')break;throw error;}await new Promise(resolve=>setTimeout(resolve,20));}
       if(pid)assert.throws(()=>process.kill(pid,0),error=>error.code==='ESRCH','cluster process alive or PID reused');
     }
     for(const {path,stat} of identities){const current=lstatSync(path);assert(current.isDirectory()&&!current.isSymbolicLink()&&current.dev===stat.dev&&current.ino===stat.ino,'cluster directory changed before cleanup');}

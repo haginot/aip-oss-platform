@@ -3,8 +3,24 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {traceContext} from '../telemetry.mjs';
 import pg from 'pg';
 import { PlatformError, digest, fail, tokenDigest } from '../contracts.mjs';
+// In-process admission queue. Callers wait here, in memory and within their own deadline,
+// instead of each holding a pool connection while polling the cross-process admission
+// lock: otherwise more concurrent commands than pool connections starve the lock holder's
+// own transaction and every caller times out.
+function admissionQueue(){
+  let tail=Promise.resolve();
+  return options=>new Promise((resolve,reject)=>{
+    let release,settled=false;const turn=new Promise(r=>{release=r;});const previous=tail;tail=previous.then(()=>turn);
+    const give=error=>{if(settled)return;settled=true;clearTimeout(timer);options.signal?.removeEventListener('abort',abort);reject(error);};
+    const abort=()=>give(new PlatformError('CANCELLED'));
+    const timer=setTimeout(()=>give(new PlatformError('DEADLINE_EXCEEDED')),Math.max(1,options.deadline-Date.now()));
+    options.signal?.addEventListener('abort',abort,{once:true});
+    // A caller that gave up still takes its turn and passes it on at once.
+    previous.then(()=>{if(settled){release();return;}settled=true;clearTimeout(timer);options.signal?.removeEventListener('abort',abort);resolve(release);});
+  });
+}
 export class PostgresState {
-  constructor(config) { this.pool = new pg.Pool(config); this.connectionErrors=[];this.pool.on('error',error=>this.recordConnectionError(error)); }
+  constructor(config) { this.pool = new pg.Pool(config); this.admissionTurn=admissionQueue(); this.connectionErrors=[];this.pool.on('error',error=>this.recordConnectionError(error)); }
   recordConnectionError(error){this.connectionErrors.push({at:new Date().toISOString(),code:error.code??'CONNECTION_LOST'});if(this.connectionErrors.length>100)this.connectionErrors.shift();}
   watchConnection(client){let broken=false;const listener=error=>{broken=true;this.recordConnectionError(error);};client.on('error',listener);return ()=>{client.removeListener('error',listener);client.release(broken);};}
   async close() { await this.pool.end(); }
@@ -57,12 +73,15 @@ export class PostgresState {
     } finally { stop();await cancelling;release(); }
   }
   async admission(fn,options={}) {
-    options=budget(options);const client=await checkout(this.pool,options),release=this.watchConnection(client);let locked=false;
+    options=budget(options);const leave=await this.admissionTurn(options);
+    try {
+    const client=await checkout(this.pool,options),release=this.watchConnection(client);let locked=false;
     try {
       while(!locked){checkBudget(options);locked=(await client.query('SELECT pg_try_advisory_lock(772341) AS locked')).rows[0].locked;
         if(!locked)await delay(Math.min(10,Math.max(1,options.deadline-Date.now())));}
       checkBudget(options);return await fn();
     } finally {try{if(locked)await client.query('SELECT pg_advisory_unlock(772341)');}finally{release();}}
+    } finally {leave();}
   }
 }
 class UnitOfWork {

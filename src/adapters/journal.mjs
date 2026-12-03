@@ -16,21 +16,31 @@ export class RecoveryJournal {
     if(!existsSync(this.headPath)) {if(statSync(path).size!==0)fail('INCONSISTENT_STATE');this.writeHead({sequence:0,recordHash:'GENESIS'});}
     this.records();
   }
+  // Verified rows are cached per file identity (inode, size, nanosecond mtime). Only this
+  // instance's own append extends the cache; any other change to the file forces a full
+  // re-verification, so truncation, rewrites and tampering still fail closed. The head
+  // witness is checked on every call. Rows are frozen so callers cannot alter the cache.
+  identity() { const s=statSync(this.path,{bigint:true}); return `${s.ino}:${s.size}:${s.mtimeNs}`; }
   records() {
     if (!existsSync(this.path)) fail('UNAVAILABLE');
-    const content=readFileSync(this.path,'utf8');
-    if (content && !content.endsWith('\n')) fail('INCONSISTENT_STATE');
-    let previous='GENESIS';
-    const rows=content.split('\n').filter(Boolean).map((line,index) => {
-      let row; try { row=JSON.parse(line); } catch { fail('INCONSISTENT_STATE'); }
-      const {recordHash,...body}=row;
-      if (body.sequence!==index+1 || body.journalEpoch!=='foundation-1' || body.previousHash!==previous || digest(body)!==recordHash) fail('INCONSISTENT_STATE');
-      previous=recordHash; return row;
-    });
+    const identity=this.identity();
+    let rows=this.cache?.identity===identity?this.cache.rows:null;
+    if (!rows) {
+      const content=readFileSync(this.path,'utf8');
+      if (content && !content.endsWith('\n')) fail('INCONSISTENT_STATE');
+      let previous='GENESIS';
+      rows=content.split('\n').filter(Boolean).map((line,index) => {
+        let row; try { row=JSON.parse(line); } catch { fail('INCONSISTENT_STATE'); }
+        const {recordHash,...body}=row;
+        if (body.sequence!==index+1 || body.journalEpoch!=='foundation-1' || body.previousHash!==previous || digest(body)!==recordHash) fail('INCONSISTENT_STATE');
+        previous=recordHash; return Object.freeze(row);
+      });
+      this.cache={identity,rows};
+    }
     if(!existsSync(this.headPath))fail('UNAVAILABLE');
     let head;try{head=JSON.parse(readFileSync(this.headPath,'utf8'));}catch{fail('INCONSISTENT_STATE');}
     if(head.sequence!==rows.length||head.recordHash!==(rows.at(-1)?.recordHash??'GENESIS'))fail('INCONSISTENT_STATE');
-    return rows;
+    return rows.slice();
   }
   writeHead(head) {
     const temp=this.headPath+'.next',fd=openSync(temp,'w',0o600);
@@ -47,6 +57,8 @@ export class RecoveryJournal {
     const fd=openSync(this.path,'a');
     try { const buffer=Buffer.from(JSON.stringify(row)+'\n'); let offset=0; while(offset<buffer.length) offset+=writeSync(fd,buffer,offset,buffer.length-offset); fsyncSync(fd); }
     finally { closeSync(fd); }
+    // Extend the verified cache with exactly the bytes this instance wrote.
+    this.cache={identity:this.identity(),rows:[...rows,Object.freeze(row)]};
     return row;
   }
   // Legacy approval records are identified by approvalActor, never by a user-key suffix.

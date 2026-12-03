@@ -117,3 +117,17 @@ ChangeSourcePortのsource positionは外部データcursorであり、Action key
 反例の実動計画はRECOVERY_CONTRACT.scenariosに期待結果付きで記録する。foundationは受付/commit前後crash・保持・一意制約、bcpはack喪失後DB破壊/restore・journalの欠損・認可拒否・oracleなし列挙、releaseは容量/保持/backupを検証する。今回のgateは契約宣言の欠落・矛盾を拒否するmetadata検査であり、これらの実動試験ではない。
 
 棄却: 30日でdedupを忘れる案、ledger不存在をunappliedにする案、同じDB内のIDだけでDB喪失を回復する案、演習controllerのIDを復旧実装へ注入する案、INTENTから元Audit/commitを推定する案。
+
+## D-12: Claude引継ぎ後の受入方式（TAKT gateからacceptance ledgerへ）
+
+Codex/TAKTの週次上限で開発が停止したため、引継ぎ時に利用者の合意を得て検証方式を簡素化した。`scripts/enterprise/verify.mjs all --seal` はTAKT registryのfingerprint APIに依存するが、TAKT 0.76.1には存在せず、`rejected-regeneration` の18件がその理由で失敗する。この18件は弱めずに失敗のまま残し、限界として `docs/LIMITATIONS.md` に記録する。
+
+受入は `scripts/enterprise/accept.mjs` で行う。clean commit上でplanの各suiteを実行し、exit code・TAP件数・必須assertion・出力hashをreceiptに束縛する。別のレビュー担当（作成者と別のagent）がそのreceiptを承認したときだけVERIFIEDとし、issue自身の入力が変わればSTALEに戻る。親issueは全子孫がVERIFIEDかつ現行であり、親の受入をレビュー担当が承認したときだけ閉じる。release digestは受入記録（ledger、receipt、review、release記録）を除く全追跡ファイルから計算し、受入記録の追加で変わらないため循環しない。
+
+棄却: TAKT gateを模倣するために失敗テストをskipする案、状態文章だけでissueを閉じる案、作成者自身の承認でVERIFIEDにする案。
+
+## D-13: RecoveryJournalの検証済み行キャッシュ
+
+`RecoveryJournal.records()` は呼出しごとにjournal全体を読み直し全行のhashを再計算していたため、lifecycle等が1命令ごとに呼ぶと処理量が履歴長の2乗で増えた（ENT-701の全use-case検査が25分超）。ファイルのinode・サイズ・ナノ秒mtimeが一致する間は検証済み行を再利用し、このインスタンス自身のappendだけでキャッシュを延長する。それ以外の変更（切詰め、書換え、改ざん）は全行再検証になり、従来どおりINCONSISTENT_STATEで止まる。headの照合は毎回行う。行はfreezeし、呼出し側の変更でキャッシュが壊れないようにする。
+
+棄却: 起動時に一度だけ検証する案（外部改ざんを検出しない）、appendのたびに全行を再検証する現状維持。
