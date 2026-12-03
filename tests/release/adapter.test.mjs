@@ -7,6 +7,8 @@ import {IndexedPostgresState,refreshProjection,catchUpProjection,AdapterSwitch} 
 import {seedStore} from '../../scripts/demo/seed.mjs';
 import {Kernel} from '../../src/kernel.mjs';
 import {AuthoritativeRetrieval,compareProbe} from '../../src/retrieval.mjs';
+// evidence/generated/release/adapter-trace.json is a protected historical original
+// (work/enterprise/plan.json protectedFiles). Fresh runs write a separate declared output.
 test('persistent index: shadow semantics, corruption fence, cutover, commit/retry, stale index and rollback',async()=>{
  const output=process.env.AIP_RELEASE_WRITE_EVIDENCE==='1'?'evidence/generated/release':await mkdtemp(join(tmpdir(),'aip-adapter-evidence-'));
  const cluster=await startCluster();let f;try{
@@ -36,6 +38,6 @@ test('persistent index: shadow semantics, corruption fence, cutover, commit/retr
  await f.owner.query("UPDATE principals SET stores='[]' WHERE id='operator'");const revoked=await shadow();assert.ok(revoked.every(p=>p.equal));assert.equal(revoked[0].candidate.value.count,0);
  await assert.rejects(k.search(f.credentials.manager,storeCorpus.query,{deadline:Date.now()-1}),{code:'DEADLINE_EXCEEDED'});
  await f.owner.query('UPDATE policy SET available=false');assert.ok((await shadow()).every(p=>p.equal));await assert.rejects(k.search(f.credentials.operator,{type:'InventoryPosition'}),{code:'UNAVAILABLE'});
- await mkdir(output,{recursive:true});await writeFile(join(output,'adapter-trace.json'),JSON.stringify({shadow:good,corruption:bad,storeCorpus,catchUpReplay:true,gapRejected:true,tombstone:true,migrationInterruption:true,revocation:true,timeout:true,checkpointRequired:true,cutover:true,reopenRevision:2,rollbackRevision:2,retryActionId:action.actionId,outboxCount:1,policyFailClosed:true},null,2)+'\n');
+ await mkdir(output,{recursive:true});await writeFile(join(output,'adapter-trace-current.json'),JSON.stringify({shadow:good,corruption:bad,storeCorpus,catchUpReplay:true,gapRejected:true,tombstone:true,migrationInterruption:true,revocation:true,timeout:true,checkpointRequired:true,cutover:true,reopenRevision:2,rollbackRevision:2,retryActionId:action.actionId,outboxCount:1,policyFailClosed:true},null,2)+'\n');
  }finally{await f?.close();await cluster.close();if(process.env.AIP_RELEASE_WRITE_EVIDENCE!=='1')await rm(output,{recursive:true,force:true});}
 });

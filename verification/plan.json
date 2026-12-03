@@ -1088,7 +1088,7 @@
       ],
       "outputs": [
         "evidence/generated/release/adapter-replacement.json",
-        "evidence/generated/release/adapter-trace.json"
+        "evidence/generated/release/adapter-trace-current.json"
       ],
       "timeoutMs": 240000
     },
