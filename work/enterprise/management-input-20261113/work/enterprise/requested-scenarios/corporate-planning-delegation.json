@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "CORPORATE-PLANNING-DELEGATION-001",
+  "source": "User examples in this chat, 2026-10-21; examples from one meeting, not exhaustive scope",
+  "status": "CAPTURED_PENDING_TAKT_INTEGRATION_AND_VERIFICATION",
+  "implementationClaim": false,
+  "issueRefs": [
+    "ENT-2600",
+    "ENT-2601",
+    "ENT-2602",
+    "ENT-2603",
+    "ENT-2604",
+    "ENT-2605",
+    "ENT-2606",
+    "ENT-2607",
+    "ENT-2608",
+    "ENT-2609",
+    "ENT-2610",
+    "ENT-2611",
+    "ENT-2612",
+    "ENT-2613",
+    "ENT-2614",
+    "ENT-2615",
+    "ENT-2616",
+    "ENT-2617",
+    "ENT-2618"
+  ],
+  "verificationEnvironment": "Synthetic companies and people; independent local reference systems; no actual contact, meeting operation or financial writes",
+  "tasks": [
+    {
+      "id": "CP-01",
+      "title": "一括前払い目標・ルールの再整理",
+      "taskType": "one-off",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2609"
+      ],
+      "acceptance": "30%の分母・対象・適用時期を確認し、ルール決定と運用追跡へつなぐ。"
+    },
+    {
+      "id": "CP-02",
+      "title": "福利厚生単体・EP/MID経由の目標調整",
+      "taskType": "one-off",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2610"
+      ],
+      "acceptance": "関係者と版付き目標に合意し、二重計上のない監視を開始する。"
+    },
+    {
+      "id": "CP-03",
+      "title": "MRR約200万円不足の月別・年間挽回計画",
+      "taskType": "outcome-mission",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2611"
+      ],
+      "acceptance": "計画提出と実行追跡を分け、解約・新規・アップセル・従量課金の根拠を照合する。"
+    },
+    {
+      "id": "CP-04",
+      "title": "支払比率を把握できるシートの共有",
+      "taskType": "one-off",
+      "initialStatus": "REPORTED_DONE",
+      "issueRefs": [
+        "ENT-2609",
+        "ENT-2614"
+      ],
+      "acceptance": "原文の済を保持し再送しない。履歴の完了申告と検証証拠の有無を分ける。"
+    },
+    {
+      "id": "CP-05",
+      "title": "SMB成果報酬広告終了に伴う約6500万円の補填策",
+      "taskType": "outcome-mission",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2611"
+      ],
+      "acceptance": "1〜7月の不足指標を確認し、アライアンスの費用・確度・時期を含め比較する。"
+    },
+    {
+      "id": "CP-06",
+      "title": "ガンマ施策見込・利益貢献とベータ削減案",
+      "taskType": "outcome-mission",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2612"
+      ],
+      "acceptance": "概算・確定・不明を分け、同じ売上/費用を他任務で二重計上しない。"
+    },
+    {
+      "id": "CP-07",
+      "title": "取引先の6か月営業利益1億円計画の調整",
+      "taskType": "outcome-mission",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2612"
+      ],
+      "acceptance": "目標と見込を区別し、合意した前提・期間・実行責任を残す。"
+    },
+    {
+      "id": "CP-08",
+      "title": "決定事項・次の行動・新フォーキャストの共有",
+      "taskType": "one-off",
+      "initialStatus": "REPORTED_DONE",
+      "issueRefs": [
+        "ENT-2606",
+        "ENT-2614"
+      ],
+      "acceptance": "済を再実行せず、訂正版配信は別の版・依頼として扱う。"
+    },
+    {
+      "id": "CP-09",
+      "title": "面接キャンセル発生状況の報告",
+      "taskType": "one-off",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2613"
+      ],
+      "acceptance": "権限内の原記録から箇所・理由・影響を報告し、是正につなぐ。"
+    },
+    {
+      "id": "CP-10",
+      "title": "代理店候補リストのボードメンバー共有",
+      "taskType": "one-off",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2614"
+      ],
+      "acceptance": "AI系・運用系の接点目的と宛先を確認し、参照接続先で受領まで照合する。"
+    },
+    {
+      "id": "CP-11",
+      "title": "採用面接優先と取消理由の人事連絡",
+      "taskType": "standing-policy",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2613"
+      ],
+      "acceptance": "継続ルールとして競合時に評価し、勝手な取消・重複連絡を防ぐ。"
+    },
+    {
+      "id": "CP-12",
+      "title": "離職の兆しのアラート",
+      "taskType": "event-monitor",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2613"
+      ],
+      "acceptance": "限定した情報・通知先で運用し、事実と推測を区別して訂正・停止できる。"
+    },
+    {
+      "id": "CP-13",
+      "title": "ベータ8施策の○△×とコメントの自己申告",
+      "taskType": "recurring-task",
+      "initialStatus": "OPEN",
+      "issueRefs": [
+        "ENT-2614"
+      ],
+      "acceptance": "回収周期を確認し、未回答と自己申告/検証済みを分ける。"
+    }
+  ],
+  "crossCuttingAcceptance": [
+    "13項目すべてが入力位置・版へ追跡でき、済2件の再取込みで新たな送信が生じない。",
+    "明示された数値は例示目標として扱い、相対期限・数値定義・回収周期の未確定を確認する。",
+    "委任内の照会・調整・判断・反映は人の都度操作なしに進み、権限超過や不同意は根拠付きで上申される。",
+    "障害・再起動・担当交代後も責任と待ち状態が維持され、未回答・送信受付・AI間の一致を完了や合意としない。",
+    "会議後の実績更新を次回会議に反映し、全社の二重計上と人員競合を検知する。"
+  ]
+}

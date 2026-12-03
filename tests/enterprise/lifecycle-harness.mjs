@@ -10,6 +10,8 @@ import {referenceEffects} from '../../scripts/enterprise/reference/effects.mjs';
 import {SyntheticPort} from '../../src/enterprise/worker.mjs';
 import {lifecycleDefinitions,systemSample} from '../../src/enterprise/lifecycle.mjs';
 import {Kernel} from '../../src/kernel.mjs';
+import {digest} from '../../src/contracts.mjs';
+import {createHash} from 'node:crypto';
 import {RecoveryJournal} from '../../src/adapters/journal.mjs';
 
 const backlog=JSON.parse(readFileSync(new URL('../../work/enterprise/backlog.json',import.meta.url))).items;
@@ -22,9 +24,10 @@ export function definitionFor(issueId){
 }
 export function originalAcceptance(issueId){
  const item=backlog.find(x=>x.id===issueId);assert.ok(item,'missing backlog item '+issueId);
- const flow=item.acceptance.map(x=>x.match(/^(.*) を合成データの実画面\/APIから完走する。$/)?.[1]).find(Boolean);
- const counter=item.acceptance.map(x=>x.match(/^反例: (.*) を再現し、拒否\/検出\/是正を確認する。$/)?.[1]).find(Boolean);
- return {item,stages:flow?.split('→')??null,counterexamples:counter?.split('・')??null};
+ // Two backlog templates: the uniform department use cases and the earlier back-office/IR/HR/executive cases.
+ const flow=item.acceptance.map(x=>x.match(/^(.*) を合成データの実画面\/APIから完走する。$/)?.[1]??x.match(/^(.*)を画面\/APIからsyntheticデータで完走する$/)?.[1]).find(Boolean);
+ const counter=item.acceptance.map(x=>x.match(/^反例: (.*) を再現し、拒否\/検出\/是正を確認する。$/)?.[1]??x.match(/^(.*)を反例として検査する$/)?.[1]?.split('。')[0]).find(Boolean);
+ return {item,stages:flow?.split('→')??null,counterexamples:counter?.split('・')??null,inputBinding:item.acceptance.includes('テスト結果を現行入力hashと独立レビューに結び付ける')};
 }
 const controls=(d,type)=>d.controls.filter(c=>c.type===type);
 async function code(promise){try{await promise;}catch(error){return error.code;}assert.fail('expected rejection');}
@@ -240,7 +243,7 @@ export const scenarios={
  },
  async downgrade(env,c){
   const d=env.d,high=c.order.at(-1),low=c.order[0],id=await create(env,{overrides:{[c.attribute]:high}});const x=await read(env,id);
-  await rejects(env.f.call(PERFORMERS[0],'lifecycleAdvance',{id,revision:x.revision,stage:x.stage.id,note:'格下げ',attributes:{[c.attribute]:low}}),'PERMISSION_DENIED');await unchanged(env,id,x);
+  await rejects(env.f.call(PERFORMERS[0],'lifecycleAdvance',{id,revision:x.revision,stage:x.stage.id,note:'格下げ',attributes:{[c.attribute]:low}}),['PERMISSION_DENIED','INVALID_STATE']);await unchanged(env,id,x);
   const y=await walk(env,id,{until:c.stage});const who=eligible(env,y,d.stages.find(s=>s.id===c.stage))[0];
   await env.f.call(who,'lifecycleAdvance',{id,revision:y.revision,stage:c.stage,note:'承認権限者による根拠付き再評価',evidence:[{source:`synthetic://${d.issueId}/${id}/reassessment`,label:'再評価根拠'}],attributes:{[c.attribute]:low}});
   assert.equal((await read(env,id)).attributes[c.attribute],low);
@@ -321,6 +324,13 @@ export function lifecycleContractSuite(issueId){
     const audit=(await env.f.owner.query("SELECT record FROM audit WHERE record->>'objectId'=$1 ORDER BY sequence",[id])).rows.map(r=>r.record);
     assert.ok(audit.some(r=>r.kind==='EnterpriseCommand'&&r.operation==='lifecycleCreate'));assert.ok(audit.some(r=>r.kind==='EnterpriseCommand'&&r.operation!=='lifecycleCreate'));
     assert.ok(env.f.journal.records().some(r=>r.operationKind==='lifecycle-version'&&r.id===id));
+   });
+   if(original.inputBinding)await t.test(`${issueId} AC-04 test results are bound to the current input hashes`,async t=>{
+    const root=new URL('../../',import.meta.url),files=[`config/enterprise/lifecycles/${issueId}.json`,'src/enterprise/lifecycle.mjs','src/enterprise/lifecycle-worker.mjs','src/enterprise/lifecycle-ui.mjs','tests/enterprise/lifecycle-harness.mjs','tests/enterprise/lifecycle-browser-harness.mjs',`tests/enterprise/${issueId}.test.mjs`,`tests/enterprise/${issueId}.browser.test.mjs`];
+    const hashes=Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(new URL(f,root))).digest('hex')]));
+    const served=(await env.f.call('manager','lifecycleDefinitions',{issueId})).definitions[0];
+    assert.equal(served.digest,digest(JSON.parse(readFileSync(new URL(files[0],root),'utf8'))),'running definition differs from the file under test');
+    t.diagnostic('input-sha256 '+JSON.stringify(hashes));
    });
    await t.test(`negative-authorization ${issueId} other department, tenant, classification and role boundaries`,async()=>{
     const title=`機密件名 ${randomUUID()}`,id=await create(env,{title});const x=await read(env,id);

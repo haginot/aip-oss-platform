@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-20T23:13:57.056Z",
+  "purpose": "AUTHENTICATED_INDEPENDENT_REVIEW_ARTIFACT_READBACK_NOT_APPROVAL",
+  "packedSha256": "29e75da2e7266566e732b9e5d0e2311f694af0d14fe26348391694c836cb2fdc",
+  "rawJsonSha256": "b473583c1ccb78059132252a25aa3102e0becfda10ef95bfc962a98ec92ebb5e",
+  "filesVerified": 547,
+  "rawFileBytes": 7889141,
+  "records": [
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 9006,
+      "sha256": "f12f9c5639f3fd0b43dbff8c164a08f7e6d09c34602e22be1084d5b2be3ea65a"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 3559,
+      "sha256": "fccc343f27e1e2e73be8a1bdc8e2d00cab5e9751d888dc2a9ab9fb9cd2d9c3eb"
+    },
+    {
+      "path": "REVIEW-EVIDENCE.json",
+      "bytes": 286144,
+      "sha256": "9568b188d0bdd6fa134e4d8a436a98579e2f8b5be896dd98fd6b4d72cb7ca856"
+    }
+  ],
+  "formalEnterpriseAcceptance": false
+}

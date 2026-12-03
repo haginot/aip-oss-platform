@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "time": "2026-11-20T23:12:37.722792+00:00",
+  "phase1": "APPROVE",
+  "independent": true,
+  "scope": "Frozen V256 operator allocation helper correctness only; no installation",
+  "productCandidateSha256": "75cb964d9eaa2e4131c05dc542b1cf8f200f95b9404a81118d47f88a9f024236",
+  "candidateBindingMethod": "Authenticated continuation plus all 677 exact input hashes; no historical product archive reopened",
+  "productUnchanged": true,
+  "verified677InputPreservation": true,
+  "verifiedProductFiles": 677,
+  "prospectiveScopeAllowed": [],
+  "scopedImplementationApproved": true,
+  "blockingFindings": [],
+  "helperSha256s": {
+    "operator-retained-roots.mjs": "0c07f3d468b13be1165978838a600c7f313284b504cf0e1327a1e06cc351341e",
+    "operator-allocation-observation.mjs": "ccd04152df85b738519caf8fd7faac951bfaec9b989834984882cb6fc9c5ddc9"
+  },
+  "suiteSha256": "734e0ea050e02434948ebef5f5a6d5890d9cc9fd4ca0463ccd7370c6b2cacb51",
+  "archive": {
+    "filesVerified": 733,
+    "rawFileBytes": 3341599,
+    "packedSha256": "0a2cecb9373135f4eb78909224e5f0eeea2f68d755cbcd7c85abe0e57b841e15",
+    "rawJsonSha256": "59411540d330136f004f5c2dcb27e836f1b8ef2e9de78a5e3441ea4b63f834d9"
+  },
+  "historicalTests": {
+    "cases": 83,
+    "passed": 83,
+    "fullSuiteAttempts": 1,
+    "completeCaptureRecords": 56,
+    "all23AuditCommandsVerified": true,
+    "fourUnsuccessfulCommandsPreserved": true
+  },
+  "freshTests": {
+    "cases": 45,
+    "passed": 45,
+    "serialFreshProcesses": true,
+    "index": "tests-EgVjrZ/index.json",
+    "fullSuiteRepeated": false
+  },
+  "evidence": {
+    "path": "../checks/REVIEW-EVIDENCE.json",
+    "bytes": 286144,
+    "sha256": "9568b188d0bdd6fa134e4d8a436a98579e2f8b5be896dd98fd6b4d72cb7ca856"
+  },
+  "markdown": {
+    "path": "../checks/INDEPENDENT_REVIEW.md",
+    "bytes": 9006,
+    "sha256": "f12f9c5639f3fd0b43dbff8c164a08f7e6d09c34602e22be1084d5b2be3ea65a"
+  },
+  "ownRawCommandIndex": "OWN-COMMAND-INDEX.json",
+  "preservedPriorVerdicts": {
+    "v243": "APPROVE_SCOPED_STARTUP_ONLY",
+    "v246": "BLOCK",
+    "v247": "BLOCK",
+    "v248": "BLOCK",
+    "v249": "PRE_PROVIDER_CONFIGURATION_FAILURE",
+    "v250": "APPROVE_EXACT_OLD_HELPERS_ONLY",
+    "v254": "FAILED_STARTUP",
+    "v255": "CAPACITY_STOP",
+    "v256": "IMPLEMENTED_OWN_PHASE3_WORKFLOW_COMPLETE"
+  },
+  "actualProductionRuntimeAuthenticationStillRequired": true,
+  "actualProductionRuntime": {
+    "entries": 20516,
+    "digest": "c30e2b072ed2d7b225e8128ec18fabfee85a052d2696592db8d2b5c1fad94c31",
+    "directAuthenticationHere": false
+  },
+  "M2": {
+    "callerHeldCooperatingExclusionRequired": true,
+    "helperAcquiresLock": false,
+    "arbitrarySameAccountMutationExcluded": true,
+    "identitiesAreContentHashes": false,
+    "atomicSnapshot": false
+  },
+  "formalEnterpriseAcceptance": false,
+  "formalAcceptanceCount": 0,
+  "phase3": {
+    "status": "PENDING_GENUINE_TAKT_PHASE3_AFTER_PHASE1",
+    "priorPhaseReused": false,
+    "completionClaimed": false
+  },
+  "workflowTerminal": {
+    "status": "PENDING",
+    "approveTransition": "COMPLETE",
+    "postProviderAudit": "PENDING_OPERATOR",
+    "finalExportReadback": "PENDING_OPERATOR",
+    "completionClaimed": false
+  },
+  "pendingQualifications": [
+    "direct actual runtime authentication",
+    "original8",
+    "native",
+    "host",
+    "legacy",
+    "actual centralworker",
+    "necessary independent startup reviews",
+    "ordered B00..B06 plus independent B06",
+    "ENT201 API-browser positive AC04",
+    "demo",
+    "all231",
+    "later authorized verified commit/push"
+  ]
+}

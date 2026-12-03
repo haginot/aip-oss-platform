@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-21T06:46:04.568Z",
+  "purpose": "AUTHENTICATED_SCOPED_ENGINEERING_REVIEW_BEFORE_MODEL_FREE_QUALIFICATION_NOT_ACCEPTANCE",
+  "priorCandidateSha256": "eeab2a1980dce36cab4831128a01a8a77f8770dfffc7b7fd241aef368dcc2e11",
+  "priorVerdict": "APPROVE",
+  "priorPhase1And3Done": true,
+  "productUnchanged": true,
+  "formalEnterpriseAcceptance": false
+}

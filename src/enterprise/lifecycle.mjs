@@ -100,8 +100,9 @@ function loadDefinitions(){
  const directory=new URL('../../config/enterprise/lifecycles/',import.meta.url),definitions=new Map();
  if(!fs.existsSync(directory))return definitions;
  for(const name of fs.readdirSync(directory).filter(n=>n.endsWith('.json')).sort()){
-  const d=validateLifecycle(JSON.parse(fs.readFileSync(new URL(name,directory),'utf8')));
-  if(definitions.has(d.id)||name!==d.issueId+'.json')fail('INVALID_ARGUMENT');
+  let d;
+  try{d=validateLifecycle(JSON.parse(fs.readFileSync(new URL(name,directory),'utf8')));if(definitions.has(d.id)||name!==d.issueId+'.json')fail('INVALID_ARGUMENT');}
+  catch(error){throw new Error(`invalid lifecycle definition ${name}: ${error.code??error.message}`,{cause:error});}
   definitions.set(d.id,Object.freeze({...d,digest:digest(d)}));
  }
  return definitions;
@@ -280,7 +281,7 @@ async function createEffect(k,r,u,c,d,x,o,stage,actionId){
 export async function lifecycle(k,u,r,c,op,b,actionId){
  if(op==='lifecycleDefinitions'){
   exact(b,['issueId'],[]);
-  return {definitions:[...lifecycleDefinitions.values()].filter(d=>!b.issueId||d.issueId===b.issueId).map(d=>({id:d.id,issueId:d.issueId,version:d.version,title:d.title,department:d.department,governance:d.governance,attributes:d.attributes,stages:d.stages,controls:d.controls.map(x=>({type:x.type,counterexample:x.counterexample}))}))};
+  return {definitions:[...lifecycleDefinitions.values()].filter(d=>!b.issueId||d.issueId===b.issueId).map(d=>({id:d.id,issueId:d.issueId,version:d.version,digest:d.digest,title:d.title,department:d.department,governance:d.governance,attributes:d.attributes,stages:d.stages,controls:d.controls.map(x=>({type:x.type,counterexample:x.counterexample}))}))};
  }
  if(op==='lifecycleRegister'){
   exact(b,['kind','key','data']);if(c.delegationId)fail('PERMISSION_DENIED');text(b.key,200);

@@ -1,0 +1,204 @@
+{
+  "repository": "haginot/aip-oss-platform",
+  "issues": {
+    "ENT-2700": {
+      "id": 6055250688,
+      "number": 1,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/1"
+    },
+    "ENT-2701": {
+      "id": 6055250848,
+      "number": 2,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/2"
+    },
+    "ENT-2702": {
+      "id": 6055251032,
+      "number": 3,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/3"
+    },
+    "ENT-2703": {
+      "id": 6055251186,
+      "number": 4,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/4"
+    },
+    "ENT-2704": {
+      "id": 6055251359,
+      "number": 5,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/5"
+    },
+    "ENT-2705": {
+      "id": 6055251566,
+      "number": 6,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/6"
+    },
+    "ENT-2706": {
+      "id": 6055251761,
+      "number": 7,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/7"
+    },
+    "ENT-2707": {
+      "id": 6055251909,
+      "number": 8,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/8"
+    },
+    "ENT-2708": {
+      "id": 6055252046,
+      "number": 9,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/9"
+    },
+    "ENT-2709": {
+      "id": 6055252234,
+      "number": 10,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/10"
+    },
+    "ENT-2800": {
+      "id": 6110179506,
+      "number": 11,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/11"
+    },
+    "ENT-2801": {
+      "id": 6110179626,
+      "number": 12,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/12"
+    },
+    "ENT-2802": {
+      "id": 6110179804,
+      "number": 13,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/13"
+    },
+    "ENT-2803": {
+      "id": 6110179926,
+      "number": 14,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/14"
+    },
+    "ENT-2804": {
+      "id": 6110180039,
+      "number": 15,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/15"
+    },
+    "ENT-2805": {
+      "id": 6110180162,
+      "number": 16,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/16"
+    },
+    "ENT-2806": {
+      "id": 6110180311,
+      "number": 17,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/17"
+    },
+    "ENT-2807": {
+      "id": 6110180431,
+      "number": 18,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/18"
+    },
+    "ENT-2808": {
+      "id": 6110180547,
+      "number": 19,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/19"
+    },
+    "ENT-2809": {
+      "id": 6110180681,
+      "number": 20,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/20"
+    },
+    "ENT-2810": {
+      "id": 6110180819,
+      "number": 21,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/21"
+    },
+    "ENT-2811": {
+      "id": 6110180947,
+      "number": 22,
+      "url": "https://github.com/haginot/aip-oss-platform/issues/22"
+    }
+  },
+  "updatedAt": "2026-10-29T23:19:45.633038+00:00",
+  "selectedScope": {
+    "ids": [
+      "ENT-2800",
+      "ENT-2801",
+      "ENT-2802",
+      "ENT-2803",
+      "ENT-2804",
+      "ENT-2805",
+      "ENT-2806",
+      "ENT-2807",
+      "ENT-2808",
+      "ENT-2809",
+      "ENT-2810",
+      "ENT-2811"
+    ],
+    "parentLinksVerified": 11,
+    "openIssuesVerified": 12,
+    "bodiesVerified": 12,
+    "bodySha256": {
+      "ENT-2800": "3149dcfdf908435d62b708da5ab29027eb86aa24f3fb305e9fc8490394b78403",
+      "ENT-2801": "22ec096141687be25b88369eec5db79081b0c3890cb8bde515ef540a0bec7fc4",
+      "ENT-2802": "b041d796150734399c720e86f547b41224d33cebb8697a02c7d611fc7f5895dc",
+      "ENT-2803": "9ff82766f276e39391d42204f37e66d352490f08867418ee06a10baa01dcfd27",
+      "ENT-2804": "3892b11e4fb89fa292d6201a14d91fdd9c6e19eb242818acb6dfe4231b3529f3",
+      "ENT-2805": "efa2d18134e85ef55ef225da80b9e0cb8de88a22f61ea3b2efd62ff6756f0c84",
+      "ENT-2806": "e98f907149bc15dd055a04f7ff6f828ed9c7f748bdc528959436283cff886b8f",
+      "ENT-2807": "fe6f7dafe7e112ebfd04a40b23c00e3def0307ce72914844f554b3553926e6f8",
+      "ENT-2808": "b99130087d0cc75e3c97aab870cbb5a51fe51ca74c0f630d2da7d4ffe1160073",
+      "ENT-2809": "84541a6d9991929d8d83a19500588f49eeea16bf106fbfc471ec994f252c7d07",
+      "ENT-2810": "0e11bb82a7b49e248498a7e7e7ee780e4f664fda85ec1eb85b6e1b4587ebc3fc",
+      "ENT-2811": "521996624e7550b79f8ac0362fe8fb46b01c2f0fead488d3a8f5ba4cbec6cb12"
+    }
+  },
+  "publicationBatches": [
+    {
+      "scopeRevision": 6,
+      "verifiedAt": "2026-10-27T08:03:10.716374+00:00",
+      "ids": [
+        "ENT-2700",
+        "ENT-2701",
+        "ENT-2702",
+        "ENT-2703",
+        "ENT-2704",
+        "ENT-2705",
+        "ENT-2706",
+        "ENT-2707",
+        "ENT-2708",
+        "ENT-2709"
+      ],
+      "parentLinksVerified": 9,
+      "openIssuesVerified": 10
+    },
+    {
+      "scopeRevision": 7,
+      "verifiedAt": "2026-10-29T23:19:45.633012+00:00",
+      "ids": [
+        "ENT-2800",
+        "ENT-2801",
+        "ENT-2802",
+        "ENT-2803",
+        "ENT-2804",
+        "ENT-2805",
+        "ENT-2806",
+        "ENT-2807",
+        "ENT-2808",
+        "ENT-2809",
+        "ENT-2810",
+        "ENT-2811"
+      ],
+      "parentLinksVerified": 11,
+      "openIssuesVerified": 12,
+      "bodiesVerified": 12,
+      "bodySha256": {
+        "ENT-2800": "3149dcfdf908435d62b708da5ab29027eb86aa24f3fb305e9fc8490394b78403",
+        "ENT-2801": "22ec096141687be25b88369eec5db79081b0c3890cb8bde515ef540a0bec7fc4",
+        "ENT-2802": "b041d796150734399c720e86f547b41224d33cebb8697a02c7d611fc7f5895dc",
+        "ENT-2803": "9ff82766f276e39391d42204f37e66d352490f08867418ee06a10baa01dcfd27",
+        "ENT-2804": "3892b11e4fb89fa292d6201a14d91fdd9c6e19eb242818acb6dfe4231b3529f3",
+        "ENT-2805": "efa2d18134e85ef55ef225da80b9e0cb8de88a22f61ea3b2efd62ff6756f0c84",
+        "ENT-2806": "e98f907149bc15dd055a04f7ff6f828ed9c7f748bdc528959436283cff886b8f",
+        "ENT-2807": "fe6f7dafe7e112ebfd04a40b23c00e3def0307ce72914844f554b3553926e6f8",
+        "ENT-2808": "b99130087d0cc75e3c97aab870cbb5a51fe51ca74c0f630d2da7d4ffe1160073",
+        "ENT-2809": "84541a6d9991929d8d83a19500588f49eeea16bf106fbfc471ec994f252c7d07",
+        "ENT-2810": "0e11bb82a7b49e248498a7e7e7ee780e4f664fda85ec1eb85b6e1b4587ebc3fc",
+        "ENT-2811": "521996624e7550b79f8ac0362fe8fb46b01c2f0fead488d3a8f5ba4cbec6cb12"
+      }
+    }
+  ]
+}

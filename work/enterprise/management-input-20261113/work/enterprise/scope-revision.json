@@ -1,0 +1,12 @@
+{
+  "revision": 7,
+  "issues": 231,
+  "businessUseCases": 133,
+  "authority": "2026-10-30: user requests Issues for the Palantir-informed OSS-integrated evaluation/improvement update and concurrent critical multi-agent review; preserves revisions 1-6.",
+  "architectureReview": "REQUIRED",
+  "previousArchitectureApprovalCoversRevision": 2,
+  "execution": "Preserve active TAKT run and useful foundation work. New Issues are captured locally; active worktree plan must be updated and independently reviewed before execution/acceptance.",
+  "companySpecificInventory": "REQUIRED before claiming deployment completeness",
+  "scopeDocument": "work/enterprise/issues/ENT-2800.md",
+  "previousScopeDocument": "work/enterprise/issues/ENT-2700.md"
+}
