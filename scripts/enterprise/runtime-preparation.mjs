@@ -38,7 +38,8 @@ function canonicalHistoricalInputs(root,entries){
 }
 // The locked runtime may retain tar nested below its package rather than
 // hoisting it into the project root. Do not add or substitute a dependency.
-const {Parser}=createRequire(new URL('../../node_modules/takt/package.json',import.meta.url))('tar');
+// The repacked TAKT bundles tar 8: a synchronous, strict entry iterator (no event-emitter Parser).
+const {entriesSync}=createRequire(new URL('../../node_modules/takt/package.json',import.meta.url))('tar');
 const read=(root,path)=>JSON.parse(bytes(root,path));
 const receiptPath=id=>`evidence/enterprise/runs/${id}/receipt.json`;
 function block(raw,name){
@@ -2048,43 +2049,34 @@ async function distributionEntries(raw,packageMetadata=false){
  assert.equal(raw.subarray(0,2).toString('hex'),'1f8b','runtime distribution gzip required');
  const tar=gunzipSync(raw,{maxOutputLength:128*1024*1024});
  const entries=[],seen=new Set();
- await new Promise((done,reject)=>{
-  const parser=new Parser({strict:true});
-  parser.on('error',reject);parser.on('warn',(_code,message)=>reject(Error(message)));parser.on('ignoredEntry',()=>reject(Error('unsupported runtime distribution entry')));
-  parser.on('entry',entry=>{
-   try{
-    assert.ok(['File','Directory'].includes(entry.type),'runtime distribution entry type');
-    const name=entry.type==='Directory'?entry.path.replace(/\/$/,''):entry.path;
-    assert.ok(name==='package'||name.startsWith('package/'),'runtime distribution package root');
-    assert.ok(!name.includes('\\')&&name.split('/').every(p=>p&&p!=='.'&&p!=='..'),'runtime distribution noncanonical entry');
-    assert.ok(!seen.has(name),'runtime distribution duplicate entry');seen.add(name);
-    assert.ok(Number.isSafeInteger(entry.size)&&entry.size>=0,'runtime distribution entry length');
-    assert.ok(!entry.linkpath,'runtime distribution link');
-    if(entry.type==='Directory')assert.equal(entry.size,0,'runtime distribution directory bytes');
-    const capture=packageMetadata&&entry.type==='File'&&/^package\/(?:node_modules\/(?:@[^/]+\/)?[^/]+\/)*package\.json$/.test(name),chunks=[];
-    if(capture)assert.ok(entry.size<=1024*1024,'package metadata size: '+name);
-    const digest=createHash('sha256');let length=0;
-    entry.on('data',chunk=>{length+=chunk.length;digest.update(chunk);if(capture)chunks.push(chunk);});
-    entry.on('end',()=>{try{
-     assert.equal(length,entry.size,'runtime distribution truncated entry');
-     if(entry.type==='File'){
-      const record={path:name,sha256:digest.digest('hex'),bytes:length};
-      if(capture){
-       const metadata=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));
-       assert.ok(metadata&&typeof metadata==='object'&&!Array.isArray(metadata),'package metadata object: '+name);
-       const expected=name==='package/package.json'?'takt':name.slice(0,-'/package.json'.length).split('/node_modules/').at(-1);
-       assert.equal(metadata.name,expected,'package metadata name: '+name);
-       assert.ok(typeof metadata.version==='string'&&metadata.version.trim().length>0,'package metadata version: '+name);
-       record.metadata=metadata;
-      }
-      entries.push(record);
-     }
-    }catch(e){reject(new Error('runtime distribution entry '+name+': '+e.message,{cause:e}));}});
-    entry.resume();
-   }catch(e){reject(e);entry.resume();}
-  });
-  parser.on('end',done);parser.end(tar);
- });
+ // strict: every tar warning (bad header, unsupported entry, truncation) is an error.
+ for(const entry of entriesSync(tar,{strict:true})){
+  assert.ok(['File','Directory'].includes(entry.type),'runtime distribution entry type');
+  const name=entry.type==='Directory'?entry.path.replace(/\/$/,''):entry.path;
+  assert.ok(name==='package'||name.startsWith('package/'),'runtime distribution package root');
+  assert.ok(!name.includes('\\')&&name.split('/').every(p=>p&&p!=='.'&&p!=='..'),'runtime distribution noncanonical entry');
+  assert.ok(!seen.has(name),'runtime distribution duplicate entry');seen.add(name);
+  assert.ok(Number.isSafeInteger(entry.size)&&entry.size>=0,'runtime distribution entry length');
+  assert.ok(!entry.linkpath,'runtime distribution link');
+  if(entry.type==='Directory')assert.equal(entry.size,0,'runtime distribution directory bytes');
+  const capture=packageMetadata&&entry.type==='File'&&/^package\/(?:node_modules\/(?:@[^/]+\/)?[^/]+\/)*package\.json$/.test(name);
+  if(capture)assert.ok(entry.size<=1024*1024,'package metadata size: '+name);
+  const bytes=entry.bytes();
+  try{
+   assert.equal(bytes.length,entry.size,'runtime distribution truncated entry');
+   if(entry.type!=='File')continue;
+   const record={path:name,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
+   if(capture){
+    const metadata=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    assert.ok(metadata&&typeof metadata==='object'&&!Array.isArray(metadata),'package metadata object: '+name);
+    const expected=name==='package/package.json'?'takt':name.slice(0,-'/package.json'.length).split('/node_modules/').at(-1);
+    assert.equal(metadata.name,expected,'package metadata name: '+name);
+    assert.ok(typeof metadata.version==='string'&&metadata.version.trim().length>0,'package metadata version: '+name);
+    record.metadata=metadata;
+   }
+   entries.push(record);
+  }catch(e){throw new Error('runtime distribution entry '+name+': '+e.message,{cause:e});}
+ }
  assert.ok(entries.length,'runtime distribution files required');
  return entries.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 }
