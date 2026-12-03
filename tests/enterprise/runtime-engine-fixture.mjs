@@ -12,7 +12,14 @@ export async function engineFixture(t){
  for(const mode of ['success','nonzero','timeout'])await t.test('official six-step engine '+mode,async()=>{
   const temporary=fs.realpathSync(fs.mkdtempSync(join(tmpdir(),'enterprise-engine-'))),root=join(temporary,'product'),global=join(temporary,'orchestrator');
   fs.mkdirSync(root);fs.mkdirSync(global);fs.symlinkSync(join(source,'node_modules'),join(root,'node_modules'),'dir');
-  for(const p of ['context.mjs','evidence.mjs','runtime.mjs']){fs.mkdirSync(join(root,'scripts/enterprise'),{recursive:true});fs.copyFileSync(join(source,'scripts/enterprise',p),join(root,'scripts/enterprise',p));}
+  const home=join(temporary,'home');fs.mkdirSync(home);fs.symlinkSync(global,join(home,'.takt'),'dir');
+  // Retain the actual transitive module graph used by context and retention.
+ // Partial lists can fail at import time before the engine gates are exercised.
+ fs.cpSync(join(source,'scripts/enterprise'),join(root,'scripts/enterprise'),{recursive:true});
+ fs.cpSync(join(source,'scripts/native-controls'),join(root,'scripts/native-controls'),{recursive:true});
+ // Preserve the real coordination module and its authenticated Ruby helper.
+ fs.mkdirSync(join(root,'tests/native-controls'),{recursive:true});
+ for(const name of ['fixture-coordination.mjs','fixture-coordination.rb'])fs.copyFileSync(join(source,'tests/native-controls',name),join(root,'tests/native-controls',name));
   put(join(root,'.takt/runtime.yaml'),{version:1,provider:{profiles:{fixture:{provider:'mock',model:'mock-model'}},defaults:{profile:'fixture'}},loop_analysis:{enabled:false,output:'file'}});
   put(join(root,'.takt/config.yaml'),{workflow_command_gates:{custom_scripts:true}});
   const steps=names.map((name,i)=>({name,session_key:'engine-'+name,persona:'Synthetic '+name,edit:i%2===0,capabilities:i%2===0?'edit':'readonly',instruction:'Synthetic engine mechanics only: '+name,quality_gates:[{type:'command',name:'observed-'+name,command:'node gate.mjs '+name,cwd:'.',timeout_ms:mode==='timeout'&&i===2?1500:15000}],output_contracts:{report:[{name:name+'.md',format:'Synthetic report'}]},rules:[{condition:'Synthetic done',next:names[i+1]??'COMPLETE'}]}));
@@ -60,7 +67,7 @@ const gateLogs=root+'/.takt/quality-gates/logs';const failures=fs.existsSync(gat
 if(mode==='success')assert.equal(failures.length,0);else assert.ok(failures.some(x=>x.body.includes(mode==='nonzero'?'SYNTHETIC_GATE_FAILURE_17':'SYNTHETIC_GATE_TIMEOUT')));
 fs.writeFileSync(${JSON.stringify(join(temporary,'result.json'))},JSON.stringify({mode,started,adopted,tasks,context,gates,reports,meta,failures,workerExited:true,initializationAuthority:false,productApproval:false},null,2)+'\\n');
 `);
-  const env={PATH:process.env.PATH,HOME:process.env.HOME,TMPDIR:temporary,LANG:'en_US.UTF-8',TAKT_CONFIG_DIR:global,TAKT_MOCK_SCENARIO:join(temporary,'scenario.json'),TAKT_MOCK_CALL_LOG:join(temporary,'mock-calls.jsonl')};
+  const env={PATH:process.env.PATH,HOME:home,TMPDIR:temporary,LANG:'en_US.UTF-8',TAKT_CONFIG_DIR:global,TAKT_MOCK_SCENARIO:join(temporary,'scenario.json'),TAKT_MOCK_CALL_LOG:join(temporary,'mock-calls.jsonl')};
   const q=spawnSync(process.execPath,[driver],{cwd:root,env,encoding:'utf8',timeout:80000});
   const output=process.env.ENTERPRISE_SUITE_OUTPUT;
   if(output){const dest=join(output,'six-step-engine',mode);fs.mkdirSync(dest,{recursive:true});for(const p of ['orchestrator','result.json','mock-calls.jsonl','scenario.json','driver.mjs','product/gate-events.jsonl','product/gate.mjs','product/.takt'])if(fs.existsSync(join(temporary,p)))fs.cpSync(join(temporary,p),join(dest,p),{recursive:true});put(join(dest,'execution.json'),{argv:[process.execPath,driver],status:q.status,signal:q.signal,stdout:q.stdout,stderr:q.stderr,temporary});}

@@ -1,0 +1,1718 @@
+{
+  "purpose": "V8_CAPACITY_REFERENCE_AUDIT_NOT_POLICY",
+  "resolution": "v8/CAPACITY.md reconciliation table; current callers require policy2 and qualified new enforcement profile",
+  "files": [
+    {
+      "path": "ENTERPRISE_MISSION_ORDER.md",
+      "sha256": "61a346a9bc557d74982c98ee2e80bc25e42b6e705a37dc7292f1651ec4754c95",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 123,
+          "text": "before the current 768 MiB engineering volume. Only ~893 MiB headroom remained."
+        },
+        {
+          "line": 125,
+          "text": "snapshots or restarting a 768 MiB image. Include a reviewed retention/capacity"
+        },
+        {
+          "line": 139,
+          "text": "The operator provisions a fresh 768 MiB dedicated APFS volume. The shared managed"
+        },
+        {
+          "line": 178,
+          "text": "All 231 requirements are mandatory scope (773 AC, 70 batches); current design has nominal152 +80repair +4handoff =236 bounded steps. Re-review inherited architecture against actual files in this NEW genuine run. Historical design review is reference only; do not claim this run approved until this run's real reviewer does so. Do not recreate or overwrite preserved old authority history."
+        },
+        {
+          "line": 204,
+          "text": "For native tests preserve the 128 MiB reserve and actual >16 MiB ENOSPC assertion. TAKT repaired the old patch fixture that allocated three ~89 MiB runtime trees concurrently; its bounded one-copy verification passed. Keep ownership and quiescence checks for disposable copies. The full HTTP fixture previously consumed most of its 64 MiB domain with repeated full runtime identity records before filler; the candidate lossless compression repair now passed the original full capacity/recovery r3 with 45,088,768 filler bytes and unchanged code/test inputs. The repaired patch fixture also passed all-native r4. Preserve old failures. Normal host operator tests are available after a frozen candidate; the inner engineering OS sandbox is not an excuse to falsify or weaken native/provider/browser checks."
+        },
+        {
+          "line": 206,
+          "text": "Keep GPT-6 Astra/high with actual Ultrafast selection where available, all cleanup guarantees and combined active historical records/live hard capacities/bounded exports <=20 GiB. No new concurrent 768 MiB volume is allowed. The original user worktree, protected originals and historical authority bytes remain unchanged."
+        },
+        {
+          "line": 227,
+          "text": "The actual operator reservation for THIS new run is a 640 MiB hard APFS domain plus 128 MiB bounded exports. Prior v6 exports remain charged at their actual retained allocation; no old record is silently excluded or treated as cold. This replaces only the now-detached prior 768 MiB/80 MiB live reservation. Reconcile the inherited capacity contracts explicitly through this run's architecture and independent review before implementation. Preserve the 20 GiB aggregate and abnormal-termination cleanup. Native fixtures retain their 128 MiB free reserve, strict ENOSPC and honest complementary host evidence."
+        },
+        {
+          "line": 244,
+          "text": "Actual reservation remains a 640 MiB hard APFS volume plus 128 MiB bounded external exports, including transient overlap. The 20 GiB aggregate still counts all old roots and v7 exports; no silent retirement/cold reclassification. The old v6 768/80 reservation is historical, not current. All original 246 management files were just compared byte-for-byte by length/SHA-256 with the revision7 snapshot (231 issues,133 use cases). Preserve 773 AC,70 batches and236 finite charged steps, every mandatory downstream obligation."
+        },
+        {
+          "line": 248,
+          "text": "CRITICAL PRIORITY: whole-run artifact/provider/metadata quota enforcement and one-producing-gate receipt reuse are still NOT implemented. occurrenceEnvelope is a proposal, not enforcement; the honest forecast still refuses 44 GiB growth. Finish this vertical boundary first, with actual at-write or hard containment and evidence of descendant/small-file/incompressible behavior, not just output/read limits, then prove feasible measured B00 capacity. Do not spend another complete run only refining HTTP."
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/README.md",
+      "sha256": "bdea90dccec0c1b2f6e0ec2453593b0ae62b091f84be6c97c15e035e1c9868ac",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 510,
+          "text": "\u6700\u5927 768 MiB \u306e\u4e00\u6642\u30dc\u30ea\u30e5\u30fc\u30e0\u306b\u53ce\u3081\u308b\u3002\u30ed\u30b0\u306f\u500b\u5225 64 KiB \u307e\u3067\u8aad\u307f\u53d6\u308b\u3002"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/calibration-chunks.mjs",
+      "sha256": "05eb106af2776f505543dbe27f3e9174f93d0b43788452e33570548da4100de0",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 11,
+          "text": "export const calibrationChunkLimits=Object.freeze({chunk:1024**2,raw:512*1024**2,stored:128*1024**2,manifest:16*1024**2,entries:100000,reserve:128*1024**2});"
+        },
+        {
+          "line": 106,
+          "text": "   storedPaths.add(path);storedBytes+=st.size;allocatedBytes+=st.blocks*512;"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/calibration-storage.mjs",
+      "sha256": "4198165f0705eac1d16a849d2eee2a90de01d6e283001ab25e5f80d9afdc109d",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 7,
+          "text": "const limit=128*1024**2;"
+        },
+        {
+          "line": 47,
+          "text": " const capacity=fs.statfsSync(root);assert(capacity.bavail*capacity.bsize>=128*1024**2+packed.length,'calibration preservation reserve');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/capacity-ledger.mjs",
+      "sha256": "9e4b8b17c6615300a0c8a56c3f813355294b5742bf5593680315b8e2b89487f3",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 63,
+          "text": " if(ledger.schemaVersion===1)assert(exported<=(ledger.stage==='ENGINEERING'?80:128)*MiB,'aggregate export reservations exceed policy');"
+        },
+        {
+          "line": 249,
+          "text": " assert.equal(plan.budget.proposedMaxSteps,236,'unreviewed step budget');"
+        },
+        {
+          "line": 252,
+          "text": " const consumed=starts.length,remaining=236-consumed;"
+        },
+        {
+          "line": 257,
+          "text": " integer(limits.gatesPerOccurrence,'gate limit');integer(limits.receiptsPerGate,'receipt limit');"
+        },
+        {
+          "line": 258,
+          "text": " assert(limits.gatesPerOccurrence>0&&limits.receiptsPerGate>=plan.batches.length,'receipt budget omits closure/release');"
+        },
+        {
+          "line": 261,
+          "text": " const remainingRecords=(remaining+(consumed?1:0))*limits.gatesPerOccurrence*limits.receiptsPerGate;"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/capacity-policy.mjs",
+      "sha256": "8ba2a17e0eac8a1d57b86f83f158dbd72e6beb1f2295adc6d6be6b738ab308c0",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 6,
+          "text": " 1:Object.freeze({version:1,activeLimit:20*GiB,engineeringLimit:768*MiB,engineeringExportLimit:80*MiB,exportLimit:128*MiB}),"
+        },
+        {
+          "line": 7,
+          "text": " 2:Object.freeze({version:2,activeLimit:20*GiB,engineeringLimit:640*MiB,engineeringExportLimit:128*MiB,exportLimit:128*MiB})"
+        },
+        {
+          "line": 11,
+          "text": "export const occurrenceEnvelope=Object.freeze({version:1,occurrences:236,producingGates:1,receipts:71,payloadBytes:128*MiB,"
+        },
+        {
+          "line": 13,
+          "text": " providerCalls:8,providerPublicBytes:16*MiB,minimumFreeBytes:128*MiB});"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/check-design.mjs",
+      "sha256": "d5b4e278c57d3ce78e9f26ce722b3f4ae6ce7ad32abbbe8a347f7ae318973092",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 1094,
+          "text": "  assert.equal(readFileSync(resolve(root,externalCopy.copy),'utf8'),readFileSync(resolve(root,localCopy.copy),'utf8').replace('const GIT_MAX_BUFFER = 64 * 1024 * 1024;','const GIT_MAX_BUFFER = 128 * 1024 * 1024;'));"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/engineering-export.mjs",
+      "sha256": "1247e20e6bc5a0dc7e1c24caf999be355baede28b73779596aee7757c7bc2f2d",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 19,
+          "text": "const legacyLimit=80*1024**2,currentLimit=128*1024**2;"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/execution-budget.mjs",
+      "sha256": "cb543d7a58d4c0b242eabef66908d34359fd4498c7026fda4e1fdda7bb80125d",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 15,
+          "text": " for(const key of ['gatesPerOccurrence','receiptsPerGate'])positive(value.limits[key]);"
+        },
+        {
+          "line": 16,
+          "text": " positive(236*value.limits.gatesPerOccurrence*value.limits.receiptsPerGate);"
+        },
+        {
+          "line": 17,
+          "text": " assert(Array.isArray(value.gates)&&value.gates.length<=236*value.limits.gatesPerOccurrence,'batch gate budget exhausted');"
+        },
+        {
+          "line": 20,
+          "text": "  assert.equal(g.step,'build-foundation');positive(g.iteration);assert(g.iteration<=236,'unreviewed occurrence');"
+        },
+        {
+          "line": 24,
+          "text": "  assert(count<=value.limits.gatesPerOccurrence,'batch gate budget exhausted');"
+        },
+        {
+          "line": 25,
+          "text": "  assert(Array.isArray(g.receipts)&&g.receipts.length<=value.limits.receiptsPerGate,'batch receipt budget exhausted');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/fresh-baseline.mjs",
+      "sha256": "0c223fbc2eeb7d1828c2e870fbb8aee10e2898f110dae8f960b0698a4d839855",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 9,
+          "text": "const reserve=128*1024**2;"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/fresh-bootstrap.mjs",
+      "sha256": "8830c27a7daa7ea5df04a5d35c1bb92a778483f8d277a1d103cf739e5f722f5f",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 101,
+          "text": " assert(bytes+128*1024**2<capacity.bavail*capacity.bsize,'source staging lacks 128 MiB reserve');"
+        },
+        {
+          "line": 119,
+          "text": "    stdout:'pipe',stderr:'pipe',captureLimit:512*1024,timeoutMs:30000,recheck:async()=>{await lease.check();await recheck();}});"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/fresh-plan.mjs",
+      "sha256": "8df29dd692cbfbced7a7975306e8452315482143e4a7af0a115a58eaab08cf1f",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 88,
+          "text": "    acceptance:plan.issues.reduce((n,i)=>n+i.originalAcceptance.length,0),businessUseCases:133,batches:70,maxSteps:236};"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/portable-source.mjs",
+      "sha256": "7dbb5275743f6d9383d8fd4c3a7cd3acbba3a288daa46b81de74768126c48563",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 11,
+          "text": "export const portableSourceLimits=Object.freeze({raw:128*1024**2,packed:80*1024**2,file:32*1024**2});"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/preparation-store.py",
+      "sha256": "885a46f0e610e87cd99098875ce0e3d032b05f2f79fc9c9f2b02fd0998c87960",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 86,
+          "text": "        if sum(len(raw) for raw in files.values()) > 128*1024**2: raise RuntimeError('preparation file limit exceeded')"
+        },
+        {
+          "line": 223,
+          "text": "                if available.f_bavail*available.f_frsize < 128*1024**2 + len(raw):"
+        },
+        {
+          "line": 224,
+          "text": "                    raise RuntimeError('preparation lacks 128 MiB failure reserve')"
+        },
+        {
+          "line": 276,
+          "text": "                if available.f_bavail*available.f_frsize < 128*1024**2 + len(proposed) + len(raw):"
+        },
+        {
+          "line": 277,
+          "text": "                    raise RuntimeError('validation journal lacks 128 MiB failure reserve')"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/release-source.mjs",
+      "sha256": "0c9dbd1b3573325832ff2316ec3e127cdda8dc04ebb6c8487166151829123f43",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 65,
+          "text": "  '152 nominal + 80 repair + 4 handoff = 236 bounded steps. Astra/high; request Ultrafast, server selection separately evidenced. '+"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/retention-calibration.mjs",
+      "sha256": "1bbd82a03b1e7b6f1e36c9b1dd552dc1a335b3a4bdecba91b5720815abcee882",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 111,
+          "text": " assert(free.bavail*free.bsize>=128*1024**2+copyBytes+164*1024**2,'calibration materialization and next suite reserve');"
+        },
+        {
+          "line": 142,
+          "text": "   const free=fs.statfsSync(outputRoot);assert(free.bavail*free.bsize>=128*1024**2,'calibration 128 MiB reserve');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/retention.mjs",
+      "sha256": "c91dc104e62db8f5a6ea2a21020424b558364eac91fd3d8361845800b630e008",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 12,
+          "text": "export const capacityPolicy=Object.freeze({activeLimit:20*GiB,historicalLimit:10*GiB,hotLimit:8*GiB,engineeringLimit:768*MiB,"
+        },
+        {
+          "line": 13,
+          "text": " exportLimit:128*MiB,coldLimit:44*GiB,physicalReserve:4*GiB,hotHighWater:6*GiB,workingReserve:2*GiB,records:5149});"
+        },
+        {
+          "line": 29,
+          "text": " if(coldForecast>capacityPolicy.coldLimit)reasons.push('whole-run compressed retention forecast exceeds 44 GiB');"
+        },
+        {
+          "line": 55,
+          "text": "  let bytes=st.blocks*512;assert(Number.isSafeInteger(bytes),'allocated blocks unavailable');"
+        },
+        {
+          "line": 211,
+          "text": "export const relocationReadLimits=Object.freeze({descriptorBytes:64*1024,manifestBytes:16*MiB,rawBytes:128*MiB,storedBytes:128*MiB});"
+        },
+        {
+          "line": 270,
+          "text": "export const bundleLimits=Object.freeze({rawBytes:128*1024**2,fileBytes:32*1024**2,compressedBytes:128*1024**2});"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/runtime-preparation.mjs",
+      "sha256": "31b8fb988cee438aa65dcfe9619fd9eec515955df414de2e0847f28a70507681",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 759,
+          "text": "  exact(c,['executable','argv','env','cwd']);assert.ok(Array.isArray(c.argv)&&c.argv.length>=1&&c.argv.length<=128&&Array.isArray(c.env)&&c.env.length<=64,'PDESC001 command vectors');"
+        },
+        {
+          "line": 762,
+          "text": "  return join([digest(c.executable),lp(vector(c.argv.map(v=>text(v)),1,128)),lp(vector(env,0,64)),lp(cwd)]);"
+        },
+        {
+          "line": 1043,
+          "text": " return {direction:raw[5],stage:raw[6],sequence:raw.readBigUInt64BE(8),challenge:Buffer.from(raw.subarray(16,48)),invocation:Buffer.from(raw.subarray(48,80)),generation:Buffer.from(raw.subarray(80,112)),descriptor:Buffer.from(raw.subarray(112,144)),expected:Buffer.from(raw.subarray(144,176)),authority:Buffer.from(raw.subarray(176,208))};"
+        },
+        {
+          "line": 2043,
+          "text": " const tar=gunzipSync(raw,{maxOutputLength:128*1024*1024});"
+        }
+      ]
+    },
+    {
+      "path": "scripts/enterprise/suite-process.mjs",
+      "sha256": "1aee246350eaa4f494b3664f265ab738ebeecb7dce6ce2b8dc9e6d3996d53980",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 19,
+          "text": "  assert(Number.isSafeInteger(outputLimit)&&outputLimit>0&&outputLimit<=128*1024**2,'invalid file output limit');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/native-controls/fresh-admission-authority.mjs",
+      "sha256": "db3cb36e8b1f8968b80df67395ad8fd804ba2b9ff939b12d4c1a4b319dc09ae5",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 32,
+          "text": "  const files=st.isFile()?[{path:'',type:'file',sha256:hash(regular(target,128*1024**2)),bytes:st.size,mode:st.mode&0o777}]:"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/ENT-109.test.mjs",
+      "sha256": "4972a42ed8fd004d3a1916cb84671ad7498e1b27734a3f0ff6adffac18d2f7a9",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 20,
+          "text": "test('ENT-109 BF-44 audit HTTP current source policy purpose revocation restart and PostgreSQL restore',async()=>{"
+        },
+        {
+          "line": 56,
+          "text": "test('ENT-109 BF-44 browser audit button denies fresh response and download after classification and revocation',async()=>{"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/bootstrap-inputs.test.mjs",
+      "sha256": "6811bc664ca3cf9137e3c5ced7289942e1926694bd74ad60f63838f28d2dad92",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 25,
+          "text": " const space=fs.statfsSync(tmpdir());assert(space.bavail*space.bsize>=129*1024**2,'128 MiB reserve plus fixture');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/calibration-recording.test.mjs",
+      "sha256": "ccc0b2f351583affd9353b89eafcaf351a7a32815c9e241e17b4da012c1d35cd",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 11,
+          "text": " const free=fs.statfsSync(tmpdir());assert(free.bavail*free.bsize>=128*1024**2+65536,'128 MiB reserve');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/capacity-export.test.mjs",
+      "sha256": "4a1579f9b3db39c876b5cc62961ef94823c0aa832cd22cedf6c4b9a872afa00a",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 13,
+          "text": " assert.equal(validateReservations(ledger).reserved,80*MiB);"
+        },
+        {
+          "line": 18,
+          "text": " assert.equal(validateReservations(ledger).reserved,128*MiB);"
+        },
+        {
+          "line": 24,
+          "text": " await commitReservation(root,0,reserve('first',80*MiB));"
+        },
+        {
+          "line": 30,
+          "text": " let ledger=nextReservation(emptyLedger(),0,reserve('parent',80*MiB));"
+        },
+        {
+          "line": 33,
+          "text": " assert.equal(validateReservations(ledger).reserved,80*MiB);"
+        },
+        {
+          "line": 36,
+          "text": " const result=validateReservations(ledger);assert.equal(result.reserved,80*MiB);assert.equal(result.live.length,0);assert.equal(result.retained.length,1);"
+        },
+        {
+          "line": 40,
+          "text": " assert.equal(validateReservations(ledger).reserved,128*MiB);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/capacity-ledger.test.mjs",
+      "sha256": "a4add3d5a6bc089c3524ddb53af69af6a4cb5d79d6202cc80c4d7b08f8cca6d1",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 44,
+          "text": " let l=nextReservation(emptyLedger(),0,op('export',80*1024**2));"
+        },
+        {
+          "line": 46,
+          "text": " assert.equal(validateReservations(l).reserved,80*1024**2);"
+        },
+        {
+          "line": 52,
+          "text": " const engineering={id:'eng',bytes:768*1024**2,status:'LIVE',role:'engineering',domain:{path:'/fixture',device:99,inode:1}};"
+        },
+        {
+          "line": 95,
+          "text": " const operation=op('export',80*1024**2);"
+        },
+        {
+          "line": 110,
+          "text": "   status:'LIVE',bytes:768*1024**2,domain:{path:domain,device:st.dev,inode:st.ino}}};"
+        },
+        {
+          "line": 133,
+          "text": " const plan={budget:{proposedMaxSteps:236},batches:[{id:'B00',stage:'build',reviewStage:'review'},{id:'B01',stage:'build',reviewStage:'review'}]};"
+        },
+        {
+          "line": 134,
+          "text": " const limits={gatesPerOccurrence:2,receiptsPerGate:3};"
+        },
+        {
+          "line": 135,
+          "text": " const full=remainingWorkload(plan,[],{},limits);assert.equal(full.remainingRecords,236*6);"
+        },
+        {
+          "line": 142,
+          "text": " const value=nextReservation(emptyLedger(),0,op('export',80*1024**2));"
+        },
+        {
+          "line": 149,
+          "text": " const plan={budget:{proposedMaxSteps:236},batches:[{id:'B00',stage:'build',reviewStage:'review'}]};"
+        },
+        {
+          "line": 150,
+          "text": " const limits={gatesPerOccurrence:2,receiptsPerGate:3};"
+        },
+        {
+          "line": 151,
+          "text": " assert.equal(remainingWorkload(plan,[{type:'step_start',iteration:1}],{},limits).remainingRecords,236*6);"
+        },
+        {
+          "line": 152,
+          "text": " assert.throws(()=>remainingWorkload(plan,[],{},{gatesPerOccurrence:Number.MAX_SAFE_INTEGER,receiptsPerGate:2}),/safe/);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/capacity-retirement.test.mjs",
+      "sha256": "02e764a0f6262c1ca18ca364cfc79561fb76db39acca35f51d0e648bc1cc718b",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 52,
+          "text": " const f=await fixture(t,80*1024**2);await commitReservation(f.root,1,f.op);"
+        },
+        {
+          "line": 55,
+          "text": " assert.equal(validateReservations(value).reserved,80*1024**2,'readback did not remove or reclassify the retained export');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/capacity-v2.test.mjs",
+      "sha256": "301654f5793ddefe7b22e98a9963555dd527682479471bcdf0c5d986a6e5fb25",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 12,
+          "text": "test('v7 transition preserves old export and admits exactly 640/128 with explicit policy chain',()=>{"
+        },
+        {
+          "line": 15,
+          "text": " apply({kind:'reserve',nonce:'historical-export-1',reservation:{id:'old',role:'export',status:'LIVE',bytes:80*MiB}});"
+        },
+        {
+          "line": 18,
+          "text": " apply({kind:'reserve',nonce:'new-export-v7-01',reservation:{id:'new',role:'export',status:'LIVE',bytes:128*MiB}});"
+        },
+        {
+          "line": 20,
+          "text": " assert.equal(l.operations[0].operation.reservation.bytes,80*MiB);"
+        },
+        {
+          "line": 22,
+          "text": " const old=emptyLedger();assert.throws(()=>nextReservation(old,0,{kind:'reserve',nonce:'historical-bound1',reservation:{id:'old',role:'export',status:'LIVE',bytes:128*MiB}}),/policy/);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/dependency-targets.test.mjs",
+      "sha256": "22494d41afaad6719252c71b63b228a02b92fbfc9d980b347c5738096c7476f4",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 8,
+          "text": " const free=fs.statfsSync(tmpdir());assert(free.bavail*free.bsize>=128*1024**2+65536,'128 MiB reserve');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/evidence-relocation.test.mjs",
+      "sha256": "37363f17b00466d42107575bfa700df8fac09d4c05bf1fc5373701b7911a6dae",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 18,
+          "text": "  ['oversized compressed extent',e=>{e.compressedSha256='b'.repeat(64);e.compressedBytes=128*1024**2+1;}],"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/executable-closure.test.mjs",
+      "sha256": "58bceda0d7a899ebf0d1c7d5a26cea44b81106b4cce43e94725a9f88279d33c7",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 22,
+          "text": " const noZero=Buffer.from(b);noZero.fill(65,44);bad.push(noZero);"
+        },
+        {
+          "line": 36,
+          "text": " const v=fs.statfsSync(tmpdir());assert(v.bavail*v.bsize>=128*1024**2+1024**2,'fixture reserve');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/execution-budget.test.mjs",
+      "sha256": "08252737fe70b65eb14f67cfe00509c88c687123a2b258eeb0da340728599363",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 44,
+          "text": " const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:1,receiptsPerGate:2};"
+        },
+        {
+          "line": 65,
+          "text": " const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:2,receiptsPerGate:2};"
+        },
+        {
+          "line": 71,
+          "text": "  await assert.rejects(()=>reserveBatchGate(root,context,{...limits,gatesPerOccurrence:3},lease),/limits changed/);"
+        },
+        {
+          "line": 77,
+          "text": "  const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:3,receiptsPerGate:2};"
+        },
+        {
+          "line": 96,
+          "text": " const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:1,receiptsPerGate:2};"
+        },
+        {
+          "line": 113,
+          "text": " const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:1,receiptsPerGate:2};"
+        },
+        {
+          "line": 122,
+          "text": " const root=fixture(t),context=authority(root),limits={gatesPerOccurrence:1,receiptsPerGate:1};"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/fixtures/calibration-proof.mjs",
+      "sha256": "96ea3f800d467f0ab2320aa20ed6dec157f2798fe80b1830708458e66bb1072a",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 13,
+          "text": " const free=fs.statfsSync(tmpdir());assert(free.bavail*free.bsize>128*1024**2+1024**2);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/fresh-entry.test.mjs",
+      "sha256": "55b62ed9977542bce72ae3a4a264f521f9bbf0514889fb9665e034ef52f7ce43",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 20,
+          "text": " assert.deepEqual([r.issues,r.acceptance,r.batches,r.maxSteps],[231,773,70,236]);"
+        },
+        {
+          "line": 58,
+          "text": " const GiB=1024**3,MiB=1024**2,m={historicalActive:10*GiB,hotCapacity:8*GiB,engineeringCapacity:768*MiB,exportCapacity:128*MiB,"
+        },
+        {
+          "line": 59,
+          "text": "  otherActive:0,coldUsed:0,physicalAvailable:64*GiB,physicalOutstanding:9*GiB,remainingRecords:5149,measuredRecordUpperBound:8*MiB,"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/launch-authority-guard.test.mjs",
+      "sha256": "01b17c3247ac4d603bc5e7e5243e66b7b7460bc2957741c42caa7a0fc649357a",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 10,
+          "text": " assert(!result.prerequisites.some(s=>s.includes('5149')||s.includes('zero-skip')));"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/plan-suite-evolution.test.mjs",
+      "sha256": "73fafb563b19648391ef1f721c290a4f3ba231185d04efc13bf795bd0e1a6006",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 8,
+          "text": " const before={entryMode:'fresh-project',budget:236,batches:[{id:'B00',issueIds:['ENT-test']}],issues:[{id:'ENT-test',originalAcceptance:['retain'],acceptanceTests:[{id:'AC-01',suiteIds:['domain']}],suites:[structuredClone(suite)]}]};"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/portable-preparation.test.mjs",
+      "sha256": "582639317a01bade95a52e69883a963358f6941773fb0d9565915f0654ccf76e",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 30,
+          "text": " const space=fs.statfsSync(tmpdir());assert(space.bavail*space.bsize>=144*1024**2,'128 MiB reserve plus 16 MiB fixture');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/portable-source.test.mjs",
+      "sha256": "90868b64d0087ff51097550bcd83f5c4c38fad95b642d13160b81ea9f8fe6703",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 53,
+          "text": " assert(packed.length<80*1024**2);"
+        },
+        {
+          "line": 55,
+          "text": " assert(space.bavail*space.bsize>128*1024**2+copyBytes,'projection fixture reserve');"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/rejected-regeneration.test.mjs",
+      "sha256": "f9614d0cb796053f752e508323e4b97b6e6f4982b140634ec8494eaa50140dab",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 515,
+          "text": " for(const e of entries){const raw=e.raw??Buffer.alloc(0),header=new Header({path:e.path,type:e.type??'File',size:raw.length,mode:0o644,...(e.linkpath?{linkpath:e.linkpath}: {})});assert.equal(header.encode(),false,'fixture header must fit ustar');chunks.push(header.block,raw,Buffer.alloc((512-raw.length%512)%512));}"
+        },
+        {
+          "line": 1714,
+          "text": "  int high=fcntl(rw,F_DUPFD,128);if(high<128)_exit(69);"
+        },
+        {
+          "line": 1739,
+          "text": " char b[512];ssize_t n;while((n=read(report[0],b,sizeof(b)))>0)if(write(1,b,(size_t)n)!=n)return 75;"
+        },
+        {
+          "line": 1872,
+          "text": " char b[512];ssize_t n;while((n=read(output[0],b,sizeof(b)))>0)if(write(1,b,(size_t)n)!=n)return 77;"
+        },
+        {
+          "line": 1874,
+          "text": " if(waitpid(child,&status,0)!=child)return 79;return WIFEXITED(status)?WEXITSTATUS(status):80;"
+        },
+        {
+          "line": 1969,
+          "text": "  high=fcntl(host,F_DUPFD,128);if(high<128)_exit(69);"
+        },
+        {
+          "line": 2011,
+          "text": " char b[512];ssize_t n;while((n=read(output[0],b,sizeof(b)))>0)if(write(1,b,(size_t)n)!=n)return 78;"
+        },
+        {
+          "line": 2013,
+          "text": " if(n<0 || waitpid(child,&status,0)!=child)return 79;return WIFEXITED(status)?WEXITSTATUS(status):80;"
+        },
+        {
+          "line": 2104,
+          "text": "  if(pd_fd_snapshot(fds,&count)<0 || count!=2 || read(input,b,5)!=5 || memcmp(b,\"hello\",5))return 80;"
+        },
+        {
+          "line": 2238,
+          "text": "  if(pd_fd_snapshot(fds,&count)<0 || count!=1)return 80;"
+        },
+        {
+          "line": 2408,
+          "text": "  if(pd_fd_snapshot(fds,&count)<0 || count!=1 || fds[0]!=out)return 80;"
+        },
+        {
+          "line": 2769,
+          "text": "   if(pd_setup_wait(NULL,0,&pair.receiver,&pair.sender,binding,1000)<0)_exit(errno==EPROTO?42:80);"
+        },
+        {
+          "line": 2895,
+          "text": "  if(!strcmp(fault,\"close-error\") || !strcmp(fault,\"both-errors\")){int r=close(fd);if(r<0)_exit(80);errno=EIO;return -1;}"
+        },
+        {
+          "line": 3114,
+          "text": "  retry=pd_setup_reserve(store,binding,&next);if(retry==0)return 80;"
+        },
+        {
+          "line": 3415,
+          "text": " if(pd_fd_snapshot(fds,&after)<0 || after!=initial)return 80;"
+        },
+        {
+          "line": 3868,
+          "text": "  if(sigaction(SIGCHLD,&chosen,NULL)<0)return 80;"
+        },
+        {
+          "line": 4031,
+          "text": " if(result.attempted){if(pd_setup_owner_reap(&owner,2500,&observed)<0 || !observed.status_valid)return 80;st=observed.status;if(owner.stage!=stage || owner.begin_error!=begin_error || memcmp(&saved,&result,sizeof(saved)))return 81;}"
+        },
+        {
+          "line": 4300,
+          "text": " struct pd_setup_cleanup cancel;if(pd_setup_owner_cancel(&owner,100,&cancel)!=-1 || errno!=ESTALE || cancel.attempted)return 80;"
+        },
+        {
+          "line": 4436,
+          "text": " if(!strcmp(fault,\"inheritable\")&&fcntl(sender_fd,F_SETFD,0)<0)return 80;"
+        },
+        {
+          "line": 4730,
+          "text": " pid_t p=fork();if(p<0)return -1;if(!p){int fd=open(path,O_RDONLY|O_DIRECTORY);if(fd<0)_exit(80);int r=flock(fd,LOCK_EX|LOCK_NB),e=errno;close(fd);_exit(r<0&&(e==EAGAIN||e==EWOULDBLOCK)?0:81);}"
+        },
+        {
+          "line": 4889,
+          "text": "  else if(owner.child>0){struct pd_setup_cleanup c;if(pd_scan(ad,binding,&phase)<0||pd_setup_owner_cancel(&owner,2000,&c)<0)return 80;child_status=c.child.status;}"
+        },
+        {
+          "line": 4915,
+          "text": " for(const length of [1,3,55,56,63,64,65,119,120,127,128,129,4096,4097,65536])await t.test('descriptor SHA256 agrees with independent Node oracle length '+length,()=>{const v=run('digest',length);assert.equal(v.r,0);assert.equal(v.binding,expected(length));assert.equal(v.writes,0);assert.equal(v.syncs,0);assert.equal(v.forks,0);});"
+        },
+        {
+          "line": 4993,
+          "text": " int descriptor_lock=-1;if(pin.state==PD_DESCRIPTOR_HELD){f=openat(dd,\".\",O_RDONLY|O_DIRECTORY|O_CLOEXEC);if(f<0)return 80;descriptor_lock=flock(f,LOCK_EX|LOCK_NB)<0&&(errno==EWOULDBLOCK||errno==EAGAIN);close(f);if(!descriptor_lock)return 81;}"
+        },
+        {
+          "line": 5316,
+          "text": " for(const [n,b]of [['utf8 overlong',Buffer.from('c0af','hex')],['utf8 surrogate',Buffer.from('eda080','hex')],['utf8 above max',Buffer.from('f4908080','hex')],['utf8 lone continuation',Buffer.from('80','hex')],['utf8 truncated',Buffer.from('e282','hex')]])rejects.push([n,()=>change(14,Buffer.concat([record.command.executable,lp(vector([b])),lp(vector([])),lp(Buffer.from('/'))]))]);"
+        },
+        {
+          "line": 5716,
+          "text": " const hex='52535031010101000000000000000001'+'000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f'+'11'.repeat(32)+'22'.repeat(32)+'33'.repeat(32)+'44'.repeat(32)+'55'.repeat(32);"
+        },
+        {
+          "line": 5740,
+          "text": "const spawn=cp.spawn;cp.spawn=function(...args){assert.equal(args[2].argv0,'/bridge');assert.equal(args[2].cwd,'/');assert.deepEqual(args[2].env,{LANG:'C',LC_ALL:'C'});if(scenario==='argv-mismatch'){args[2].argv0='/wrong';changed=true;}const child=spawn(...args);captured=child;const channel=child.stdio[8];if(channel){channel.on('data',raw=>{if(raw.length!==208)return;seen.push(raw[6]);if(scenario==='candidate-stage'+raw[6]){const path=base+'/descriptor.bin',b=fs.readFileSync(path);b[b.length-1]^=1;fs.writeFileSync(path,b);changed=true;}});const write=channel.write.bind(channel);channel.write=function(raw,...rest){if(scenario==='c-source-stage'+raw[6]){const path=base+'/expected.bin',b=fs.readFileSync(path);b[b.length-1]^=1;fs.writeFileSync(path,b);changed=true;}if(scenario==='eof-stage'+raw[6]){changed=true;channel.end();return true;}if(scenario==='short-reply'){changed=true;channel.end(raw.subarray(0,100));return true;}if(scenario==='reply-stage'+raw[6]){raw=Buffer.from(raw);raw[80]^=1;changed=true;}if(scenario==='duplicate-reply'&&!changed){raw=Buffer.concat([raw,raw]);changed=true;}return write(raw,...rest);};}return child;};syncBuiltinESMExports();"
+        },
+        {
+          "line": 6010,
+          "text": " const distribution=()=>{const root=join(temp,String(++sequence));put(join(root,'package.json'),{name:'fixture-executor',version:'1.0.0',dependencies:{dep:'1'},optionalDependencies:{absent:'1'},exports:'./collector.js'});put(join(root,'collector.js'),'export const limit=128;\\n');put(join(root,'node_modules/dep/package.json'),{name:'dep',version:'1.0.0'});put(join(root,'node_modules/dep/index.js'),'export default 1;\\n');return root;};"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/release-source.test.mjs",
+      "sha256": "aa2ffab8552c09bb3c7644718f8f4a7d83d8f1122add72e5095776d4ca3ef3ab",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 23,
+          "text": " assert.match(first.get('.takt/workflows/enterprise-lifecycle.yaml').toString(),/max_steps: 236/);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/stage-capacity.test.mjs",
+      "sha256": "a47584b0cd85ea862d95c5ceda0228ac71d6ddedb56361e2871d439ca62c0061",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 27,
+          "text": " const full=measurements();full.remainingRecords=44;"
+        },
+        {
+          "line": 50,
+          "text": " assert.equal(forecastStageCapacity(d,m).coldGrowth,44*GiB);"
+        },
+        {
+          "line": 53,
+          "text": " assert.equal(forecastStageCapacity(d,{...m,coldUsed:60*GiB}).coldGrowth,44*GiB);"
+        }
+      ]
+    },
+    {
+      "path": "tests/enterprise/suite-process.test.mjs",
+      "sha256": "f81c78acc3a4f5fc243e6510b45516b51684f43ce71e268904426ba8ca827fc5",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 34,
+          "text": "   'process.stdout.write(Buffer.alloc(768,65));process.stderr.write(Buffer.alloc(768,66));setInterval(()=>{},1000)':"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/external-proof.mjs",
+      "sha256": "ce52ef5f28364e0ce03284be16c904418b1eb7acaa925814b67b73aaa5bde20a",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 10,
+          "text": "assert(mountArg && runtimeArg, 'Supply an already owned 64\u2013128 MiB mount and patched runtime');"
+        },
+        {
+          "line": 14,
+          "text": "assert(stat.blocks * stat.bsize <= 128 * 1024 ** 2, 'Refuse to fill a larger volume');"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/helpers.mjs",
+      "sha256": "3dc02e38baa059e3c4847001634f71337cf5ab765bfb723c2f157e4755d7d40e",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 42,
+          "text": "  assert(stat.bavail * stat.bsize >= (128 + 100) * 1024 ** 2,"
+        },
+        {
+          "line": 43,
+          "text": "    'runtime fixture requires 128 MiB free reserve plus 100 MiB clone forecast');"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/host-qualification.mjs",
+      "sha256": "36b9abaa671484215e2709e7090ffa6807604f7779ea3122d13bc3225d617573",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 43,
+          "text": "  const owned=fs.statfsSync(domainPath);assert(owned.bavail*owned.bsize>=(128+100)*MiB,'128 MiB reserve plus one runtime copy required');"
+        },
+        {
+          "line": 54,
+          "text": "   const current=fs.statfsSync(domainPath);assert(current.bavail*current.bsize>=128*MiB,'engineering reserve breached');"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/http-fixture.mjs",
+      "sha256": "8d7c6bcf702066a12e08a109feb6fd1ee822e593b25e3464ccbbd02616f955fe",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 200,
+          "text": "    assert(results.capacityBytes <= 128 * 1024 ** 2, 'Never fill the outer engineering volume');"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/http-gate.mjs",
+      "sha256": "c25535ba1aa797b75276e244ee0164b2c6d4202af4ccd810f0dd4bc2da9368a8",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 27,
+          "text": "      while (bytes < 128 * 1024 * 1024) bytes += fs.writeSync(fd, chunk);"
+        }
+      ]
+    },
+    {
+      "path": "tests/native-controls/volume.test.mjs",
+      "sha256": "02f09a7b7918ec080f0f7ab69b0d2ebf49139eb6c28cf7c6978658f874df7594",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 37,
+          "text": "      statfsSync: path => ({ bsize: 1, blocks: path === mount ? options.capacity ?? 64 * MiB : 768 * MiB, bavail: 256 * MiB }),"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/COMPONENT_CONTINUATION.md",
+      "sha256": "a90107a1be9d05ce35343f8d50491b5ae33314432794f263f3c6e141c2dc82b0",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 5,
+          "text": "Run R=20261026112309-9d467d09, design occurrence4 (reassessment after implementation occurrence3), TAKT0.71.0. This is a prospective design requiring a fresh completed independent review, not an implementation permission or acceptance already issued. Q=20261025111129-b2ae6cb1 ended at occurrence57 with \"Workflow aborted by step transition\" at2026-10-26T10:32:44.777Z; it did not reach60. Q's latest completed architecture APPROVE is occurrence54. Its final disposition allocated no further implementation window. This separately authorized new run does not reopen that window or transfer its approval. P=20261024121802-56fec935 and S=20261023180641-00e8fea9 remain read-only history. P attempt7 remains RUNNING/fenced; S progress remains activeB04."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/PREPARATION_DESCRIPTOR.md",
+      "sha256": "df4d7a9a15cf0fdefabfaba6f7e21e400bc1c0f121540d5762431a6af07f6a4b",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 75,
+          "text": "Command record: executable H, followed by three length-prefixed values in this order: argv vector of1..128 T entries (argv[0] mandatory); env vector of0..64 entries, each entry a pair of length-prefixed name/value T (value may be empty, name matches [A-Z_][A-Z0-9_]*, distinct names in ascending ASCII byte order); sandbox cwd T, absolute with no empty/dot/dotdot path components except the root separator. Absolute host paths, LD_/DYLD_ loader variables, PATH-driven executable resolution and unapproved environment keys reject. The trusted definition supplies the exact allowlist; a descriptor cannot expand it. Executable selection uses the held digest/FD, not argv[0] or PATH. T limits also bound each command element and the whole descriptor limit remains mandatory."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/PREPARATION_ENTRY.md",
+      "sha256": "43a521423cae5effc7d907623d372c9bb1ddbf5df68dafaef6084d642c684c18",
+      "disposition": "REVIEW_LIVE_DISPATCH_OR_RETAIN_FORMAT_LIMIT",
+      "matches": [
+        {
+          "line": 156,
+          "text": "Bounded added paths: scripts/enterprise/finalization.mjs, tests/enterprise/batch-id.test.mjs, tests/enterprise/closure-review.test.mjs. Together with already permitted verify.mjs and finalization.test.mjs they cover the actual failure path. No selection/approval/context/initializer/runtime implementation permission is added. Preserve all 34 AR2-01 assertions, 44 saved ownership checks, eight batch-transition cases, all existing suite definitions and failed evidence. A fresh A_P binds these exact fifteen paths and current raw contract/plan/input hashes. This section is a planned implementation contract, not an approval or completed fix."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/ARCHITECTURE.md",
+      "sha256": "502f9058d78dabcde4faa87cacf1f7a63e68c767f24aff73d1f051a0f0e651ad",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 254,
+          "text": "**152 nominal**. Proposed `max_steps: 236` = 152 + 40 repair/review pairs (80) +"
+        },
+        {
+          "line": 346,
+          "text": "another 768 MiB volume or recursively copy these evidence trees."
+        },
+        {
+          "line": 350,
+          "text": "domain <=8 GiB hard capacity; current engineering domain <=768 MiB until dismantled;"
+        },
+        {
+          "line": 351,
+          "text": "all exports <=128 MiB reserved. Total <=18.875 GiB, leaving 1.125 GiB unallocated"
+        },
+        {
+          "line": 411,
+          "text": "sanitized allowlisted artifacts only, <=128 MiB including in-flight copies."
+        },
+        {
+          "line": 425,
+          "text": "decision proposal/review occurrences): **5,149 total reserved record occurrences**."
+        },
+        {
+          "line": 441,
+          "text": "at 44 GiB, new hot capacity at 8 GiB, engineering at 768 MiB, exports at 128 MiB,"
+        },
+        {
+          "line": 450,
+          "text": "occurrence: 5,149 reserved occurrences consume 40.227 GiB, leaving 3.773 GiB of the cold"
+        },
+        {
+          "line": 572,
+          "text": "validation only: bootstrap, 236-step execution and fresh initialization remain"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/RESUME_V2.md",
+      "sha256": "cbafee57b69115e0999ec0ed7af3775cdec11ea1d378fa19973edc3c046e5992",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 166,
+          "text": "rejected refreshes or semantic reassessments consume the 80-step repair reserve;"
+        },
+        {
+          "line": 171,
+          "text": "The 236-step cap and 5,149-record forecast are retained as"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/audit.py",
+      "sha256": "4291bbf89da064a9af85ab5a8faad03d7b978f8f7920a0f409510af38c1642f0",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 185,
+          "text": "                   \"nominalSteps\": 152, \"repairPairs\": 40, \"repairSteps\": 80,"
+        },
+        {
+          "line": 186,
+          "text": "                   \"handoffReserve\": 4, \"proposedMaxSteps\": 236,"
+        },
+        {
+          "line": 200,
+          "text": "          \"nominalSteps\": 152, \"proposedMaxSteps\": 236,"
+        },
+        {
+          "line": 218,
+          "text": "                  \"leaves\": len(leaves), \"batches\": len(batches), \"nominalSteps\": 152, \"maxStepsProposal\": 236,"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/check-design-contracts.mjs",
+      "sha256": "40fccc97bc0c92f061c19cf2b0741b317f8ca45030e0a68b3130e4a3d2ae7b4c",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 195,
+          "text": "assert.equal(budget.nominalSteps+budget.repairSteps+budget.handoffReserve,236);"
+        },
+        {
+          "line": 199,
+          "text": "assert.equal(compiled.maxSteps,236);"
+        },
+        {
+          "line": 216,
+          "text": "  batches:70,nominalSteps:152,maxSteps:236}));"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/scripts/enterprise/check-design.mjs",
+      "sha256": "c3c90bb4a9fb623eec46a26ab1e2a700efcd7bf8dab904ffa1599261ba366fa6",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 1089,
+          "text": "  assert.equal(readFileSync(resolve(root,externalCopy.copy),'utf8'),readFileSync(resolve(root,localCopy.copy),'utf8').replace('const GIT_MAX_BUFFER = 64 * 1024 * 1024;','const GIT_MAX_BUFFER = 128 * 1024 * 1024;'));"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/observe.mjs",
+      "sha256": "818dcc8c4a75557a3c66cf15ca05a67a836b5ebb6c7393fa0227516c6190ae11",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 75,
+          "text": "  conservativeEngineeringReservation:768*1024**2,totalCap:20*1024**3},"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/prospective/ARCHITECTURE.md",
+      "sha256": "5a97cac057a44a004794008d0d1e9d534eb7abeb3e15ecfadf99fe19e4ea33f3",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 29,
+          "text": "   another 768 MiB engineering volume concurrently."
+        },
+        {
+          "line": 179,
+          "text": "| PE-03 | `retention.mjs:admitLiveCapacity` requires three distinct mounted engineering/export/hot devices and always 5,149 remaining records. It has no aggregate reservation transaction or lifecycle retirement. | Stage-aware domain ledger, exact live reservations, bounded export suballocation, atomic admission, actual remaining forecast and detached-engineering state. |"
+        },
+        {
+          "line": 186,
+          "text": "| PE-10 | Test helper cleanup checks direct child exit plus command-line references, rather than a complete identity-bound owner/group ledger. | Keep one-copy serialization and 128 MiB reserve; strengthen ownership/quiescence and retain failure outputs before removing only owned disposable copies. |"
+        },
+        {
+          "line": 296,
+          "text": "8 branch proposal/review occurrences = **152 nominal + 80 repair + 4 handoff ="
+        },
+        {
+          "line": 297,
+          "text": "236**. Count all failed/repeated occurrences, reserve each next independent"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/prospective/CAPACITY.md",
+      "sha256": "8d30bbb66259587e17a8270f5acb278272bb0a7049749a84739e2b3ecff88ade",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 18,
+          "text": "The export ceiling during THIS engineering run is 80 MiB, not the prospective"
+        },
+        {
+          "line": 19,
+          "text": "128 MiB regular-run policy. The v6 04:55:52 export observation is 483,328 allocated"
+        },
+        {
+          "line": 23,
+          "text": "Do not add a new reservation or concurrently provision another 768 MiB volume."
+        },
+        {
+          "line": 26,
+          "text": "active <=10 GiB, one hard-capped regular domain <=8 GiB, bounded export <=128 MiB,"
+        },
+        {
+          "line": 28,
+          "text": "18.125 GiB; with a separately authorized 768 MiB reservation it would be 18.875"
+        },
+        {
+          "line": 69,
+          "text": "5,149 is a retained lower-bound workload estimate, not a valid universal maximum."
+        },
+        {
+          "line": 72,
+          "text": "accounting; the current constant `remainingRecords=5149` is insufficient."
+        },
+        {
+          "line": 73,
+          "text": "Derive future gate/suite/receipt counts from the actual remaining 236-occurrence"
+        },
+        {
+          "line": 96,
+          "text": "The prior additional-cold envelope (<=44 GiB, physical free reserve >=4 GiB) may"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/prospective/CONTRACTS.md",
+      "sha256": "7e306109c4251a5e819e8ec475b2a7afeab0968b48ee4eb04b537b539bd9a461",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 69,
+          "text": "| Bounded retention and cleanup | retention, new ledger/export/archival adapters, native helper ownership | Stages and suballocations; concurrent reservation and lost ACK; 20 GiB ceiling; 128 MiB free reserve before next clone; actual original >16 MiB ENOSPC/recovery and callback cleanup; lossless raw readback; corruption/missing proof fails; no deletion without owned identity/quiescence; whole-run forecast includes retries/reviews/failure records |"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/prospective/QUALIFICATION.md",
+      "sha256": "31521727e35d8fd849671fdecb704244e83cf85ebe29676cf096765e7a151feb",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 23,
+          "text": "| v5 `operator-capacity-http-r3-result.json` + TAP + raw gzip proof | 1/1 pass; full original HTTP fixture, 67,067,904-byte filesystem, 45,088,768 filler bytes, workflow_failed then recovery completed | Fresh compressed-runtime full HTTP/capacity, crash/exclusion/recovery |"
+        },
+        {
+          "line": 101,
+          "text": "   least 128 MiB plus the measured next copy peak must be free before each clone."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/ARCHITECTURE.md",
+      "sha256": "bda4b127a10cd77f54976c2588ff4dca5006aa1e94e2d5c60d7602fc4c06afeb",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 252,
+          "text": "Budget stays **152 nominal + 80 repair + 4 handoff = 236** actual occurrences:"
+        },
+        {
+          "line": 257,
+          "text": "checkpoint; do not wait until step 236 to discover exhaustion. Continuation requires"
+        },
+        {
+          "line": 267,
+          "text": "Engineering: reserve the actual 768 MiB volume; before each clone/test require"
+        },
+        {
+          "line": 268,
+          "text": "available >= **128 MiB plus estimated peak additional allocation**, not just"
+        },
+        {
+          "line": 269,
+          "text": "128 MiB at entry followed by an 89 MiB clone. One runtime-copy fixture at a time,"
+        },
+        {
+          "line": 281,
+          "text": "engineering <=768 MiB while live, exports <=128 MiB, total 18.875 GiB plus counted"
+        },
+        {
+          "line": 285,
+          "text": "The historical 44 GiB additional cold/4 GiB physical-free envelope is only a separate"
+        },
+        {
+          "line": 312,
+          "text": "The 5,149-record forecast is a lower-bound workload envelope, not a lifetime proof."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/IMPLEMENTATION_HANDOFF.md",
+      "sha256": "32fd6f8a1d06cb390c26bd7780de1786ed8b47a2225b7d9bb1566023c1adc93e",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 9,
+          "text": "| V5-01 | `tests/native-controls/helpers.mjs` caches a default runtime and `fresh-runtime.test.mjs` retains fresh-takt-r3 with no finally cleanup | One serialized owned clone lease, 128 MiB plus forecast admission, child/group identity tracking, compact result preservation, cleanup only after quiescence; failure retains diagnostic/fence and refuses more copies |"
+        },
+        {
+          "line": 73,
+          "text": "Before each serial test group independently measure at least 128 MiB + its peak"
+        },
+        {
+          "line": 107,
+          "text": "reservations/exports. Thus a fresh 128 MiB export reservation does not yet fit,"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/audit.py",
+      "sha256": "8b53945619dd3ea4e8a2b7612bd4273db8189788707d9559617db5d17172e3d6",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 104,
+          "text": "assert budget['nominalSteps'] == 152 and budget['nominalSteps'] + budget['repairSteps'] + budget['handoffReserve'] == 236"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/check.mjs",
+      "sha256": "b533238ab4515c7267005e0981a23c8d21a1099b5e55363b131593b11ef44098",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 11,
+          "text": "assert.equal(current.maxSteps,236);"
+        },
+        {
+          "line": 27,
+          "text": " currentBodies:231,historicalBodies:190,githubBodies:22,catalogACs:773,batches:70,maxSteps:236,"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/observe.mjs",
+      "sha256": "868fc970ee3530aecade6de52e26ac90435ca7e8371ab2c474f9e673c05ba928",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 38,
+          "text": " capacity:{availableBytes:stat.bavail*stat.bsize,actualCapacityBytes:stat.blocks*stat.bsize,provisionedReservation:768*1024**2,"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v7/ARCHITECTURE.md",
+      "sha256": "cd53f37006b39799a7fba636da53476b06ba9bbf7deebce93b3e09f6101bb8d7",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 70,
+          "text": "The whole-run workflow budget remains 152 nominal +80 repair +4 handoff =236."
+        },
+        {
+          "line": 247,
+          "text": "| V7-01 | Versioned 640/128 ledger, external head freshness, all retained exports counted | exact old schema regression; new admission; rollback of whole ledger+objects rejected; concurrent/lost-ACK/retirement tests |"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v7/CAPACITY.md",
+      "sha256": "41d1bdec77eb87bf546797d494f7277c31a3e7d6aac356fad568bcfa30a10a7e",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 11,
+          "text": "| Mission's initial 768 MiB engineering; v3/v5/prospective designs and observations | Historical reservation, replaced **only after** that domain's verified detach. This run is 640 MiB (671,088,640) hard reserved. Do not alter old observed capacities. |"
+        },
+        {
+          "line": 12,
+          "text": "| prospective/CAPACITY says THIS run exports 80 MiB; ledger schema 1; host-qualification caps 80 | Previous engineering contract. New schema 2 ledger policy binds 128 MiB (134,217,728) current export reservation. Schema 1 still verifies 768/80 historic operations. |"
+        },
+        {
+          "line": 13,
+          "text": "| Retired exports charged at their original full reservation by schema 1 | Retain until independently checked settlement; schema 2 may charge their measured retained allocation only after producer quiescence, immutable exact manifest/readback and external ledger-head commit. No automatic cold classification. Old 80 MiB records never disappear. |"
+        },
+        {
+          "line": 14,
+          "text": "| engineering-export limit 80 MiB; portable-source packed 80/raw128/file32; central artifact raw64 | Object/parser limits, **not** aggregate reservation. Keep bounded streaming/readers and publish versioned chunk manifests if these object limits are exceeded. Increasing an export reservation does not silently enlarge parsers. |"
+        },
+        {
+          "line": 17,
+          "text": "| 128 MiB free reserve, one ~89 MiB runtime copy, 100 MiB copy admission | Retained. Require >=128 MiB + measured next copy/peak before start; >=128 MiB throughout. No nested parallel runtime clones. |"
+        },
+        {
+          "line": 18,
+          "text": "| historical<=10 GiB, regular hard domain<=8 GiB, exports<=128 MiB, hot high-water6 / working reserve2 GiB | Retained regular targets, only after actual archival and this run's detach; no concurrent engineering allowance. Other retained bytes still count. |"
+        },
+        {
+          "line": 19,
+          "text": "| 5,149 occurrences, 8 MiB/record, 44 GiB cold | 5,149 was a lower-bound estimate, never a lifetime upper bound; 8 MiB was unqualified. 44 GiB is maximum **additional physical cold growth**, not an expansion of active20. Replace arithmetic with enforced class budgets below. |"
+        },
+        {
+          "line": 24,
+          "text": "including v5 and v6: retained 20,632,612,864 +640 MiB +128 MiB =21,437,919,232,"
+        },
+        {
+          "line": 28,
+          "text": "671,088,640. Independently remeasure the same roots and any new retained paths"
+        },
+        {
+          "line": 71,
+          "text": "| Newly retained execution payloads | <=128 MiB per occurrence \u00d7236 =29.5 GiB | One producing gate transaction per occurrence, <=71 exact receipt claims within it; include all stdout, stderr, browser/raw artifacts, suite failures and per-attempt evidence. Atomic byte claims at the write/ingest boundary; immutable content references for identical prior bytes. |"
+        },
+        {
+          "line": 77,
+          "text": "Sum <=44 GiB additional physical retained growth, with no assumed compression"
+        },
+        {
+          "line": 80,
+          "text": "fit framing reserve or choose raw codec. The 236 budget includes all failed"
+        },
+        {
+          "line": 91,
+          "text": "source/runtime blobs. A prospective regular adapter may use a <=512 MiB hard"
+        },
+        {
+          "line": 92,
+          "text": "scratch subdomain and <=512 MiB private provider/session subdomain within the"
+        },
+        {
+          "line": 120,
+          "text": "640 MiB hard domain before preserving a 128 MiB reserve. Reduce live duplication"
+        },
+        {
+          "line": 174,
+          "text": "128 MiB export and other retained allocations. The original three-root baseline"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v7/QUALIFICATION.md",
+      "sha256": "83b8d8bb6949067f14c7ade3dcb078a115b754057e823caf724e850421fdff64",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 17,
+          "text": "| v5 full capacity r3 | PASS 1/1; real 67,067,904-byte filesystem, 45,088,768 filler bytes, ENOSPC, workflow_failed and subsequent recovery completed |"
+        },
+        {
+          "line": 133,
+          "text": "80/768 limits must first be updated through the reviewed policy dispatcher."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v7/capacity-references.py",
+      "sha256": "7d94b243e5355f8bb82ac5ef9cb98e9ff4f1eb2e4f54b74131154d1b1ed2dddf",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 4,
+          "text": "pattern=re.compile(r'768|\\b80\\s?(?:MiB|\\*)|5149|5,149|44\\s?(?:GiB|\\*)|64\\s?\\*\\s?1024\\s?\\*\\*\\s?2|16\\s?\\*\\s?1024\\s?\\*\\*\\s?2')"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v7/observe.mjs",
+      "sha256": "48917632d3e7d02b2f7863b8c40bf87a62e0d5b5415e00ae5bc78f8b59fdd85d",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 26,
+          "text": "const export128=refusal(()=>nextReservation(emptyLedger(),0,{kind:'reserve',nonce:'v7-design-export-counterexample',reservation:{id:'export-v7',role:'export',bytes:128*MiB,status:'LIVE'}}));"
+        },
+        {
+          "line": 28,
+          "text": " {historicalActive:0,otherActive:0,reserved:8*GiB,hotCapacity:8*GiB,coldUsed:0,remainingRecords:236*70,measuredRecordUpperBound:1,physicalAvailable:200000*GiB,physicalOutstanding:0,hotAvailable:8*GiB}));"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/OPERATOR_HOST_RESULTS.md",
+      "sha256": "f44805218a3ca0e1f3862e4c9faf13f07433ea8417c928f6724ac2d00db6e2eb",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 3,
+          "text": "The same Node 22.23.3 candidate runs outside the nested outer OS sandbox, with HOME, TMP and all writable artifacts retained inside the existing 768 MiB hard volume. No outer protection, production runtime, or workflow was modified for these observations. Chromium and Codex use their normal OS sandboxes."
+        },
+        {
+          "line": 22,
+          "text": "The operator ran all eight `tests/native-controls/*.test.mjs` sequentially from the current candidate with normal host execution, while writes remained inside this existing 768 MiB domain. Private operator-directory `operator-native-current-result.json` and `operator-native-current.tap` record 28 tests: 25 passed, 1 failed, 2 skipped. The actual new fresh HTTP/central-worker test passed, and the fixture lease was removed. `patch.test.mjs:13` attempted a further owned runtime copy after the first one, and correctly failed the 128 MiB reserve + 100 MiB clone admission. It needs a genuinely bounded sequential-copy fixture, not a lowered reserve. The two real disk-image tests still encountered image attachment refusal when their images were inside the already-mounted engineering filesystem; normal host execution alone did not remove that limitation. Preserve both skips and the failed attempt. The source changed in four fresh branch/review files during the run, so this is not final release qualification. No current candidate capacity success or independent approval is claimed."
+        },
+        {
+          "line": 30,
+          "text": "Private `operator-volume-host/result.json` records 9/9 actual volume tests passed, no skips, with six exact candidate files relocated outside the already-mounted engineering image. File hashes remained equal. The actual 64 MiB callback-failure image was detached and removed. That image temporarily borrowed 72 MiB from the existing 80 MiB export reserve after checking aggregate admission; it was not a new reservation. No image remains. TAP SHA-256: `0fd17c1cc26fa63c8bbf2e8492ac7e20289ac90f7cccf04b677b2c487cf463b8`."
+        },
+        {
+          "line": 34,
+          "text": "The all-native patch fixture also needs sequential owned runtime cleanup before allocating another runtime copy; the 128 MiB reserve must remain. These observations are test feedback only. They confer no implementation, native-release or enterprise approval. The operator can run the final frozen candidate from the normal host after genuine fixture changes; do not copy credentials or raw provider logs into source/export."
+        },
+        {
+          "line": 40,
+          "text": "To preserve the failed r1/r2 observations within the existing export budget, their large full-runtime proof JSONs were losslessly gzip-compressed, exact decompressed bytes independently compared, and original/decompressed SHA-256 values recorded in private `operator-volume-host/operator-proof-compression.json`. Use the `.json.gz` paths now. No failure content was discarded. The 72 MiB temporary host-image allowance was borrowed solely from the existing 80 MiB export reserve after aggregate measurement. No image or extra reservation persists."
+        },
+        {
+          "line": 44,
+          "text": "The operator reran the full original product HTTP fixture with the current compressed-runtime candidate; no product assertion was weakened. Private `operator-capacity-http-r3-result.json`, `operator-volume-host/capacity-http-r3.test.mjs`, and `operator-volume-host/capacity-http-proof-r3.json.gz` record **1 passed, 0 failed, 0 skipped**, all 511 explicitly bound code/test/config inputs unchanged. Runtime digest `be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e` has 15,229 entries. The real 67,067,904-byte hard filesystem reached ENOSPC after **45,088,768 filler bytes** (>16 MiB); actual failed run `20261113042626-3f2ec76f` retained workflow_failed and subsequent recovery `20261113042628-f672b5df` completed. The unchanged fixture also executed actual official HTTP/central-worker exclusion, independent projects, CLI/watch refusal, SIGTERM, SIGKILL, guardian death, continued-writer lock refusal and final descendant cleanup. All owned processes stopped, the lease was removed, no image remains. TAP SHA-256 `7393deda6cf0217af8d0781d173c96ef9a217b7a630ded4f879025321d96ec79`. Lossless proof compressed SHA-256 `53dba3d7803d0e890157920b0ab6ef1760df3dd6932e5fc49029743f85bdac9e`; exact decompressed bytes SHA-256 `fc0e17230cb3cdbd108cb4596150e50ea3fa06fcf54fd38b107e68f8ac04a238`, independently compared before unlinking only the redundant uncompressed proof. Prior r1/r2 failures remain preserved and separate. This is a real engineering observation, not formal enterprise acceptance, an independent approval or a completed retention forecast."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/PROSPECTIVE_STATUS.md",
+      "sha256": "ba91171ca196d35dd788b07aaea4359467742e771c8125feed86ac646fd26014",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 97,
+          "text": "objects over 128 MiB; larger historical files remain ineligible for this port"
+        },
+        {
+          "line": 254,
+          "text": "44 GiB, separately from existing cold bytes. Stage 3 now reports both growth and"
+        },
+        {
+          "line": 267,
+          "text": "267,754,128 bytes, SHA-256"
+        },
+        {
+          "line": 477,
+          "text": "These six tests ran with more than 128 MiB available. A later capacity check"
+        },
+        {
+          "line": 495,
+          "text": "After this test, free space was 130,532 KiB, below the 128 MiB reserve; no further"
+        },
+        {
+          "line": 563,
+          "text": "- Native fixture copies have a single-copy lease, the unchanged 128 MiB reserve,"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I10_RUNBOOK.md",
+      "sha256": "a4687ce0fdfeec0384879f8e4bd9ac2b4c7666ef158b452f37967d152ac28ba6",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 34,
+          "text": "Run sequentially, keeping the existing 128 MiB reserve:"
+        },
+        {
+          "line": 73,
+          "text": "review before B00. All 231 items, 773 ACs and 236 bounded steps remain in scope."
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I11_RUNBOOK.md",
+      "sha256": "d24638e0ab6e824cde4844ff41f5cc546287aa2315e20d17b2d7e09ebd3b0222",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 24,
+          "text": "Run sequentially with at least the existing 128 MiB free-space reserve:"
+        },
+        {
+          "line": 41,
+          "text": "runtime passed with 45,088,768 filler bytes, actual ENOSPC, failed task retention"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I12_RUNBOOK.md",
+      "sha256": "87eab1ea545e60c4a9e5295e1f7130e61cf31a65480f77362a1e79ebaa2d65d1",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 31,
+          "text": "Run sequentially, retaining the existing 128 MiB free-space reserve:"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I13_RUNBOOK.md",
+      "sha256": "130b8fb45f2d7a960a9053864072032b83f56d99153004a025522b40d95451ea",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 29,
+          "text": "Keep at least 128 MiB free and execute groups sequentially:"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I14_RUNBOOK.md",
+      "sha256": "1b56108eac2d9a9535b7a964fe5369239f34bed93e409b48ff23dc62cb90130c",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 31,
+          "text": "Keep at least 128 MiB plus the group's peak allocation free. Run sequentially:"
+        },
+        {
+          "line": 41,
+          "text": "The new journal checks reserve 128 MiB plus journal and projected-result bytes"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I2_RUNBOOK.md",
+      "sha256": "8fde4b740260140d74f7723f57ada3306ffbe549873569109fabad932d1d3f09",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 41,
+          "text": "128 MiB free plus the next fixture's allocation forecast. Preserve failure logs;"
+        },
+        {
+          "line": 96,
+          "text": "The 231 issues, 773 ACs, 70 batches and 236-step envelope remain mandatory. The"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I3_RUNBOOK.md",
+      "sha256": "8d010cf32f8a62be1b4ceced51d51a90cce842b53bc71e4fce5b308c756e44dc",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 41,
+          "text": "without adding a mandatory occurrence to the 236-step budget. The reviewed v5"
+        },
+        {
+          "line": 63,
+          "text": "Keep at least 128 MiB plus the next test's allocation forecast free. These checks"
+        },
+        {
+          "line": 103,
+          "text": "the 768 MiB engineering reservation leaves only 131,624,960 bytes before any"
+        },
+        {
+          "line": 104,
+          "text": "additional reservations, less than a 128 MiB export. Do not create that export"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I4_RUNBOOK.md",
+      "sha256": "a02b9e2525064d22a4d3aa2189607f3d8f57de686f676894e1a03e6408503a30",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 39,
+          "text": "Maintain at least 128 MiB plus the next test's allocation forecast. Run serially"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I5_RUNBOOK.md",
+      "sha256": "40c7dba949cc0dd1a428274dd82a5c6ec202e93fc69287276466f2dfa0edf537",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 29,
+          "text": "The local caps are 32 MiB per payload, 128 MiB per raw/compressed snapshot and"
+        },
+        {
+          "line": 30,
+          "text": "128 MiB combined command logs. The runner checks a 128 MiB free-space reserve"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I6_RUNBOOK.md",
+      "sha256": "1c5b4dc5d1472be575a3597b10a17c2533a5e94f54b56dcc7c4318beab2ecb7b",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 48,
+          "text": "From the repository root, with at least 128 MiB plus the expected additional"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I7_RUNBOOK.md",
+      "sha256": "21b5c09c22c77c300c908c172485534c83cc19cce14097197fd70fcb853b0689",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 13,
+          "text": "512 KiB. Exact captured bytes are retained as base64 as well as decoded text."
+        },
+        {
+          "line": 56,
+          "text": "Run from the repository root, with at least 128 MiB plus the group's expected"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I8_RUNBOOK.md",
+      "sha256": "e7de0e48113c9ee0f6b2d3d8fae55e623d777c60b2d969717be9827da32846aa",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 27,
+          "text": "From the repository root, with at least 128 MiB plus the expected additional"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_I9_RUNBOOK.md",
+      "sha256": "6ea936437568ceef907cef7c6b8955ba1554ff592ef3732f3887d029b32e911c",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 11,
+          "text": "creating a destination. The existing 128 MiB reserve plus 100 MiB copy forecast,"
+        },
+        {
+          "line": 29,
+          "text": "Run groups sequentially with at least 128 MiB reserve plus the group's forecast:"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V5_RUNBOOK.md",
+      "sha256": "6635844665fb9be62b9685a68efb310f44a80d7f673f1b53a612294ae83cf51d",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 12,
+          "text": "one exclusive clone lease, require 128 MiB plus a 100 MiB clone forecast, retain"
+        },
+        {
+          "line": 115,
+          "text": "Even another 128 MiB export reservation does not fit that inventory. No new"
+        },
+        {
+          "line": 124,
+          "text": "5,149-record forecast at every boundary; a start-time `du` or invented calibration"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/V7_LAUNCH_HANDOFF.md",
+      "sha256": "34ae589de488e084ad161d36ef99887773a605f3846c594c9cbcd51507be2bed",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 5,
+          "text": "70 batches and the 152 + 80 + 4 = 236 step budget. No formal progress was"
+        },
+        {
+          "line": 8,
+          "text": "Implemented changes include the versioned 640/128 MiB capacity policy and"
+        },
+        {
+          "line": 25,
+          "text": "The proposed 128 MiB per occurrence output budget and provider/metadata lifetime"
+        },
+        {
+          "line": 26,
+          "text": "budgets are **not implemented quotas**. `occurrenceEnvelope` declares the"
+        }
+      ]
+    },
+    {
+      "path": "work/enterprise/fresh-entry-implementation/v5-i11-operator-note-before.md",
+      "sha256": "92a0f036266d1fd352670d98b9f1323322cb029919637bf5d8b7741dde6ccb21",
+      "disposition": "HISTORICAL_RECORD_NO_REWRITE",
+      "matches": [
+        {
+          "line": 3,
+          "text": "The same Node 22.23.3 candidate runs outside the nested outer OS sandbox, with HOME, TMP and all writable artifacts retained inside the existing 768 MiB hard volume. No outer protection, production runtime, or workflow was modified for these observations. Chromium and Codex use their normal OS sandboxes."
+        },
+        {
+          "line": 22,
+          "text": "The operator ran all eight `tests/native-controls/*.test.mjs` sequentially from the current candidate with normal host execution, while writes remained inside this existing 768 MiB domain. Private operator-directory `operator-native-current-result.json` and `operator-native-current.tap` record 28 tests: 25 passed, 1 failed, 2 skipped. The actual new fresh HTTP/central-worker test passed, and the fixture lease was removed. `patch.test.mjs:13` attempted a further owned runtime copy after the first one, and correctly failed the 128 MiB reserve + 100 MiB clone admission. It needs a genuinely bounded sequential-copy fixture, not a lowered reserve. The two real disk-image tests still encountered image attachment refusal when their images were inside the already-mounted engineering filesystem; normal host execution alone did not remove that limitation. Preserve both skips and the failed attempt. The source changed in four fresh branch/review files during the run, so this is not final release qualification. No current candidate capacity success or independent approval is claimed."
+        },
+        {
+          "line": 30,
+          "text": "Private `operator-volume-host/result.json` records 9/9 actual volume tests passed, no skips, with six exact candidate files relocated outside the already-mounted engineering image. File hashes remained equal. The actual 64 MiB callback-failure image was detached and removed. That image temporarily borrowed 72 MiB from the existing 80 MiB export reserve after checking aggregate admission; it was not a new reservation. No image remains. TAP SHA-256: `0fd17c1cc26fa63c8bbf2e8492ac7e20289ac90f7cccf04b677b2c487cf463b8`."
+        },
+        {
+          "line": 34,
+          "text": "The all-native patch fixture also needs sequential owned runtime cleanup before allocating another runtime copy; the 128 MiB reserve must remain. These observations are test feedback only. They confer no implementation, native-release or enterprise approval. The operator can run the final frozen candidate from the normal host after genuine fixture changes; do not copy credentials or raw provider logs into source/export."
+        },
+        {
+          "line": 40,
+          "text": "To preserve the failed r1/r2 observations within the existing export budget, their large full-runtime proof JSONs were losslessly gzip-compressed, exact decompressed bytes independently compared, and original/decompressed SHA-256 values recorded in private `operator-volume-host/operator-proof-compression.json`. Use the `.json.gz` paths now. No failure content was discarded. The 72 MiB temporary host-image allowance was borrowed solely from the existing 80 MiB export reserve after aggregate measurement. No image or extra reservation persists."
+        }
+      ]
+    }
+  ]
+}

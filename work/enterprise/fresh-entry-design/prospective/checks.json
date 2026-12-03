@@ -1,0 +1,36 @@
+{
+  "purpose": "DESIGN_CHECKS_NOT_PRODUCT_ACCEPTANCE",
+  "runSlug": "20261113045321-0d46232f",
+  "checks": [
+    {
+      "command": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node scripts/enterprise/fresh-plan.mjs check",
+      "result": {
+        "chunk_id": "f271f8",
+        "wall_time_seconds": 0.03776075,
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"status\":\"CURRENT_DESIGN_VALID_NOT_ACCEPTANCE\",\"issues\":231,\"leaves\":202,\"acceptance\":773,\"businessUseCases\":133,\"batches\":70,\"maxSteps\":236}\n"
+      }
+    },
+    {
+      "command": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node work/enterprise/fresh-entry-design/check-design-contracts.mjs",
+      "result": {
+        "chunk_id": "483af2",
+        "wall_time_seconds": 0.311224666,
+        "exit_code": 0,
+        "original_token_count": 64,
+        "output": "{\"status\":\"DESIGN_MODEL_ONLY_NOT_RUNTIME_ACCEPTANCE\",\"scenarios\":56,\"compiler\":\"installed TAKT 0.71.0\",\"reviewerBootstrapRules\":3,\"pendingInitializationGate\":\"ENABLED\",\"issues\":231,\"acceptanceConditions\":773,\"batches\":70,\"nominalSteps\":152,\"maxSteps\":236}\n"
+      }
+    },
+    {
+      "command": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node node_modules/takt/bin/takt workflow doctor work/enterprise/fresh/enterprise-lifecycle.yaml",
+      "result": {
+        "chunk_id": "fbbb3c",
+        "wall_time_seconds": 0.354124125,
+        "exit_code": 0,
+        "original_token_count": 35,
+        "output": "Workflow OK: /private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh/enterprise-lifecycle.yaml (Companion review mode: completion)\n"
+      }
+    }
+  ]
+}

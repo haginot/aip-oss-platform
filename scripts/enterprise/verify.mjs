@@ -10,9 +10,10 @@ import {currentContext} from './context.mjs';
 import {checkFinal,validateSealCandidate} from './finalization.mjs';
 import {createSelection,validateSelection} from './selection.mjs';
 import {initializeRun} from './continuation.mjs';
-import {createClosureCandidate,importClosure} from './closure.mjs';
+import {createClosureCandidate,prepareClosureCandidate,importClosure} from './closure.mjs';
 import {execute,suitesFor} from './gate-execution.mjs';
 import {regenerateRejected} from './rejected-regeneration.mjs';
+import {readonlyBatch} from './readonly-batch.mjs';
 
 const read=(root,p)=>JSON.parse(readFileSync(confined(root,p)));
 function save(root,path,value) {const p=confined(root,path);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,JSON.stringify(value,null,2)+'\n');}
@@ -42,6 +43,15 @@ function equalCheckpoint(actual,expected) {
 }
 async function preflight(root,mode,implementationSession) {
   const expected=checkpoint(root),context=await currentContext(root);
+  if(JSON.parse(expected.plan).entryMode==='fresh-project') {
+    assert.equal(mode,'batch','fresh release requires qualified compound importer');
+    const {freshContext}=await import('./fresh-authority.mjs');
+    const {validateFreshOrigin}=await import('./fresh-entry.mjs');
+    const actual=await freshContext(root);validateFreshOrigin(root,JSON.parse(expected.progress));
+    const {admitLiveCapacity}=await import('./retention.mjs');admitLiveCapacity(root,read(root,'work/enterprise/fresh/capacity.json'));
+    assert.deepEqual(actual.identity,context.identity,'fresh writer runtime identity');
+    assert(actual.iteration<actual.plan.budget.proposedMaxSteps-actual.plan.budget.handoffReserve,'fresh step budget exhausted');
+  }
   ownership(context,expected,mode,implementationSession);equalCheckpoint(checkpoint(root),expected);
   return {root,mode,context,expected,session:context.providerSessionId};
 }
@@ -49,20 +59,64 @@ function checkOwnedLock(cap) {
   if(cap.lock){const actual=statSync(cap.lock.path);assert.ok(actual.dev===cap.lock.dev&&actual.ino===cap.lock.ino&&actual.size===0,'writer lock changed');}
 }
 async function recheck(cap) {
+  if(cap.productLease){const {admitLiveCapacity}=await import('./retention.mjs');admitLiveCapacity(cap.root,read(cap.root,'work/enterprise/fresh/capacity.json'));}
   const context=await currentContext(cap.root);
   checkOwnedLock(cap);
   checkReleaseState(cap);
   assert.deepEqual(context,cap.context,'writer authority changed');
   const actual=checkpoint(cap.root);ownership(context,actual,cap.mode,cap.session);equalCheckpoint(actual,cap.expected);
 }
-function publishProgress(cap,progress) {
+async function publishProgress(cap,progress) {
   equalCheckpoint(checkpoint(cap.root),cap.expected);
   const raw=JSON.stringify(progress,null,2)+'\n';
-  save(cap.root,progressPath,progress);cap.expected.progress=raw;
+  if(cap.productLease)await cap.productLease.replace(progressPath,cap.expected.progress,raw);
+  else save(cap.root,progressPath,progress);
+  cap.expected.progress=raw;
   equalCheckpoint(checkpoint(cap.root),cap.expected);
 }
 async function locked(cap,operation) {
   await recheck(cap);
+  if(JSON.parse(cap.expected.plan).entryMode==='fresh-project') {
+    const {readGateResult,produceGateResult}=await import('./gate-result.mjs');
+    const request=()=>{
+      const plan=JSON.parse(cap.expected.plan),progress=read(cap.root,progressPath);
+      return {command:cap.command,inputsDigest:cap.expected.inputs.digest,runtime:cap.context.identity.runtime,
+        planHash:hash(cap.expected.plan),batchId:progress.activeBatchId??plan.batches.find(b=>!progress.approvals[b.id])?.id,
+        approvals:hash(JSON.stringify(progress.approvals)),selectionHash:progress.entrySelectionHash??null};
+    };
+    const verifyResult=async(result,evidence)=>{
+      assert.deepEqual(snapshot(cap.root,evidence.paths),evidence.snapshot,'sealed gate evidence changed');
+      const plan=JSON.parse(cap.expected.plan);
+      for(const row of Array.isArray(result)?result:result.runs){
+        const b=plan.batches.find(b=>b.id===row.batchId);assert(b,'sealed gate batch absent');
+        const run=validateLatest(cap.root,b.id,suitesFor(plan,b.issueIds));
+        assert.equal(run.id,row.runId,'sealed gate superseded');assert.equal(hash(JSON.stringify(run)),row.receiptHash);
+      }
+      await recheck(cap);
+    };
+    // Completed reads acquire no product lock and append no claim, index or
+    // progress. The exact same validation runs again under the lock on first use.
+    const replay=await readGateResult(cap.root,cap.context,request(),verifyResult);
+    if(replay)return replay.result;
+    const {productTransaction}=await import('./product-transaction.mjs');
+    return productTransaction(cap.root,{stateId:cap.context.identity.stateId,runSlug:cap.context.identity.runSlug,inputsDigest:cap.expected.inputs.digest},async lease=>{
+      cap.productLease=lease;await recheck(cap);
+      const replay=await readGateResult(cap.root,cap.context,request(),verifyResult);if(replay)return replay.result;
+      return produceGateResult(cap.root,cap.context,request(),read(cap.root,'work/enterprise/fresh/capacity.json').workloadLimits,lease,
+        async token=>{cap.executionBudget=token;return operation(cap);},async result=>{
+          const progress=read(cap.root,progressPath),paths=[progressPath];
+          if(progress.entrySelection)paths.push(progress.entrySelection);
+          if(progress.lastGate?.closureCandidate?.candidatePath)paths.push(progress.lastGate.closureCandidate.candidatePath);
+          const index=read(cap.root,runIndexPath);
+          for(const row of Array.isArray(result)?result:result.runs){
+            const entry=index.runs.find(r=>r.id===row.runId);assert(entry,'produced receipt absent');
+            paths.push(entry.path,...read(cap.root,entry.path).suites.map(s=>s.outputDirectory));
+          }
+          const evidence={paths:[...new Set(paths)],snapshot:snapshot(cap.root,[...new Set(paths)])};
+          await verifyResult(result,evidence);return {request:request(),evidence};
+        });
+    });
+  }
   const path=confined(cap.root,'evidence/enterprise/gate.lock');let fd,owned;
   try {
     // A collision must not touch the other owner's bytes or remove its lock.
@@ -80,14 +134,19 @@ async function locked(cap,operation) {
 }
 export async function runBatchGate(root,plan,batch,implementationSession,validateOnly=false) {
   assert.ok(arguments.length<=5,'writer authority overrides rejected');
+  if(plan.entryMode==='fresh-project') (await import('./operation-readiness.mjs')).requireOperationReady(root,plan,batch);
   const cap=await preflight(root,'batch',implementationSession);
   assert.deepEqual(plan,JSON.parse(cap.expected.plan),'writer supplied plan');
   assert.deepEqual(batch,plan.batches.find(b=>b.id===batch.id),'writer supplied batch');
+  cap.command=['runBatchGate',batch.id];
+  if(plan.entryMode==='fresh-project'&&validateOnly)return runOwnedBatch(cap,plan,batch,true);
   return locked(cap,()=>runOwnedBatch(cap,plan,batch,validateOnly));
 }
 async function executeOwned(cap,batchId,suites) {
   await recheck(cap);
-  const run=execute(cap.root,batchId,suites,cap.session);
+  const run=cap.productLease
+    ?await (await import('./fresh-execution.mjs')).executeFresh(cap.root,batchId,suites,cap.session,cap.productLease,()=>recheck(cap),cap.executionBudget)
+    :execute(cap.root,batchId,suites,cap.session);
   try {
     if(cap.release){
       const before=cap.release.runRaw===null?{schemaVersion:1,runs:[]}:JSON.parse(cap.release.runRaw);
@@ -101,7 +160,9 @@ async function executeOwned(cap,batchId,suites) {
     // Keep actual subprocess evidence. A failed writer checkpoint cannot leave
     // this new receipt eligible for ordinary latest-success validation.
     run.status='failed';run.error='writer checkpoint invalidated: '+error.message;run.finishedAt=new Date().toISOString();
-    save(cap.root,`evidence/enterprise/runs/${run.id}/receipt.json`,run);
+    const failedPath=`evidence/enterprise/runs/${run.id}/receipt.json`;
+    if(cap.productLease)await cap.productLease.replace(failedPath,readFileSync(confined(cap.root,failedPath)),JSON.stringify(run,null,2)+'\n');
+    else save(cap.root,failedPath,run);
     throw error;
   }
   return run;
@@ -112,10 +173,13 @@ async function executeOwned(cap,batchId,suites) {
 async function runOwnedBatch(cap,plan,batch,validateOnly=false) {
   const {root,session:implementationSession}=cap;
   await recheck(cap);
+  if(plan.entryMode==='fresh-project')assert(!['B58','B59','B60','B61','B22','B23'].includes(batch.id),'conditional/release path requires qualified compound importer');
   const position=plan.batches.findIndex(b=>b.id===batch.id);
   assert.ok(position>=0,'unknown active batch');
+  const selected=plan.entryMode==='fresh-project'
+    ?await validateSelection(root,plan,batch,read(root,progressPath),suitesFor,{regenerate:!validateOnly}):null;
   const runs=[];
-  for(const b of plan.batches.slice(0,position+1)) {
+  for(const b of selected?.batches??plan.batches.slice(0,position+1)) {
     await recheck(cap);
     const suites=suitesFor(plan,b.issueIds);
     let run;
@@ -141,6 +205,17 @@ export async function main(root,args,implementationSession) {
   assert.ok(arguments.length<=3,'writer authority overrides rejected');
   assert.ok(['batch','all'].includes(args[0]),'unknown mode');
   const cap=await preflight(root,args[0],implementationSession);
+  cap.command=args;
+  const planned=JSON.parse(cap.expected.plan),progress=JSON.parse(cap.expected.progress);
+  if(planned.entryMode==='fresh-project'){
+    const next=planned.batches.find(b=>b.id===progress.activeBatchId)??planned.batches.find(b=>!progress.approvals[b.id]);
+    assert(next,'no pending batch');
+    (await import('./operation-readiness.mjs')).requireOperationReady(root,planned,next);
+  }
+  if(planned.entryMode==='fresh-project'&&args.includes('--validate-only')){
+    const batch=readonlyBatch(planned,progress,args);
+    return runOwnedBatch(cap,planned,batch,true);
+  }
   return locked(cap,()=>mainOwned(cap,args));
 }
 async function mainOwned(cap,args) {
@@ -158,17 +233,20 @@ async function mainOwned(cap,args) {
     if(progress.activeBatchId) {
       assert.ok(!requested||requested===progress.activeBatchId,'active batch swap');batch=plan.batches.find(b=>b.id===progress.activeBatchId);
       assert.ok(batch,'unknown active batch');
-      await validateSelection(root,plan,batch,progress,suitesFor);
+      await validateSelection(root,plan,batch,progress,suitesFor,{regenerate:!rest.includes('--validate-only')});
       await recheck(cap);
     }
     else {
       batch=plan.batches.find(b=>!progress.approvals[b.id]);assert.ok(batch,'no pending batch');assert.ok(!requested||requested===batch.id,'not earliest pending batch');
+      if(plan.entryMode==='fresh-project')assert(!['B58','B59','B60','B61','B22','B23'].includes(batch.id),'conditional/release selection requires qualified current-rights and compound importer');
       const selection=await createSelection(root,plan,batch,suitesFor,progress.approvals);
       await recheck(cap);
-      progress.entrySelection=`evidence/enterprise/selections/${randomUUID()}.json`;save(root,progress.entrySelection,selection);
+      progress.entrySelection=`evidence/enterprise/selections/${randomUUID()}.json`;
+      if(cap.productLease)await cap.productLease.publish(progress.entrySelection,JSON.stringify(selection,null,2)+'\n');
+      else save(root,progress.entrySelection,selection);
       progress.entrySelectionHash=hash(readFileSync(confined(root,progress.entrySelection)));
       progress.activeBatchId=batch.id;progress.entryInputs=selection.inputsDigest;progress.entryApprovals=hash(JSON.stringify(progress.approvals));
-      progress.selectedAt=new Date().toISOString();publishProgress(cap,progress);
+      progress.selectedAt=new Date().toISOString();await publishProgress(cap,progress);
     }
   } else batch={id:'all',issueIds:plan.issues.filter(i=>!i.children.length).map(i=>i.id)};
   assert.ok(batch,'unknown active batch');
@@ -184,8 +262,15 @@ async function mainOwned(cap,args) {
   }
   await recheck(cap);
   for(const id of batch.issueIds) progress.issues[id]={status:'READY_FOR_REVIEW',runs};
-  progress.lastGate={mode,batchId:batch.id,status:'MACHINE_EVIDENCE_CURRENT',runs};publishProgress(cap,progress);
-  if(mode==='batch') {await recheck(cap);progress.lastGate.closureCandidate=createClosureCandidate(root,plan,batch.id);publishProgress(cap,progress);}
+  progress.lastGate={mode,batchId:batch.id,status:'MACHINE_EVIDENCE_CURRENT',runs};await publishProgress(cap,progress);
+  if(mode==='batch') {
+    await recheck(cap);
+    if(cap.productLease){
+      const {ref,raw}=prepareClosureCandidate(root,plan,batch.id);
+      await cap.productLease.publish(ref.candidatePath,raw);progress.lastGate.closureCandidate=ref;
+    }else progress.lastGate.closureCandidate=createClosureCandidate(root,plan,batch.id);
+    await publishProgress(cap,progress);
+  }
   console.log(JSON.stringify(progress.lastGate));
   return progress.lastGate;
 }
@@ -308,7 +393,59 @@ async function sealOwned(cap) {
 }
 
 export async function dispatch(root,args) {
+  if(args.includes('--inspect-frontier')){
+    assert.deepEqual(args,['batch','--inspect-frontier']);
+    const result=await (await import('./fresh-branch.mjs')).inspectFreshFrontier(root);console.log(JSON.stringify(result));return result;
+  }
+  if(args.includes('--propose-branch')||args.includes('--import-branch')){
+    assert.equal(realpathSync(root),realpathSync(resolve(import.meta.dirname,'../..')),'fresh entry root override forbidden');
+    assert(args.length===2&&args[0]==='batch'&&['--propose-branch','--import-branch'].includes(args[1]),'exclusive branch operation required');
+    assert.equal(read(root,'work/enterprise/plan.json').entryMode,'fresh-project','branch operations require fresh-project');
+    const {proposeFreshBranch,importFreshBranch}=await import('./fresh-branch.mjs');
+    const result=await (args[1]==='--propose-branch'?proposeFreshBranch(root):importFreshBranch(root));
+    console.log(JSON.stringify(result));return result;
+  }
+  if(args.length===1&&args[0]==='session-bootstrap'){
+    assert.equal(realpathSync(root),realpathSync(resolve(import.meta.dirname,'../..')),'fresh entry root override forbidden');
+    const {freshContext}=await import('./fresh-authority.mjs');
+    const c=await freshContext(root,{bootstrap:true});
+    assert(['review-architecture','review-foundation','final-audit','build-foundation'].includes(c.step),'not a bootstrap role');
+    const result={schemaVersion:1,purpose:'SESSION_BOOTSTRAP_ONLY',verdict:'NOT_REVIEWED',
+      project:c.identity.project,stateId:c.identity.stateId,runSlug:c.identity.runSlug,workflowRef:c.identity.workflowRef,
+      bundleDigest:c.identity.bundleDigest,step:c.step,iteration:c.iteration,sessionKey:c.sessionKey,
+      sourceDigest:c.currentInputs.digest,runtimeDigest:c.runtime.digest,
+      reason:c.providerSessionId?'SESSION_PRESENT':'FIRST_SESSION_NOT_PERSISTED'};
+    console.log(JSON.stringify(result));return result;
+  }
+  if(args.includes('--initialize-fresh-project')||args.includes('--inspect-fresh-project')){
+    assert.equal(realpathSync(root),realpathSync(resolve(import.meta.dirname,'../..')),'fresh entry root override forbidden');
+    assert.ok(args.length===2&&args[0]==='batch','fresh initialization is exclusive');
+    const {initializeFreshProject,inspectFreshProject}=await import('./fresh-entry.mjs');
+    const result=args[1]==='--initialize-fresh-project'?await initializeFreshProject():await inspectFreshProject();
+    console.log(JSON.stringify(result));return result;
+  }
+
   if(args.length===1&&args[0]==='batch'){
+    const plan=read(root,'work/enterprise/plan.json');
+    if(plan.entryMode==='fresh-project'&&!existsSync(confined(root,progressPath))){
+      assert.equal(realpathSync(root),realpathSync(resolve(import.meta.dirname,'../..')),'fresh entry root override forbidden');
+      const {freshContext,completedOccurrence,architectureAuthority}=await import('./fresh-authority.mjs');
+      const c=await freshContext(root),o=completedOccurrence(c,'build-foundation',c.iteration,'enterprise-build-request');
+      const architecture=await architectureAuthority(root,c);
+      for(const [k,v] of Object.entries({schemaVersion:1,operation:'INITIALIZE_FRESH_PENDING',project:c.identity.project,
+        stateId:c.identity.stateId,runSlug:c.identity.runSlug,step:c.step,iteration:c.iteration,bundleDigest:c.identity.bundleDigest,
+        sourceDigest:c.currentInputs.digest,runtimeDigest:c.runtime.digest,architectureSha256:architecture.reportSha256}))
+        assert.deepEqual(o.att[k],v,'pending initialization '+k);
+      const completion=c.records.slice(o.index,o.end).find(r=>r.type==='step_complete');
+      const rule=c.stepDefinition.rules[completion.matchedRuleIndex];
+      assert(rule&&rule.next==='build-foundation'&&rule.commandGates!=='skip','pending initialization must run ordinary gate');
+      const {initializeFreshProject}=await import('./fresh-entry.mjs');
+      await initializeFreshProject();
+    }
+    if(plan.entryMode==='fresh-project'){
+      const branch=await (await import('./fresh-branch.mjs')).dispatchPendingBranch(root);
+      if(branch){console.log(JSON.stringify(branch));return branch;}
+    }
     const context=await currentContext(root),request=`evidence/enterprise/preparation/${context.identity.runSlug}/request.json`;
     if([request,request.replace('request.json','recovery.lock'),request.replace('request.json','recovery-journal.json')].some(path=>existsSync(confined(root,path)))){
       const {inspectPreparationComponent}=await import('./runtime-preparation.mjs');
@@ -316,7 +453,12 @@ export async function dispatch(root,args) {
     }
   }
   if(args.includes('--recover-rejected')) {assert.deepEqual(args,['batch','--recover-rejected']);const result=await regenerateRejected(root);console.log(JSON.stringify(result));return result;}
-  if(args.includes('--import-closure')) {assert.deepEqual(args,['batch','--import-closure']);const result=await importClosure(root);console.log(JSON.stringify(result));return result;}
+  if(args.includes('--import-closure')) {
+    assert.deepEqual(args,['batch','--import-closure']);
+    const result=read(root,'work/enterprise/plan.json').entryMode==='fresh-project'
+      ?await (await import('./fresh-closure.mjs')).importFreshClosure(root):await importClosure(root);
+    console.log(JSON.stringify(result));return result;
+  }
   if(args.includes('--initialize-run')) {
     assert.deepEqual(args,['batch','--initialize-run'],'usage: batch --initialize-run');
     const result=await initializeRun(root,suitesFor);console.log(JSON.stringify(result));return result;
@@ -336,11 +478,21 @@ export async function dispatch(root,args) {
     const result=await checkFinal(root,args[1]==='--check-report',suitesFor);console.log(JSON.stringify(result));return result;
   }
   assert.ok(['batch','all'].includes(mode),'unknown mode');
+  if(mode==='batch'&&args.length===1&&read(root,'work/enterprise/plan.json').entryMode==='fresh-project'){
+    await (await import('./fresh-closure.mjs')).importPendingFreshClosure(root);
+  }
   const cap=await preflight(root,mode);context=cap.context;
-  if(mode==='batch' && (args.length===1 || (args.length===3 && args[1]==='--batch'))) {
+  cap.command=args;
+  if(JSON.parse(cap.expected.plan).entryMode==='fresh-project'&&args.includes('--validate-only')){
+    const plan=JSON.parse(cap.expected.plan),progress=JSON.parse(cap.expected.progress);
+    const batch=readonlyBatch(plan,progress,args);
+    (await import('./operation-readiness.mjs')).requireOperationReady(root,plan,batch);
+    const result=await runOwnedBatch(cap,plan,batch,true);console.log(JSON.stringify(result));return result;
+  }
+  if(mode==='batch' && JSON.parse(cap.expected.plan).entryMode!=='fresh-project' && (args.length===1 || (args.length===3 && args[1]==='--batch'))) {
     const progress=read(root,'work/enterprise/progress.json'),plan=read(root,'work/enterprise/plan.json');
     if(progress.activeBatchId && (args.length===1 || args[2]===progress.activeBatchId)){
-      try {await validateSelection(root,plan,plan.batches.find(b=>b.id===progress.activeBatchId),progress,suitesFor);}
+      try {await validateSelection(root,plan,plan.batches.find(b=>b.id===progress.activeBatchId),progress,suitesFor,{regenerate:true});}
       catch(error){if(error.message!=='batch approval superseded by later review' && error.message!=='closure member superseded')throw error;
         try{await recheck(cap);const result=await regenerateRejected(root);console.log(JSON.stringify(result));return result;}catch(recoveryError){throw Error(error.message+'; recovery: '+recoveryError.message);}}
     }

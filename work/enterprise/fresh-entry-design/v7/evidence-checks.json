@@ -1,0 +1,427 @@
+{
+  "purpose": "V7_SUPPLEMENTAL_AND_CAPACITY_OBSERVATION_NOT_APPROVAL",
+  "v6Index": {
+    "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-review-index.json",
+    "bytes": 6273,
+    "sha256": "10ef4f2bca41cdb0125fe2b415539b10a65d918ab99c6a871d05bd1d487f21ec"
+  },
+  "verifiedIndexedProofs": 20,
+  "legacyBody": {
+    "purpose": "EXACT_TEST_BODY_RELOCATION_NOT_APPROVAL",
+    "originalFileSha256": "42c3a8c60b725b0b29efeafee674cbea95b060bc7ef669271518634861c24779",
+    "originalTestBodySha256": "07ed77f5a952b37730f7ce09d4f2226e50f7886f922653555bc6e0a414900514",
+    "harnessSha256": "df9f09f7b30cb188eb1c1c5099670f98eeac047fcfaeac27998a39f5311f37d7",
+    "changes": "Only imports resolve to actual candidate helpers/runtime and external exact volume helper; fixture pathname resolved absolutely. Original test body/assertions otherwise unchanged."
+  },
+  "supplemental": [
+    {
+      "result": {
+        "purpose": "OPERATOR_HOST_OBSERVATION_NOT_APPROVAL_OR_ENTERPRISE_ACCEPTANCE",
+        "startedAt": "2026-11-13T04:54:25.071513+00:00",
+        "finishedAt": "2026-11-13T04:54:26.596216+00:00",
+        "argv": [
+          "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+          "--test",
+          "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-host/tests/native-controls/volume.test.mjs"
+        ],
+        "exitCode": 0,
+        "boundInputs": 517,
+        "codeAndTestInputsUnchanged": true,
+        "changedInputs": [],
+        "fixtureLeaseRemaining": false,
+        "tapSha256": "4ca7bf0acfc71418d2e06bc12e3571a6254d01720b82eeafa7263858292033f9",
+        "scope": "As explicitly recorded by input manifest; work notes/generated evidence excluded, so not full formal release qualification"
+      },
+      "inputManifest": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-r1-input.json",
+        "bytes": 60104,
+        "sha256": "87d4531c9801ed6b562ca3de3b4a974a8125bb8e5579b7d8b1322f3b439ea196"
+      },
+      "changedSinceObservation": [
+        ".takt/workflows/fresh-enterprise-entry-repair.yaml",
+        "ENTERPRISE_MISSION_ORDER.md",
+        "scripts/enterprise/baseline-bundle.mjs",
+        "scripts/enterprise/baseline.mjs",
+        "scripts/enterprise/bootstrap-executables.mjs",
+        "scripts/enterprise/context.mjs",
+        "scripts/enterprise/evidence-read-port.mjs",
+        "scripts/enterprise/evidence.mjs",
+        "scripts/enterprise/fresh-authority.mjs",
+        "scripts/enterprise/fresh-baseline.mjs",
+        "scripts/enterprise/fresh-bootstrap.mjs",
+        "scripts/enterprise/fresh-entry.mjs",
+        "scripts/enterprise/fresh-execution.mjs",
+        "scripts/enterprise/fresh-inputs.mjs",
+        "scripts/enterprise/fresh-plan.mjs",
+        "scripts/enterprise/fresh-selection.mjs",
+        "scripts/enterprise/launch-reconcile.mjs",
+        "scripts/enterprise/preparation-store.mjs",
+        "scripts/enterprise/prepared-dependencies.mjs",
+        "scripts/enterprise/prepared-projection.mjs",
+        "scripts/enterprise/product-lock.py",
+        "scripts/enterprise/product-transaction.mjs",
+        "scripts/enterprise/release-source.mjs",
+        "scripts/enterprise/retention.mjs",
+        "scripts/enterprise/suite-process.mjs",
+        "scripts/enterprise/verify.mjs",
+        "scripts/model-routing.mjs",
+        "scripts/release/verify.mjs",
+        "tests/enterprise/ENT-103.test.mjs",
+        "tests/enterprise/bootstrap-executables.test.mjs",
+        "tests/enterprise/browser-helper.mjs",
+        "tests/enterprise/evidence-fixture.mjs",
+        "tests/enterprise/evidence-relocation.test.mjs",
+        "tests/enterprise/fresh-entry.test.mjs",
+        "tests/enterprise/fresh-execution.test.mjs",
+        "tests/enterprise/fresh-review.test.mjs",
+        "tests/enterprise/fresh-session.test.mjs",
+        "tests/enterprise/launch-publication.test.mjs",
+        "tests/enterprise/launch-reconcile.test.mjs",
+        "tests/enterprise/prepared-projection.test.mjs",
+        "tests/enterprise/product-write-fixture.mjs",
+        "tests/enterprise/product-write-recovery.test.mjs",
+        "tests/enterprise/release-source.test.mjs",
+        "tests/enterprise/suite-process.test.mjs",
+        "tests/model-routing.test.mjs",
+        "tests/native-controls/helpers.mjs",
+        "tests/platform-control.test.mjs",
+        "verification/plan.json"
+      ],
+      "tapSummary": {
+        "tests": [
+          "9"
+        ],
+        "pass": [
+          "9"
+        ],
+        "fail": [
+          "0"
+        ],
+        "skipped": [
+          "0"
+        ]
+      }
+    },
+    {
+      "result": {
+        "purpose": "OPERATOR_HOST_OBSERVATION_NOT_APPROVAL_OR_ENTERPRISE_ACCEPTANCE",
+        "startedAt": "2026-11-13T04:54:47.550449+00:00",
+        "finishedAt": "2026-11-13T04:55:05.957846+00:00",
+        "argv": [
+          "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+          "--test",
+          "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-host/legacy-capacity.test.mjs"
+        ],
+        "exitCode": 0,
+        "boundInputs": 517,
+        "codeAndTestInputsUnchanged": true,
+        "changedInputs": [],
+        "fixtureLeaseRemaining": false,
+        "tapSha256": "617323af1bd8fe2dac2eb3feed1b01689ffa495a6a8e97cb25164557b2a14be6",
+        "scope": "As explicitly recorded by input manifest; work notes/generated evidence excluded, so not full formal release qualification"
+      },
+      "inputManifest": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-legacy-capacity-r1-input.json",
+        "bytes": 60104,
+        "sha256": "dde670f6146ff4dbdf7e894c26b31b1a23256abf87b0531e4b5ed7998a309b34"
+      },
+      "changedSinceObservation": [
+        ".takt/workflows/fresh-enterprise-entry-repair.yaml",
+        "ENTERPRISE_MISSION_ORDER.md",
+        "scripts/enterprise/baseline-bundle.mjs",
+        "scripts/enterprise/baseline.mjs",
+        "scripts/enterprise/bootstrap-executables.mjs",
+        "scripts/enterprise/context.mjs",
+        "scripts/enterprise/evidence-read-port.mjs",
+        "scripts/enterprise/evidence.mjs",
+        "scripts/enterprise/fresh-authority.mjs",
+        "scripts/enterprise/fresh-baseline.mjs",
+        "scripts/enterprise/fresh-bootstrap.mjs",
+        "scripts/enterprise/fresh-entry.mjs",
+        "scripts/enterprise/fresh-execution.mjs",
+        "scripts/enterprise/fresh-inputs.mjs",
+        "scripts/enterprise/fresh-plan.mjs",
+        "scripts/enterprise/fresh-selection.mjs",
+        "scripts/enterprise/launch-reconcile.mjs",
+        "scripts/enterprise/preparation-store.mjs",
+        "scripts/enterprise/prepared-dependencies.mjs",
+        "scripts/enterprise/prepared-projection.mjs",
+        "scripts/enterprise/product-lock.py",
+        "scripts/enterprise/product-transaction.mjs",
+        "scripts/enterprise/release-source.mjs",
+        "scripts/enterprise/retention.mjs",
+        "scripts/enterprise/suite-process.mjs",
+        "scripts/enterprise/verify.mjs",
+        "scripts/model-routing.mjs",
+        "scripts/release/verify.mjs",
+        "tests/enterprise/ENT-103.test.mjs",
+        "tests/enterprise/bootstrap-executables.test.mjs",
+        "tests/enterprise/browser-helper.mjs",
+        "tests/enterprise/evidence-fixture.mjs",
+        "tests/enterprise/evidence-relocation.test.mjs",
+        "tests/enterprise/fresh-entry.test.mjs",
+        "tests/enterprise/fresh-execution.test.mjs",
+        "tests/enterprise/fresh-review.test.mjs",
+        "tests/enterprise/fresh-session.test.mjs",
+        "tests/enterprise/launch-publication.test.mjs",
+        "tests/enterprise/launch-reconcile.test.mjs",
+        "tests/enterprise/prepared-projection.test.mjs",
+        "tests/enterprise/product-write-fixture.mjs",
+        "tests/enterprise/product-write-recovery.test.mjs",
+        "tests/enterprise/release-source.test.mjs",
+        "tests/enterprise/suite-process.test.mjs",
+        "tests/model-routing.test.mjs",
+        "tests/native-controls/helpers.mjs",
+        "tests/platform-control.test.mjs",
+        "verification/plan.json"
+      ],
+      "tapSummary": {
+        "tests": [
+          "1"
+        ],
+        "pass": [
+          "1"
+        ],
+        "fail": [
+          "0"
+        ],
+        "skipped": [
+          "0"
+        ]
+      }
+    }
+  ],
+  "sourceRecords": [
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/result.json",
+      "bytes": 544,
+      "sha256": "e7efbbd64a59976a06ad3f686a1f6f63d86dafd52d4235533a1e82b1303a3be7"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-calibration-r10-result.json",
+      "bytes": 23755,
+      "sha256": "c6eebb7a39b64e62f392f36755648ee6e80429b55bc285f12abb1bb7b260b1aa"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-calibration-r10-storage.json",
+      "bytes": 2001,
+      "sha256": "b912d1f7d2bf8b812a6f3c51d13078a33666b7a8936b7825d42095ee74cb8794"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-read-r10-zstd.py",
+      "bytes": 2826,
+      "sha256": "1046b2407502789aa733618d88d161653fe7c75d5f09ef804446ca98a9714b9d"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-v7-transition-readback.json",
+      "bytes": 752,
+      "sha256": "6f80d82e704101890cf822d4574771c032e7c2659533eba192d46b2c171d9214"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7/capacity-admission.json",
+      "bytes": 1688,
+      "sha256": "d28e997fb3430c956879bb4a8d8328677e4764d896c37a8b0131f620e0b2d26b"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7/operator-protected-integrity-startup.json",
+      "bytes": 3631,
+      "sha256": "ea7a42591bbf216be5fe275c21ea1ff167bd56f1f69bd1e13f907159f2088938"
+    },
+    {
+      "path": "/private/tmp/aip-fresh-s9OfCC/v/write/repo/ENTERPRISE_MISSION_ORDER.md",
+      "bytes": 27072,
+      "sha256": "9ba36f9b0dbabea95cd3311314a337109c6887b228e5d4eb76022a3a01c40316"
+    },
+    {
+      "path": "/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/DELIVERY.md",
+      "bytes": 9843,
+      "sha256": "83089b28257702fd6f8d072f76af7c00c86f7782b6e62a0aed8179249085f950"
+    },
+    {
+      "path": "/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/BATCH_REVIEW.md",
+      "bytes": 23745,
+      "sha256": "5f9e1439c9329328b4d11859b7f30d20ae1e8f8be2fd4b05bbebd31af49dfb36"
+    },
+    {
+      "path": "/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/FINALIZATION.md",
+      "bytes": 14771,
+      "sha256": "af4545086e77dc3bd60f16db099daae3f9da791e80ed73d6d027e8e7297a2cf3"
+    }
+  ],
+  "v6Terminal": {
+    "time": "2026-11-13T08:53:37.087Z",
+    "baseline": "c05645680dab7854d6940392edbec1260721b3a7",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cancel": "240 minute deadline",
+    "capacityBytes": 805265408,
+    "patchSha256": "590f59d1c2e9bd778c9695b5ac621527660b2e362be3a0571d2ee708357ac0b5",
+    "evidenceSha256": "824ce1bc07e1d598f48dd66706eb2e03492779fae73c11c8ef3713cd1c266907",
+    "formalEnterpriseAcceptance": false,
+    "sourceUnmodified": true,
+    "status": "failed",
+    "error": "240 minute deadline",
+    "cleanup": "complete"
+  },
+  "r10": {
+    "purpose": "ENGINEERING_DIAGNOSTIC_NOT_APPROVAL_OR_ENTERPRISE_ACCEPTANCE",
+    "startedAt": "2026-11-13T05:47:00.487939+00:00",
+    "finishedAt": "2026-11-13T05:55:29.466161+00:00",
+    "argv": [
+      "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+      "scripts/enterprise/retention-calibration.mjs",
+      "/private/tmp/aip-fresh-WknXrH/v/write/checks/b00-calibration-r10"
+    ],
+    "exitCode": 1,
+    "sourceAfter": {
+      "verified": true,
+      "files": 1235,
+      "runtime": "be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e"
+    },
+    "sourceAfterError": null,
+    "minVolumeFreeBytes": 139235328,
+    "peakVolumeUsedBytes": 666030080,
+    "calibrationStatus": null,
+    "suites": [],
+    "resultPath": "/private/tmp/aip-fresh-WknXrH/v/write/checks/b00-calibration-r10/calibration.json",
+    "resultSha256": null
+  },
+  "r10SampleCount": 249,
+  "startupAdmission": {
+    "time": "2026-11-13T08:53:54.166Z",
+    "counted": [
+      "/Users/haginota/.takt",
+      "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/.takt",
+      "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/evidence/enterprise",
+      "/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform-enterprise-checkpoint-20261112/.native-controls-runtime",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v3",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v2",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-capacity-fixture-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-host-proof-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v2",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v3",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v4",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v5",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6",
+      "/Users/haginota/.local/state/aip-takt-recovery/poc-demo-20261113"
+    ],
+    "retained": 20632612864,
+    "liveCapacityReservation": 671088640,
+    "exportReserve": 134217728,
+    "total": 21437919232,
+    "limit": 21474836480
+  },
+  "currentCapacity": {
+    "measurement": "du -skx; read-only point-in-time, not reservation acquisition",
+    "roots": [
+      {
+        "path": "/Users/haginota/.takt",
+        "allocatedBytes": 843919360
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/.takt",
+        "allocatedBytes": 610304
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/evidence/enterprise",
+        "allocatedBytes": 19693375488
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform-enterprise-checkpoint-20261112/.native-controls-runtime",
+        "allocatedBytes": 2277376
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v3",
+        "allocatedBytes": 843776
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v2",
+        "allocatedBytes": 2174976
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113",
+        "allocatedBytes": 311296
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-capacity-fixture-20261113",
+        "allocatedBytes": 94208
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-host-proof-20261113",
+        "allocatedBytes": 868352
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113",
+        "allocatedBytes": 114688
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v2",
+        "allocatedBytes": 200704
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v3",
+        "allocatedBytes": 299008
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v4",
+        "allocatedBytes": 4308992
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v5",
+        "allocatedBytes": 14966784
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6",
+        "allocatedBytes": 67248128
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/poc-demo-20261113",
+        "allocatedBytes": 999424
+      }
+    ],
+    "retainedBytes": 20632612864,
+    "liveReservation": 671088640,
+    "exportReservation": 134217728,
+    "totalBytes": 21437919232,
+    "headroomBytes": 36917248
+  },
+  "scope": {
+    "snapshotFiles": 246,
+    "issues": 231,
+    "leaves": 202,
+    "parents": 29,
+    "businessUseCases": 133,
+    "catalogACs": 773,
+    "batches": 70,
+    "budget": {
+      "architectureAndReview": 2,
+      "implementationBatches": 68,
+      "implementationAndReviewSteps": 136,
+      "releaseAndFinal": 2,
+      "baseProductSteps": 140,
+      "reviewSessionBootstrapOccurrences": 3,
+      "initializationPendingOccurrence": 1,
+      "branchDecisionPairs": 4,
+      "branchDecisionSteps": 8,
+      "nominalSteps": 152,
+      "repairPairs": 40,
+      "repairSteps": 80,
+      "handoffReserve": 4,
+      "proposedMaxSteps": 236,
+      "onExhaustion": "durable incomplete checkpoint, reviewed authenticated continuation; never reset or skip review"
+    },
+    "sharedChanges": [
+      {
+        "id": "ENT-000",
+        "fields": [
+          "children"
+        ]
+      }
+    ]
+  },
+  "operatorObservationsAreApprovals": false
+}

@@ -1,0 +1,19 @@
+{
+  "purpose": "RECORDED_DESIGN_CHECKS_NOT_IMPLEMENTATION_APPROVAL",
+  "checks": [
+    {"command": "python3 work/enterprise/fresh-entry-design/prospective/audit.py", "exitCode": 0, "result": "246 snapshot files; 231 current bodies; 190 historical bodies; 22 GitHub bodies; 21 v5 indexed proofs; r5 26-file archive readback; r3 raw proof; protected anchors"},
+    {"command": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node work/enterprise/fresh-entry-design/v7/observe.mjs", "exitCode": 0, "result": "Actual current worker runtime matched; scope check passed; current 128MiB export and whole-run forecast refusal counterexamples reproduced"},
+    {"command": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node node_modules/takt/bin/takt workflow doctor work/enterprise/fresh/enterprise-lifecycle.yaml", "exitCode": 0, "result": "Workflow OK; compiler check only"},
+    {"command": "python3 work/enterprise/fresh-entry-design/v7/inspect-evidence.py", "exitCode": 0, "result": "20 v6 indexed proofs plus cleanup hash checked; original legacy body matched; all 16 capacity roots remeasured"},
+    {"command": "python3 /Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-read-r10-zstd.py", "exitCode": 0, "result": "280145920 raw TAR bytes and exact original 65455713 gzip bytes independently regenerated and hash verified without extraction"},
+    {"command": "python3 work/enterprise/fresh-entry-design/v7/read-v6.py", "exitCode": 0, "result": "Exact central archive read; no review-entry occurrence; final implementation NOT READY; interrupted iteration28 retained"},
+    {"command": "git diff --check", "exitCode": 0, "result": "No whitespace errors at check time"}
+  ],
+  "failedDesignProbesPreserved": [
+    {"command": "node work/enterprise/fresh-entry-design/v7/observe.mjs", "exitCode": 1, "reason": "PATH node was25.4.0, actual worker node22.23.3; equality refused. Subsequent explicit Node22 check is a separate result."},
+    {"command": "python3 with shell heredoc", "exitCode": 1, "reason": "Shell temporary file creation EPERM; no archive read executed by that probe."},
+    {"command": "First read-v6.py invocation", "exitCode": 1, "reason": "TAR AppleDouble metadata was not JSON; reader was corrected to classify ._ metadata separately. Raw archive unchanged."},
+    {"command": "cat work/enterprise/fresh/capacity.json", "exitCode": 1, "reason": "Deployment descriptor absent. No descriptor or approval fabricated."}
+  ],
+  "notExecuted": ["formal enterprise initialization", "full current product regression", "current frozen native/provider/browser qualification", "archival mutation", "new regular launch", "issue closure", "git add/commit/push"]
+}

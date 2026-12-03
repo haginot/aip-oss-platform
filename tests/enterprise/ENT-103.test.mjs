@@ -76,7 +76,7 @@ test('ENT-103 BF-40 history HTTP current classification purpose revocation resta
 });
 
 test('ENT-103 BF-40 browser fresh history request after classification purpose restriction and grant revocation',async()=>{
- const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser();const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
+ const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser({environment:env});const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
  try{
   const operator=await login(env,'operator'),publisher=await login(env,'publisher'),b=env.f.create();assert.equal((await operator.api('create',b)).status,200);
   const grant=fields=>publisher.api('grant',{principal:'reader',scopes:[scope],operations:['read','search'],fields});assert.equal((await grant(['INTERNAL','CONFIDENTIAL'])).status,200);
@@ -216,7 +216,7 @@ test('ENT-103 BF-41 replay HTTP current policy preserves immutable Action digest
 });
 
 test('ENT-103 BF-41 browser original create request replay denies current classification revocation and purpose',async()=>{
- const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser();const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
+ const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser({environment:env});const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
  try{
   const publisher=await login(env,'publisher');await page.navigate(env.gateway.origin+'/login');await page.until('!!document.querySelector("select[name=account]")');await page.fill('select[name=account]','operator');await page.click('button');await page.until('document.querySelector("#workspace")?.hidden===false');
   await page.evaluate(`window.bf41=[];const originalFetch=window.fetch;window.fetch=async(...args)=>{const r=await originalFetch(...args);if(args[0]==='/api')window.bf41.push({request:JSON.parse(args[1].body),status:r.status,body:await r.clone().json()});return r;}`);
@@ -278,7 +278,7 @@ test('BF-42-new-edit-attach-vote-cancel-current-purpose-after-fix ENT-103 BF-42 
 });
 
 test('BF-42-original-purpose-replay-and-authorized-edit-retained ENT-103 BF-42 browser explicit fresh edit API denies forbidden purpose and permits disclosed edit',async()=>{
- const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser();const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
+ const env=await localEnvironment();const {browser}=await import('./browser-helper.mjs'),page=await browser({environment:env});const {mkdir,writeFile}=await import('node:fs/promises');const output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
  try{
   const publisher=await login(env,'publisher');await page.navigate(env.gateway.origin+'/login');await page.until('!!document.querySelector("select[name=account]")');await page.fill('select[name=account]','operator');await page.click('button');await page.until('document.querySelector("#workspace")?.hidden===false');
   await page.evaluate(`window.bf42=[];const originalFetch=window.fetch;window.fetch=async(...args)=>{const r=await originalFetch(...args);if(args[0]==='/api')window.bf42.push({request:JSON.parse(args[1].body),status:r.status,body:await r.clone().json()});return r;}`);
@@ -380,7 +380,7 @@ test('ENT-103 BF-52 attachment replay HTTP current RESTRICTED scope purpose revo
 });
 
 test('ENT-103 BF-52 browser fresh attachment replay denies revoked RESTRICTED and permits restored authority',async()=>{
- const f=await bf52Environment(),{env,api,grant,all,unchanged}=f;const {browser}=await import('./browser-helper.mjs'),page=await browser(),{mkdir,writeFile}=await import('node:fs/promises'),output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
+ const f=await bf52Environment(),{env,api,grant,all,unchanged}=f;const {browser}=await import('./browser-helper.mjs'),page=await browser({environment:f}),{mkdir,writeFile}=await import('node:fs/promises'),output=process.env.ENTERPRISE_SUITE_OUTPUT??'evidence/enterprise/browser';let result={};
  try{
   const b=env.f.create(),body={id:b.id,content:'synthetic BF-52 browser attachment'},key=crypto.randomUUID();assert.equal((await api('operator','create',b)).status,200);const first=await api('operator','attach',body,key);assert.equal(first.status,200);
   await page.navigate(env.gateway.origin+'/login');await page.until('!!document.querySelector("select[name=account]")');await page.fill('select[name=account]','operator');await page.click('button');await page.until('document.querySelector("#workspace")?.hidden===false');

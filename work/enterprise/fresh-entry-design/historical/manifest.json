@@ -1,0 +1,45 @@
+{
+  "status": "HISTORICAL_PROPOSED_CONTRACTS_NOT_CURRENT_AUTHORITY",
+  "entries": [
+    {
+      "path": "work/enterprise/plan.json",
+      "sha256": "9f3efe7efab7d1ad1658ba4856ea74f80b373e911cf0029725009088f1ac18b4",
+      "bytes": 1084930
+    },
+    {
+      "path": "work/enterprise/backlog.json",
+      "sha256": "893cb770540accf17ee2066e83da6322baec15031653e12290ecd6a73bb64c49",
+      "bytes": 222898
+    },
+    {
+      "path": "work/enterprise/coverage.json",
+      "sha256": "46083644576eb5b966cddb642104f2c9de0123d38e10d60e63618244c7bc254d",
+      "bytes": 723266
+    },
+    {
+      "path": "work/enterprise/scope-revision.json",
+      "sha256": "d2e332a1afc7ed7ec6ef9e996fc6433ee5015146aaafd742a82b85ce33385658",
+      "bytes": 849
+    },
+    {
+      "path": "work/enterprise/DELIVERY.md",
+      "sha256": "83089b28257702fd6f8d072f76af7c00c86f7782b6e62a0aed8179249085f950",
+      "bytes": 9843
+    },
+    {
+      "path": "work/enterprise/BATCH_REVIEW.md",
+      "sha256": "5f9e1439c9329328b4d11859b7f30d20ae1e8f8be2fd4b05bbebd31af49dfb36",
+      "bytes": 23745
+    },
+    {
+      "path": "work/enterprise/FINALIZATION.md",
+      "sha256": "af4545086e77dc3bd60f16db099daae3f9da791e80ed73d6d027e8e7297a2cf3",
+      "bytes": 14771
+    },
+    {
+      "path": "scripts/enterprise/check-design.mjs",
+      "sha256": "c3c90bb4a9fb623eec46a26ab1e2a700efcd7bf8dab904ffa1599261ba366fa6",
+      "bytes": 171340
+    }
+  ]
+}

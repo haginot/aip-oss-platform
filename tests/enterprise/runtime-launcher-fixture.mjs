@@ -10,15 +10,22 @@ const put=(p,v)=>{fs.mkdirSync(resolve(p,'..'),{recursive:true});fs.writeFileSyn
 export async function launcherFixture(t){
  const temporary=fs.realpathSync(fs.mkdtempSync(join(tmpdir(),'enterprise-launcher-')));
  const root=join(temporary,'product'),global=join(temporary,'orchestrator');fs.mkdirSync(root);fs.mkdirSync(global);
+ const home=join(temporary,'home');fs.mkdirSync(home);fs.symlinkSync(global,join(home,'.takt'),'dir');
  fs.symlinkSync(join(source,'node_modules'),join(root,'node_modules'),'dir');
- for(const p of ['context.mjs','evidence.mjs','runtime.mjs']){fs.mkdirSync(join(root,'scripts/enterprise'),{recursive:true});fs.copyFileSync(join(source,'scripts/enterprise',p),join(root,'scripts/enterprise',p));}
+ // Retain the actual transitive module graph used by context and retention.
+ // Partial lists can fail at import time before the engine gates are exercised.
+ fs.cpSync(join(source,'scripts/enterprise'),join(root,'scripts/enterprise'),{recursive:true});
+ fs.cpSync(join(source,'scripts/native-controls'),join(root,'scripts/native-controls'),{recursive:true});
+ // Preserve the real coordination module and its authenticated Ruby helper.
+ fs.mkdirSync(join(root,'tests/native-controls'),{recursive:true});
+ for(const name of ['fixture-coordination.mjs','fixture-coordination.rb'])fs.copyFileSync(join(source,'tests/native-controls',name),join(root,'tests/native-controls',name));
  put(join(root,'.takt/runtime.yaml'),{version:1,provider:{profiles:{fixture:{provider:'mock',model:'mock-model'}},defaults:{profile:'fixture'}},loop_analysis:{enabled:false,output:'file'}});
  put(join(root,'.takt/workflows/enterprise-lifecycle.yaml'),{
   name:'enterprise-lifecycle',initial_step:'design-architecture',max_steps:60,
   steps:[{name:'design-architecture',session_key:'fixture-architect',persona:'Synthetic architect',edit:true,instruction:'Synthetic launcher mechanics only.',output_contracts:{report:[{name:'architecture.md',format:'Synthetic report'}]},rules:[{condition:'Synthetic done',next:'COMPLETE'}]}]
  });
  put(join(temporary,'scenario.json'),[{content:'synthetic architecture',delay_ms:600},{content:'synthetic report',delay_ms:600},{content:'[STEP:1]',structured_output:{step:1}}]);
- const env={PATH:process.env.PATH,HOME:process.env.HOME,TMPDIR:temporary,LANG:'en_US.UTF-8',TAKT_CONFIG_DIR:global,TAKT_MOCK_SCENARIO:join(temporary,'scenario.json'),TAKT_MOCK_CALL_LOG:join(temporary,'mock-calls.jsonl')};
+ const env={PATH:process.env.PATH,HOME:home,TMPDIR:temporary,LANG:'en_US.UTF-8',TAKT_CONFIG_DIR:global,TAKT_MOCK_SCENARIO:join(temporary,'scenario.json'),TAKT_MOCK_CALL_LOG:join(temporary,'mock-calls.jsonl')};
  const driver=join(temporary,'driver.mjs');put(driver,`
 import fs from 'node:fs';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
 const root=${JSON.stringify(root)},global=${JSON.stringify(global)},base=${JSON.stringify(join(source,'node_modules/takt/dist/'))};

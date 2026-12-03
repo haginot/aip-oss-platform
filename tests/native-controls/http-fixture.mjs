@@ -14,9 +14,13 @@ const { registerProject } = await load('infra/config/global/projectRegistry.js')
 const { acquireProjectExecutionLock, getProjectExecutionOwner } = await load('infra/task/project-execution-lock.js');
 const { getProcessIdentity, sameProcessIdentity } = await load('infra/task/process.js');
 const global = process.env.TAKT_CONFIG_DIR;
+const homeRegistry=join(process.env.HOME,'.takt');
+if(!fs.existsSync(homeRegistry))fs.symlinkSync(fs.realpathSync(global),homeRegistry);
+assert.equal(fs.realpathSync(homeRegistry),fs.realpathSync(global),'fixture HOME registry differs');
 put(join(global, 'config.yaml'), { workflow_command_gates: { custom_scripts: true } });
 put(process.env.TAKT_MOCK_SCENARIO, [{ content: 'done', delay_ms: 50 }, { content: '[STEP:1]', structured_output: { step: 1 } }]);
 const results = { checks: [], processes: [], capacityBytes: fs.statfsSync(base).blocks * fs.statfsSync(base).bsize,
+  initialFreeBytes: fs.statfsSync(base).bavail * fs.statfsSync(base).bsize,
   processIdentity: getProcessIdentity(process.pid) };
 const identities = new Map();
 function remember(pid) {
@@ -30,6 +34,10 @@ function kill(pid, signal) {
 const projects = [];
 for (const name of ['one', 'two']) {
   const root = join(base, name);
+  fs.mkdirSync(join(root,'node_modules'),{recursive:true});
+  const importedRuntime=join(root,'node_modules/takt');
+  if(!fs.existsSync(importedRuntime))fs.symlinkSync(fs.realpathSync(runtime),importedRuntime);
+  assert.equal(fs.realpathSync(importedRuntime),fs.realpathSync(runtime),'fixture imported runtime differs');
   put(join(root, '.takt/runtime.yaml'), { version: 1, provider: { profiles: { fixture: { provider: 'mock', model: 'mock-model' } }, defaults: { profile: 'fixture' } }, loop_analysis: { enabled: false, output: 'file' } });
   const project = await registerProject({ globalConfigDirectory: global, projectDirectory: root, command: 'native-control-fixture' });
   projects.push({ root, project, repo: await openProjectRepository(global, project) });
@@ -190,6 +198,7 @@ try {
   }
   if (['fill', 'fill-only'].includes(capacityMode)) {
     assert(results.capacityBytes <= 128 * 1024 ** 2, 'Never fill the outer engineering volume');
+    results.beforeCapacityFreeBytes=fs.statfsSync(base).bavail * fs.statfsSync(base).bsize;
     const full = workflow(a, 'capacity', 'capacity');
     await submit(a, 'capacity');
     await terminal(a, 'capacity', 'failed', 'workflow_failed');

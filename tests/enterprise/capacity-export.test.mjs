@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {emptyLedger,nextReservation,validateReservations,commitReservation} from '../../scripts/enterprise/capacity-ledger.mjs';
+const MiB=1024**2;
+const reserve=(id,bytes,parent)=>({kind:'reserve',nonce:'test-reservation-'+id,reservation:{id,bytes,status:'LIVE',role:'export',...(parent?{parent}:{})}});
+test('export cap applies to the aggregate; child exports count only against their parent',()=>{
+ let ledger=nextReservation(emptyLedger(),0,reserve('first',40*MiB));
+ ledger=nextReservation(ledger,1,reserve('second',40*MiB));
+ ledger=nextReservation(ledger,2,reserve('child',20*MiB,'second'));
+ assert.equal(validateReservations(ledger).reserved,80*MiB);
+ assert.throws(()=>nextReservation(ledger,3,reserve('overflow',1)),/aggregate export/);
+ assert.throws(()=>nextReservation(ledger,3,reserve('child-overflow',21*MiB,'second')),/oversubscribed/);
+ ledger=nextReservation(ledger,3,{kind:'stage',nonce:'test-stage-handoff',stage:'DETACHED_HANDOFF'});
+ ledger=nextReservation(ledger,4,reserve('handoff',48*MiB));
+ assert.equal(validateReservations(ledger).reserved,128*MiB);
+ assert.throws(()=>nextReservation(ledger,5,reserve('handoff-overflow',1)),/aggregate export/);
+});
+test('a refused split export leaves durable ledger bytes unchanged',async t=>{
+ const root=fs.mkdtempSync(join(tmpdir(),'capacity-export-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ await commitReservation(root,0,reserve('first',80*MiB));
+ const before=fs.readFileSync(join(root,'ledger.json'));
+ await assert.rejects(commitReservation(root,1,reserve('second',1)),/aggregate export/);
+ assert.deepEqual(fs.readFileSync(join(root,'ledger.json')),before);
+});
+test('retired export and child allocation cannot be reused as capacity credit',()=>{
+ let ledger=nextReservation(emptyLedger(),0,reserve('parent',80*MiB));
+ ledger=nextReservation(ledger,1,reserve('child',72*MiB,'parent'));
+ ledger=nextReservation(ledger,2,{kind:'retire',nonce:'test-child-retire',id:'child',proofSha256:'a'.repeat(64)});
+ assert.equal(validateReservations(ledger).reserved,80*MiB);
+ assert.throws(()=>nextReservation(ledger,3,reserve('second-child',9*MiB,'parent')),/oversubscribed/);
+ ledger=nextReservation(ledger,3,{kind:'retire',nonce:'test-parent-retire',id:'parent',proofSha256:'b'.repeat(64)});
+ const result=validateReservations(ledger);assert.equal(result.reserved,80*MiB);assert.equal(result.live.length,0);assert.equal(result.retained.length,1);
+ assert.throws(()=>nextReservation(ledger,4,reserve('second-parent',1)),/aggregate export/);
+ ledger=nextReservation(ledger,4,{kind:'stage',nonce:'test-retired-handoff',stage:'DETACHED_HANDOFF'});
+ ledger=nextReservation(ledger,5,reserve('handoff-free',48*MiB));
+ assert.equal(validateReservations(ledger).reserved,128*MiB);
+ assert.throws(()=>nextReservation(ledger,6,reserve('handoff-over',1)),/aggregate export/);
+});

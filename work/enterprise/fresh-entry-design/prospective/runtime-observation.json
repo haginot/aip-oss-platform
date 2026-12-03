@@ -1,0 +1,47 @@
+{
+  "purpose": "READ_ONLY_DESIGN_RUNTIME_OBSERVATION_NOT_APPROVAL",
+  "observedAt": "2026-11-13T04:59:42.786Z",
+  "record": {
+    "path": "/private/tmp/aip-fresh-WknXrH/v/write/global/state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/events/runtime-d4647aa7-2732-43cd-8d10-5935c18eeea9.json",
+    "sha256": "07146ec157865b4358aaab87738e3535a4220f27def74350f5f516d08aa2e86b"
+  },
+  "stateId": "85920131-5bc4-47a5-90b1-b0b81e87e72d",
+  "runSlug": "20261113045321-0d46232f",
+  "workflowRef": "project:sha256:0e7c184a2fb742214ba9f354b44e82e4db91ce8abcf99713596399baa6ed093c",
+  "bundleDigest": "98918b3e16cdbed1625c0a251ac886e729316a1572096d0c47a8cf8088b07a77",
+  "step": "design-entry-scope",
+  "iteration": 1,
+  "executionId": "d4647aa7-2732-43cd-8d10-5935c18eeea9",
+  "provider": "codex",
+  "model": "gpt-6-astra",
+  "providerOptions": {
+    "networkAccess": true,
+    "permissionControl": "takt",
+    "reasoningEffort": "high",
+    "fastMode": true,
+    "skills": {
+      "repo": false,
+      "user": false
+    }
+  },
+  "sessionPresent": false,
+  "completedPhaseResponses": 0,
+  "home": "/private/tmp/aip-fresh-WknXrH/v/write/home",
+  "global": "/private/tmp/aip-fresh-WknXrH/v/write/global",
+  "runtimePackage": "/private/tmp/aip-fresh-WknXrH/v/sealed/takt",
+  "runtimeDigest": "be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e",
+  "runtimeEntries": 15229,
+  "workerRuntimeEqualsActual": true,
+  "declaredDependencyCount": 387,
+  "runtimeIdentitySha256": "9db53d69199fd93434ebcfe34de14d7c4b89bf36bea2bd43e7c09cb0b099e4fc",
+  "node": {
+    "path": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+    "version": "v22.23.3",
+    "sha256": "68f4d07ca49e0500cc135c7e0a445093e228e42e126ac22306d045f0a8c2636b"
+  },
+  "managedCodex": {
+    "directory": "/Users/haginota/.takt/codex/sdk-bbe846b0-8457-459f-9ad6-9d33e095a340",
+    "digest": "4c741c3b07c46b236aeb1888a4b18da2f9a43ebb7e01e6219b37ade4d6a5a776"
+  },
+  "limitation": "Declared dependency walker does not yet bind all actual command/dynamic dependency closure; PE-06 remains."
+}

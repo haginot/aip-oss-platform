@@ -1,0 +1,47 @@
+{
+  "inputs": [
+    {
+      "filename": "takt-0.76.1.tgz",
+      "url": "https://registry.npmjs.org/takt/-/takt-0.76.1.tgz",
+      "bytes": 15392599,
+      "sha256": "47f58dc970419a240d9eea5818ceef12fdcf52a58fe44f61d99c73c5826c44a9",
+      "integrity": "sha512-ACOB5WyBoWKjYnaCueFd/Ue+CpOAO34y4dGfqoKl4JC26ZhtHC0qQOeCkXJ+PIUuRljpZkskb6rYoQzVRkkVcg==",
+      "sha512": "002381e56c81a162a3627682b9e15dfd47be0a93803b7e32e1d19faa82a5e090b6e9986d1c2d2a40e78291727e3c852e4658e9664b246faad8a10cd546491572",
+      "license": "MIT"
+    },
+    {
+      "filename": "cross-spawn-7.1.2.tgz",
+      "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "bytes": 8790,
+      "sha256": "0410553aef3843250cad63603c4d808217ac1ed9f16381879b8617696f64c101",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+      "sha512": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e",
+      "license": "MIT"
+    },
+    {
+      "filename": "tar-8.0.5.tgz",
+      "url": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
+      "bytes": 705966,
+      "sha256": "0105d40ba4e9add00bff55c5f55cfad7a678b8f614dcb4af59c04078d96f41c3",
+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+      "sha512": "898ae8487bff895b3905fcbbb97099553c9eeb8a1e72a1044cfde3bf192c0dc2657fc13786b787632853f90bbb6fe2609e2762b4b6906e4e19ba33409cf117f7",
+      "license": "BlueOak-1.0.0"
+    }
+  ],
+  "developmentArchive": {
+    "path": "packages/dev-takt/takt-0.76.1-aip-repack.1.tgz",
+    "sha256": "35993f9ce28b33310161fc385b147c7995d7dd1da191ec9f8da72ef973ee6b35",
+    "integrity": "sha512-4W46RJUYsg1gZAPG9H1z0TdPUVjPGkNhs5p9G3EGADiuuecREQJBrw7ICzJAXIp2WGDe5Sb3hWvY6Mmfm7/6mw==",
+    "sha512": "e16e3a449518b20d606403c6f47d73d1374f5158cf1a4361b39a7d1b71060038aeb9e711110241af0ec80b32405c8a765860dee526f7856bd8e8c99f9bbffa9b",
+    "bytes": 15690319,
+    "license": "MIT"
+  },
+  "lockSha256": "1955b1433dbd9ce59acccb165527f0ed7488ef3c05bcd23620f9594c7bd1218e",
+  "recipeSha256": "9455e6e40c4c4cd227f39f06781e3d4c2bb18323e823938c2586c22828f9be9c",
+  "officialInnerManifestSha256": "4641b5488df63321315b8dcbfe63d61a2a149cb2316daf280eb332bd6591f66b",
+  "originalProductManifestSha256": "71c238b1f85bd6335f5a015c57c52480ba40ac50990d14fb699a5ed8088b19f4",
+  "rebuildEnvironment": {
+    "python": "3.9.6",
+    "zlib": "1.2.12"
+  }
+}

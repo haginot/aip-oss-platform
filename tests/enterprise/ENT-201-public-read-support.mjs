@@ -1,3 +1,4 @@
+import {writeScreenshot} from '../../scripts/enterprise/calibration-png.mjs';
 import {seedProcurement} from '../../scripts/enterprise/procurement-seed.mjs';
 import {publishQuantity} from '../../scripts/enterprise/procurement-quantity-seed.mjs';
 // Slice-local runner support for isolated regressions and supervised evidence runs.
@@ -7,22 +8,20 @@ import {mkdirSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {after} from 'node:test';
 import {browser as localBrowser} from './browser-helper.mjs';
-import {isAbsolute,resolve} from 'node:path';
+import {validateOwnedSuiteOutput} from '../../scripts/enterprise/gate-execution.mjs';
 import {spawn} from 'node:child_process';
 import {invoiceEnvironment} from '../../scripts/enterprise/invoice-local.mjs';
 import {publishInvoice} from '../../scripts/enterprise/invoice-seed.mjs';
 import {seedQuantity,compareQuantity,approvePurchase,receiptBody,scope} from '../../tests/enterprise/quantity-helper.mjs';
 import {login} from '../../tests/enterprise/http-helper.mjs';
-import {mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {mkdtemp,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {evidence as rawEvidence} from '../../tests/enterprise/assurance-helper.mjs';
 export {scope,login};
 
 const supervisedOutput=process.env.ENTERPRISE_SUITE_OUTPUT;
-const output=supervisedOutput??mkdtempSync(join(tmpdir(),'enterprise-public-read-'));
+export const output=supervisedOutput?validateOwnedSuiteOutput():mkdtempSync(join(tmpdir(),'enterprise-public-read-'));
 if(!supervisedOutput)after(()=>rmSync(output,{recursive:true,force:true}));
-const unitRoot='/Users/haginota/.takt/state/projects/1f55f464-a70a-4f4e-abd5-68720a923e59/supervision/20261027-takeover/ent201-ordered-preparation-20261101';
-if(supervisedOutput&&(!isAbsolute(output)||!resolve(output).startsWith(unitRoot+'/')))throw Error('ENT-201 requires current-unit ENTERPRISE_SUITE_OUTPUT');
 mkdirSync(output+'/profiles',{recursive:true});
 
 let currentName='';
@@ -117,6 +116,6 @@ async function browser(){
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  const until=async expression=>{const end=Date.now()+10000;let last;while(Date.now()<end){try{last=await evaluate(expression);if(last)return last;}catch{}await new Promise(r=>setTimeout(r,50));}throw Error('Browser condition timeout '+expression+' last='+JSON.stringify(last));};
  await send('Page.enable');await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1100,height:1000,deviceScaleFactor:1,mobile:false});
- return {executable,pid:child.pid,send,evaluate,until,async navigate(url){await send('Page.navigate',{url});await until('document.readyState === "complete"');},async click(selector){await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);},async fill(selector,value){await evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`);},async screenshot(name){const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await writeFile(join(output,name+'.png'),Buffer.from(data,'base64'));},close};
+ return {executable,pid:child.pid,send,evaluate,until,async navigate(url){await send('Page.navigate',{url});await until('document.readyState === "complete"');},async click(selector){await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);},async fill(selector,value){await evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`);},async screenshot(name){const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await writeScreenshot(join(output,name+'.png'),data);},close};
  }catch(error){await close();throw error;}
 }

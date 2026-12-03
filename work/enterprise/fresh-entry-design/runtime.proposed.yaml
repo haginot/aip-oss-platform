@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "provider": {
+    "profiles": {
+      "critical": {
+        "provider": "codex",
+        "model": "gpt-6-astra",
+        "permission_mode": "full",
+        "options": {
+          "reasoning_effort": "high",
+          "fast_mode": false,
+          "permission_control": "takt",
+          "network_access": true
+        }
+      }
+    },
+    "defaults": {
+      "profile": "critical"
+    }
+  },
+  "loop_analysis": {
+    "enabled": false,
+    "output": "file"
+  }
+}

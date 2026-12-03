@@ -1,6 +1,6 @@
 import {runtimeFiles} from '../../scripts/enterprise/runtime.mjs';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {createRequire} from 'node:module';const {Header}=createRequire(new URL('../../node_modules/takt/package.json',import.meta.url))('tar');
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {join} from 'node:path';import {spawnSync,spawn} from 'node:child_process';
-import {fixture,put,read,tree} from './evidence-fixture.mjs';import {hash} from '../../scripts/enterprise/evidence.mjs';
+import {fixture,put,read,tree,preparationSourcePlan} from './evidence-fixture.mjs';import {hash} from '../../scripts/enterprise/evidence.mjs';
 import {savePersonaSessions} from '../../node_modules/takt/dist/infra/config/project/sessionStore.js';
 import {loadWorkflowExecutionBundle} from '../../node_modules/takt/dist/features/tasks/execute/workflowExecutionBundle.js';
 import {runSingleWorkflowIteration} from '../../node_modules/takt/dist/core/workflow/engine/WorkflowRunLoop.js';
@@ -650,6 +650,23 @@ test('canonical builder and design historical manifests',async t=>{
 // missing, or invalid timestamp. The authenticated index owns membership.
 test('runtime source unindexed receipt timestamps cannot hide history',async t=>{
  const f=await preparationFixture(t),reset=restorePoint(f);
+ await t.test('regular metadata and receipt-free directories are not receipts',()=>{
+  assert.ok(fs.lstatSync(ip(f)).isFile());
+  put(file(f,'evidence/enterprise/runs/metadata.json'),'{}');
+  fs.mkdirSync(file(f,'evidence/enterprise/runs/empty-directory'));
+  const q=preparationRead(f);assert.equal(q.status,0,q.stderr);
+  const r=JSON.parse(q.stdout);assert.equal(r.initializationAuthority,false);assert.deepEqual(r.currentApprovals,[]);
+ });
+ for(const [kind,target]of [['metadata','index.json'],['directory','.'],['escape',f.temporary],['dangling','missing-target']])await t.test('reject run-store symlink '+kind,()=>{
+  reset();fs.symlinkSync(target,file(f,'evidence/enterprise/runs/linked-entry'));
+  fail(preparationRead(f),/symlink path escape/);
+ });
+ await t.test('reject symlink receipt in an unindexed directory',()=>{
+  reset();const directory=file(f,'evidence/enterprise/runs/unindexed-link');fs.mkdirSync(directory);
+  fs.symlinkSync(file(f,f.preparation.failedReceipts[0].path),join(directory,'receipt.json'));
+  fail(preparationRead(f),/symlink path escape/);
+ });
+ reset();
  await t.test('indexed reviewed prefix and failed tail remain readable',()=>{const q=preparationRead(f);assert.equal(q.status,0,q.stderr);const r=JSON.parse(q.stdout);assert.equal(r.initializationAuthority,false);assert.deepEqual(r.currentApprovals,[]);assert.deepEqual(r.failures.map(x=>x.kind),['GATE_VALIDATION_FAILURE','SUBPROCESS_FAILURE']);});
  for(const kind of ['past','missing','invalid','null','running-past'])await t.test('reject unindexed '+kind,()=>{
   reset();const r=read(file(f,f.preparation.failedReceipts[0].path));r.id='unindexed-fixture';
@@ -5724,7 +5741,7 @@ test('producer-semantic-reservation-wire',async t=>{
 });
 
 test('component-development-r-retained-reservation',async t=>{
- const f=await amendedContinuationFixture(t),actual=read('work/enterprise/plan.json').componentContinuation;
+ const f=await amendedContinuationFixture(t),actual=preparationSourcePlan().componentContinuation;
  fs.copyFileSync(new URL('../../scripts/enterprise/preparation-producer-linux.c',import.meta.url),file(f,'scripts/enterprise/preparation-producer-linux.c'));
  mutate(f,'work/enterprise/plan.json',p=>{for(const key of ['scope','recordSchemaVersion','recordPurpose','decisionSchemaVersion','restartCases','deliveryAmendment'])p.componentContinuation[key]=structuredClone(actual[key]);});f.amendmentApprove();
  const reset=restorePoint(f);
@@ -5758,7 +5775,7 @@ try{
 });
 
 test('component-development-r-retained-publication',async t=>{
- const f=await amendedContinuationFixture(t),actual=read('work/enterprise/plan.json').componentContinuation;
+ const f=await amendedContinuationFixture(t),actual=preparationSourcePlan().componentContinuation;
  const originalC=fs.readFileSync(new URL('../../scripts/enterprise/preparation-producer-linux.c',import.meta.url),'utf8');
  fs.writeFileSync(file(f,'scripts/enterprise/preparation-producer-linux.c'),originalC);
  mutate(f,'work/enterprise/plan.json',p=>{for(const key of ['scope','recordSchemaVersion','recordPurpose','decisionSchemaVersion','restartCases','deliveryAmendment'])p.componentContinuation[key]=structuredClone(actual[key]);});f.amendmentApprove();
@@ -5834,7 +5851,7 @@ try{
 // R typed evidence fixture: synthetic corpus and model records, actual runtime
 // context/guard/child command/filesystem. Never an R checkout candidate.
 async function rEvidenceFixture(t){
- const f=await amendedContinuationFixture(t),actual=read('work/enterprise/plan.json').componentContinuation;
+ const f=await amendedContinuationFixture(t),actual=preparationSourcePlan().componentContinuation;
  mutate(f,'work/enterprise/plan.json',p=>{for(const key of ['scope','recordSchemaVersion','recordPurpose','decisionSchemaVersion','restartCases','regressionCommand','caseConditions'])p.componentContinuation[key]=structuredClone(actual[key]);});
  mutate(f,'evidence/amendment8.json',c=>c.conditions=Object.entries(actual.caseConditions).flatMap(([id,cs])=>cs.map(condition=>({id,condition,status:'NOT_ACCEPTED'}))));
  mutate(f,'work/enterprise/plan.json',p=>p.componentContinuation.integrationReassessment.checkpoint=f.amendmentRef('evidence/amendment8.json'));

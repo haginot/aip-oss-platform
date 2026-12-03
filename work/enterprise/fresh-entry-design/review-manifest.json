@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "purpose": "PROPOSED_ENGINEERING_REVIEW_SCOPE_ONLY",
+  "designRevision": 3,
+  "enterpriseInitializationAuthorized": false,
+  "entries": [
+    {
+      "path": "work/enterprise/fresh-entry-design/ARCHITECTURE.md",
+      "sha256": "502f9058d78dabcde4faa87cacf1f7a63e68c767f24aff73d1f051a0f0e651ad",
+      "bytes": 45057
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/RESUME_V2.md",
+      "sha256": "cbafee57b69115e0999ec0ed7af3775cdec11ea1d378fa19973edc3c046e5992",
+      "bytes": 13141
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/SELECTION_V2.md",
+      "sha256": "82b055d7715e45eb966bef3044e42653d04428f5ccf6bfe2362142f3a4ef0d3a",
+      "bytes": 13015
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md",
+      "sha256": "783b4c0b4ca05133d189cf63ee2a4a7a19d7f1d781331b80b311e54b81175e74",
+      "bytes": 7670
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/audit.py",
+      "sha256": "4291bbf89da064a9af85ab5a8faad03d7b978f8f7920a0f409510af38c1642f0",
+      "bytes": 13710
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/capacity-sample.json",
+      "sha256": "e3e4f66726ec2e72791b1e1935655eb1535607448cf1c017b993338e23bb5117",
+      "bytes": 4510
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/check-design-contracts.mjs",
+      "sha256": "40fccc97bc0c92f061c19cf2b0741b317f8ca45030e0a68b3130e4a3d2ae7b4c",
+      "bytes": 14884
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/enterprise-lifecycle.proposed.yaml",
+      "sha256": "a330fd7582560241f88d65c248bf410f58047ad73bc3aacaa703daac64b84e56",
+      "bytes": 20657
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/manifest.json",
+      "sha256": "7630f505b6940e570fde779d06cc2131f5c842d14997fe010e5dee4d6897bb3f",
+      "bytes": 1420
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/scripts/enterprise/check-design.mjs",
+      "sha256": "c3c90bb4a9fb623eec46a26ab1e2a700efcd7bf8dab904ffa1599261ba366fa6",
+      "bytes": 171340
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/BATCH_REVIEW.md",
+      "sha256": "5f9e1439c9329328b4d11859b7f30d20ae1e8f8be2fd4b05bbebd31af49dfb36",
+      "bytes": 23745
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/DELIVERY.md",
+      "sha256": "83089b28257702fd6f8d072f76af7c00c86f7782b6e62a0aed8179249085f950",
+      "bytes": 9843
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/FINALIZATION.md",
+      "sha256": "af4545086e77dc3bd60f16db099daae3f9da791e80ed73d6d027e8e7297a2cf3",
+      "bytes": 14771
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/backlog.json",
+      "sha256": "893cb770540accf17ee2066e83da6322baec15031653e12290ecd6a73bb64c49",
+      "bytes": 222898
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/coverage.json",
+      "sha256": "46083644576eb5b966cddb642104f2c9de0123d38e10d60e63618244c7bc254d",
+      "bytes": 723266
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/plan.json",
+      "sha256": "9f3efe7efab7d1ad1658ba4856ea74f80b373e911cf0029725009088f1ac18b4",
+      "bytes": 1084930
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/work/enterprise/scope-revision.json",
+      "sha256": "d2e332a1afc7ed7ec6ef9e996fc6433ee5015146aaafd742a82b85ce33385658",
+      "bytes": 849
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/observations.json",
+      "sha256": "a81e7e4d8ed416dc73e385a6a9011b291a47e291147d2ae245c12b13fadc05ae",
+      "bytes": 7030360
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/observe.mjs",
+      "sha256": "818dcc8c4a75557a3c66cf15ca05a67a836b5ebb6c7393fa0227516c6190ae11",
+      "bytes": 7542
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/revision-2-checks.json",
+      "sha256": "675b8729b7848ce95fd10c2376dc295408e4db49cb5bfce77d4d8bce5bf320c1",
+      "bytes": 6824
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/revision-3-checks.json",
+      "sha256": "fd1143f936809289b24c31a608c7d3ef339327eafbf5ee0b4532585e52cf009f",
+      "bytes": 3966
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/runtime.proposed.yaml",
+      "sha256": "88bd940a8f065a83f8c0ea2036c2b6d77631026bd3f1cb8f90975b498c6f6357",
+      "bytes": 481
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/scope-and-batches.json",
+      "sha256": "c2f6af862a904c358160bb922ed8d58bf9b0e926e29b314078d041af9d75ef58",
+      "bytes": 1130378
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/source-audit.json",
+      "sha256": "e8606bc34874a6eb82c87fe0f49d1d7999a430e11e8706ce6841afab53779aab",
+      "bytes": 112221
+    }
+  ],
+  "reportBinding": {
+    "mode": "INDEPENDENT_ENGINE_COMPLETED_PHASE2",
+    "note": "Reviewer must separately bind this manifest hash and the exact completed current Phase 2/report bytes; no anticipated report hash."
+  }
+}

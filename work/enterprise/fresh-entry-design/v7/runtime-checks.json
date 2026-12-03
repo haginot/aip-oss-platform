@@ -1,0 +1,184 @@
+{
+  "purpose": "V7_DESIGN_OBSERVATION_NOT_APPROVAL",
+  "observedAt": "2026-11-13T08:58:53.554Z",
+  "identity": {
+    "project": "/private/tmp/aip-fresh-s9OfCC/v/write/repo",
+    "stateId": "50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d",
+    "runSlug": "20261113085403-99cfc866",
+    "runRoot": "/private/tmp/aip-fresh-s9OfCC/v/write/home/.takt/state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866",
+    "workflow": "fresh-enterprise-entry-repair",
+    "workflowRef": "project:sha256:8b3f9da8aede41dfcb985d7dfd12614a18d39d189b9888062ab67c0856668d26",
+    "logPath": "/private/tmp/aip-fresh-s9OfCC/v/write/global/state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/logs/20261113-175407-sob201.jsonl",
+    "reportDirectory": "/private/tmp/aip-fresh-s9OfCC/v/write/home/.takt/state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/reports",
+    "sessionPath": "/private/tmp/aip-fresh-s9OfCC/v/write/home/.takt/state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/sessions/persona_sessions.json",
+    "bundleDigest": "4f708383144bbe7c67078638cfabc4bbd2428655900d017a6242f523d929fa64",
+    "runtime": {
+      "version": "0.71.0",
+      "sources": [
+        {
+          "path": "package.json",
+          "sha256": "2542444f13be289c37675c3b50367c3dc09356dfb00cae87d08b4993e4bf630d"
+        },
+        {
+          "path": "infra/config/paths.js",
+          "sha256": "b2366429c99ff25e60301d8cfaf72e4b35edb5a9adaf517b76915557792f1283"
+        },
+        {
+          "path": "infra/config/global/projectRegistry.js",
+          "sha256": "23f5f180b846a8d447f40f7e51fe67ab494643fc7c6c11af1d00d3eccba21015"
+        },
+        {
+          "path": "core/execution/locations.js",
+          "sha256": "6cfce29a1bd4c74abfe6b47659be445efcee72e7a8dbbdb1263b286dab807ef1"
+        },
+        {
+          "path": "infra/task/centralStateRepository.js",
+          "sha256": "fe5fa42a62dcd3f1357934fae008e9e3eac59703812f91462276ca071f26a206"
+        },
+        {
+          "path": "features/tasks/execute/workflowExecutionBundle.js",
+          "sha256": "7b39e9f54e448855c2338e7dd06ab95e2fccaab132618cafa47a761745c7a3e5"
+        },
+        {
+          "path": "infra/config/project/sessionStore.js",
+          "sha256": "9152d23efb300425776ea2e2f6858afcfc74dd42ac75a9f64cd5ba7945893e57"
+        },
+        {
+          "path": "core/workflow/engine/WorkflowRunLoop.js",
+          "sha256": "bcb373f4596c384f10df594d5edc1c4d97e10786fbbf57b14dee578b1696ba45"
+        },
+        {
+          "path": "core/workflow/engine/StepExecutor.js",
+          "sha256": "540434e5a08fe15f8b60bf40fefa6dff04cb0df5b5baadf32bcbba3857a5a514"
+        },
+        {
+          "path": "core/workflow/quality-gates/commandGateRunner.js",
+          "sha256": "f12453bc1b30a22496365b68f8e126085bc400150c73624292e69bfa5e331b7a"
+        },
+        {
+          "path": "infra/config/loaders/workflowParser.js",
+          "sha256": "839ca884a20d63a602dc1378c34f91f1130751ab461422efd9538d61ff5bb1d0"
+        },
+        {
+          "path": "infra/config/loaders/workflowStepNormalizer.js",
+          "sha256": "d908b57be9c402b521aa2dee451f9446cf7c99fc66f1e398aba57c889c7a1cf0"
+        },
+        {
+          "path": "infra/config/loaders/capabilitySetResolver.js",
+          "sha256": "3808458d6d966e108724874fd1e6f776653c3b9ac63be93c70a9850146c4af95"
+        },
+        {
+          "path": "infra/config/providerOptions.js",
+          "sha256": "eb317e828978deef6033be18c77f7018fd4dc8bc15fb57bbf75eee5cb0f7e396"
+        },
+        {
+          "path": "../builtins/ja/provider-options/readonly.yaml",
+          "sha256": "655a4a52a9f4c9bfd70c112458c6092ff79e486e5554de86e47df905cb6f6e04"
+        },
+        {
+          "path": "../builtins/en/provider-options/readonly.yaml",
+          "sha256": "3a32032960115888e1eab0b2f98540b84b822e6dd8960f20d1868484461fd0ae"
+        }
+      ]
+    }
+  },
+  "step": "design-entry-scope",
+  "iteration": 1,
+  "executionId": "7947e813-d43f-45e8-bfdc-2d226bc72c81",
+  "provider": "codex",
+  "model": "gpt-6-astra",
+  "providerOptions": {
+    "codex": {
+      "networkAccess": true,
+      "permissionControl": "takt",
+      "reasoningEffort": "high",
+      "fastMode": true,
+      "skills": {
+        "repo": false,
+        "user": false
+      }
+    },
+    "opencode": {
+      "skills": {
+        "enabled": false
+      },
+      "networkAccess": true,
+      "allowedTools": [
+        "read",
+        "glob",
+        "grep",
+        "edit",
+        "write",
+        "bash",
+        "todowrite",
+        "websearch",
+        "webfetch"
+      ]
+    },
+    "claude": {
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Edit",
+        "Write",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "skills": {
+        "enabled": false
+      }
+    }
+  },
+  "sessionPresent": false,
+  "completedPhaseResponses": 0,
+  "home": "/private/tmp/aip-fresh-s9OfCC/v/write/home",
+  "global": "/private/tmp/aip-fresh-s9OfCC/v/write/global",
+  "workerRecord": {
+    "path": "/private/tmp/aip-fresh-s9OfCC/v/write/global/state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/events/runtime-7947e813-d43f-45e8-bfdc-2d226bc72c81.json",
+    "sha256": "0f6306bc40d951aff8e77f68bd0ae3ac78e0c9c794dbbc61dab458c9067454c1"
+  },
+  "runtime": "/private/tmp/aip-fresh-s9OfCC/v/sealed/takt",
+  "runtimeDigest": "be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e",
+  "runtimeEntries": 15229,
+  "workerRuntimeEqualsActual": true,
+  "runtimeIdentitySha256": "f7ba5dd8a9b401c3a06695e2caab8cf30925241374c9e1978e766c1723ce67bd",
+  "node": {
+    "path": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+    "version": "v22.23.3",
+    "sha256": "68f4d07ca49e0500cc135c7e0a445093e228e42e126ac22306d045f0a8c2636b"
+  },
+  "managedCodex": {
+    "directory": "/Users/haginota/.takt/codex/sdk-bbe846b0-8457-459f-9ad6-9d33e095a340",
+    "digest": "4c741c3b07c46b236aeb1888a4b18da2f9a43ebb7e01e6219b37ade4d6a5a776"
+  },
+  "sourcePlanCheck": {
+    "status": "CURRENT_DESIGN_VALID_NOT_ACCEPTANCE",
+    "issues": 231,
+    "leaves": 202,
+    "acceptance": 773,
+    "businessUseCases": 133,
+    "batches": 70,
+    "maxSteps": 236
+  },
+  "capacity": {
+    "actualBytes": 671047680,
+    "freeBytes": 430981120
+  },
+  "counterexamples": {
+    "engineering128MiBExport": {
+      "refused": true,
+      "error": "role reservation exceeds policy"
+    },
+    "wholeRunFullDomainPerReceipt": {
+      "refused": true,
+      "error": "remaining whole-run growth exceeds cold envelope"
+    }
+  },
+  "limitations": [
+    "Not an independent review.",
+    "No current phase response or server tier is inferred from mutable session absence.",
+    "No product or native regression executed."
+  ]
+}

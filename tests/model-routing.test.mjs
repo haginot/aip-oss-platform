@@ -5,8 +5,12 @@ import { resolve, join } from 'node:path';
 import test from 'node:test';
 import { parse } from 'yaml';
 import { routes } from '../scripts/model-routing.mjs';
+import {legacyRoutingFixture} from './legacy-routing-fixture.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+// Preserve the old routing assertions against their exact historical runtime.
+// The current all-Astra enterprise configuration has a separate compiler test.
+const root = legacyRoutingFixture();
+test.after(() => rmSync(root, {recursive:true,force:true}));
 const workflow = parse(readFileSync(resolve(root, '.takt/workflows/platform-lifecycle.yaml'), 'utf8'));
 const isolatedGlobal = mkdtempSync(join(tmpdir(), 'aip-routing-global-'));
 test.after(() => rmSync(isolatedGlobal, { recursive: true, force: true }));

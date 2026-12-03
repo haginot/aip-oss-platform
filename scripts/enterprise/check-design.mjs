@@ -8,6 +8,11 @@ import {hash,validatePlan} from './evidence.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const read=path=>JSON.parse(readFileSync(resolve(root,path),'utf8'));
 const plan=read('work/enterprise/plan.json'), catalog=read('work/enterprise/backlog.json');
+if(plan.entryMode==='fresh-project'){
+ const {validateCurrentPlan}=await import('./fresh-plan.mjs');
+ console.log(JSON.stringify(validateCurrentPlan(root,plan,read(plan.coverage))));
+ process.exit(0);
+}
 const currentCoverage=read(plan.coverage), old=read(plan.revisionHistory.previousPlan);
 // Legacy R assertions below validate its frozen proposal, never current U authority.
 const successor=plan.componentSuccessor;

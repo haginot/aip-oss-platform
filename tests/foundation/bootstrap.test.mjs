@@ -7,6 +7,9 @@ import {once} from 'node:events';
 import {spawn} from 'node:child_process';
 import {readFile,stat} from 'node:fs/promises';
 import {dirname} from 'node:path';
+// Exercise the documented CLI outside the parent's node:test harness. The
+// inherited marker otherwise registers test hooks in a non-test child process.
+const cliEnv={...process.env};delete cliEnv.NODE_TEST_CONTEXT;
 test('empty isolated database migrates, seeds and probes public contract; fixed versions are mandatory',async()=>{
  const cluster=await startCluster();let f,server;
  try{assert.equal(process.version,'v22.23.3','Pinned Node bootstrap required');assert.match(cluster.version,/^18\.6(?:\D|$)/,'Pinned PostgreSQL bootstrap required');
@@ -23,7 +26,7 @@ test('empty isolated database migrates, seeds and probes public contract; fixed 
  }finally{if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}await f?.close();await cluster.close();}
 });
 test('documented serve entry boots isolated Kernel and ERP, completes HTTP Action and disposes its data', {timeout:30000}, async()=>{
- const child=spawn(process.execPath,['scripts/foundation/serve.mjs'],{stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['scripts/foundation/serve.mjs'],{env:cliEnv,stdio:['ignore','pipe','pipe']});
  const exited=once(child,'exit');let stderr='',line='',info;
  child.stderr.on('data',chunk=>{stderr+=chunk;});
  try {
@@ -44,8 +47,8 @@ test('documented serve entry boots isolated Kernel and ERP, completes HTTP Actio
 });
 
 test('partial startup failure after real ERP creation cleans only owned resources and exits nonzero',async()=>{
- const child=spawn(process.execPath,['scripts/foundation/serve.mjs','--fail-after-erp'],{stdio:['ignore','pipe','pipe']});let stderr='';child.stderr.on('data',chunk=>{stderr+=chunk;});
- const [code,signal]=await once(child,'exit');assert.equal(code,1);assert.equal(signal,null);
+ const child=spawn(process.execPath,['scripts/foundation/serve.mjs','--fail-after-erp'],{env:cliEnv,stdio:['ignore','pipe','pipe']});let stderr='';child.stderr.on('data',chunk=>{stderr+=chunk;});
+ const [code,signal]=await once(child,'exit');assert.equal(code,1,stderr);assert.equal(signal,null);
  const diagnostic=JSON.parse(stderr.split('\n').find(line=>line.startsWith('{')));assert.equal(diagnostic.startupFailure,'injected partial startup failure');
  await assert.rejects(stat(diagnostic.ownedDirectory),{code:'ENOENT'});
 });

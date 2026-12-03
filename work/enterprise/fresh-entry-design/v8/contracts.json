@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "purpose": "PROPOSED_V8_DESIGN_NOT_APPROVAL",
+  "status": "REQUIRES_CURRENT_INDEPENDENT_DESIGN_REVIEW",
+  "scope": {
+    "revision": 7,
+    "issues": 231,
+    "leaves": 202,
+    "parents": 29,
+    "businessUseCases": 133,
+    "acceptanceCriteria": 773,
+    "includedGithubIssues": 22,
+    "batches": 70,
+    "nominalSteps": 152,
+    "repairSteps": 80,
+    "handoffSteps": 4,
+    "maxSteps": 236
+  },
+  "capacity": {
+    "reservationPolicyVersion": 2,
+    "activeLimitBytes": 21474836480,
+    "engineeringHardBytes": 671088640,
+    "exportReservationBytes": 134217728,
+    "minimumFixtureFreeBytes": 134217728,
+    "concurrentRuntimeCopies": 1,
+    "oldExportsRemainCharged": true,
+    "newEnforcementDescriptorSchema": 4,
+    "smallerForecastRequiresActualWriteEnforcementAndFullCalibration": true,
+    "additionalPhysicalRetentionLimitBytes": 47244640256,
+    "payloadPerOccurrenceBytes": 134217728,
+    "sourceRuntimeLifetimeBytes": 8589934592,
+    "providerEngineSessionLifetimeBytes": 4294967296,
+    "metadataLifetimeBytes": 1073741824,
+    "diagnosticFramingLifetimeBytes": 1610612736,
+    "providerAttemptsPerOccurrence": 8,
+    "publicProviderBytesPerOccurrence": 16777216,
+    "producingGatesPerOccurrence": 1,
+    "receiptsPerProducingGate": 71
+  },
+  "review": {
+    "engineeringAttestationSchema": 4,
+    "runtimeBindings": ["reviewExecution", "targetExecution"],
+    "requiresBothActualResponsePhases": true,
+    "requiresDistinctProviderSession": true,
+    "requiresPostReportTerminalVerification": true,
+    "requiresCurrentFrozenQualification": true,
+    "currentApproval": null
+  },
+  "transition": {
+    "engineeringInitializesFormalProgress": false,
+    "formalB00IsEngineeringApprovalPrerequisite": false,
+    "engineeringCalibrationIsRequired": true,
+    "getSnapshotIsAtomicAdmission": false,
+    "publicAdmission": "POST /api/fresh-project-launches",
+    "productionAuthorityPositiveCheck": "AFTER_CURRENT_TERMINAL_REVIEW_READBACK_BEFORE_REGULAR_LAUNCH",
+    "testAuthorityAdapterIsProductionProof": false,
+    "separateRegularArchitectureAndReviewRequired": true,
+    "archiveExecutionRequiresExactReviewedManifest": true,
+    "eligibleArchiveBytesCurrentlyConfirmed": 0,
+    "downstreamRequirementsMayBeDropped": false,
+    "currentEnterpriseApprovals": []
+  },
+  "hostQualification": {
+    "request": "NEW_UNIQUE_V8_REQUEST_AFTER_IMPLEMENTATION_AND_SERIAL_REGRESSION",
+    "ready": false,
+    "allowedSupplementalCases": ["fresh-capacity", "legacy-capacity", "volume-cleanup"],
+    "preserveOriginalSkips": true,
+    "sourceFrozenUntilTerminalReadback": true
+  }
+}

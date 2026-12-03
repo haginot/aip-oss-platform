@@ -7,12 +7,11 @@ import {resolve,dirname,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {hash,inputs,snapshot} from './evidence.mjs';
 import {auditCurrent} from '../release/current-input-audit.mjs';
-export function materialize(root,target,manifest) {
-  for(const p of ['work','.takt']) mkdirSync(resolve(target,p),{recursive:true});
-  for(const e of manifest.entries) {const to=resolve(target,e.path);mkdirSync(dirname(to),{recursive:true});cpSync(resolve(root,e.path),to);}
-  assert.deepEqual(inputs(target),manifest,'materialized input mismatch');
-}
+import {materialize} from './materialize-inputs.mjs';
+export {materialize} from './materialize-inputs.mjs';
 export function baseline(root,output) {
+  if(JSON.parse(readFileSync(resolve(root,'work/enterprise/plan.json'))).entryMode==='fresh-project')
+    return import('./fresh-baseline.mjs').then(({freshBaseline})=>freshBaseline(root,output));
   const before=inputs(root),plan=JSON.parse(readFileSync(resolve(root,'work/enterprise/plan.json')));
   const protectedBefore=snapshot(root,plan.protectedFiles.map(p=>p.path));
   for(const p of plan.protectedFiles) assert.equal(protectedBefore.entries.find(e=>e.path===p.path).sha256,p.sha256,'protected baseline changed');
@@ -49,6 +48,6 @@ export function baseline(root,output) {
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
   const root=resolve(import.meta.dirname,'../..'),output=process.env.ENTERPRISE_SUITE_OUTPUT??resolve(root,`evidence/enterprise/baseline/${Date.now()}`);
-  try {baseline(root,output);const names=['original-AC-001-through-009','all-original-failed-regressions-retained','fresh-all-stage-receipts','protected-files-byte-identical','materialized-input-equals-current-checkout-before-and-after'];console.log('TAP version 13');names.forEach((n,i)=>console.log(`ok ${i+1} - ${n}`));console.log(`1..5\n# tests 5\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0`);}
+  try {await baseline(root,output);const names=['original-AC-001-through-009','all-original-failed-regressions-retained','fresh-all-stage-receipts','protected-files-byte-identical','materialized-input-equals-current-checkout-before-and-after'];console.log('TAP version 13');names.forEach((n,i)=>console.log(`ok ${i+1} - ${n}`));console.log(`1..5\n# tests 5\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0`);}
   catch(error){console.error(error.stack);process.exitCode=1;}
 }

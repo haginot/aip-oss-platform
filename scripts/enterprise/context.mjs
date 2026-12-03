@@ -1,7 +1,7 @@
 // Read-only adapter to TAKT's orchestrator-owned registry, bundle and session store.
 // No product progress field or caller-supplied run/session ID is authoritative.
 import assert from 'node:assert/strict';
-import {readFileSync,readdirSync,realpathSync,lstatSync} from 'node:fs';
+import {readFileSync,readdirSync,realpathSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,relative} from 'node:path';
 import {parse} from 'yaml';
 import {getGlobalConfigDir} from '../../node_modules/takt/dist/infra/config/paths.js';
@@ -12,7 +12,9 @@ import {loadWorkflowExecutionBundle} from '../../node_modules/takt/dist/features
 import {loadPersonaSessions,loadWorktreeSessions,resolvePersonaSessionId,getPersonaSessionsPath,getWorktreeSessionPath} from '../../node_modules/takt/dist/infra/config/project/sessionStore.js';
 import {confined,hash,snapshot} from './evidence.mjs';
 
+import {buildSessionKey} from '../../node_modules/takt/dist/core/workflow/session-key.js';
 import {runtimeIdentity} from './runtime.mjs';
+import {decodeRuntimeRecord} from '../native-controls/runtime-record.mjs';
 const json=path=>JSON.parse(readFileSync(path));
 export async function currentContext(root,{requireSession=true,historicalRunSlug}={}) {
  root=realpathSync(root);
@@ -53,7 +55,27 @@ export async function currentContext(root,{requireSession=true,historicalRunSlug
    ?loadWorktreeSessions(root,root,start.provider,paths.sessionsDirectory)
    :loadPersonaSessions(root,start.provider,paths.sessionsDirectory);
  const sessionPath=task.worktree?getWorktreeSessionPath(root,root,paths.sessionsDirectory):getPersonaSessionsPath(root,paths.sessionsDirectory);
- const sessionKey=JSON.stringify([step.sessionKey??step.session_key,start.provider,start.model]);
+ const phaseResponses=existsSync(paths.eventsDirectory)?readdirSync(paths.eventsDirectory).filter(n=>/^phase-[a-f0-9]{64}\.json$/.test(n))
+   .map(n=>json(resolve(paths.eventsDirectory,n))).filter(r=>r.runSlug===(historicalRunSlug??task.runId)):[];
+ // Read the independent worker record, not an execution ID asserted by a phase
+ // or by the caller. Ambiguous restarted executions require explicit recovery.
+ let execution;
+ if(phaseResponses.length){
+   const workers=readdirSync(paths.eventsDirectory).filter(n=>/^runtime-[a-f0-9-]+\.json$/.test(n))
+     .map(n=>({raw:readFileSync(resolve(paths.eventsDirectory,n)),name:n}))
+     .map(e=>({...e,value:decodeRuntimeRecord(JSON.parse(e.raw))}))
+     .filter(e=>e.value.runId===(historicalRunSlug??task.runId));
+   assert.equal(workers.length,1,'ambiguous or missing engine execution');
+   const {value:w,raw}=workers[0];
+   assert.equal(w.purpose,'CENTRAL_EXECUTION_RUNTIME');
+   assert.equal(w.stateId,registered.stateId);assert.equal(w.taskId,task.taskId);
+   assert.equal(w.project,root);assert.equal(realpathSync(w.global),realpathSync(global));
+   if(!historicalRunSlug){assert.equal(w.executionId,task.activeExecution.executionId);assert.equal(w.generation,task.generation);assert.equal(w.pid,task.activeExecution.pid);}
+   execution={executionId:w.executionId,stateId:w.stateId,runSlug:w.runId,taskId:w.taskId,generation:w.generation,
+     pid:w.pid,processIdentity:w.processIdentity,runtimeDigest:hash(JSON.stringify(w.runtime)),recordSha256:hash(raw)};
+ }
+ const phaseKey=phaseResponses.find(r=>r.step===start.step&&r.iteration===start.iteration&&r.phase===1)?.sessionKey;
+ const sessionKey=phaseKey??buildSessionKey(step,{provider:start.provider,model:start.model,mcpServerIdentity:start.mcpServerIdentity});
  const providerSessionId=resolvePersonaSessionId(sessions,sessionKey,start.provider);
  if(requireSession) assert.ok(providerSessionId,'context provider session unavailable');
  const builderSessions=[...new Set(Object.entries(sessions).filter(([k])=>/enterprise-(builder|release)/.test(k)).map(([,v])=>v))].sort();
@@ -61,8 +83,10 @@ export async function currentContext(root,{requireSession=true,historicalRunSlug
    workflow:meta.workflow,workflowRef,logPath,reportDirectory:run.reportsAbs,sessionPath,
    bundleDigest:snapshot(run.runRootAbs,['workflow-bundle']).digest,runtime:runtimeIdentity(root)};
  return {identity,step:start.step,iteration:start.iteration,providerSessionId,builderSessions,
+   ...(phaseResponses.length?{terminal:{runStatus:meta.status,taskStatus:task.status}}:{}),
+   ...(phaseResponses.length?{phaseResponses,execution}:{}),
    sessionKey:step.sessionKey??step.session_key,stepDefinition:step,start,records,sessions,steps:bundle.rootWorkflow.steps,
    // Rechecked at the end, including mutable orchestrator authority, not just product inputs.
    authority:{meta:hash(readFileSync(run.metaAbs)),tasks:hash(readFileSync(paths.tasksFile)),
-     log:hash(readFileSync(logPath)),sessions:hash(readFileSync(sessionPath))}};
+     log:hash(readFileSync(logPath)),sessions:existsSync(sessionPath)?hash(readFileSync(sessionPath)):null}};
 }

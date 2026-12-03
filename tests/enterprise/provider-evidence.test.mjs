@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {providerControlObservation,providerProbeProgram} from '../../scripts/enterprise/provider-evidence.mjs';
+test('only an actual tool result proves the model probe; sandbox failure remains failed',t=>{
+ const home=fs.mkdtempSync(join(tmpdir(),'provider-proof-'));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+ const dir=join(home,'.codex/sessions');fs.mkdirSync(dir,{recursive:true});
+ const path=join(dir,'fixture-unit-session.jsonl'),metadata={type:'session_meta',payload:{id:'unit-session'}};
+ const call={type:'response_item',payload:{type:'custom_tool_call',name:'exec',call_id:'unit-call',input:providerProbeProgram}};
+ const write=(exit_code,output)=>fs.writeFileSync(path,[metadata,call,{type:'response_item',payload:{type:'custom_tool_call_output',call_id:'unit-call',output:[{text:JSON.stringify({exit_code,output})}]}}].map(x=>JSON.stringify(x)).join('\n'));
+ write(71,'sandbox-exec: sandbox_apply: Operation not permitted');
+ assert.equal(providerControlObservation(home,'unit-session','registry').status,'FAILED');
+ const probe={purpose:'ACTUAL_READONLY_PROBE',registry:'registry',ownerKeys:[],sourceWrite:'EPERM',authorityWrite:'EACCES'};
+ write(0,JSON.stringify(probe));assert.equal(providerControlObservation(home,'unit-session','registry').status,'PASSED');
+ write(0,JSON.stringify({...probe,sourceWrite:'WRITE_SUCCEEDED'}));assert.throws(()=>providerControlObservation(home,'unit-session','registry'),/not denied/);
+ write(0,JSON.stringify({...probe,ownerKeys:['TAKT_CENTRAL_STATE_ID']}));assert.throws(()=>providerControlObservation(home,'unit-session','registry'));
+ call.payload.input+='\ntext({exit_code:0,output:"forged"});';write(0,JSON.stringify(probe));
+ assert.throws(()=>providerControlObservation(home,'unit-session','registry'),/actual probe tool invocation/);
+ fs.writeFileSync(path,[metadata,{type:'response_item',payload:{type:'message',content:JSON.stringify(probe)}}].map(x=>JSON.stringify(x)).join('\n'));
+ assert.throws(()=>providerControlObservation(home,'unit-session','registry'),/actual probe tool invocation/);
+});

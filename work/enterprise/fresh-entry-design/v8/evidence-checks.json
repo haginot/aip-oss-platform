@@ -1,0 +1,763 @@
+{
+  "purpose": "V8_DESIGN_OBSERVATIONS_NOT_APPROVAL",
+  "v6Index": {
+    "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-review-index.json",
+    "bytes": 6273,
+    "sha256": "10ef4f2bca41cdb0125fe2b415539b10a65d918ab99c6a871d05bd1d487f21ec"
+  },
+  "v6VerifiedProofs": 20,
+  "supplements": [
+    {
+      "result": {
+        "purpose": "OPERATOR_HOST_OBSERVATION_NOT_APPROVAL_OR_ENTERPRISE_ACCEPTANCE",
+        "startedAt": "2026-11-13T04:54:25.071513+00:00",
+        "finishedAt": "2026-11-13T04:54:26.596216+00:00",
+        "argv": [
+          "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+          "--test",
+          "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-host/tests/native-controls/volume.test.mjs"
+        ],
+        "exitCode": 0,
+        "boundInputs": 517,
+        "codeAndTestInputsUnchanged": true,
+        "changedInputs": [],
+        "fixtureLeaseRemaining": false,
+        "tapSha256": "4ca7bf0acfc71418d2e06bc12e3571a6254d01720b82eeafa7263858292033f9",
+        "scope": "As explicitly recorded by input manifest; work notes/generated evidence excluded, so not full formal release qualification"
+      },
+      "tap": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-r1.tap",
+        "bytes": 4636,
+        "sha256": "4ca7bf0acfc71418d2e06bc12e3571a6254d01720b82eeafa7263858292033f9"
+      },
+      "summary": {
+        "tests": [
+          "9"
+        ],
+        "pass": [
+          "9"
+        ],
+        "fail": [
+          "0"
+        ],
+        "skipped": [
+          "0"
+        ]
+      }
+    },
+    {
+      "result": {
+        "purpose": "OPERATOR_HOST_OBSERVATION_NOT_APPROVAL_OR_ENTERPRISE_ACCEPTANCE",
+        "startedAt": "2026-11-13T04:54:47.550449+00:00",
+        "finishedAt": "2026-11-13T04:55:05.957846+00:00",
+        "argv": [
+          "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node",
+          "--test",
+          "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-volume-host/legacy-capacity.test.mjs"
+        ],
+        "exitCode": 0,
+        "boundInputs": 517,
+        "codeAndTestInputsUnchanged": true,
+        "changedInputs": [],
+        "fixtureLeaseRemaining": false,
+        "tapSha256": "617323af1bd8fe2dac2eb3feed1b01689ffa495a6a8e97cb25164557b2a14be6",
+        "scope": "As explicitly recorded by input manifest; work notes/generated evidence excluded, so not full formal release qualification"
+      },
+      "tap": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-legacy-capacity-r1.tap",
+        "bytes": 688,
+        "sha256": "617323af1bd8fe2dac2eb3feed1b01689ffa495a6a8e97cb25164557b2a14be6"
+      },
+      "summary": {
+        "tests": [
+          "1"
+        ],
+        "pass": [
+          "1"
+        ],
+        "fail": [
+          "0"
+        ],
+        "skipped": [
+          "0"
+        ]
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "archive": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/run-evidence.tar.gz",
+        "bytes": 4329024,
+        "sha256": "824ce1bc07e1d598f48dd66706eb2e03492779fae73c11c8ef3713cd1c266907"
+      },
+      "operatorResult": {
+        "time": "2026-11-13T08:53:37.087Z",
+        "baseline": "c05645680dab7854d6940392edbec1260721b3a7",
+        "exit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cancel": "240 minute deadline",
+        "capacityBytes": 805265408,
+        "patchSha256": "590f59d1c2e9bd778c9695b5ac621527660b2e362be3a0571d2ee708357ac0b5",
+        "evidenceSha256": "824ce1bc07e1d598f48dd66706eb2e03492779fae73c11c8ef3713cd1c266907",
+        "formalEnterpriseAcceptance": false,
+        "sourceUnmodified": true,
+        "status": "failed",
+        "error": "240 minute deadline",
+        "cleanup": "complete"
+      },
+      "records": [
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/meta.json",
+          "bytes": 25921,
+          "sha256": "c42f48e32ebd40ddd3294b058f99b690983d40fcc7f3904ec0abf888a0ff02ed",
+          "meta": {
+            "workflow": "fresh-enterprise-entry-repair",
+            "runSlug": "20261113045321-0d46232f",
+            "status": "running",
+            "currentStep": "implement-entry",
+            "currentIteration": 28,
+            "phase": 1
+          }
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/fresh-entry-architecture.md",
+          "bytes": 8895,
+          "sha256": "2b89f6856ecf935af7fe9d9c78474b1a5e86a9af8b3f9a2166c7156ec85be728",
+          "report": "# design-entry-scope\n\n## Verdict and exact scope\n\n**独立設計レビューへ提出可能。起動承認・実装承認・正式enterprise承認ではありません。**\n\n今回のrun `20261113045321-0d46232f`に対する設計成果物を作成しました。\n\n- [ARCHITECTURE.md](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/ARCHITECTURE.md)：対象範囲、承認順序、初期化・runtime・移行境界。\n- [CONTRACTS.md](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/CONTRACTS.md)：版付き契約、実装箇所、正常系・敵対的検証。\n- [QUALIFICATION.md](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/QUALIFICATION.md)：実ホスト補完証拠の適用条件と最終固定入力での検証手順。\n- [CAPACITY.md](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/CAPACITY.md)：容量予約、保存予測、quiescent archival、detach後の移行。\n\nrevision 7の**231件・202 leaves・29 parents・133業務ユースケース・773 AC・70バッチ**を維持します。41追加項目にはENT-2600〜2618を含み、GitHub 22件は管理項目との重複として扱います。有限予算は152通常＋80修復＋4引継ぎ＝236ステップです。\n\nengineering承認の対象はentry/runtime/retentionの起動基盤です。**正式B00をengineering承認の前提にしません。** 順序は、今回の独立設計レビュー、実装、独立実装レビュー、証拠exportと独立readback、engineering domainのdetach、別のregular lifecycleの登録・起動、そのrun自身のarchitecture/review、build-foundationによる初期化です。\n\n全231件の実装・独立レビュー・条件分岐・GitHub同期義務は残します。未実装の後続処理を実行可能・完了として選択させず、明示的に拒否する契約です。\n\n## Source and evidence hashes\n\n[レビュー入力一覧](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/review-inventory.json)は1,556ファイルを記録し、作業終了前に再照合しました。これは設計レビュー用一覧であり、launch authorityや完成した実行依存manifestではありません。\n\n| 対象 | SHA256 |\n|---|---|\n| レビュー入力一覧 | `2b582d7f62ffd8dd595bd5cac1e71237905a20538cec4a8ece2976bedf1f9c05` |\n| 正式snapshot manifest | `bbf3717cb5f40b904a42492e7bd8e3639271e8b8b6eff032a4d8d908d26e461c` |\n| 今回のARCHITECTURE.md | `5a97cac057a44a004794008d0d1e9d534eb7abeb3e15ecfadf99fe19e4ea33f3` |\n| ENTERPRISE_MISSION_ORDER.md | `060b6c526c2d7ece5c5338be5908418118446d977bc9554a471aa995dd9808ab` |\n| OPERATOR_HOST_RESULTS.md | `02c0297147491de474e215cc1e282214c44dc24416cfeee1a554d44d3554bf38` |\n| 実行中patched runtime | `be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e` |\n| 独立したunmodified upstream | `a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8` |\n| r5 provider証拠archive | `da0a17d77644020e61d7678c2d8f258e5e1993ed3ccdc91106f46f553cfdf0a0` |\n\n作業中に更新されたOPERATOR_HOST_RESULTSとv6索引は、更新後の内容を確認しました。変更前の入力を固定済みとは扱っていません。\n\n## Actual checks\n\nsnapshot全246ファイル、現行231本文、旧190本文、GitHub 22本文をプログラムで読み取り、ハッシュと投影内容を照合しました。AC本文、親子関係、依存、既存試験契約、leaf配置を確認しています。これは業務実装の受入ではありません。\n\nNode 22.23.3による以下の検査は成功しました。\n\n- `scripts/enterprise/fresh-plan.mjs check`：231件・773 AC・70バッチ・236ステップ。\n- `work/enterprise/fresh-entry-design/check-design-contracts.mjs`：既存56設計シナリオ。\n- 実TAKT 0.71.0の`workflow doctor`：次期`enterprise-lifecycle.yaml`のコンパイル。\n\nactual central workerのruntime記録を復号し、実ファイルから再計算したidentityとの一致を確認しました。対象はpatched packageの15,229 entries、387の宣言済み依存ツリー、Node、managed SDKです。owned HOMEの`.takt`は同じ実global registryを指していました。ただし、全コマンド・動的依存の固定完了を意味しません。\n\n実ホスト証拠は次のように区別して検証しました。\n\n| 証拠 | 確認結果と限界 |\n|---|---|\n| v5 r3 | 元のfull HTTP容量試験が1/1成功。45,088,768 filler bytesで実ENOSPC、その後の回復を確認。 |\n| v5 r4 | 29 tests、26 passed、0 failed、3 skipped。skipをpassへ変更しない。 |\n| v5 r5 | 1/1成功。実providerの両応答phase、tool exit 0、source/authority書込みEPERM、central owner keys不在を確認。archive全26ファイルをreadback。 |\n| v6 volume | 9/9成功。実imageのcallback失敗時cleanupを確認。 |\n| v6 legacy capacity | 元のlegacy試験本文を保持したhost harnessで1/1成功。r3とは別の回帰境界。 |\n\nv5索引21件、v6索引20件と追加cleanup記録をハッシュ照合しました。r3/r4/r5のnative系36入力は現行と一致しましたが、非native入力には変更があります。これらを現行候補全体の合格証拠とは扱いません。\n\nr5の実session設定にはAstra/highと`serviceTier ultrafast`が記録されています。これは設定証拠であり、server-selection parserのUNKNOWNや遅延保証を置き換えません。\n\n保護対象2ファイルを現checkout・旧project双方で照合し、旧authorityの4アンカーも一致しました。詳細は[audit.json](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/audit.json)、[supplemental.json](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/supplemental.json)、[runtime-observation.json](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-design/prospective/runtime-observation.json)に記録しています。\n\n## Blocking findings\n\n実コードに基づくPE-01〜10を設計に記載しました。\n\n| ID | 起動前に解決すべき事項 |\n|---|---|\n| PE-01 | B00前提表示とskip総数ゼロ判定を、独立レビュー済みの証拠順序・限定補完契約へ変更する。 |\n| PE-02 | 元volumeのdetach後も、正確なsource・承認・phase記録を検証できる読取り経路を実装する。 |\n| PE-03 | 3別mount必須・固定残件数から、stage別の原子的容量予約へ変更する。 |\n| PE-04 | calibrationの実コマンド・出力完全性・入力と、保存上限の根拠を認証する。 |\n| PE-05 | authored sourceと生成証拠の境界を精密化し、証拠の再帰的複製を防ぐ。 |\n| PE-06 | 実際に必要な実行ファイル・SDK・コマンド依存を固定、検証する。 |\n| PE-07 | phase、executionId、worker、独立session、terminal gateを一貫して照合する。 |\n| PE-08 | public prepareからofficial HTTP起動までの実統合検証を補う。 |\n| PE-09 | 未実装の後続処理を選択・公開前に拒否する。 |\n| PE-10 | disposable fixture削除前の所有権・process identity・quiescence確認を強化する。 |\n\n20 GiB上限に対する記録済み容量観測は、retained 20,578,181,120 bytes＋engineering予約805,306,368 bytes＋export予約83,886,080 bytesで、未予約余地は7,462,912 bytesでした。これは時点観測であり、将来の容量保証ではありません。\n\n追加archivalの正確な対象、writer quiescence、参照安全性、最終物理容量予測は未確認です。128 MiB reserve、逐次runtime-copy試験、失敗証拠の保存を維持します。OS全体や無関係な実行ファイルの封印は要求しません。\n\n## Remaining work\n\nこのrunの`review-entry-scope`で、以下を明示的に判断する必要があります。\n\n1. engineering milestoneと正式B00の承認順序。\n2. r4の3件のskipに対する、ケース限定の実ホスト補完方針。\n3. 実際の必要依存に限定した実行境界。\n4. detach後の証拠検証とstage別容量予約。\n5. 全231件を保持する後続処理の拒否条件。\n\n設計承認後、PE-01〜10を実装し、最終固定入力に対する回帰・native/provider・host補完試験と独立実装レビューを行います。関連入力が変わった証拠は再実行が必要です。過去の失敗・skip・別試験の成功はそれぞれ保存します。\n\n正式enterprise初期化、旧authority変更、archival移動、GitHub closureは実施していません。正式B00以降、ENT-201の実API AC-01〜04とbrowser受入、条件付き後続処理、全件同期は未完了です。"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/fresh-entry-implementation.md",
+          "bytes": 5889,
+          "sha256": "96f5e7d5f13ee50ed0eb10066d832fe9d614491a412dff32d91dcea342d01b69",
+          "report": "# implement-entry\n\n## Verdict and exact scope\n\n**NOT READY — 容量ledgerの履歴上限と、不正な予約要求の書込み前検査を修正しました。通常enterprise runの起動は未完成です。**\n\n変更は3ファイルです。\n\n- 既存の4,096操作上限を超える次状態の生成を拒否。\n- 上限到達後も、同一nonce・同一内容の応答再確認を維持。\n- 操作と16 MiB保存上限をwriter開始前に検査し、ロック取得後にも再検査。\n- 不正な世代・nonce・stage・容量・保存サイズを、保存済みbytesやロック記録を変更せず拒否。\n- writer取得後の不確実な失敗では、既存のロック保持・復旧条件を維持。\n\n実装は[capacity-ledger.mjs](/private/tmp/aip-fresh-WknXrH/v/write/repo/scripts/enterprise/capacity-ledger.mjs)、試験は[capacity-ledger.test.mjs](/private/tmp/aip-fresh-WknXrH/v/write/repo/tests/enterprise/capacity-ledger.test.mjs)、記録は[PROSPECTIVE_STATUS.md](/private/tmp/aip-fresh-WknXrH/v/write/repo/work/enterprise/fresh-entry-implementation/PROSPECTIVE_STATUS.md)です。\n\n全231件・773 AC・70 batches・236ステップを維持しています。正式enterprise初期化、承認移植、GitHub更新、git add／commit／push、凍結workflow・sealed runtime・保護原本の変更は行っていません。\n\n## Source and evidence hashes\n\n最終1,262ファイルは、回帰前の固定入力および可逆差分から復元した内容と一致しました。保存差分は36,411 bytesです。\n\n| 対象 | SHA-256 |\n|---|---|\n| 最終source manifest | `378396efef56c5d77afa739e4eb215037b7c803cae344b40c871e0246068c336` |\n| source差分 | `991dcd09c34924be0c3f1141368d786247fc567bfc8ea88ea58b426bd946a9c8` |\n| 実行runtime全体 | `9db53d69199fd93434ebcfe34de14d7c4b89bf36bea2bd43e7c09cb0b099e4fc` |\n| 未変更upstream | `a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8` |\n| 証拠index | `545e0b7691d92cfa33f1d2c2852ce019bed13f3be94fe2ead838197c777f2f4e` |\n\n出典：[source差分](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-source-delta.json)、[証拠index・再現コマンド](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-evidence-index.json)、[最終照合結果](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-final-verification.json)。\n\n## Actual checks\n\n**固定入力の限定回帰：35ファイル、405 PASS・0 FAIL・0 SKIP、exit 0。** Node 22.23.3、`--test-concurrency=1`で実行しました。\n\n- 4,095→4,096操作の正常遷移、4,097件目の拒否、上限到達後の正確な応答再確認を検証。\n- 実ファイル上で、不正要求の無変更拒否と、その後の正常な予約を検証。\n- 既存の並行予約、SIGKILL後の復旧、履歴改変拒否、退役証拠、独立review条件、準備・compiler・process cleanupを検証。\n\n[最終TAP](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-final-regression-r2.tap) SHA-256：\n`0091a4b3483406f539585999562cf337e4a8542844f7743114c41f08a55c3e25`\n\n修正前の[0 PASS・6 FAIL](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-ledger-before.tap)を保存しています。修正後の関連3ファイルは[40 PASS・0 FAIL・0 SKIP](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-ledger-r1.tap)でした。\n\n4,096操作の境界試験は、完全なhash chainをメモリ上で構成し、公開APIで全履歴を検証しています。4,096世代を実際に保存した容量試験ではありません。\n\n[scope検査](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-scope.json)は231件・202 leaves・773 AC・133業務・70 batches・236ステップを確認しました。[ホスト読戻し](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-host-readback.json)ではv5索引21証拠、r5 archive内26ファイル、r3展開後bytesのhashが一致しました。過去の成功・失敗・r4の3 SKIPは別結果として保持しています。\n\nこれらは全B00 calibration、通常runの実起動、現在の独立承認を証明しません。\n\n## Blocking findings\n\n1. **公開起動：** 登録・task送信の原子的な排他、実serverの資格付け、deployment descriptor、terminal review／operator anchor、公開経路全体の統合検証が未完了です。\n2. **長期容量：** provider・artifact・metadataの実効上限、安全な移設・予約解放、退役適格性、全run容量予測、ledger全体の差替えを検出する外部anchorが未完成です。今回の上限検査は、長期の保存量や継続可能性を保証しません。\n3. **実行境界：** 最終候補の実行依存の資格付けと、分離した子孫processの追跡保証が残ります。\n4. **最終検証：** 全B00 suiteによるengineering calibration、最終native／provider／browser検証、独立実装レビューは未完了です。\n\n[起動検査](/private/tmp/aip-fresh-WknXrH/v/write/checks/i27-bootstrap-inspect.json)は`BLOCKED_NOT_IMPLEMENTED`です。最終照合時の空き容量は**338,956,288 bytes**でした。\n\n## Remaining work\n\n公開起動・全run容量制御・退役／移設・外部anchorを完成させ、固定候補の全体calibrationと実central workerまでの公開経路を検証する必要があります。128 MiB予備と20 GiB総量上限は維持します。履歴上限に達したledgerを削除・初期化して継続する手順はありません。\n\n**成功確認済みの通常run起動手順はまだありません。** engineeringの独立承認、正確なexport/readback、quiescence・detach、容量入場検査の後、別の通常run自身のarchitecture／reviewを経て正式B00へ進む必要があります。正式B00の受入をengineering承認の前提にはしません。\n\n全231件の業務実装・独立batch review・条件付き処理・GitHub同期は未完了です。"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/fresh-entry-architecture-review.md",
+          "bytes": 11476,
+          "sha256": "219eb4a039100c58871fb9d7c5257c3da359e54364ba98430d4fd9cfdbe00618",
+          "report": "# review-entry-scope\n\n## Verdict and exact scope\n\n**APPROVE — 今回の設計に沿ったengineering実装への移行を承認します。現行実装の合格、通常runの起動、正式B00の承認ではありません。**\n\n対象は`work/enterprise/fresh-entry-design/prospective/`のARCHITECTURE・CONTRACTS・QUALIFICATION・CAPACITYです。設計工程への差戻しを必要とするblocking findingはありません。後述の起動阻害事項を`implement-entry`で解消し、別の`review-entry`で検証してください。\n\n承認する境界は次のとおりです。\n\n- engineering実装・独立レビュー → 正確なexport/readback・quiescence・detach → 容量入場検査 → **別の通常run自身のarchitecture/review** → 正式B00 → 別のbatch review → B01以降。\n- 正式B00をengineering承認の前提にしません。engineering calibrationは正式受入と区別します。\n- 全231件・202 leaves・773 AC・133業務・70 batchesを維持します。GitHub 22件は内数です。\n- 152通常＋80修復＋4引継ぎ＝236ステップを有限予算とします。実消費、残レビュー、checkpointを入場時に計算する実装が必要です。\n- 後続業務・条件付き学習・最終同期は明示的に未完了として保持できます。ただし、未実装の操作を実行可能として選択したり、完了扱いしたりできません。\n- 実行依存の検証対象は実際に必要なsource、runtime、SDK、設定済み実行ファイル、gate依存です。無関係な実行ファイルやOS全体の封印は要求しません。\n\n## Source and evidence hashes\n\nPhase 1のレビュー終了前に、`prospective/review-inventory.json`の1,556ファイルを再照合し、一致を確認しました。\n\n| 対象 | SHA-256 |\n|---|---|\n| レビュー入力一覧 | `2b582d7f62ffd8dd595bd5cac1e71237905a20538cec4a8ece2976bedf1f9c05` |\n| prospective/ARCHITECTURE.md | `5a97cac057a44a004794008d0d1e9d534eb7abeb3e15ecfadf99fe19e4ea33f3` |\n| prospective/CONTRACTS.md | `7e306109c4251a5e819e8ec475b2a7afeab0968b48ee4eb04b537b539bd9a461` |\n| prospective/QUALIFICATION.md | `31521727e35d8fd849671fdecb704244e83cf85ebe29676cf096765e7a151feb` |\n| prospective/CAPACITY.md | `8d30bbb66259587e17a8270f5acb278272bb0a7049749a84739e2b3ecff88ade` |\n| authoritative snapshot manifest | `bbf3717cb5f40b904a42492e7bd8e3639271e8b8b6eff032a4d8d908d26e461c` |\n| exact GitHub capture | `133d2b68c178f26f3edd94e370e1994b156ae9a6e9d250c557361991ab19f33b` |\n| 実行中patched package | `be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e` |\n| 独立したunmodified upstream | `a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8` |\n\n今回の設計はrun `20261113045321-0d46232f`、state `85920131-5bc4-47a5-90b1-b0b81e87e72d`に属します。設計者session `01a1d340-dae5-7a22-8f84-4c7a635d642a`の両phase、同一executionへの結合、Phase 2とcanonical reportの一致を確認しました。report hashは`2b89f6856ecf935af7fe9d9c78474b1a5e86a9af8b3f9a2166c7156ec85be728`です。\n\n本レビュー自身のsession/phase記録はPhase 1の検査時点では未完成でした。後続のauthority consumerが実際の完成記録を検証する必要があります。未確認のsession IDやphase記録を補いません。\n\n## Actual checks\n\n以下はPhase 1で実施した検査結果です。本レポート作成時には追加のファイル読取り・試験を実施していません。\n\n- authoritative snapshot全246ファイル、現行231本文、旧190本文、GitHub 22本文を全バイト読み込み、hash・AC・親子・依存・旧test contractを機械照合しました。共通190件の本文差分はENT-000のみでした。業務実装の受入を示す結果ではありません。\n- DELIVERY、BATCH_REVIEW、FINALIZATION、継続・context・approval・evidence・selection・初期化・runtime・容量関連コードを照合しました。\n- Node 22.23.3で`fresh-plan.mjs check`、56設計シナリオ、TAKT 0.71.0による次期workflowのdoctorが成功しました。選択した副作用のない3テストも3/3成功しました。全回帰試験は未実施です。\n- 実worker記録と再計算したruntime identityが一致しました。15,229 package entries、387依存ツリー、Node、managed SDKを確認しました。未収録の実コマンド依存まで検証した結果ではありません。\n- 旧plan/progress/index/selectionの4アンカーと保護対象2ファイルは一致しました。旧archiveの全payload再走査は未実施です。\n- 旧3ルートの実測合計は再び**20,537,905,152 bytes**でした。この値だけを全active容量とは扱いません。\n\nホスト証拠の索引・raw manifest・TAPも独立に照合しました。\n\n| 証拠 | 確認結果 |\n|---|---|\n| v5 full HTTP r3 | 1/1成功。45,088,768 filler bytesでENOSPC、失敗記録と後続復旧を確認 |\n| v5 all-native r4 | 26成功・0失敗・**3 skip**。skipは維持 |\n| v5 actual-provider r5 | 1/1成功。両phase、tool exit 0、source/authority EPERM、owner keys非伝播 |\n| v6 volume | 9/9成功。実imageのcallback failure cleanupを含む |\n| v6 legacy capacity | 1/1成功。元test bodyとの一致を、import/fixtureパス移設分を分離して確認 |\n\nv5索引21件、r5 archive全26ファイル、v6索引20件とcleanup参照のhash/readbackを確認しました。r5 archive hashは`da0a17d77644020e61d7678c2d8f258e5e1993ed3ccdc91106f46f553cfdf0a0`です。\n\nr5のUltrafastはallowlisted actual session settingsの証拠です。server選択解析や速度保証とは扱いません。\n\n**host補完はQUALIFICATION記載の次の3対応に限り認めます。**\n\n1. fresh runtime容量skip → v5 full HTTP r3。\n2. legacy HTTP容量skip → v6 legacy original-body proof。\n3. callback failure cleanup skip → v6実volume proof。\n\n最終候補との入力・runtime・実行依存の一致が必要です。元skipをPASSへ変更せず、補完証拠によるcoverageを別に記録してください。過去のfull fixture失敗、isolated成功、後続full fixture成功も別結果として保持します。現在の観測を候補全体の最終合格へ転用できません。\n\n## Blocking findings\n\n以下は**起動・実装合格に対するblocking**です。設計に修正方針が明記されているため、戻す工程はすべて`implement-entry`です。修正後は`review-entry`で再検証してください。\n\n| ID | 確認事実・再現方法 | 必須修正 |\n|---|---|---|\n| PE-01/02/07 | `scripts/enterprise/fresh-bootstrap.mjs:23`以降は旧projectを直接再読し、skip総数ゼロを要求します。また、実contextのメモリコピーで両phaseの`executionId`だけを変更しても、`actualSession`は同じsessionを返しました。後者は実施済みの無書込み反例です。 | schema 3の限定目的、元worker/execution・phase・terminal transitionの照合、信頼されたreadback anchor、detach後のportable readerを実装。単なるmap/hashをauthorityにしない。 |\n| PE-03/04 | `scripts/enterprise/retention.mjs:57`以降はengineering/export/hotの3別mountを必須とし、残件を常に5149とします。calibrationはstatusと列挙ファイルサイズの検査です。静的確認上、engineeringを退役させたREGULAR descriptorを受理できません。 | stage別の原子的予約ledger、親予約内suballocation、実detachによる退役、実suite/exit/完全出力に結合したcalibration、残ステップからの全run予測を実装。 |\n| PE-05 | `scripts/enterprise/fresh-inputs.mjs:15`は`evidence/`全体を除外し2ファイルだけ戻します。再現対象はscratch内の`evidence/unknown.mjs`追加前後のdigest比較です。この追加試験自体は未実施ですが、走査除外をコードで確認しました。一方、過去のwork配下proofは入力へ再収録されます。 | authored/outputの厳密な分類、未知入力拒否、content-addressed保存を実装。証拠を再帰的に埋め込まない。 |\n| PE-06 | `bootstrapExecutables`はNode/Python/shのみを固定します。`productTransaction`はPATHのpython3、他経路はmise/bash等を実行します。再現対象は必要な実行ファイルの解決先変更が各spawn前に拒否されるかです。 | 必要な実行ファイル・SDK・module解決・環境を具体的に固定して検証。無関係なOS全体へ対象を拡大しない。 |\n| PE-08/09 | `scripts/enterprise/verify.mjs:188`以降はcore batchのselection/progressを公開した後、実行側でsuite存在を確認します。現planにはENT-203等の欠落suiteがあります。再現対象は必要な前提が成立した隔離fixtureでの欠落suite選択です。既存private publication fixtureは完全なpublic起動経路の証明ではありません。 | 選択前の`BLOCKED_NOT_IMPLEMENTED`、完全なpublic prepare→公式HTTP→実central worker試験を追加。別runの正式B00を先取りしない。 |\n| PE-10 | native helperの削除前確認は直接childの終了と`ps`コマンド文字列中のpath検索です。完全なowner/group記録の検証ではありません。再現試験では、直接child終了後も所有groupが残る場合に削除を拒否させる必要があります。 | identity付き所有・group quiescenceと出力保全を削除条件にする。1-copy直列化、128 MiB reserve、元の>16 MiB assertionを維持。 |\n\n初期化の4成分・commit manifest・projection方式は設計として妥当です。ただし、完全な公開経路での正例、並行初期化、各publication境界のcrash、PID再利用、旧履歴拒否時の無変更、B00→独立review→B01について、最終入力での証明が残っています。\n\n## Remaining work\n\n容量上限は**21,474,836,480 bytes（20 GiB）**のままです。既存active記録、live hard capacity、外部export予約を重複なく合算してください。現engineeringのexport枠80 MiBと、将来のregular枠128 MiBを混同してはいけません。新たな768 MiB volumeの同時稼働は認めません。\n\n追加archivalは、対象ファイル一覧、完全なproducer quiescence、参照安全性、独立readback、rollbackピークを確認した後に限ります。旧`archive.py`はlookupでもlockを書き得るため再利用しません。同一filesystem内の移動を物理空き容量の増加と扱わないでください。必要量の退避適格性と全runの物理容量予測は未確認です。\n\n実装後は最終manifestを固定し、必要な全回帰、直列native、限定host補完、actual provider、公開bootstrapを検証して、今回runの独立`review-entry`へ渡してください。変更された関連入力の証拠は取り直し、古い失敗TAPを保持してください。\n\n**non-blocking（今回の設計実装への移行に対して）**なのは、明示的にguardされた後続業務、条件付きhardware/権利、最終GitHub同期の未完了です。全231件の義務は残ります。正式B00以降の受入、ENT-201 AC-01〜04の現在入力によるAPI/browser受入、全件完了は主張しません。\n\nソース、approval state、旧履歴の編集、正式初期化、Git操作、GitHub closureは実施していません。"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T083402Z",
+          "bytes": 6710,
+          "sha256": "042748b4e9f99e34254225143c98ba6ec012a9734791233d60624bb307cf6b77"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T062610Z",
+          "bytes": 5060,
+          "sha256": "f18b66c1394f09fd8dd0f871081488c356a42aaf57c6c6a844b4d5fed08c26f1"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T074443Z",
+          "bytes": 6044,
+          "sha256": "6552c89f769c95180c65028313b458fba04e6189548e3c137b9cc57e03282a95"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T075742Z",
+          "bytes": 6106,
+          "sha256": "378ee50997e84f10d5e560b4e09eabe0e1004ef6c23b6989cb65386c4876212b"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T060917Z",
+          "bytes": 4677,
+          "sha256": "5db93d25efeebf8a63c00c25e46fbf7df14f8dff43cef31860da80a2c4d3e977"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T084618Z",
+          "bytes": 6008,
+          "sha256": "c2a8f40423fb147aa6c424f3a79f921626d716c130617c37428d08dd556a045a"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T061512Z",
+          "bytes": 4113,
+          "sha256": "9129cc30a75a148345923cebd215755b3f13a1707e1c45e7a16487283e313da5"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T060537Z",
+          "bytes": 6461,
+          "sha256": "614d61d741b62aec595a736b677233b04537f7e22913daa43973d6f42e8f6077"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T060155Z",
+          "bytes": 10082,
+          "sha256": "8a1848a0ce0d53c8af52cc76a5bb7552f85d4e2db532642c5d245016ee7ec2f8"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T082639Z",
+          "bytes": 5868,
+          "sha256": "f03829812daed2dce779905e92a240edf1ad2684a2d3437774e631fee05450db"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T081157Z",
+          "bytes": 5992,
+          "sha256": "1198d9869bb9dbdf49f6201fb1ed974df64cc3cddda408436df233e84dfac69f"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T073115Z",
+          "bytes": 5971,
+          "sha256": "0b24d1c1b9a1316e999b51b92c26eac914d0dc27b913d717ba84f503541ea414"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T072323Z",
+          "bytes": 5762,
+          "sha256": "092564685eb4cf6eb0f154bd5d4c22ed06dc3b03339cffaf12bfcfaf86fdafec"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T060731Z",
+          "bytes": 4941,
+          "sha256": "9079998432539b02bd62daeaa2640c658a66a95e9100f92d1554271501d3cf89"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T064554Z",
+          "bytes": 5678,
+          "sha256": "1aa32fd33cdb5af2c1afd6d44950df7c6715999eb0732bd623adff765fc502f2"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T063851Z",
+          "bytes": 5082,
+          "sha256": "0e272bed5b5941b28a94c57ad0bbc826c3e541132732456c165c80f5cc2c0342"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T071420Z",
+          "bytes": 5595,
+          "sha256": "b25fcd3cb3ca78ac2a845ee5037bfbc03d6d91dc52962fd7189ddb26797ea683"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T065926Z",
+          "bytes": 5148,
+          "sha256": "1de2027be3be05149dcd29e850202ce52c36d6ee2f92a58dddf794cf4664fdfc"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T081853Z",
+          "bytes": 6096,
+          "sha256": "4ee45466756e1c56fd1609730cfdfe5b3b391b73cc1f13cb4f57c0daec5ed143"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T062027Z",
+          "bytes": 5118,
+          "sha256": "b050dec5dbb36e69fbe0cbb294ba91d69246463cd616ea19af5a946e939fbaaf"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T073752Z",
+          "bytes": 5859,
+          "sha256": "955bf786dbaddc918c0b317a64208c111bf9aff53d72e4506e3006b01c2be47b"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T080440Z",
+          "bytes": 5686,
+          "sha256": "c3b7eee14a6e73f278223a3a5ed508c356dae532912792530cd799d526ef6756"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T070618Z",
+          "bytes": 5980,
+          "sha256": "fd6620efed665fb45ab99db865e132d5ada86a28f01b412ad0d941dff3034caf"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/reports/.takt-report-internal/history/7e7ee886f1d4b5e6eeb7e12fba92f2d7c5f911cf0baba5552413e534168fd218/writer/fresh-entry-implementation.md.20261113T080158Z",
+          "bytes": 6690,
+          "sha256": "04e4adc574a71ed838f19590adc2ebd22eb0db8dc0be9253217835790204f443"
+        },
+        {
+          "path": "state/projects/85920131-5bc4-47a5-90b1-b0b81e87e72d/runs/20261113045321-0d46232f/logs/20261113-135324-pzdgt8.jsonl",
+          "bytes": 7572959,
+          "sha256": "f73bd9dac2768dbe044908a3150fb468ca0787b4f5a2cfba985f43af6f313423",
+          "starts": [
+            {
+              "step": "design-entry-scope",
+              "iteration": 1,
+              "timestamp": "2026-11-13T04:53:25.072Z"
+            },
+            {
+              "step": "review-entry-scope",
+              "iteration": 2,
+              "timestamp": "2026-11-13T05:01:06.649Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 3,
+              "timestamp": "2026-11-13T05:04:26.146Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 4,
+              "timestamp": "2026-11-13T05:20:40.846Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 5,
+              "timestamp": "2026-11-13T06:02:02.983Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 6,
+              "timestamp": "2026-11-13T06:05:44.050Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 7,
+              "timestamp": "2026-11-13T06:07:37.202Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 8,
+              "timestamp": "2026-11-13T06:09:27.469Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 9,
+              "timestamp": "2026-11-13T06:15:17.435Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 10,
+              "timestamp": "2026-11-13T06:20:33.178Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 11,
+              "timestamp": "2026-11-13T06:26:18.541Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 12,
+              "timestamp": "2026-11-13T06:38:57.563Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 13,
+              "timestamp": "2026-11-13T06:46:02.529Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 14,
+              "timestamp": "2026-11-13T06:59:32.434Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 15,
+              "timestamp": "2026-11-13T07:06:23.393Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 16,
+              "timestamp": "2026-11-13T07:14:26.314Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 17,
+              "timestamp": "2026-11-13T07:23:29.200Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 18,
+              "timestamp": "2026-11-13T07:31:22.632Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 19,
+              "timestamp": "2026-11-13T07:37:57.938Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 20,
+              "timestamp": "2026-11-13T07:44:51.622Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 21,
+              "timestamp": "2026-11-13T07:58:04.166Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 22,
+              "timestamp": "2026-11-13T08:02:21.004Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 23,
+              "timestamp": "2026-11-13T08:04:46.689Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 24,
+              "timestamp": "2026-11-13T08:12:03.054Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 25,
+              "timestamp": "2026-11-13T08:19:07.870Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 26,
+              "timestamp": "2026-11-13T08:26:45.578Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 27,
+              "timestamp": "2026-11-13T08:34:11.706Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 28,
+              "timestamp": "2026-11-13T08:46:23.987Z"
+            }
+          ],
+          "tail": [
+            {
+              "type": "phase_start",
+              "step": "implement-entry",
+              "iteration": 27,
+              "status": null
+            },
+            {
+              "type": "phase_judge_stage",
+              "step": "implement-entry",
+              "iteration": 27,
+              "status": "done"
+            },
+            {
+              "type": "phase_complete",
+              "step": "implement-entry",
+              "iteration": 27,
+              "status": "done"
+            },
+            {
+              "type": "step_complete",
+              "step": "implement-entry",
+              "iteration": 27,
+              "status": "done"
+            },
+            {
+              "type": "step_start",
+              "step": "implement-entry",
+              "iteration": 28,
+              "status": null
+            },
+            {
+              "type": "phase_start",
+              "step": "implement-entry",
+              "iteration": 28,
+              "status": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archive": {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7/run-evidence.tar.gz",
+        "bytes": 2339365,
+        "sha256": "8e55b6b904b74db4cfe7946deb6974fb4efdf331ee17334913d2369cb4623a30"
+      },
+      "operatorResult": {
+        "time": "2026-11-13T09:30:34.607Z",
+        "baseline": "f8a4a0a2cf320976c9d4e466ad1531b1e8e0e8b0",
+        "exit": {
+          "code": 1,
+          "signal": null
+        },
+        "capacityBytes": 671047680,
+        "patchSha256": "bd1cda27863f177d69db9b8f188ac78252b5555f89508a9c3805819fe73536a3",
+        "evidenceSha256": "8e55b6b904b74db4cfe7946deb6974fb4efdf331ee17334913d2369cb4623a30",
+        "taskResult": {
+          "time": "2026-11-13T09:30:31.558Z",
+          "taskId": "5e9dcb00-d9b2-4e42-9e6a-1d487ad810d1",
+          "status": "failed",
+          "runId": "20261113085403-99cfc866",
+          "runIds": [
+            "20261113085403-99cfc866"
+          ],
+          "failure": {
+            "code": "workflow_failed",
+            "message": "You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Nov 15th, 2026 9:02 AM.",
+            "at": "2026-11-13T09:30:30.783Z"
+          },
+          "formalEnterpriseAcceptance": false
+        },
+        "formalEnterpriseAcceptance": false,
+        "sourceUnmodified": true,
+        "status": "failed",
+        "error": "TAKT exited {\"code\":1,\"signal\":null}",
+        "cleanup": "complete"
+      },
+      "records": [
+        {
+          "path": "state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/meta.json",
+          "bytes": 29668,
+          "sha256": "62fa51946d7ca9bdb0c0a543239cfe905dd7680b77d0bdfa90b058c666d0c3ee",
+          "meta": {
+            "workflow": "fresh-enterprise-entry-repair",
+            "runSlug": "20261113085403-99cfc866",
+            "status": "failed",
+            "currentStep": "implement-entry",
+            "currentIteration": 3,
+            "phase": 1
+          }
+        },
+        {
+          "path": "state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/reports/fresh-entry-architecture.md",
+          "bytes": 8511,
+          "sha256": "c53803a5fc2703ac2ed1b792d020dac5057c85d210850016124de35552e787be",
+          "report": "# design-entry-scope\n\n## Verdict and exact scope\n\n**設計成果物は独立レビューへ引き渡せる状態です。今回の設計は未承認で、提案した修正の実装と正式enterprise初期化は行っていません。**\n\nrevision 7の231 issues、202 leaves、29 parents、133 business use cases、773 AC、70 batchesを維持しました。旧190件からの41追加にはENT-2600〜2618を含み、22 GitHub issuesは重複計上していません。全体予算は152通常＋80修復＋4引継ぎ＝236 stepsです。\n\n成果物は次のとおりです。\n\n- [ARCHITECTURE.md](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/ARCHITECTURE.md)：公開契約、原子的な起動受付、認可・冪等性・復旧、実行／レビュー境界\n- [CAPACITY.md](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/CAPACITY.md)：640 MiB＋128 MiBへの契約整合、全期間の容量制限、保管移行\n- [QUALIFICATION.md](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/QUALIFICATION.md)：凍結後の実機検証、SKIPの限定的な補完条件、通常ライフサイクルへの移行\n- [contracts.json](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/contracts.json)：機械可読の提案契約\n\n証拠の順序は、今回の独立設計レビュー→入口・runtime・容量制御の実装とengineering検証→独立実装レビュー→export・readback・detach・容量入場確認→別の通常enterprise lifecycleです。正式B00は、その通常run自身のarchitecture／独立レビュー後に限ります。これにより、engineeringで禁止されている正式B00をengineering承認の前提にする循環を解消しています。\n\n後続業務、条件付き学習、B06／ENT-201の実API・browser受入れ、GitHub同期は必須のままです。未実装の操作は選択・完了扱いを拒否するguardを維持します。\n\n## Source and evidence hashes\n\n[review-inventory.json](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/review-inventory.json)は1,271 source filesと6 evidence objectsを記録しています。作業時の最終照合で不一致はありませんでした。\n\n| 対象 | SHA-256 |\n|---|---|\n| Review inventory | `676ef6f24c45d54c79dd1cc933d55a80e3e76e3c11cec7c9576ad3cdf8e3359d` |\n| Architecture | `cd53f37006b39799a7fba636da53476b06ba9bbf7deebce93b3e09f6101bb8d7` |\n| Capacity | `41d1bdec77eb87bf546797d494f7277c31a3e7d6aac356fad568bcfa30a10a7e` |\n| Qualification | `83b8d8bb6949067f14c7ade3dcb078a115b754057e823caf724e850421fdff64` |\n| Contracts | `74da48c1a64482c4fc5a272ff930ee840254e1bce2e0e4b4e499ae0833318279` |\n| r3 raw容量・回復証拠 | `fc0e17230cb3cdbd108cb4596150e50ea3fa06fcf54fd38b107e68f8ac04a238` |\n| r5 provider archive | `da0a17d77644020e61d7678c2d8f258e5e1993ed3ccdc91106f46f553cfdf0a0` |\n| r10 original TAR | `785efc3200505113a54b7a2fd87a71298e07eed139a6f08d84d25800f387068e` |\n\n実行コマンド・結果は[checks.json](/private/tmp/aip-fresh-s9OfCC/v/write/repo/work/enterprise/fresh-entry-design/v7/checks.json)、証拠の照合結果は同ディレクトリの各JSONに記録しています。本レポートは提供済み作業記録から作成し、この報告段階では追加の読取り・実行・変更を行っていません。\n\n## Actual checks\n\n- 246 snapshot files、231現行issue本文、190旧issue本文、22 GitHub本文を完全バイト読取りで照合しました。AC、依存、親子関係、旧テスト投影を検査しました。共通190件ではENT-000の子一覧のみ差分があり、残る189本文は同一でした。これは原文・構造の検査であり、業務実装の受入れではありません。\n- 明示したNode 22.23.3で実行中workerとsealed runtimeを照合しました。TAKT 0.71.0の`workflow doctor`は成功しました。PATH上のNode 25による不一致拒否は、別の失敗記録として保存しています。\n- r3 full HTTP容量・回復試験は1/1成功、fillerは45,088,768 bytesでした。以前のfull試験失敗とisolated試験成功は別結果として維持しています。\n- r5実provider試験は1/1成功。実session `01a1d32e-bbb0-7cf1-b44f-3d863d69c6c5`の両response phases、tool exit 0、source／authority書込みEPERM、central owner keysなしを確認しました。Ultrafastは実session設定の証拠であり、server選択の解析結果や遅延保証ではありません。\n- r4は26 PASS・3 SKIPです。SKIPをPASSへ変更していません。v6は実装レビュー未到達で、最終実装記録はNOT READYです。\n- r10 calibrationは失敗です。zstdから原TARと原gzipを抽出せず再現し、hash一致を確認しましたが、保存の再現成功はcalibration成功ではありません。\n- 16保管rootを再測定しました。保管分20,632,612,864 bytes＋640 MiB＋128 MiB＝**21,437,919,232 bytes**で、20 GiB上限まで**36,917,248 bytes**です。旧exportも含む時点観測であり、恒久的な空き容量保証ではありません。\n- `git diff --check`は成功しました。今回の全回帰、凍結後native／provider／browser検証、正式初期化、保管移動は未実施です。\n\n## Blocking findings\n\n1. **容量契約の不整合**  \n   継承コードは768/80 MiBを前提としています。旧schemaを保持し、新policyで640/128 MiB、既存export課金、外部に保持する台帳head、crash時の保守的な予約維持を実装する必要があります。\n\n2. **起動受付の競合**  \n   GETによる空状態確認と通常POSTは原子的な入場制御ではありません。提案した`POST /api/fresh-project-launches`では、server所有の永続intentと共通排他境界の下で登録・task作成・実行claimを結び、通常の登録・起動経路も同じ所有権を尊重させます。同一nonceの再試行は同じ結果へ収束させます。\n\n3. **全期間の容量制限と校正不足**  \n   stdout上限だけではartifact、provider、metadataの総量を制御できません。提案した有限予算は実書込み境界での強制とfull B00 engineering calibrationが必要です。追加cold保存44 GiBという提案はactive 20 GiB上限の拡大ではなく、実測適合も未確認です。\n\n4. **calibration保存経路の未解決事項**  \n   r10実測と既存サイズ上限が整合せず、既知の入れ子dependency symlinkも拒否されます。一般snapshotの厳格性を維持し、正確なdependency recipeに限定したlink契約と、lossless chunk保存・readbackを実装する必要があります。\n\n5. **レビュー実行環境と次期runtimeの識別**  \n   現行validatorは両runtimeの一致を要求します。旧validatorを維持し、実レビューengineと検証対象runtimeを独立にhash-bindするschema 4を提案しました。両者の実体、真正なphase／session、targetの実central worker試験が必要で、独立設計レビューの明示判断事項です。\n\n6. **実機資格確認と保管移行が未完了**  \n   新しい凍結source・runtime・必要実行依存・argv・出力先・READY hashに束縛した検証が必要です。補完対象は指定した3 nativeケースに限定し、元SKIPを保存します。追加archiveのwriter停止、参照安全性、十分な対象量は未確認で、容量控除を先取りしていません。\n\n## Remaining work\n\n次の`review-entry-scope`で、証拠順序、必須後続scope、容量policy更新、原子的な起動受付、二つのruntimeの結合、限定的な実機補完方法を独立に審査します。\n\n承認後はV7-01〜06を実装し、sourceを凍結して直列の回帰・実機検証を行い、今回の独立実装レビューを受けます。runtime-copyは同時1件、128 MiB reserveを維持し、失敗証拠を保存したうえで所有・停止を確認できたdisposable fixtureのみ清掃します。\n\n実際の通常launchは、engineering証拠のexport／独立readback／detach、参照安全な保管移行と容量入場確認の後です。旧authority、protected originals、旧project状態、sealed実行環境を変更せず、過去の承認を引き継ぎません。231項目の正式受入れ、B06／ENT-201受入れ、GitHub closureはいずれも未完了です。"
+        },
+        {
+          "path": "state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/reports/fresh-entry-architecture-review.md",
+          "bytes": 12156,
+          "sha256": "8d050bb6ef120082314effca39f5d3db87cd3ac0f6163c0dc59ecfe9dd3fdba7",
+          "report": "# review-entry-scope\n\n## Verdict and exact scope\n\n**APPROVE — v7設計に沿ったengineering実装への移行を承認します。現行実装の合格、通常ランの起動、正式B00の承認ではありません。**\n\n対象は`work/enterprise/fresh-entry-design/v7/`のARCHITECTURE、CAPACITY、QUALIFICATION、contracts.jsonと、下記inventoryで束縛した入力です。設計工程へ差し戻すblocking findingはありません。現行実装の起動阻害事項は`implement-entry`で解消し、今回の別工程`review-entry`で審査してください。過去の設計承認は今回の承認に転用していません。\n\n承認する設計判断は次のとおりです。\n\n- **証拠の順序：** engineering実装・実機検証・独立実装レビュー → export/readback・停止確認・detach・容量入場検査 → 別の通常ラン自身のarchitecture／独立レビュー → 正式B00 → 独立batch review → B01以降。正式B00をengineering承認の前提にしません。\n- **全件保持：** 231 issues、202 leaves、29 parents、133業務、773 AC、70 batchesを維持します。GitHub 22件は内数です。後続業務・条件付き処理・最終同期は、未実装操作の選択を拒否する限り、このengineering milestoneでは未完了として保持できます。\n- **有限予算：** 152通常＋80修復＋4引継ぎ＝236 steps。実消費と残レビューを計算し、失敗・再試行も計上します。\n- **容量契約：** 今回の640 MiB＋128 MiBへの版付き移行を認めます。旧768/80の記録は変更せず、旧exportも計上します。44 GiBは追加の物理保存量の上限案であり、20 GiBのactive上限を変更しません。\n- **起動・runtime：** 全起動writerが従うserver所有の原子的受付と、schema 4によるreview実行runtime／target runtimeの独立束縛を認めます。両者の一致検査を単に削除する変更は認めません。\n- **必要な実行依存：** 選択したsource、runtime、SDK、設定済み実行ファイル、command-gate依存を具体的に検証します。無関係な実行ファイルやOS全体の封印は要求しません。\n\n## Source and evidence hashes\n\nPhase 1終了前にinventoryを再生成して比較し、**1,271 source files・6 evidence objectsが完全一致**しました。本レポート作成時には追加のファイル読取り・試験を実施していません。\n\n| 対象 | SHA-256 |\n|---|---|\n| v7 review-inventory.json | `676ef6f24c45d54c79dd1cc933d55a80e3e76e3c11cec7c9576ad3cdf8e3359d` |\n| v7 ARCHITECTURE.md | `cd53f37006b39799a7fba636da53476b06ba9bbf7deebce93b3e09f6101bb8d7` |\n| v7 CAPACITY.md | `41d1bdec77eb87bf546797d494f7277c31a3e7d6aac356fad568bcfa30a10a7e` |\n| v7 QUALIFICATION.md | `83b8d8bb6949067f14c7ade3dcb078a115b754057e823caf724e850421fdff64` |\n| v7 contracts.json | `74da48c1a64482c4fc5a272ff930ee840254e1bce2e0e4b4e499ae0833318279` |\n| ENTERPRISE_MISSION_ORDER.md | `9ba36f9b0dbabea95cd3311314a337109c6887b228e5d4eb76022a3a01c40316` |\n| authoritative snapshot manifest | `bbf3717cb5f40b904a42492e7bd8e3639271e8b8b6eff032a4d8d908d26e461c` |\n| exact GitHub capture | `133d2b68c178f26f3edd94e370e1994b156ae9a6e9d250c557361991ab19f33b` |\n\n実際の審査コンテキストは次のとおりです。\n\n- state：`50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d`\n- run：`20261113085403-99cfc866`\n- iteration：2\n- execution：`7947e813-d43f-45e8-bfdc-2d226bc72c81`\n- 実行中package digest：`be8b8cc6d67179f2479c6b3c8e2d5d4e2494ce2503e269197d9ccc34ae289d0e`\n- Node・依存・SDKを含むruntime identity digest：`f7ba5dd8a9b401c3a06695e2caab8cf30925241374c9e1978e766c1723ce67bd`\n- 独立したunmodified upstream：`a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8`\n\n設計者の実session `01a1d41d-3b38-76f1-8f26-03a2b13ec263`と両phaseを検証しました。本レビュー自身はPhase 1検査時点でphase未完了・session未永続化でした。後続consumerが実際の完成記録を検証する必要があり、未確認のsession・phaseを補いません。\n\n## Actual checks\n\nPhase 1で以下を実施しました。\n\n- snapshot全246ファイル、現行231本文、旧190本文、GitHub 22本文を全バイト読み、hash・AC・親子関係・依存・旧test contractを機械照合しました。共有190本文の差分はENT-000だけでした。これは業務実装の受入ではありません。\n- DELIVERY、BATCH_REVIEW、FINALIZATION、継続・context・approval・evidence・selection・初期化・runtime・容量コードと設計を照合しました。\n- `work/enterprise/fresh-entry-design/prospective/audit.py`と`v7/inspect-evidence.py`を再実行。v5索引21件、r5 archive内26ファイル、v6索引20件とcleanup参照を検証しました。\n- Node 22.23.3で実worker記録とruntimeを再比較し、一致しました。TAKT 0.71.0の次期workflow doctorも成功しました。\n- `tests/enterprise/stage-capacity.test.mjs`は6/6成功。`fresh-entry.test.mjs`からscope・frontier・synthetic phaseの3テストを選択実行し、3/3成功しました。全回帰・native/provider/browserの現候補再実行はしていません。\n- 旧plan／progress／index／selectionの4アンカーと、両保護原本は保存hashに一致しました。旧cold payload全体の再走査はしていません。\n- `git diff --check`は成功しました。ソース・approval state・旧履歴は変更していません。\n\n16保管rootの再測定では、retained **20,632,612,864**＋live **671,088,640**＋export **134,217,728**＝**21,437,919,232 bytes**でした。20 GiBまでの余裕は**36,917,248 bytes**です。これは時点観測であり、将来の予約権ではありません。\n\n実機証跡は次のように区別します。\n\n| 証跡 | 確認結果と限界 |\n|---|---|\n| v5 full HTTP r3 | 1/1成功。45,088,768 filler bytesでENOSPC、後続回復を確認 |\n| v5 all-native r4 | 26 PASS・0 FAIL・3 SKIP。SKIPは維持 |\n| v5 provider r5 | 1/1成功。実sessionの両phase、tool exit 0、source/authority EPERM、owner keys非伝播 |\n| v6 supplemental | volume 9/9、legacy original-body capacity 1/1成功 |\n| v6 terminal | SIGTERMによる失敗。中央履歴に`review-entry`なし。最終実装報告はNOT READY |\n| v6 r10 | calibration失敗。保存形式の検証成功とは区別 |\n\nr3／r4／r5の当時の入力と現在には、それぞれ**49／49／52ファイルの差分**があります。`tests/native-controls/helpers.mjs`も含むため、現候補の最終qualificationへ転用できません。以前のfull fixture失敗、別のisolated成功、後続full fixture成功も別結果として保持します。\n\nr10 readerを実行し、次の原バイトhashを再現しました。展開・symlink追跡はしていません。\n\n- 原TAR：`785efc3200505113a54b7a2fd87a71298e07eed139a6f08d84d25800f387068e`\n- 原gzip：`92ea3adde80e3ddf07fbbffb2d9515d18c613c081e3df639e20d017fbe5898fc`\n\nr5のUltrafastは実session設定の証拠です。本レビューの現在sessionのtier、server選択、速度保証は未確認です。\n\n**実ホスト補完は次の3対応だけを認めます。**\n\n1. fresh-runtimeのfull HTTP容量ケース → 同じfull fixtureの外部owned image実行。\n2. legacy HTTP容量ケース → 元test bodyを保持し、審査済みimport／fixtureパスだけを移設した実行。\n3. volume callback失敗時のdetachケース → 同じhelper／test bodyの外部owned image実行。\n\n最終候補の関連source、test body、runtime、upstream、実行依存、command、filesystem/process identity、cleanupとの一致が必要です。元SKIPをPASSへ変更せず、別の補完PASSによるcoverageとして記録してください。未知のSKIP、assertion変更、関連入力変更、未解消の実失敗は起動を阻止します。\n\n## Blocking findings\n\n以下は**現行実装の合格・起動に対するblocking**です。設計に対処が明記されているため、戻す工程は`implement-entry`、解消確認は今回の`review-entry`です。\n\n| ID | 確認事実・再現手順 | 必須の解消 |\n|---|---|---|\n| V7-01 | `scripts/enterprise/capacity-ledger.mjs:40`はengineering exportを80 MiBに制限。`v7/observe.mjs`実行で128 MiB予約が`role reservation exceeds policy`となることを再現 | 640/128の版付きpolicy、外部headによる全ledger巻戻し拒否、旧exportの正確な計上 |\n| V7-02 | `scripts/enterprise/fresh-bootstrap.mjs:176,192`は登録とtaskを別POST。空tasksのGETとtask POSTの間に別clientが書ける構造。競合実行自体は今回未実施 | 同区間へ通常POST／CLIを割り込ませる実central試験。全writerが従うdurable admission、nonce再照合、crash／応答喪失時の単一起動 |\n| V7-03 | `scripts/enterprise/retention.mjs:132`は実効上限をdomain全体として計算。`observe.mjs`で全期間予測が`remaining whole-run growth exceeds cold envelope`となることを再現。`retention-calibration.mjs:80`の集計はsuite単位の最大値 | artifact・provider・metadataの実効quotaと全期間集計。直接書込み、子孫process、多数小ファイル、圧縮不能出力、失敗reserveを含む証明 |\n| V7-04 | r10は失敗。`scripts/enterprise/calibration-storage.mjs:71`のpacked上限は16 MiBで、r10原gzipは65,455,713 bytes。一般snapshotはsymlinkを拒否 | bounded chunk形式、既知dependency linkの厳密manifest、完全readback。640 MiB内で128 MiB reserveを守る新しいfull calibration |\n| V7-05 | `scripts/enterprise/engineering-review.mjs:47`はreview worker digestとtarget digestの一致を要求。異なるtargetを審査するschema 4は未実装 | 両runtimeを独立検証し、targetの実central実行を束縛。phase・session・terminal・SDK・upstream・必須実行依存の入替拒否試験 |\n| V7-06 | 追加archiveの適格な正確な対象集合と十分な回収量は未確認。既存観測のattempt7だけでも必要量を満たさず、producer coverageも未証明 | 有限manifest、producer停止・参照安全性・全reader lookup・独立readback・物理overlapを検証。未確認分を容量から先取り控除しない |\n\n初期化の4成分・commit manifest・projection方式は設計として妥当です。ただし、実際の空登録projectからの正常系、並行初期化、各publication境界のcrash、PID再利用、旧履歴の無変更拒否、B00→独立review→B01を、最終入力で証明する義務は残ります。\n\n## Remaining work\n\n`implement-entry`ではV7-01〜06をまとめて実装し、v7契約をcurrent contract digestと**次期**workflowへ接続してください。実行中のsealed runtime／凍結workflowは変更対象外です。\n\n最終候補の凍結後、新しいrequest IDとREADY hashで、解決済みargv・source/runtime/依存hash・出力先・予約量を指定して実機検証を依頼してください。旧I4 requestは使用できません。検証中はsourceを変更せず、公開prepare→原子的受付→実central worker、初期化のcrash境界、旧履歴の無変更拒否、隔離B00→独立review→B01の結果を、今回の独立実装レビューへ渡す必要があります。\n\n追加archiveの**手順設計は承認しますが、実行対象集合と回収量は未承認・未確認**です。停止確認・参照安全性・独立readback・十分な回収量と物理容量が成立しなければ通常起動を拒否し、具体的な容量計画へ戻してください。同一filesystem内の移動を物理空き容量の増加と扱ってはいけません。欠けた旧承認の探索・移植は求めません。\n\n後続業務、条件付きhardware／権利、GitHub同期の未完了は、この設計実装への移行に対しては**non-blocking**です。ただし全231件の義務は残ります。正式B00、B06／ENT-201の現在入力によるAPI・browser受入、全件完了は認定しません。"
+        },
+        {
+          "path": "state/projects/50dcaf7f-c8ab-4a0d-888e-b9e00c0ffd9d/runs/20261113085403-99cfc866/logs/20261113-175407-sob201.jsonl",
+          "bytes": 868209,
+          "sha256": "73828e7e24c80b3fe591b744ff02bec07ef27aee8b85045881b219763db76824",
+          "starts": [
+            {
+              "step": "design-entry-scope",
+              "iteration": 1,
+              "timestamp": "2026-11-13T08:54:07.730Z"
+            },
+            {
+              "step": "review-entry-scope",
+              "iteration": 2,
+              "timestamp": "2026-11-13T09:05:00.924Z"
+            },
+            {
+              "step": "implement-entry",
+              "iteration": 3,
+              "timestamp": "2026-11-13T09:09:08.091Z"
+            }
+          ],
+          "tail": [
+            {
+              "type": "phase_start",
+              "step": "implement-entry",
+              "iteration": 3,
+              "status": null
+            },
+            {
+              "type": "phase_complete",
+              "step": "implement-entry",
+              "iteration": 3,
+              "status": "error"
+            },
+            {
+              "type": "phase_start",
+              "step": "implement-entry",
+              "iteration": 3,
+              "status": null
+            },
+            {
+              "type": "phase_complete",
+              "step": "implement-entry",
+              "iteration": 3,
+              "status": "error"
+            },
+            {
+              "type": "step_complete",
+              "step": "implement-entry",
+              "iteration": 3,
+              "status": "error"
+            },
+            {
+              "type": "workflow_abort",
+              "step": null,
+              "iteration": null,
+              "status": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "v7PatchReadback": {
+    "purpose": "LOSSLESS_EXACT_PATCH_STORAGE_NOT_APPROVAL",
+    "rawBytes": 35428715,
+    "rawSha256": "bd1cda27863f177d69db9b8f188ac78252b5555f89508a9c3805819fe73536a3",
+    "compressedBytes": 5935559,
+    "compressedSha256": "d7c5111b4074efc9df88788cc983015a18397187396ec4ef54385b9d2dde19b2",
+    "verifiedExactReadback": true
+  },
+  "startup": {
+    "time": "2026-11-15T02:53:06.163Z",
+    "counted": [
+      "/Users/haginota/.takt",
+      "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/.takt",
+      "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/evidence/enterprise",
+      "/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform-enterprise-checkpoint-20261112/.native-controls-runtime",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v3",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v2",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-capacity-fixture-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/native-host-proof-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v2",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v3",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v4",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v5",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6",
+      "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7",
+      "/Users/haginota/.local/state/aip-takt-recovery/poc-demo-20261113"
+    ],
+    "retained": 20641316864,
+    "liveCapacityReservation": 671088640,
+    "exportReserve": 134217728,
+    "total": 21446623232,
+    "limit": 21474836480
+  },
+  "capacity": {
+    "method": "du -skx; point-in-time, not a new reservation",
+    "roots": [
+      {
+        "path": "/Users/haginota/.takt",
+        "allocatedBytes": 843919360
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/.takt",
+        "allocatedBytes": 610304
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d/evidence/enterprise",
+        "allocatedBytes": 19693375488
+      },
+      {
+        "path": "/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform-enterprise-checkpoint-20261112/.native-controls-runtime",
+        "allocatedBytes": 2277376
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v3",
+        "allocatedBytes": 843776
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113-v2",
+        "allocatedBytes": 2174976
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-repair-20261113",
+        "allocatedBytes": 311296
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-capacity-fixture-20261113",
+        "allocatedBytes": 94208
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/native-host-proof-20261113",
+        "allocatedBytes": 868352
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113",
+        "allocatedBytes": 114688
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v2",
+        "allocatedBytes": 200704
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v3",
+        "allocatedBytes": 299008
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v4",
+        "allocatedBytes": 4308992
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v5",
+        "allocatedBytes": 14966784
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6",
+        "allocatedBytes": 67248128
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7",
+        "allocatedBytes": 8704000
+      },
+      {
+        "path": "/Users/haginota/.local/state/aip-takt-recovery/poc-demo-20261113",
+        "allocatedBytes": 999424
+      }
+    ],
+    "retainedBytes": 20641316864,
+    "totalBytes": 21446623232,
+    "headroomBytes": 28213248
+  },
+  "sourceRecords": [
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261115-v8/operator-resumption-readback.json",
+      "bytes": 1437,
+      "sha256": "b9c214f7d960e5e280bc209c3f46b575d2f949e04d4cd8b7dd88b737be69e474"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261115-v8/capacity-admission.json",
+      "bytes": 1783,
+      "sha256": "83a9edb82c9c6f3919a5014828b85931e77ea17b55f99166de9611f55f5a92b7"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v7/operator-design-review-readback.json",
+      "bytes": 1647,
+      "sha256": "792b23617b7c138d884e18bf2f2b07fb239ecab51c7b46accc1b82e1032e9786"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-calibration-r10-result.json",
+      "bytes": 23755,
+      "sha256": "c6eebb7a39b64e62f392f36755648ee6e80429b55bc285f12abb1bb7b260b1aa"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-calibration-r10-storage.json",
+      "bytes": 2001,
+      "sha256": "b912d1f7d2bf8b812a6f3c51d13078a33666b7a8936b7825d42095ee74cb8794"
+    },
+    {
+      "path": "/Users/haginota/.local/state/aip-takt-recovery/fresh-enterprise-engineering-20261113-v6/operator-read-r10-zstd.py",
+      "bytes": 2826,
+      "sha256": "1046b2407502789aa733618d88d161653fe7c75d5f09ef804446ca98a9714b9d"
+    },
+    {
+      "path": "/private/tmp/aip-fresh-0LxDHU/v/write/repo/ENTERPRISE_MISSION_ORDER.md",
+      "bytes": 30959,
+      "sha256": "61a346a9bc557d74982c98ee2e80bc25e42b6e705a37dc7292f1651ec4754c95"
+    }
+  ],
+  "scopeSummary": {
+    "snapshotFiles": 246,
+    "issues": 231,
+    "leaves": 202,
+    "parents": 29,
+    "businessUseCases": 133,
+    "catalogACs": 773,
+    "batches": 70,
+    "budget": {
+      "architectureAndReview": 2,
+      "implementationBatches": 68,
+      "implementationAndReviewSteps": 136,
+      "releaseAndFinal": 2,
+      "baseProductSteps": 140,
+      "reviewSessionBootstrapOccurrences": 3,
+      "initializationPendingOccurrence": 1,
+      "branchDecisionPairs": 4,
+      "branchDecisionSteps": 8,
+      "nominalSteps": 152,
+      "repairPairs": 40,
+      "repairSteps": 80,
+      "handoffReserve": 4,
+      "proposedMaxSteps": 236,
+      "onExhaustion": "durable incomplete checkpoint, reviewed authenticated continuation; never reset or skip review"
+    },
+    "sharedChanges": [
+      {
+        "id": "ENT-000",
+        "fields": [
+          "children"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "No retirement, launch, fixture execution or approval.",
+    "Historical host results require current frozen qualification.",
+    "Patch readback proves stored bytes, not implementation correctness."
+  ]
+}

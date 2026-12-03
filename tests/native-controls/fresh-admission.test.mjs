@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {join} from 'node:path';
+import {prepareFreshRuntime,verifyFreshRuntime} from '../../scripts/native-controls/fresh-runtime.mjs';
+import {runtimeTree} from '../../scripts/native-controls/runtime-tree.mjs';
+import {fixture,isolatedEnv,launch,reserveRuntime,runtime} from './helpers.mjs';
+test('actual fresh HTTP admission serializes all launch writers (explicit mock authority/provider)',{timeout:120000},async()=>{
+ const sealed=fs.realpathSync(join(import.meta.dirname,'../../node_modules/takt')),sealedBefore=runtimeTree(sealed).digest;
+ const space=()=>{const s=fs.statfsSync(import.meta.dirname);return s.bavail*s.bsize;},freeBefore=space();
+ prepareFreshRuntime(reserveRuntime(runtime));const before=verifyFreshRuntime(runtime),freeAfter=space();
+ const sample=join(runtime,'package.json'),original=fs.readFileSync(sample);
+ assert.notEqual(fs.statSync(sample).ino,fs.statSync(join(sealed,'package.json')).ino,'runtime must never be hardlinked');
+ fs.appendFileSync(sample,'\n');assert.throws(()=>verifyFreshRuntime(runtime),/differs/);fs.writeFileSync(sample,original);
+ assert.equal(runtimeTree(sealed).digest,sealedBefore,'fixture mutation altered sealed source');
+ assert.equal(verifyFreshRuntime(runtime).digest,before.digest);
+ const base=fixture('admission'),child=launch(join(import.meta.dirname,'fresh-admission-fixture.mjs'),[fs.realpathSync(runtime),base],isolatedEnv(base),base,['--experimental-test-module-mocks']);
+ const result=await child.done;fs.writeFileSync(join(base,'runner.json'),JSON.stringify(result,null,2));
+ fs.writeFileSync(join(base,'runtime-identity.json'),JSON.stringify({before,allocation:{freeBefore,freeAfter,delta:freeBefore-freeAfter},sealedBefore,independentInode:true}));
+ assert.equal(result.code,0,result.output);assert.equal(verifyFreshRuntime(runtime).digest,before.digest);
+ console.log('Mock authority admission evidence: '+join(base,'admission-result.json'));
+});

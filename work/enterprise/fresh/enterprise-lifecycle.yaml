@@ -1,0 +1,424 @@
+name: enterprise-lifecycle
+description: "Prospective fresh registered enterprise project: exact revision 7, 231 issues,
+  current independent acceptance; never import repair approval."
+max_steps: 236
+initial_step: design-architecture
+steps:
+  - name: design-architecture
+    promotion:
+      - at: 3
+    session_key: enterprise-architect
+    persona: platform-architect
+    tags:
+      - architecture
+      - edit
+    capabilities: edit
+    edit: true
+    instruction: Read ENTERPRISE_MISSION_ORDER.md,
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md and the full revision-7
+      snapshot. Validate the current implemented plan/coverage against all exact
+      source requirements and the proposed 70-batch topology; confirm
+      source/runtime/capacity/step-budget bindings. All original ACs, CP-01..13
+      and DISC-01..10 remain. This is the regular enterprise design, not a reuse
+      of the repair approval. Do not initialize progress. Record exact inputs
+      and the work/enterprise/fresh-entry-design/RESUME_V2.md execution envelope for the separate architecture review.
+    output_contracts:
+      report:
+        - name: enterprise-01-architecture.md
+          format: |
+            # Enterprise architecture
+            ## Baseline evidence
+            ## Contracts and threat model
+            ## Batches and test plan
+            ## Remaining risks
+    rules:
+      - condition: Architecture and complete implementation plan are ready
+        next: review-architecture
+      - condition: Repairable planning problem remains
+        next: design-architecture
+      - condition: A concrete external decision prevents progress
+        next: ABORT
+  - name: review-architecture
+    session_key: enterprise-architecture-reviewer
+    persona: adversarial-reviewer
+    tags:
+      - review
+    capabilities: readonly
+    edit: false
+    instruction: >-
+      Read ENTERPRISE_MISSION_ORDER.md and
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md. All 231 issues (202
+      leaves, 133 use cases) remain in scope, including the 41 additions; 22
+      GitHub issues overlap. Only the current regular enterprise run can grant
+      enterprise authority. Retain historical evidence without importing
+      approvals. Enforce the independently approved capacity plan and finite
+      236-step budget (152 nominal including bootstrap and branch decisions, 80 repair, 4 handoff); checkpoint incomplete
+      work before exhaustion. Independently review work/enterprise/DELIVERY.md,
+      all current issue specifications and the proposed plan against source.
+      Check all catalogued flows, organizational/PII/IR boundaries, SoD,
+      revocation, durable approvals, unknown success and usable UI.
+
+      Require actionable reproduction or a concrete omitted requirement for
+      blocking findings. Do not require real production access for synthetic
+      implementation. Do not approve undocumented scope reductions.
+
+
+      Follow work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md. A first
+      occurrence without a persisted real session emits only the typed
+      SESSION_BOOTSTRAP_ONLY / NOT_REVIEWED block in both phases, then takes
+      the explicit same-reviewer bootstrap transition. It grants no approval.
+      A missing session after bootstrap is a refusal, not an approval.
+      The subsequent substantive occurrence must independently reread all
+      inputs and emit exactly one enterprise-architecture-attestation in both Phase 1 and
+      Phase 2, matching the FRESH_ENTERPRISE_ARCHITECTURE schema in the
+      contract. Resolve actual session/run/phase/runtime identity through TAKT.
+      Do not invent a provider session or approve an absent runtime/capacity
+      binding. A repair-workflow review is not enterprise approval.
+      Bind the explicit work/enterprise/fresh-entry-design/RESUME_V2.md execution envelope: fixed control boundary,
+      original obligations/topology and permitted implementation/test surfaces.
+    output_contracts:
+      report:
+        - name: enterprise-02-architecture-review.md
+          format: |-
+            # Independent architecture review
+            ## Verdict
+            ## Blocking findings
+            ## Required changes
+
+            ## Exact enterprise-architecture-attestation
+    rules:
+      - condition: First reviewer session bootstrap only, no architecture decision
+        next: review-architecture
+        command_gates: skip
+      - condition: Enterprise architecture and plan approved
+        next: build-foundation
+      - condition: Architecture or plan requires corrections
+        next: design-architecture
+      - condition: Session authority remains unavailable after bootstrap
+        next: ABORT
+        command_gates: skip
+  - name: build-foundation
+    promotion:
+      - at: 3
+    session_key: enterprise-builder
+    persona: platform-engineer
+    tags:
+      - edit
+    capabilities: edit
+    edit: true
+    instruction: >-
+      Read ENTERPRISE_MISSION_ORDER.md and
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md. All 231 issues (202
+      leaves, 133 use cases) remain in scope, including the 41 additions; 22
+      GitHub issues overlap. Only the current regular enterprise run can grant
+      enterprise authority. Retain historical evidence without importing
+      approvals. Enforce the independently approved capacity plan and finite
+      236-step budget (152 nominal including bootstrap and branch decisions, 80 repair, 4 handoff); checkpoint incomplete
+      work before exhaustion. Implement the next dependency-ready bounded batch
+      in work/enterprise/plan.json. Use work/enterprise/DELIVERY.md and
+      backlog.json as the enterprise acceptance contract.
+
+      First complete B00 evidence validation and the AR2-01 finalization
+      contract in work/enterprise/FINALIZATION.md: release seal, pure final
+      checks, actual TAKT report/session binding, and readonly compatibility for
+      a frozen workflow's legacy all gate. Prove these with
+      finalization-regressions before later batches. No fake success or
+      status-only receipts.
+
+      Integrate with existing public contracts, persistent PostgreSQL,
+      authorization, Action, Outbox and Audit. Preserve all original ACs and
+      negative tests. Implement browser UI alongside domain slices, independent
+      reference HTTP adapters and synthetic fixtures.
+
+      Address the previous review before selecting another batch. Only mark a
+      leaf VERIFIED when an independent report approved its exact evidence;
+      subsequent edits invalidate affected approval. Record report and source
+      hashes.
+
+      Run relevant real integration tests, fault tests and the batch gate. Local
+      implementation continues even if GitHub destination is pending. Never call
+      real business external services or publish anything.
+
+
+      Only a new registered project with this run’s exact independent
+      architecture approval may initialize fresh B00. Use the reviewed private
+      dispatch behind the ordinary batch gate: initialize only when genuinely
+      empty, otherwise validate the current binding and selection. Missing
+      first-phase session uses work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md: emit an identical
+      INITIALIZE_FRESH_PENDING build request in both phases with no success
+      claim and take the dedicated pending rule, whose command gate runs.
+      The post-report gate resolves the real session, initializes only the
+      empty project and runs B00. The next builder occurrence inspects its
+      actual result. Never fabricate a session. Run every B00 suite and obtain a separate exact review before
+      B01. Import accepted closure evidence before selecting the next ordered
+      batch. Follow work/enterprise/fresh-entry-design/SELECTION_V2.md for conditional B58-B61: preserve the full
+      mandatory core prefix, independently reviewed activation decisions,
+      original and mode-specific dependencies, and all previously accepted
+      branch closures. OPEN is never acceptance. Branch proposals emit
+      BRANCH_DECISION_ONLY and follow work/enterprise/fresh/BRANCH_PROTOCOL.md.
+      Emit the exact enterprise-branch-request in both phases and use the
+      dedicated proposal transition, whose ordinary gate publishes the proposal.
+      The same gate imports an exact pending previous branch review before
+      publishing the next proposal, without an extra nominal occurrence.
+      Import only exact later independent decisions. No eligible authorized
+      work means a durable INCOMPLETE checkpoint, not all-complete.
+
+      Follow work/enterprise/fresh-entry-design/RESUME_V2.md for an already selected batch after ordinary source
+      edits. Authenticate fixed entry proof and current execution rights before
+      generating its exact closure. Do not require current approvals for the
+      receipts about to be regenerated. Emit REGENERATE_ACTIVE if the
+      post-report gate must perform this work; never claim it already passed.
+      No next batch or release before current closure and decision refresh have
+      exact independent review and atomic import. Changed conditions, rights,
+      topology, runtime or later rejection do not use ordinary regeneration.
+    quality_gates:
+      - type: command
+        name: enterprise-batch
+        command: /Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node scripts/enterprise/gate-launcher.mjs batch
+        cwd: .
+        timeout_ms: 3600000
+    output_contracts:
+      report:
+        - name: enterprise-03-implementation.md
+          format: |
+            # Enterprise implementation batch
+            ## Issue IDs and changes
+            ## Commands, exits and current evidence
+            ## Negative cases and browser checks
+            ## Remaining work and limitations
+    rules:
+      - condition: Fresh B00 initialization pending, no verification claimed
+        next: build-foundation
+      - condition: Branch activation proposal only is ready for independent review
+        next: review-foundation
+      - condition: Same active batch ordinary regeneration requested, no verification claimed
+        next: review-foundation
+      - condition: All build batches currently accepted after exact compound import
+        next: harden-release
+        command_gates: skip
+      - condition: A bounded batch has passed actual verification and is ready for
+          independent review
+        next: review-foundation
+      - condition: Repairable implementation or test failures remain
+        next: build-foundation
+        command_gates: skip
+      - condition: Architecture must change to preserve the requirements
+        next: design-architecture
+        command_gates: skip
+      - condition: An indispensable external decision prevents all further work
+        next: ABORT
+        command_gates: skip
+      - condition: No eligible authorized batch remains and incomplete checkpoint is recorded
+        next: ABORT
+        command_gates: skip
+  - name: review-foundation
+    session_key: enterprise-batch-reviewer
+    persona: adversarial-reviewer
+    tags:
+      - review
+    capabilities: readonly
+    edit: false
+    instruction: >
+      Read ENTERPRISE_MISSION_ORDER.md and
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md. All 231 issues (202
+      leaves, 133 use cases) remain in scope, including the 41 additions; 22
+      GitHub issues overlap. Only the current regular enterprise run can grant
+      enterprise authority. Retain historical evidence without importing
+      approvals. Enforce the independently approved capacity plan and finite
+      236-step budget (152 nominal including bootstrap and branch decisions, 80 repair, 4 handoff); checkpoint incomplete
+      work before exhaustion. Independently audit the latest batch source, real
+      integration assertions, input/output hashes and UI. Attempt
+      counterexamples for cross-tenant/department/field leakage, SoD, stale
+      approvals, revocation, crash/retry and uncertain external success.
+
+      Follow work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md before any decision. A first occurrence
+      without its persisted real session emits only SESSION_BOOTSTRAP_ONLY /
+      NOT_REVIEWED in both phases and returns to this reviewer. After bootstrap,
+      missing or mismatched session authority refuses. For a BRANCH_DECISION_ONLY
+      proposal, follow work/enterprise/fresh-entry-design/SELECTION_V2.md and
+      work/enterprise/fresh/BRANCH_PROTOCOL.md, and emit the exact independent
+      enterprise-branch-attestation in both phases; no batch approval or release
+      follows from an activation decision. Return to the builder for import.
+
+      For a product batch review, read work/enterprise/BATCH_REVIEW.md and include its exact
+      enterprise-batch-attestation object in both Phase 1 and the Phase 2
+      report. Use the actual reviewer session and completed evidence; never
+      invent an approval.
+
+      For a typed FRESH_REGENERATION_REVIEW candidate follow work/enterprise/fresh-entry-design/RESUME_V2.md:
+      review the entire current fixed closure and decision refresh together,
+      cross-bind the exact candidate and both-phase attestations, and always
+      return to the builder for atomic import. Neither half alone authorizes
+      advancement. Do not treat this as a branch-only decision.
+
+      Identify the exact issue IDs and evidence hashes approved. Do not approve
+      the whole initiative based on one batch or on catalog tests. Check that
+      verification CLI cannot pass missing/empty/stale evidence.
+
+      If this batch is accepted and further implementation remains, explicitly
+      list it and send back to build-foundation for the next batch. Release is
+      allowed only after every implementation/use-case leaf has reviewed
+      evidence. Final audit/release leaves are handled later.
+    output_contracts:
+      report:
+        - name: enterprise-04-batch-review.md
+          format: |
+            # Independent batch review
+            ## Verdict and approved issue IDs
+            ## Evidence hashes
+            ## Blocking findings
+            ## Remaining batches
+    rules:
+      - condition: First reviewer session bootstrap only, no batch or branch decision
+        next: review-foundation
+        command_gates: skip
+      - condition: Branch activation decision reviewed, no product acceptance granted
+        next: build-foundation
+        command_gates: skip
+      - condition: Session authority remains unavailable after bootstrap
+        next: ABORT
+        command_gates: skip
+      - condition: Compound regeneration review completed and requires builder import or repair
+        next: build-foundation
+      - condition: Latest batch approved and further implementation batches remain
+        next: build-foundation
+      - condition: Blocking implementation or verification findings require fixes
+        next: build-foundation
+      - condition: All implementation and use-case batches independently approved
+        next: harden-release
+      - condition: Architecture needs repair
+        next: design-architecture
+  - name: harden-release
+    promotion:
+      - at: 3
+    session_key: enterprise-release-engineer
+    persona: release-engineer
+    tags:
+      - edit
+      - release
+    capabilities: edit
+    edit: true
+    instruction: >
+      Read ENTERPRISE_MISSION_ORDER.md and
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md. All 231 issues (202
+      leaves, 133 use cases) remain in scope, including the 41 additions; 22
+      GitHub issues overlap. Only the current regular enterprise run can grant
+      enterprise authority. Retain historical evidence without importing
+      approvals. Enforce the independently approved capacity plan and finite
+      236-step budget (152 nominal including bootstrap and branch decisions, 80 repair, 4 handoff); checkpoint incomplete
+      work before exhaustion. Complete enterprise cross-domain E2E, adversarial
+      tests, availability/recovery, clean bootstrap, supply chain and deployment
+      runbooks (ENT-701–704). Incorporate all independent batch approvals with
+      exact evidence references.
+
+      Revalidate original AC-001–009 and all enterprise tests after shared
+      changes. The command gate runs scripts/enterprise/verify.mjs all --seal
+      and atomically seals the final machine evidence set after the release
+      report has been emitted. Produce a demo entry with every catalogued use
+      case accessible in the real UI.
+
+      State unsupported/unconnected production adapters and company-specific
+      settings clearly. Do not mark final independent audit ENT-705 complete
+      yourself. Prepare the final per-issue evidence index and residual
+      limitations.
+    quality_gates:
+      - type: command
+        name: enterprise-release
+        command: /Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node scripts/enterprise/gate-launcher.mjs all --seal
+        cwd: .
+        timeout_ms: 3600000
+    output_contracts:
+      report:
+        - name: enterprise-05-release.md
+          format: |
+            # Enterprise release
+            ## Per-issue evidence
+            ## Browser demos and recovery
+            ## Original release regression
+            ## Deployment requirements and residual risks
+    rules:
+      - condition: All fresh machine evidence is ready for independent final audit
+        next: final-audit
+      - condition: Release verification needs repair
+        next: harden-release
+        command_gates: skip
+      - condition: Business implementation needs repair
+        next: build-foundation
+        command_gates: skip
+  - name: final-audit
+    session_key: enterprise-final-auditor
+    persona: adversarial-reviewer
+    tags:
+      - review
+      - final-gate
+    capabilities: readonly
+    edit: false
+    instruction: >
+      Read ENTERPRISE_MISSION_ORDER.md and
+      work/enterprise/fresh-entry-design/v8/ARCHITECTURE.md. All 231 issues (202
+      leaves, 133 use cases) remain in scope, including the 41 additions; 22
+      GitHub issues overlap. Only the current regular enterprise run can grant
+      enterprise authority. Retain historical evidence without importing
+      approvals. Enforce the independently approved capacity plan and finite
+      236-step budget (152 nominal including bootstrap and branch decisions, 80 repair, 4 handoff); checkpoint incomplete
+      work before exhaustion. Independently audit every leaf in
+      work/enterprise/backlog.json against current source, actual tests, browser
+      execution, receipts and separate reviews. Require all catalogued
+      workflows, not a generic CRUD demonstration.
+
+      Confirm original AC regression, exact authorization/approval semantics,
+      real persistent state and independently observable reference effects.
+      Report production/unconnected limitations without claiming universal
+      safety or compliance.
+
+      Verify current hashes and reject missing/stale/failed evidence. Give
+      ENT-705 final approval only if every requirement passes. GitHub
+      creation/closure unavailable means that administrative request remains
+      unresolved; explicitly report it and do not claim the user's entire
+      request is complete.
+
+      Follow work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md first. A first occurrence without its real
+      persisted session emits only SESSION_BOOTSTRAP_ONLY / NOT_REVIEWED in
+      both phases, skips the final command gate and returns to final-audit.
+      It grants no approval. Missing authority after bootstrap refuses.
+      In the subsequent substantive occurrence, read work/enterprise/FINALIZATION.md. Start with
+      scripts/enterprise/verify.mjs final --check-seal; inspect that exact
+      sealed release without regenerating receipts. Return the structured
+      enterprise-attestation block and per-Issue decisions specified there. TAKT
+      writes this report after your response; the subsequent command gate reads
+      it with final --check-report and must not change receipts, index,
+      progress, locks or reports. If evidence needs rerunning, return to
+      harden-release.
+    quality_gates:
+      - type: command
+        name: enterprise-final
+        command: /Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node scripts/enterprise/gate-launcher.mjs final --check-report
+        cwd: .
+        timeout_ms: 3600000
+    output_contracts:
+      report:
+        - name: enterprise-06-final-audit.md
+          format: |
+            # Final enterprise audit
+            ## Verdict
+            ## All issue IDs and exact evidence
+            ## Enterprise attestation
+            ## Counterexamples
+            ## Unconnected services and deployment limitations
+            ## GitHub synchronization status
+    rules:
+      - condition: First reviewer session bootstrap only, no final decision
+        next: final-audit
+        command_gates: skip
+      - condition: Session authority remains unavailable after bootstrap
+        next: ABORT
+        command_gates: skip
+      - condition: All enterprise product criteria independently approved with current
+          evidence
+        next: COMPLETE
+      - condition: Business implementation or security needs repair
+        next: build-foundation
+        command_gates: skip
+      - condition: Release evidence needs repair
+        next: harden-release
+        command_gates: skip

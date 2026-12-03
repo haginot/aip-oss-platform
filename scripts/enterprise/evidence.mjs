@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync,lstatSync,readdirSync,readFileSync,realpathSync} from 'node:fs';
 import {resolve,relative,sep,isAbsolute} from 'node:path';
+import {freshInputs} from './fresh-inputs.mjs';
+import {currentRuntimeBinding} from './fresh-runtime-binding.mjs';
 import {runtimeIdentity} from './runtime.mjs';
+import {readExpectedEvidence,verifyEvidenceTree} from './evidence-read-port.mjs';
+import {validateBaselineBundles} from './retention.mjs';
+import {freshSuiteOutputPolicy,validateSuiteOutput} from './suite-output.mjs';
 
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export function validatePlan(root,plan,catalog) {
@@ -24,7 +29,7 @@ export function confined(root, path) {
   let current=base;
   for(const component of relative(base,target).split(sep)) {
     current=resolve(current,component);
-    if(existsSync(current)) assert.ok(!lstatSync(current).isSymbolicLink(),'symlink path escape');
+    try {assert.ok(!lstatSync(current).isSymbolicLink(),'symlink path escape');} catch(error) {if(error.code!=='ENOENT')throw error;}
   }
   return target;
 }
@@ -42,7 +47,14 @@ export function snapshot(root, paths) {
 }
 // Explicit authored roots; generated evidence and mutable review/progress are separate layers.
 // Unknown top-level authored files are included too. Runtime caches are never source inputs.
+function freshProject(root) {
+  const planPath=resolve(root,'work/enterprise/plan.json');
+  let fresh=false;
+  if(existsSync(planPath)){try{fresh=JSON.parse(readFileSync(planPath)).entryMode==='fresh-project';}catch(error){if(!(error instanceof SyntaxError))throw error;}}
+  return fresh;
+}
 export function inputs(root) {
+  if(freshProject(root))return freshInputs(root,currentRuntimeBinding(root));
   const excluded=new Set(['.git','node_modules','.cache','.release-runtime','evidence','work','.takt','coverage','dist','build']);
   const paths=readdirSync(root).filter(p=>!excluded.has(p));
   function authored(path) {
@@ -89,6 +101,7 @@ export function validateRunEvidence(root,run,suites) {
   assert.equal(run.status,'passed','latest run failed or running');
   assert.ok(suites.length,'empty suite');
   assert.equal(run.suites.length,suites.length,'missing suite');
+  if(freshProject(root))assert.deepEqual(run.outputPolicy,freshSuiteOutputPolicy,'current fresh suite output policy required');
   for(const suite of suites) {
     const receipt=run.suites.find(s=>s.id===suite.id);
     assert.ok(receipt,'missing suite');assert.equal(receipt.definitionHash,hash(JSON.stringify(suite)),'stale suite definition');
@@ -96,10 +109,15 @@ export function validateRunEvidence(root,run,suites) {
     assert.deepEqual(receipt.argv,suite.command,'changed argv');
     assert.ok(receipt.finishedAt && receipt.startedAt && receipt.cwd && receipt.runtime,'execution metadata missing');
     assert.equal(receipt.inputsAfter,run.inputs.digest,'changed input during run');
-    const out=readFileSync(confined(root,receipt.stdout),'utf8'),err=readFileSync(confined(root,receipt.stderr));
+    const relocated=existsSync(resolve(root,'work/enterprise/fresh/retention.json'));
+    const outRaw=relocated?readExpectedEvidence(root,receipt.stdout,receipt.stdoutHash):readFileSync(confined(root,receipt.stdout));
+    const out=outRaw.toString('utf8');
+    const err=relocated?readExpectedEvidence(root,receipt.stderr,receipt.stderrHash):readFileSync(confined(root,receipt.stderr));
+    if(run.outputPolicy)validateSuiteOutput(run.outputPolicy,receipt.outputCapture,outRaw,err);
     assert.equal(hash(out),receipt.stdoutHash,'changed output');assert.equal(hash(err),receipt.stderrHash,'changed stderr');
     assert.deepEqual(parseTap(out,suite.requiredAssertions),receipt.tap,'forged status/assertions');
-    assert.deepEqual(snapshot(root,[receipt.outputDirectory]),receipt.outputs,'changed output artifacts');
+    assert.deepEqual(relocated?verifyEvidenceTree(root,[receipt.outputDirectory],receipt.outputs):snapshot(root,[receipt.outputDirectory]),receipt.outputs,'changed output artifacts');
+    validateBaselineBundles(root,receipt.outputs);
   }
   return run;
 }
@@ -116,6 +134,15 @@ export async function validateApproval(root, approval, run, issueIds) {
   assert.equal(approval.receiptHash,hash(JSON.stringify(run)),'stale review receipt');
   assert.deepEqual([...approval.issueIds].sort(),[...issueIds].sort(),'review scope');
   assert.equal(hash(readFileSync(confined(root,approval.report))),approval.reportHash,'changed review report');
+  // Preserve the legacy malformed-report diagnostic before checking which
+  // versioned acceptance contract is allowed to authorize this project.
+  if(!approval.closure){
+    const {batchAttestation}=await import('./approval.mjs');
+    batchAttestation(readFileSync(confined(root,approval.report),'utf8'));
+  }
+  const planPath=confined(root,'work/enterprise/plan.json');
+  if(existsSync(planPath)&&JSON.parse(readFileSync(planPath)).entryMode==='fresh-project')
+    assert.equal(approval.closure?.schemaVersion,2,'fresh approval requires versioned compound closure');
   if(approval.closure) {
     const {validateClosureApproval}=await import('./closure.mjs');
     await validateClosureApproval(root,approval,run,issueIds);

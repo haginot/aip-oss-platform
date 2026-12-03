@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
+import {historicalRoutingBytes} from './legacy-routing-fixture.mjs';
 
 const controlSource = resolve('scripts/platform-control.mjs');
 
@@ -23,6 +24,7 @@ function run(root, ...args) {
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'aip-platform-control-'));
   write(root, 'scripts/platform-control.mjs', readFileSync(controlSource, 'utf8'));
+  write(root, 'scripts/enterprise/execution-deadlines.mjs', readFileSync('scripts/enterprise/execution-deadlines.mjs', 'utf8'));
   write(root, 'evidence/run-manifest.json', '{"schemaVersion":1,"runs":[]}\n');
   return root;
 }
@@ -158,6 +160,9 @@ test('supervision receipts track tested configuration including queue safety cha
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
   // Run the real routing and queue checks without recursively running this test.
   const commands = [[process.execPath, '--test', 'tests/model-routing.test.mjs']];
+  // This test mutates legacy queue safety fields. Fresh active queues are empty
+  // and are tested separately; never restore this pending task in preparation.
+  write(root, '.takt/tasks.yaml', historicalRoutingBytes('tasks.yaml').toString());
   write(root, 'verification/plan.json', JSON.stringify({
     schemaVersion: 1, suites: [{ ...suite, commands }],
   }));
@@ -379,5 +384,43 @@ test('self and unknown dependencies are rejected before traversal', (t) => {
     roadmap.milestones[0].dependsOn = [dependency];
     save();
     assert.match(run(root, 'validate', 'plan').stderr, /dependencyが不正/u);
+  }
+});
+
+test('only exact original full regression gets the finite larger validation limit without executing it', (t) => {
+  const original = JSON.parse(readFileSync('verification/plan.json')).suites.find(s => s.id === 'full-release-regression');
+  assert.equal(original.timeoutMs, 14_450_000);
+  for (const [change, accepted] of [
+    [{}, true],
+    [{ timeoutMs: 14_450_000 }, true],
+    [{ timeoutMs: 14_450_001 }, false],
+    [{ id: 'other' }, false],
+    [{ stage: 'release' }, false],
+    [{ commands: [['node', 'other.mjs']] }, false],
+    [{ commands: [...original.commands, ...original.commands] }, false],
+    [{ commands: [['node', 'scripts/release/verify.mjs', 'full-release-regression', 'extra']] }, false],
+  ]) {
+    const root = prepared(t);
+    const probe = JSON.parse(readFileSync(join(root, 'verification/plan.json'))).suites[0];
+    probe.stage = 'deadline-probe';
+    write(root, 'verification/plan.json', JSON.stringify({ schemaVersion: 1, suites: [{ ...original, ...change }, probe] }));
+    const result = run(root, 'run-stage', 'deadline-probe');
+    if (accepted) {
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(manifest(root).runs[0].suites.map(s => s.id), [probe.id]);
+    } else {
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, `platform-control: ${change.id ?? original.id}のtimeoutMsが範囲外です\n`);
+      assert.equal(manifest(root).runs.length, 0);
+    }
+  }
+});
+
+test('ordinary verification suites retain the one hour maximum and existing timeout validation', (t) => {
+  for (const timeoutMs of [3_600_000, 3_600_001, 999, 1000.5, null]) {
+    const root = prepared(t, { timeoutMs });
+    const result = run(root, 'run-stage', 'mechanism');
+    if (timeoutMs === 3_600_000) assert.equal(result.status, 0, result.stderr);
+    else { assert.notEqual(result.status, 0); assert.match(result.stderr, /timeoutMsが範囲外/u); }
   }
 });

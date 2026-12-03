@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "purpose": "DESIGN_REVISION_2_NOT_IMPLEMENTATION_ACCEPTANCE",
+  "rejectedReview": {
+    "path": "/private/tmp/aip-fresh-mhefT6/v/write/global/state/projects/f1c73ac9-8e02-4e5b-bac9-9e7bd848f2d3/runs/20261113020845-ac9d8f40/context/previous_responses/review-entry-scope.1.20261113T021824Z.md",
+    "sha256": "3c63ed24474e2fce554b5e0487707d4aff2e65e7329e42f11d1e8fa1aa3c9aa1",
+    "decision": "REQUEST_CHANGES",
+    "findings": [
+      "BF-01",
+      "BF-02"
+    ]
+  },
+  "sourceHashes": [
+    {
+      "path": "ENTERPRISE_MISSION_ORDER.md",
+      "sha256": "99685bdfcbabffc7bd376db95b8b9f90604a22e56f84e4de78cf1a3399a733cf"
+    },
+    {
+      "path": "scripts/enterprise/context.mjs",
+      "sha256": "56c93692ead160032e4c0980dc31f3833f6aa18555522b2610a4ef144283b069"
+    },
+    {
+      "path": "scripts/enterprise/selection.mjs",
+      "sha256": "724f81794412fc4c9cd0c2ca1806a417b77c4ba3ecad6e3227522687ea741845"
+    },
+    {
+      "path": "scripts/enterprise/verify.mjs",
+      "sha256": "85fcea8e1a219eb991c81d14c13b54f502b7977398411db9e0168d841a32d32f"
+    },
+    {
+      "path": "scripts/enterprise/approval.mjs",
+      "sha256": "29d46fbf0b68333f12e5bcf7ca467c9fe17c711ba151d302c51e9d423af2e096"
+    },
+    {
+      "path": "scripts/enterprise/closure.mjs",
+      "sha256": "65955373eee5e77f4e66571c557b303347518c82168ce5ca4eb85d0142f1ceba"
+    },
+    {
+      "path": "work/enterprise/BATCH_REVIEW.md",
+      "sha256": "5f9e1439c9329328b4d11859b7f30d20ae1e8f8be2fd4b05bbebd31af49dfb36"
+    },
+    {
+      "path": "node_modules/takt/dist/core/workflow/engine/StepExecutor.js",
+      "sha256": "933945f1988e2ae5273f444b7df22c34cbce3f59d808d7ecc95c1703743e81c6"
+    },
+    {
+      "path": "node_modules/takt/dist/core/workflow/engine/WorkflowRunLoop.js",
+      "sha256": "bcb373f4596c384f10df594d5edc1c4d97e10786fbbf57b14dee578b1696ba45"
+    },
+    {
+      "path": "node_modules/takt/dist/core/workflow/session-key.js",
+      "sha256": "f8c6fbcb1699c7ec8c86512c5cde1893de5848b6daa83d31845086f8cd98cd59"
+    },
+    {
+      "path": "node_modules/takt/dist/infra/config/loaders/workflowFileLoader.js",
+      "sha256": "9ed20e9274e077d26e726748901cb88720579e232109f90108d51b2b1c5c473e"
+    },
+    {
+      "path": "work/enterprise/management-input-20261113/work/enterprise/issues/ENT-2808.md",
+      "sha256": "2d3eee12b8a49c9b9c07bfaccb1220d37fb7b4f0771d82bfaf98763fa5323743"
+    },
+    {
+      "path": "work/enterprise/management-input-20261113/work/enterprise/issues/ENT-2809.md",
+      "sha256": "259416fc62f99cf44db5f7ed6d668229290a21e14778c32f9544afa5aec6b43b"
+    },
+    {
+      "path": "work/enterprise/management-input-20261113/work/enterprise/issues/ENT-2810.md",
+      "sha256": "8bf7bbd1d157de6c54f94e22093d7eeb8b59fbf92d858c236bce458f3c1c1b46"
+    },
+    {
+      "path": "work/enterprise/management-input-20261113/work/enterprise/issues/ENT-2811.md",
+      "sha256": "620e507fab019793e1a301d2f2a6c00126ae4b24f582c0742d1a8c11ee5f46f1"
+    }
+  ],
+  "runtimeBoundaries": [
+    {
+      "boundary": "selectedRuntime",
+      "path": "/private/tmp/aip-fresh-mhefT6/v/sealed/takt",
+      "entries": 15222,
+      "matchesPreviousFullManifest": true,
+      "inventoryDigest": "33ea93c52eed709f613e9f4ee5576c3553eba0e676b4fc974e18b3e39af8efe6"
+    },
+    {
+      "boundary": "upstream",
+      "path": "/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform-enterprise-checkpoint-20261112/node_modules/takt",
+      "entries": 15219,
+      "matchesPreviousFullManifest": true,
+      "inventoryDigest": "a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8"
+    }
+  ],
+  "historicalAnchorsUnchanged": {
+    "work/enterprise/progress.json": {
+      "sha256": "24b2d30994b4183310987828b2a9f406135a7eaa65a932ae1137c432152b0fa7",
+      "bytes": 14937
+    },
+    "work/enterprise/plan.json": {
+      "sha256": "9f3efe7efab7d1ad1658ba4856ea74f80b373e911cf0029725009088f1ac18b4",
+      "bytes": 1084930
+    },
+    "evidence/enterprise/runs/index.json": {
+      "sha256": "ff18a1ddfbddca48614c45f36d56be55c6c5ad22a9a27be8de13adc7b10fe162",
+      "bytes": 81577
+    },
+    "evidence/model-smoke.json": {
+      "sha256": "dce2d7cb780ef7ea704b468e58fdb9801fbbbe68afb2854427cc48c5e01b2c52",
+      "bytes": 1592
+    },
+    "evidence/generated/release/adapter-trace.json": {
+      "sha256": "7cdc30620fd3f6cf62d50b31761409aa2350c7c81d74c083d229caf4c653aee6",
+      "bytes": 23750
+    }
+  },
+  "localProtectedOriginalsUnchanged": true,
+  "enterpriseProgressAndIndexAbsent": true,
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "work/enterprise/fresh-entry-design/audit.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\": \"DESIGN_INPUTS_AND_TOPOLOGY_VERIFIED_NOT_PRODUCT_ACCEPTANCE\", \"snapshotFiles\": 246, \"issues\": 231, \"leaves\": 202, \"batches\": 70, \"nominalSteps\": 152, \"maxStepsProposal\": 236, \"githubBodies\": 22, \"sharedBodyChanges\": [\"ENT-000\"]}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "work/enterprise/fresh-entry-design/check-design-contracts.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\":\"DESIGN_MODEL_ONLY_NOT_RUNTIME_ACCEPTANCE\",\"scenarios\":15,\"compiler\":\"installed TAKT 0.71.0\",\"reviewerBootstrapRules\":3,\"pendingInitializationGate\":\"ENABLED\",\"issues\":231,\"acceptanceConditions\":773,\"batches\":70,\"nominalSteps\":152,\"maxSteps\":236}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "node_modules/takt/bin/takt",
+        "workflow",
+        "doctor",
+        "work/enterprise/fresh-entry-design/enterprise-lifecycle.proposed.yaml"
+      ],
+      "exitCode": 0,
+      "stdout": "Workflow OK: /private/tmp/aip-fresh-mhefT6/v/write/repo/work/enterprise/fresh-entry-design/enterprise-lifecycle.proposed.yaml (Companion review mode: completion)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--exit-code"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "newCentralWorkerExecution": "NOT_RUN_DESIGN_ONLY",
+  "currentServiceTier": "NOT_VERIFIED",
+  "capacity": {
+    "historicalMeasurement": "see unchanged observations.json and capacity-sample.json; not remeasured in revision 2",
+    "baseProductReceiptForecast": 5137,
+    "extraB00Rerun": 1,
+    "extraControlRecords": 11,
+    "reservedRecordOccurrences": 5149,
+    "atPriorSampleMedianBytes": 154834466816,
+    "targetColdPayloadAt8MiBEach": 43192942592,
+    "measuredCompression": false
+  }
+}

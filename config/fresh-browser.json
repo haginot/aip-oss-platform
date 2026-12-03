@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "purpose": "FRESH_BROWSER_INSTALLATION",
+  "platform": "darwin",
+  "arch": "arm64",
+  "directory": "/Users/haginota/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64",
+  "executable": "chrome-headless-shell",
+  "treeSha256": "3146d459533fe7f8113e5f05e2adcda3aa98523d1301eed3364a5c07f3096993"
+}

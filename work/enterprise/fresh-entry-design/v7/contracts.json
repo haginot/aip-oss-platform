@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "PROPOSED_V7_DESIGN_CONTRACT_NOT_APPROVAL",
+  "status": "REQUIRES_THIS_RUN_INDEPENDENT_DESIGN_REVIEW",
+  "scope": {
+    "revision": 7,
+    "issues": 231,
+    "leaves": 202,
+    "parents": 29,
+    "businessUseCases": 133,
+    "catalogAcceptanceCriteria": 773,
+    "githubIssuesAlreadyIncluded": 22,
+    "batches": 70,
+    "nominalSteps": 152,
+    "repairSteps": 80,
+    "handoffSteps": 4,
+    "maximumSteps": 236
+  },
+  "currentEngineeringReservation": {
+    "policyVersion": 2,
+    "aggregateActiveLimitBytes": 21474836480,
+    "hardDomainBytes": 671088640,
+    "boundedExportBytes": 134217728,
+    "minimumFixtureFreeReserveBytes": 134217728,
+    "concurrentRuntimeCopies": 1,
+    "previousExports": "RETAINED_ALLOCATIONS_STILL_CHARGED",
+    "priorPolicy": "HISTORICAL_SCHEMA_1_768_MIB_80_MIB_UNCHANGED"
+  },
+  "proposedRegularEnvelopeRequiresCalibration": {
+    "additionalPhysicalRetentionLimitBytes": 47244640256,
+    "newPayloadPerOccurrenceBytes": 134217728,
+    "producingGatesPerOccurrence": 1,
+    "receiptsPerProducingGate": 71,
+    "sourceRuntimeLifetimeBytes": 8589934592,
+    "engineProviderEvidenceLifetimeBytes": 4294967296,
+    "metadataLifetimeBytes": 1073741824,
+    "diagnosticFramingLifetimeBytes": 1610612736,
+    "providerCallsPerOccurrence": 8,
+    "publicProviderEvidencePerOccurrenceBytes": 16777216,
+    "allWritesMustHaveAnEnforcedAllocation": true
+  },
+  "proposedLaunchApi": {
+    "method": "POST",
+    "path": "/api/fresh-project-launches",
+    "schemaVersion": 1,
+    "authority": "SERVER_VALIDATED_REVIEW_AND_CAPACITY_NOT_CALLER_CLAIMS",
+    "nonceBinding": "EXACT_PREPARED_SOURCE_RUNTIME_WORKFLOW_PROJECT_CAPACITY_DIGESTS",
+    "linearization": "DURABLE_SERVER_ADMISSION_CLAIM_UNDER_REGISTRY_STATE_EXCLUSION",
+    "retry": "SAME_NONCE_SAME_BYTES_RECONCILE_NO_SECOND_TASK",
+    "getSnapshotGrantsAdmission": false,
+    "allExistingWritersMustRespectAdmission": true
+  },
+  "proposedEngineeringAttestation": {
+    "schemaVersion": 4,
+    "purpose": "FRESH_ENTRY_IMPLEMENTATION_REVIEW",
+    "scope": "ENTRY_RUNTIME_RETENTION_MILESTONE",
+    "independentRuntimeBindings": ["reviewExecution", "targetExecution"],
+    "required": [
+      "exactSourceManifest", "exactQualificationManifest", "exactCapacityPolicy",
+      "independentOriginalUpstream", "requiredExecutableDependencies",
+      "actualWorkerExecution", "bothActualResponsePhases", "actualDistinctReviewerSession",
+      "canonicalReportMatchesPhase2", "successfulPostReportTerminalTransition",
+      "independentOperatorReadbackAndExternalHead"
+    ],
+    "historicalSchemasRetained": [2, 3],
+    "confersEnterpriseArchitectureApproval": false
+  },
+  "allowedSupplementalNativeCases": [
+    "fresh_full_http_capacity", "legacy_original_body_http_capacity", "real_callback_failure_detach"
+  ],
+  "formalEnterpriseProgressInEngineering": false,
+  "downstreamRequirementsMayBeDropped": false,
+  "currentEnterpriseApprovals": []
+}

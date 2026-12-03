@@ -16,6 +16,10 @@ function prefix(plan,batchId) {
 const topology=batches=>batches.map(({id,issueIds,dependsOnBatches,stage,reviewStage})=>({id,issueIds,dependsOnBatches,stage,reviewStage}));
 
 export async function createSelection(root,plan,batch,suitesFor,approvals) {
+ if(plan.entryMode==='fresh-project') {
+  const {createFreshSelection}=await import('./fresh-selection.mjs');
+  return createFreshSelection(root,plan,batch,suitesFor,approvals,read(root,'work/enterprise/progress.json'));
+ }
  const before=inputs(root),planText=readFileSync(confined(root,'work/enterprise/plan.json'),'utf8');
  assert.deepEqual(JSON.parse(planText),plan,'concurrent selection plan change');
  const predecessors=[];
@@ -30,7 +34,11 @@ export async function createSelection(root,plan,batch,suitesFor,approvals) {
  return {schemaVersion:1,batchId:batch.id,inputsDigest:before.digest,planText,predecessors};
 }
 
-export async function validateSelection(root,plan,batch,progress,suitesFor) {
+export async function validateSelection(root,plan,batch,progress,suitesFor,{regenerate=false}={}) {
+ if(plan.entryMode==='fresh-project') {
+  const {validateFreshSelection}=await import('./fresh-selection.mjs');
+  return validateFreshSelection(root,plan,batch,progress,suitesFor,{regenerate});
+ }
  const current=prefix(plan,batch.id);
  // The initial batch has no prerequisite to authenticate. This also permits
  // resuming legacy B00 state without treating its old status fields as authority.

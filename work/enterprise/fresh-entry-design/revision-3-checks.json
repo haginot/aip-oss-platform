@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "purpose": "DESIGN_REVISION_3_NOT_RUNTIME_ACCEPTANCE",
+  "rejectedReview": {
+    "path": "/private/tmp/aip-fresh-mhefT6/v/write/global/state/projects/f1c73ac9-8e02-4e5b-bac9-9e7bd848f2d3/runs/20261113020845-ac9d8f40/context/previous_responses/review-entry-scope.2.20261113T022616Z.md",
+    "sha256": "9dba6d10cf69fae7da49349209cb2dff2c13f99f42fdc0e25b944a6fcd6ae5e7",
+    "decision": "REQUEST_CHANGES",
+    "finding": "BF-03",
+    "priorBF01BF02": "design corrections acknowledged by review 2"
+  },
+  "sourceHashes": [
+    {
+      "path": "ENTERPRISE_MISSION_ORDER.md",
+      "sha256": "99685bdfcbabffc7bd376db95b8b9f90604a22e56f84e4de78cf1a3399a733cf"
+    },
+    {
+      "path": "scripts/enterprise/selection.mjs",
+      "sha256": "724f81794412fc4c9cd0c2ca1806a417b77c4ba3ecad6e3227522687ea741845"
+    },
+    {
+      "path": "scripts/enterprise/verify.mjs",
+      "sha256": "85fcea8e1a219eb991c81d14c13b54f502b7977398411db9e0168d841a32d32f"
+    },
+    {
+      "path": "scripts/enterprise/evidence.mjs",
+      "sha256": "0f0d70df29fc143f74cbc212436d51fc355c73095a990a992b95d137b18382de"
+    },
+    {
+      "path": "work/enterprise/BATCH_REVIEW.md",
+      "sha256": "5f9e1439c9329328b4d11859b7f30d20ae1e8f8be2fd4b05bbebd31af49dfb36"
+    },
+    {
+      "path": "work/enterprise/management-input-20261113/work/enterprise/issues/ENT-2811.md",
+      "sha256": "620e507fab019793e1a301d2f2a6c00126ae4b24f582c0742d1a8c11ee5f46f1"
+    }
+  ],
+  "runtimeBoundaries": [
+    {
+      "boundary": "selectedRuntime",
+      "entries": 15222,
+      "inventoryDigest": "33ea93c52eed709f613e9f4ee5576c3553eba0e676b4fc974e18b3e39af8efe6",
+      "matches": true
+    },
+    {
+      "boundary": "upstream",
+      "entries": 15219,
+      "inventoryDigest": "a432c3be2a118b1e87a86c9ff233c84f11da4b681e48f0ca4ee1c9f5413e88c8",
+      "matches": true
+    }
+  ],
+  "historicalAnchorsUnchanged": {
+    "work/enterprise/progress.json": {
+      "sha256": "24b2d30994b4183310987828b2a9f406135a7eaa65a932ae1137c432152b0fa7",
+      "bytes": 14937
+    },
+    "work/enterprise/plan.json": {
+      "sha256": "9f3efe7efab7d1ad1658ba4856ea74f80b373e911cf0029725009088f1ac18b4",
+      "bytes": 1084930
+    },
+    "evidence/enterprise/runs/index.json": {
+      "sha256": "ff18a1ddfbddca48614c45f36d56be55c6c5ad22a9a27be8de13adc7b10fe162",
+      "bytes": 81577
+    },
+    "evidence/model-smoke.json": {
+      "sha256": "dce2d7cb780ef7ea704b468e58fdb9801fbbbe68afb2854427cc48c5e01b2c52",
+      "bytes": 1592
+    },
+    "evidence/generated/release/adapter-trace.json": {
+      "sha256": "7cdc30620fd3f6cf62d50b31761409aa2350c7c81d74c083d229caf4c653aee6",
+      "bytes": 23750
+    }
+  },
+  "localProtectedOriginalsUnchanged": true,
+  "enterpriseProgressAndIndexAbsent": true,
+  "recordedChecks": {
+    "origin": "successful commands in current design occurrence, before this capture",
+    "audit": {
+      "command": "python3 work/enterprise/fresh-entry-design/audit.py --write",
+      "exitCode": 0,
+      "snapshotFiles": 246,
+      "issues": 231,
+      "leaves": 202,
+      "batches": 70,
+      "nominalSteps": 152,
+      "maxSteps": 236
+    },
+    "designModel": {
+      "command": "node work/enterprise/fresh-entry-design/check-design-contracts.mjs",
+      "exitCode": 0,
+      "scenarios": 56,
+      "usesActual071Compiler": true,
+      "actualAuthorityTest": false
+    },
+    "doctor": {
+      "command": "node node_modules/takt/bin/takt workflow doctor work/enterprise/fresh-entry-design/enterprise-lifecycle.proposed.yaml",
+      "exitCode": 0
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "newCentralWorkerExecution": "NOT_RUN_DESIGN_ONLY",
+  "serverSelectedUltrafast": "NOT_VERIFIED",
+  "capacity": "unchanged proposed allocation; 5149-record baseline; additional compound manifest bytes must be forecast; no new measurement or volume",
+  "productImplementationChanged": false,
+  "enterpriseInitializationAuthorized": false
+}

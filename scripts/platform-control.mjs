@@ -14,6 +14,8 @@ import {
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {verificationSuiteTimeoutLimit} from './enterprise/execution-deadlines.mjs';
+
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptDirectory, '..');
 
@@ -281,7 +283,7 @@ function validateSuiteDefinition(suite) {
   }
   if (!Array.isArray(suite.inputs) || suite.inputs.length === 0) fail(`${suite.id}にinputsがありません`);
   if (!Array.isArray(suite.outputs)) fail(`${suite.id}のoutputsが配列ではありません`);
-  if (!Number.isInteger(suite.timeoutMs) || suite.timeoutMs < 1000 || suite.timeoutMs > 3_600_000) {
+  if (!Number.isInteger(suite.timeoutMs) || suite.timeoutMs < 1000 || suite.timeoutMs > verificationSuiteTimeoutLimit(suite)) {
     fail(`${suite.id}のtimeoutMsが範囲外です`);
   }
 }

@@ -1,0 +1,158 @@
+{
+  "purpose": "READ_ONLY_HISTORICAL_SIZE_SAMPLE_NOT_ACCEPTANCE",
+  "indexEntries": 392,
+  "sample": "last 20 index entries; allocation of each exact run directory",
+  "rows": [
+    {
+      "id": "1792772255805-3fc58a4e-14b0-4cc9-93c2-7ee0187e35f9",
+      "batchId": "B01",
+      "status": "passed",
+      "allocatedBytes": 22368256,
+      "receiptBytes": 118167
+    },
+    {
+      "id": "1792772467587-8809de6a-4e98-4eae-ab75-d2b0fc334d3b",
+      "batchId": "B02",
+      "status": "passed",
+      "allocatedBytes": 103002112,
+      "receiptBytes": 116545
+    },
+    {
+      "id": "1792772564934-d3fa8dab-7ebb-4a07-89fc-60a56bd13243",
+      "batchId": "B03",
+      "status": "passed",
+      "allocatedBytes": 30093312,
+      "receiptBytes": 118530
+    },
+    {
+      "id": "1792772654010-6b15019e-20da-4dca-81c0-07fdef392040",
+      "batchId": "B04",
+      "status": "failed",
+      "allocatedBytes": 10711040,
+      "receiptBytes": 100738
+    },
+    {
+      "id": "1792773126453-89fa3777-3319-44f0-9896-fc00f3654b29",
+      "batchId": "B00",
+      "status": "passed",
+      "allocatedBytes": 194928640,
+      "receiptBytes": 245787
+    },
+    {
+      "id": "1792774656138-439f30af-77d7-4ed2-9291-a9fbb86f9f17",
+      "batchId": "B01",
+      "status": "passed",
+      "allocatedBytes": 22396928,
+      "receiptBytes": 118168
+    },
+    {
+      "id": "1792774864724-754c8cfa-8c6e-45eb-94d0-1573fba945ba",
+      "batchId": "B02",
+      "status": "passed",
+      "allocatedBytes": 102977536,
+      "receiptBytes": 116545
+    },
+    {
+      "id": "1792774962507-027bdfd3-d10a-417e-98aa-6fbdcb5a377e",
+      "batchId": "B03",
+      "status": "passed",
+      "allocatedBytes": 30015488,
+      "receiptBytes": 118529
+    },
+    {
+      "id": "1792775053159-2677f4c4-7eef-46fd-a49a-79108728e908",
+      "batchId": "B04",
+      "status": "passed",
+      "allocatedBytes": 27471872,
+      "receiptBytes": 148150
+    },
+    {
+      "id": "1792775999502-c616199b-801f-4374-995b-e51530bc321a",
+      "batchId": "B04",
+      "status": "passed",
+      "allocatedBytes": 27496448,
+      "receiptBytes": 148150
+    },
+    {
+      "id": "1792783247275-915f9248-d050-4341-b6e1-408e19ca83ed",
+      "batchId": "B00",
+      "status": "passed",
+      "allocatedBytes": 195305472,
+      "receiptBytes": 265178
+    },
+    {
+      "id": "1792785213875-277abf87-f90b-45be-95b8-f9920b6c3d6e",
+      "batchId": "B00",
+      "status": "passed",
+      "allocatedBytes": 195399680,
+      "receiptBytes": 265179
+    },
+    {
+      "id": "1792788076230-7ad5951e-af7b-46f5-b563-f10538d519a3",
+      "batchId": "B01",
+      "status": "passed",
+      "allocatedBytes": 22396928,
+      "receiptBytes": 118349
+    },
+    {
+      "id": "1792788559544-92c7ce2e-f448-41ef-87e2-ca66a1c17ef3",
+      "batchId": "B01",
+      "status": "passed",
+      "allocatedBytes": 22401024,
+      "receiptBytes": 118349
+    },
+    {
+      "id": "1792789767672-53757e3e-907e-4ecd-b8bb-b1eeeab00a6a",
+      "batchId": "B02",
+      "status": "passed",
+      "allocatedBytes": 103006208,
+      "receiptBytes": 116726
+    },
+    {
+      "id": "1792790146618-b4edb257-4b9c-4b00-b8fb-49bd7beb5356",
+      "batchId": "B02",
+      "status": "passed",
+      "allocatedBytes": 102989824,
+      "receiptBytes": 116726
+    },
+    {
+      "id": "1792791380675-cd29df0c-cf90-40c9-af28-8b5d15a22919",
+      "batchId": "B03",
+      "status": "passed",
+      "allocatedBytes": 30089216,
+      "receiptBytes": 118711
+    },
+    {
+      "id": "1792791847553-436725f8-a99e-47a1-8cc7-8caeca0ddcc4",
+      "batchId": "B03",
+      "status": "passed",
+      "allocatedBytes": 30052352,
+      "receiptBytes": 118710
+    },
+    {
+      "id": "1792793161172-188ede83-8d71-40fe-86ba-2baeef4ecdc1",
+      "batchId": "B04",
+      "status": "failed",
+      "allocatedBytes": 10739712,
+      "receiptBytes": 100938
+    },
+    {
+      "id": "1792793643006-58cfc55a-8fd8-4398-858d-72a94f93a15f",
+      "batchId": "B00",
+      "status": "failed",
+      "allocatedBytes": 215203840,
+      "receiptBytes": 227889
+    }
+  ],
+  "minimum": 10711040,
+  "median": 30070784.0,
+  "maximum": 215203840,
+  "forecast5137AtSampleMedian": 154473617408.0,
+  "physicalSpaceObservation": {
+    "path": "/Users/haginota/Repositories/chatgpt-projects/takt-worktrees/20261011T1824-product-goal-md-wo-toshite-ac-ed915a459ce3d41d",
+    "method": "Node fs.statfsSync; recorded during design-entry-scope",
+    "availableBytes": 67045367808,
+    "capacityBytes": 494384795648,
+    "status": "OBSERVATION_NOT_RESERVATION"
+  }
+}

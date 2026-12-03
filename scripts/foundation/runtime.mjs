@@ -1,4 +1,6 @@
 import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
+import {statfsSync,lstatSync,existsSync,readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -9,22 +11,72 @@ import { PostgresState } from '../../src/adapters/postgres.mjs';
 import { RecoveryJournal } from '../../src/adapters/journal.mjs';
 import { Kernel } from '../../src/kernel.mjs';
 const root=resolve(import.meta.dirname,'../..');
-export async function startCluster({baseDirectory=tmpdir()}={}) {
+// Register suite fallback before any asynchronous before hook runs.
+const ownedClusters=new Set();
+if(process.env.NODE_TEST_CONTEXT){
+ const {after}=await import('node:test');
+ after(async()=>{const results=await Promise.allSettled([...ownedClusters].map(close=>close()));for(const r of results)if(r.status==='rejected')throw r.reason;});
+}
+export async function startCluster({baseDirectory=tmpdir(),owner}={}) {
+  if(process.env.NODE_TEST_CONTEXT){
+    const capacity=statfsSync(baseDirectory);
+    if(capacity.bavail*capacity.bsize<(128+64)*1024**2)throw Error('Owned test cluster requires 128 MiB free reserve plus 64 MiB allocation forecast');
+  }
   const directory=await mkdtemp(join(baseDirectory,'aip-foundation-'));
   // Unix socket paths have a platform length limit; mount paths may be long.
   const data=join(directory,'db'), socket=await mkdtemp(join(tmpdir(),'aip-socket-'));
   const port=20000+Math.floor(Math.random()*30000);
   const command=(name,args)=>execFileSync(name,args,{encoding:'utf8',timeout:30000});
+  const identities=[directory,socket].map(path=>({path,stat:lstatSync(path)}));
+  let admin,closing,startAttempted=false;
+  const close=()=>closing??=(async()=>{
+    // A failed startup can still have launched a postmaster. Keep both owned
+    // directories unless the exact cluster is confirmed stopped.
+    for(const {path,stat} of identities){const current=lstatSync(path);assert(current.isDirectory()&&!current.isSymbolicLink()&&current.dev===stat.dev&&current.ino===stat.ino,'cluster directory ownership changed');}
+    await admin?.end();
+    if(startAttempted){
+      const pidPath=join(data,'postmaster.pid');
+      let pid;
+      // A timed-out start command may still have a descendant about to create
+      // this file. Absence alone cannot authorize deleting its data directory.
+      assert(existsSync(pidPath),'started cluster identity unavailable; owned data retained');
+      if(existsSync(pidPath)){
+        pid=Number(readFileSync(pidPath,'utf8').split('\n')[0]);
+        assert(Number.isSafeInteger(pid)&&pid>1,'cluster postmaster identity missing');
+        command('pg_ctl',['-D',data,'-m','immediate','-w','stop']);
+      }
+      let status;
+      try{command('pg_ctl',['-D',data,'status']);status=0;}catch(error){status=error.status;}
+      assert.equal(status,3,'cluster shutdown not confirmed');
+      assert(!existsSync(pidPath),'cluster postmaster file remains');
+      if(pid)assert.throws(()=>process.kill(pid,0),error=>error.code==='ESRCH','cluster process alive or PID reused');
+    }
+    for(const {path,stat} of identities){const current=lstatSync(path);assert(current.isDirectory()&&!current.isSymbolicLink()&&current.dev===stat.dev&&current.ino===stat.ino,'cluster directory changed before cleanup');}
+    await rm(socket,{recursive:true});await rm(directory,{recursive:true});
+    ownedClusters.delete(close);
+  })();
+  let version;
   try {
     command('initdb',['-D',data,'-U','foundation_owner','-A','trust','--no-locale','-E','UTF8']);
+    startAttempted=true;
     command('pg_ctl',['-D',data,'-l',join(directory,'postgres.log'),'-o',`-k ${socket} -p ${port} -c listen_addresses=''`,'-w','start']);
-  } catch(error) { const log=await readFile(join(directory,'postgres.log'),'utf8').catch(()=>null);await rm(socket,{recursive:true,force:true});await rm(directory,{recursive:true,force:true});if(log)error.message+='\n'+log;throw error; }
+    admin=new pg.Pool({host:socket,port,user:'foundation_owner',database:'postgres'});
+    version=(await admin.query('SHOW server_version')).rows[0].server_version;
+    await admin.query('CREATE ROLE foundation_app LOGIN');
+    await admin.query('CREATE ROLE synthetic_erp LOGIN');
+  } catch(error) {
+    const log=await readFile(join(directory,'postgres.log'),'utf8').catch(()=>null);
+    let failure=error,cleanupConfirmed=false;
+    try{await close();cleanupConfirmed=true;}catch(cleanup){failure=new AggregateError([error,cleanup],'Cluster startup and cleanup failed; owned data retained',{cause:error});}
+    failure.foundationStartup={directory,socket,log,cleanupConfirmed};
+    if(log)failure.message+='\n'+log;
+    throw failure;
+  }
   const config={host:socket,port,user:'foundation_owner',database:'postgres'};
-  const admin=new pg.Pool(config);
-  const version=(await admin.query('SHOW server_version')).rows[0].server_version;
-  await admin.query('CREATE ROLE foundation_app LOGIN');
-  await admin.query('CREATE ROLE synthetic_erp LOGIN');
-  return {directory,config,admin,version,async close(){await admin.end();command('pg_ctl',['-D',data,'-m','immediate','-w','stop']);await rm(socket,{recursive:true,force:true});await rm(directory,{recursive:true,force:true});}};
+  // A fixture whose browser/setup fails before its caller enters finally must
+  // still close its own database. This hook is restricted to Node's test runner.
+  if(process.env.NODE_TEST_CONTEXT){ownedClusters.add(close);owner?.after(close);}
+  return {directory,config,admin,version,close};
 }
 export async function fixture(cluster,{fault,journalDirectory=cluster.directory,definitionPath='config/ontology.json'}={}) {
   const schema='s_'+randomBytes(8).toString('hex');

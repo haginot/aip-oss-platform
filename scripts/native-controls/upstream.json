@@ -1,13 +1,31 @@
 {
-  "version": "0.71.0",
+  "version": "0.76.1",
   "files": {
-    "package.json": "2542444f13be289c37675c3b50367c3dc09356dfb00cae87d08b4993e4bf630d",
-    "dist/features/web-ui/central-worker.js": "2fc2b6042a7c4c76f86b3fcf468795d256f862877b671933c84a1a5956dbc272",
+    "dist/core/runtime/runtime-environment.js": "311c5e163f76b80f50f04df345565c434681d10fcf8fd3ddc505d9a3bf13bc01",
+    "dist/core/workflow/engine/StepExecutor.js": "5ffd7ff6913277ccfa6b3a15c3f786d0553505a38a066442e84a0c2db963dbaf",
+    "dist/core/workflow/engine/WorkflowEngineSetup.js": "04b8da6b72165c2703d544359d8b47478b9d4c60b37483bae9723d99437d031c",
+    "dist/core/workflow/engine/instruction-build-transaction.js": "a46e90ffddf87544b841dd73a95d81337e7d03ead2be07a0747dcb6b8d5612f6",
+    "dist/core/workflow/quality-gates/commandGateRunner.js": "e18e8229dbfd54da803b726f69c0e98e0133a0a57081df5f86dcea2ea6188ab6",
+    "dist/core/workflow/report-inheritance.js": "27d98dc9c5d1ac9ded1f208b0ddb8ac2de47d38841899f5ceb6d49694ccdff18",
+    "dist/core/workflow/report-phase-runner.js": "ef1c8e9444876f45d698d765b786e8f7b3c77a392e30c7a59a52fd509a0d2616",
+    "dist/features/tasks/attachments.js": "780196ad02ad23e31c9e4177a0432f9e27f4f59f63b13d43ae68d4a16faf89bd",
+    "dist/features/tasks/execute/taskSpecContext.js": "1550c70e3ca079815645f41d845b69d8d26b950773cd5909c6215d10115c0de2",
+    "dist/features/tasks/execute/workflowExecutionBundle.js": "7b39e9f54e448855c2338e7dd06ab95e2fccaab132618cafa47a761745c7a3e5",
     "dist/features/web-ui/central-worker-spawn.js": "a4f6592c586527dec5276839feab6de4bc41aceabcb5bf151fab66f108770e44",
-    "dist/features/web-ui/launcher.js": "afa8b077f589618a96c013df24c720ed2c396a13f9b6a1773c5eb2540c8fac87",
-    "dist/features/web-ui/server.js": "4e79838e2388aba670eccba74e26ebf63d78e7b4a1edc9e57a8b634cdc1320a6",
+    "dist/features/web-ui/central-worker.js": "451f37b86295cdd74174681220dca852196116b4e8acd5bece7cca41aa6cad66",
+    "dist/features/web-ui/launcher.js": "7868b669aa145e0b8d7f91a00e5be353007513bffe6283060ba943d6e524150e",
+    "dist/features/web-ui/server.js": "61d6ceb1e4e9168ad3f58d503ff74dd54b445e09c84f4196f4e44ec0680f0080",
+    "dist/infra/codex/client.js": "a45af03f786562174e7676cebb3be092752440c32c87e865a25c3ea4a5dbf606",
+    "dist/infra/codex/codex-spawn-guard.js": "1684a780226debafd5ea64a18df6093b87be89a8226f5ac64a1aaeda7ca3e13a",
+    "dist/infra/config/global/projectRegistry.js": "e1179601962384769d17f631f1bafd4df2593956dc6573aecb9f041f7dcb126c",
+    "dist/infra/config/project/sessionStore.js": "d7f68f4d8702b5570eabe9e5862e069ccbd698e1712384601a7156506b711e94",
+    "dist/infra/task/centralStateRepository.js": "0d5f0c22740511bc22aced492bb1478ddd853d70f4c305c689ae95a4c60dfb77",
+    "dist/infra/task/enqueueService.js": "c66b6968829e3a643a7fa63f58c2a59a99bfc2ae5ecb791bbe506aaed1c754a7",
+    "dist/infra/task/process.js": "8d1d2512cc5a5c0a34011567bef14e29700c8c7f9521e290ea987e7ce377ce5f",
     "dist/infra/task/project-execution-lock.js": "ebbc75b634b97f039d30fba120dec23ab73dd39190ebdfef32b8fe3db5837819",
-    "dist/infra/task/process.js": "5965f11b4360dc71f1ed87e45c2d1a2a9fc433a7ec315e4e80e20e23dc7fd743",
-    "dist/core/workflow/quality-gates/commandGateRunner.js": "c617b0ca26ec4d02630dacfcf6069f64c799025fa9ee91bf1af84458a1febe72"
+    "dist/shared/utils/atomic-file.js": "2b1c89e0af35cfa983d506badbb9f32382405ca8cbeafced9e8cf4c5c7dfc220",
+    "dist/shared/utils/bounded-command-runner.js": "d182cac0e856892b3ba58eb0251a32f194175d0a3a3d45c963eae081abaa61b0",
+    "dist/shared/utils/private-file.js": "6f679547cd41eeefeb62e83e336324f8596be741f8a447dc3df853094406d291",
+    "package.json": "4641b5488df63321315b8dcbfe63d61a2a149cb2316daf280eb332bd6591f66b"
   }
 }

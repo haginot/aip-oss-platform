@@ -1,0 +1,85 @@
+version: 1
+
+provider:
+  profiles:
+    builder:
+      provider: codex
+      model: gpt-6.1-sol
+      permission_mode: full
+      options:
+        fast_mode: true
+        reasoning_effort: medium
+        permission_control: takt
+        network_access: true
+    reviewer:
+      provider: codex
+      model: gpt-6.1-sol
+      options:
+        fast_mode: true
+        reasoning_effort: high
+        permission_control: takt
+        network_access: true
+    economical:
+      provider: codex
+      model: gpt-6-luna
+      options:
+        fast_mode: true
+        reasoning_effort: low
+        permission_control: takt
+        network_access: true
+    critical:
+      provider: codex
+      model: gpt-6-astra
+      permission_mode: full
+      options:
+        fast_mode: true
+        reasoning_effort: high
+        permission_control: takt
+        network_access: true
+
+  defaults:
+    profile: economical
+
+  targets:
+    steps:
+      frame-goal:
+        ladder: [economical, builder, critical]
+      plan-roadmap:
+        ladder: [economical, builder, critical]
+      design-architecture:
+        ladder: [builder, critical]
+      build-foundation:
+        profile: critical
+      build-store-demo:
+        ladder: [builder, critical]
+      build-bcp:
+        ladder: [builder, critical]
+      harden-release:
+        ladder: [builder, critical]
+      review-architecture:
+        profile: critical
+      review-foundation:
+        profile: critical
+      review-bcp:
+        profile: critical
+      final-audit:
+        profile: critical
+    tags:
+      review:
+        profile: reviewer
+    personas:
+      adversarial-reviewer:
+        profile: reviewer
+    internal_agents:
+      assistant:
+        profile: economical
+      selector:
+        profile: economical
+      loop-judge:
+        profile: critical
+      review-completion-judge:
+        profile: reviewer
+
+loop_analysis:
+  enabled: false
+  output: file

@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {boundedRunner,ownedRunner,commandGateRunnerSource} from "./command-gate-runner.mjs";
+import {runtimeTree} from './runtime-tree.mjs';
 
 export const root = resolve(import.meta.dirname, '../..');
 export const manifest = JSON.parse(fs.readFileSync(new URL('./upstream.json', import.meta.url)));
@@ -42,45 +44,12 @@ export function patchSources(originals) {
 }
 export async function runCentralWorkerFromEnvironment`);
 
-  let g = originals[gate];
-  g = "import { fileURLToPath } from 'node:url';\nimport { registerProjectExecutionGate, waitForProjectExecutionGate } from '../../../infra/task/native-gate-groups.mjs';\n" + g;
-  g = replaceOnce(g, `        const child = spawn(gate.command, {
-            cwd,
-            shell: true,
-            detached: process.platform !== 'win32',
-            stdio: ['ignore', 'pipe', 'pipe'],
-            env: buildCommandGateEnv(process.env, childProcessEnv),
-        });`, `        // POSIX guardian owns a process group and an independent pipe sentinel.
-        // stdin is a private lifetime pipe: worker death closes it in the kernel.
-        const owned = process.platform !== 'win32';
-        const child = spawn(owned ? process.execPath : gate.command,
-            owned ? [fileURLToPath(new URL('./native-gate-supervisor.mjs', import.meta.url)), gate.command] : [], {
-            cwd,
-            shell: !owned,
-            detached: owned,
-            stdio: owned ? ['pipe', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
-            env: buildCommandGateEnv(process.env, childProcessEnv),
-        });
-        let ownedExitCode;
-        let registered = false;
-        child.on('message', message => {
-            if (message?.type === 'gate-exit' && Number.isInteger(message.code)) ownedExitCode = message.code;
-            if (!owned || registered || message?.type !== 'gate-ready') return;
-            try {
-                registerProjectExecutionGate(child.pid);
-                registered = true;
-                child.send({ type: 'start' }, error => { if (error) child.stdin.end(); });
-            } catch (error) {
-                stderr = error.message;
-                child.stdin.end(); // No start message: the guardian never runs user code.
-            }
-        });`);
-  g = replaceOnce(g, "        child.on('close', (code) => {\n            clearTimers();",
-    `        child.on('close', async (code) => {
-            if (owned) code = ownedExitCode ?? 1;
-            clearTimers();
-            try { if (owned) await waitForProjectExecutionGate(child.pid); }
-            catch (error) { code = 1; stderr = appendStderr(stderr, error.message); }`);
+  const runnerSource = originals[boundedRunner] ?? fs.readFileSync(join(originalUpstream(), boundedRunner), "utf8");
+  assert.equal(sha256(runnerSource), manifest.files[boundedRunner], "Authenticated bounded runner");
+  const g = replaceOnce(originals[gate],
+    "../../../shared/utils/bounded-command-runner.js",
+    "../../../shared/utils/native-command-gate-runner.mjs");
+  const owned = commandGateRunnerSource(runnerSource);
 
   let l = originals[lock];
   l = replaceOnce(l, "import { isRecordedProcessAlive } from '../fs/file-lock.js';",
@@ -139,7 +108,7 @@ function recoverOwner(directory, nextOwnerId) {
     return handle;
 }
 //# sourceMappingURL=project-execution-lock.js.map`);
-  return { [worker]: w, [gate]: g, [lock]: l,
+  return { [worker]: w, [gate]: g, [lock]: l, [ownedRunner]: owned,
     [groups]: fs.readFileSync(new URL('./gate-groups.mjs', import.meta.url), 'utf8'),
     [supervisor]: fs.readFileSync(new URL('./gate-supervisor.mjs', import.meta.url), 'utf8') };
 }
@@ -151,7 +120,51 @@ export function verifyUpstream(source) {
   }
 }
 
-export function prepare(source = join(root, 'node_modules/takt'), destination = join(root, '.native-controls-runtime/takt')) {
+// Source-bound descriptor, never an environment override. node_modules may be patched.
+export function originalUpstream() {
+  const descriptor = JSON.parse(fs.readFileSync(join(root, 'config/native-upstream.json')));
+  assert.equal(descriptor.schemaVersion, 1);
+  const source = fs.realpathSync(descriptor.path);
+  verifyUpstream(source);
+  assert.equal(runtimeTree(source).digest, descriptor.manifestDigest, 'Full upstream manifest mismatch');
+  return source;
+}
+
+// Same-filesystem cloning is an allocation optimization only. Each reused
+// file must match the independently pinned upstream and destination verification
+// still runs before patching. Never hardlink a writable fixture to its source.
+function copyVerifiedUpstream(source,destination,cloneFrom){
+  const visit=(relativePath='')=>{
+    const from=join(source,relativePath),to=join(destination,relativePath),st=fs.lstatSync(from);
+    if(st.isDirectory()){
+      // Only the fresh owned copy is writable, including during later recipes.
+      const mode=(st.mode&0o777)|0o700;
+      fs.mkdirSync(to,{mode});
+      fs.chmodSync(to,mode); // Retain read/execute bits even with a restrictive umask.
+      for(const name of fs.readdirSync(from))visit(join(relativePath,name));
+      return;
+    }
+    if(st.isSymbolicLink()){fs.symlinkSync(fs.readlinkSync(from),to);return;}
+    assert(st.isFile(),'upstream copy type');
+    const mode=(st.mode&0o777)|0o200;
+    const candidate=cloneFrom&&join(cloneFrom,relativePath);
+    let reusable=false;
+    try{if(candidate){const c=fs.lstatSync(candidate);reusable=c.isFile()&&!c.isSymbolicLink()&&c.size===st.size&&
+      c.dev===fs.statSync(dirname(to)).dev&&hashFile(candidate)===hashFile(from);}}catch(error){if(error.code!=='ENOENT')throw error;}
+    if(reusable){
+      try{fs.copyFileSync(candidate,to,fs.constants.COPYFILE_FICLONE_FORCE|fs.constants.COPYFILE_EXCL);fs.chmodSync(to,mode);return;}
+      catch(error){
+        if(!['ENOTSUP','ENOSYS','EINVAL','EXDEV'].includes(error.code))throw error;
+        // copyFile removes an incompletely created destination on failure.
+        assert(!fs.existsSync(to),'unresolved failed clone destination');
+      }
+    }
+    fs.copyFileSync(from,to,fs.constants.COPYFILE_EXCL);fs.chmodSync(to,mode);
+  };
+  visit();
+}
+export function prepare(source = originalUpstream(), destination = join(root, '.native-controls-runtime/takt'), options = {}) {
+  assert(Object.keys(options).every(k=>k==='cloneFrom'),'unknown copy option');
   source = fs.realpathSync(source);
   destination = resolve(destination);
   // Never patch the shared install, an existing tree, or a symlinked parent.
@@ -165,7 +178,7 @@ export function prepare(source = join(root, 'node_modules/takt'), destination = 
   verifyUpstream(source);
   const originals = Object.fromEntries([worker, gate, lock].map(name => [name, fs.readFileSync(join(source, name), 'utf8')]));
   const replacements = patchSources(originals);
-  fs.cpSync(source, destination, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
+  copyVerifiedUpstream(source,destination,options.cloneFrom?fs.realpathSync(options.cloneFrom):undefined);
   verifyUpstream(destination);
   for (const [name, content] of Object.entries(replacements)) fs.writeFileSync(join(destination, name), content);
   const receipt = { schemaVersion: 1, version: manifest.version,

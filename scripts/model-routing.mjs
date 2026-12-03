@@ -10,10 +10,11 @@ import { resolvePromotionRuntime } from '../node_modules/takt/dist/core/workflow
 import { resolveProfileScopedProviderOptionsLayers } from '../node_modules/takt/dist/infra/config/providerOptions.js';
 
 // TAKT 0.71.0の実際のcompiler/resolverを使用する。更新時はrouting testで配分を再検証する。
-export async function routes(root, { globalConfigDir = getGlobalConfigDir() } = {}) {
+export async function routes(root, { globalConfigDir = getGlobalConfigDir(), workflowName='platform-lifecycle' } = {}) {
+  if(!['platform-lifecycle','enterprise-lifecycle'].includes(workflowName))throw Error('unknown routing workflow');
   const file = resolveRuntimeProviderFile({ globalConfigDir, projectConfigDir: resolve(root, '.takt') });
   const env = compileProviderEnvironment({ kind: 'runtime-v1', section: file.provider });
-  const workflow = parse(readFileSync(resolve(root, '.takt/workflows/platform-lifecycle.yaml'), 'utf8'));
+  const workflow = parse(readFileSync(resolve(root, `.takt/workflows/${workflowName}.yaml`), 'utf8'));
   const result = [];
   for (const step of workflow.steps) {
     const target = { ...step, personaDisplayName: step.persona };

@@ -136,6 +136,10 @@ function ordinaryOrigin(root,c,s,approvals,j0,initializer){
  // receipts too; removing both the index entry and its file cannot erase them.
  const indexed=new Set(interval.map(x=>x.entry.id));
  for(const id of readdirSync(confined(root,'evidence/enterprise/runs'))){
+  // The index was validated above; it is not a receipt directory. Do not ask
+  // confined() to traverse index.json/receipt.json (which correctly rejects
+  // non-directory path components). Every other entry keeps the strict path.
+  if(id==='index.json')continue;
   if(!existsSync(confined(root,receipt(id))))continue;
   const r=read(root,receipt(id));
   if(Date.parse(r.startedAt)>=Date.parse(start.timestamp)&&Date.parse(r.startedAt)<Date.parse(j0.start.timestamp))assert.ok(indexed.has(id),'ordinary unindexed receipt');

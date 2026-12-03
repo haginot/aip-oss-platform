@@ -1,0 +1,91 @@
+{
+  "purpose": "V8_DESIGN_CHECKS_NOT_PRODUCT_QUALIFICATION",
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "cmd": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node scripts/enterprise/fresh-plan.mjs check",
+        "chunk_id": "468263",
+        "wall_time_seconds": 0.661601333,
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"status\":\"CURRENT_DESIGN_VALID_NOT_ACCEPTANCE\",\"issues\":231,\"leaves\":202,\"acceptance\":773,\"businessUseCases\":133,\"batches\":70,\"maxSteps\":236}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "cmd": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node work/enterprise/fresh-entry-design/check-design-contracts.mjs",
+        "chunk_id": "3a99e7",
+        "wall_time_seconds": 0.704649917,
+        "exit_code": 0,
+        "original_token_count": 64,
+        "output": "{\"status\":\"DESIGN_MODEL_ONLY_NOT_RUNTIME_ACCEPTANCE\",\"scenarios\":56,\"compiler\":\"installed TAKT 0.71.0\",\"reviewerBootstrapRules\":3,\"pendingInitializationGate\":\"ENABLED\",\"issues\":231,\"acceptanceConditions\":773,\"batches\":70,\"nominalSteps\":152,\"maxSteps\":236}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "cmd": "/Users/haginota/.local/share/mise/installs/node/22.23.3/bin/node node_modules/takt/bin/takt workflow doctor work/enterprise/fresh/enterprise-lifecycle.yaml",
+        "chunk_id": "3f7f70",
+        "wall_time_seconds": 0.46166175,
+        "exit_code": 0,
+        "original_token_count": 35,
+        "output": "Workflow OK: /private/tmp/aip-fresh-0LxDHU/v/write/repo/work/enterprise/fresh/enterprise-lifecycle.yaml (Companion review mode: completion)\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "cmd": "git diff --check",
+        "chunk_id": "55f597",
+        "wall_time_seconds": 0.000002125,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "originalComparison": {
+    "cmd": "python3 -c 'import json,hashlib,pathlib; p=pathlib.Path(\"work/enterprise/management-input-20261113\"); m=json.loads((p/\"manifest.json\").read_bytes()); source=pathlib.Path(m[\"source\"]); matched=0; total=0\nfor name,expected in m[\"files\"].items():\n raw=(source/name).read_bytes(); assert len(raw)==expected[\"bytes\"] and hashlib.sha256(raw).hexdigest()==expected[\"sha256\"],name; assert raw==(p/\"work/enterprise\"/name).read_bytes(); matched+=1; total+=len(raw)\nprint(json.dumps({\"purpose\":\"EXACT_ORIGINAL_READ_ONLY_COMPARISON_NOT_ACCEPTANCE\",\"files\":matched,\"bytes\":total,\"source\":str(source),\"allEqual\":True}))'",
+    "chunk_id": "80e455",
+    "wall_time_seconds": 0.0000025,
+    "exit_code": 0,
+    "original_token_count": 52,
+    "output": "{\"purpose\": \"EXACT_ORIGINAL_READ_ONLY_COMPARISON_NOT_ACCEPTANCE\", \"files\": 246, \"bytes\": 757124, \"source\": \"/Users/haginota/Repositories/chatgpt-projects/aip-oss-platform/work/enterprise\", \"allEqual\": true}\n"
+  },
+  "otherChecks": [
+    {
+      "command": "python3 work/enterprise/fresh-entry-design/prospective/audit.py",
+      "exitCode": 0,
+      "output": "source-proof-audit.json"
+    },
+    {
+      "command": "python3 work/enterprise/fresh-entry-design/v8/inspect.py",
+      "exitCode": 0,
+      "output": "evidence-checks.json"
+    },
+    {
+      "command": "Node22 work/enterprise/fresh-entry-design/v7/observe.mjs",
+      "exitCode": 0,
+      "output": "runtime-observation.json",
+      "note": "Retained V7 purpose label comes from unchanged observation script; actual state/run/time are v8. The export128 refusal tests historical policy1, not current policy2."
+    }
+  ],
+  "failedInspection": [
+    {
+      "command": "python3 shell here-document for local evidence summary",
+      "exitCode": 1,
+      "output": "zsh:1: can't create temp file for here document: operation not permitted",
+      "meaning": "Shell temporary-file refusal; no product test or qualification was run. Subsequent python -c summary succeeded."
+    }
+  ],
+  "notExecuted": [
+    "full regression",
+    "native/provider/browser current qualification",
+    "B00 calibration",
+    "formal enterprise initialization",
+    "retirement/archival",
+    "GitHub update"
+  ]
+}

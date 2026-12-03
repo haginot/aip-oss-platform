@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "purpose": "V5_ENGINEERING_DESIGN_REVIEW_NOT_APPROVAL",
+  "runSlug": "20261113024128-13ae3159",
+  "stateId": "ae95ee46-ae12-4712-b188-d3115ab75d1c",
+  "workflowRef": "project:sha256:d02c189cf47e7a08de7f71092510f4805a092b265902f0dcc3d95673ad48c49f",
+  "entries": [
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/ARCHITECTURE.md",
+      "bytes": 30213,
+      "sha256": "bda4b127a10cd77f54976c2588ff4dca5006aa1e94e2d5c60d7602fc4c06afeb"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/IMPLEMENTATION_HANDOFF.md",
+      "bytes": 10593,
+      "sha256": "32fd6f8a1d06cb390c26bd7780de1786ed8b47a2225b7d9bb1566023c1adc93e"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/audit.py",
+      "bytes": 6735,
+      "sha256": "8b53945619dd3ea4e8a2b7612bd4273db8189788707d9559617db5d17172e3d6"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/manifest.py",
+      "bytes": 3662,
+      "sha256": "efe54f201769c319efa237ff6a9d50ae4e28f0c0e0db0ffe41f9c12030eddc89"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/observe.mjs",
+      "bytes": 4410,
+      "sha256": "868fc970ee3530aecade6de52e26ac90435ca7e8371ab2c474f9e673c05ba928"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/check.mjs",
+      "bytes": 1988,
+      "sha256": "b533238ab4515c7267005e0981a23c8d21a1099b5e55363b131593b11ef44098"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/source-audit.json",
+      "bytes": 127837,
+      "sha256": "925d9f5528c4ca376179f0d182703475a9f51d88390489027428be1e35fe37e8"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/observations.json",
+      "bytes": 7214413,
+      "sha256": "42da46d9ac79103f83b0706f53138639484d3a278336a5045b521f78bea1d336"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/provider-observation.json",
+      "bytes": 541,
+      "sha256": "8d773be9baf569427f2da196636fa68598cde4c085262a46d42cf27b8f155353"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/check-result.json",
+      "bytes": 263,
+      "sha256": "a2c7d36f9659aafbab8e3318d57845d7cf3bc648f375fca01d2304daf9a881c5"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/doctor.txt",
+      "bytes": 165,
+      "sha256": "dba0e72d02b3510f4a1088240de2f4a2f822be2761703fb9c3374c615cb8955a"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/enterprise-lifecycle.proposed.yaml",
+      "bytes": 20999,
+      "sha256": "5af1572712ac4fdc5ec6893d3a2b7ec1268186afd442d74e346ff84bd23e8c07"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/v5/source-manifest.json",
+      "bytes": 226839,
+      "sha256": "b22ab7574cdfcaa5c531420c78808edbad68c4191071623e826555a54511e649"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/ARCHITECTURE.md",
+      "bytes": 45057,
+      "sha256": "502f9058d78dabcde4faa87cacf1f7a63e68c767f24aff73d1f051a0f0e651ad"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/SESSION_BOOTSTRAP.md",
+      "bytes": 7670,
+      "sha256": "783b4c0b4ca05133d189cf63ee2a4a7a19d7f1d781331b80b311e54b81175e74"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/SELECTION_V2.md",
+      "bytes": 13015,
+      "sha256": "82b055d7715e45eb966bef3044e42653d04428f5ccf6bfe2362142f3a4ef0d3a"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/RESUME_V2.md",
+      "bytes": 13141,
+      "sha256": "cbafee57b69115e0999ec0ed7af3775cdec11ea1d378fa19973edc3c046e5992"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/scope-and-batches.json",
+      "bytes": 1130378,
+      "sha256": "c2f6af862a904c358160bb922ed8d58bf9b0e926e29b314078d041af9d75ef58"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/runtime.proposed.yaml",
+      "bytes": 481,
+      "sha256": "88bd940a8f065a83f8c0ea2036c2b6d77631026bd3f1cb8f90975b498c6f6357"
+    },
+    {
+      "path": "work/enterprise/fresh-entry-design/historical/manifest.json",
+      "bytes": 1420,
+      "sha256": "7630f505b6940e570fde779d06cc2131f5c842d14997fe010e5dee4d6897bb3f"
+    }
+  ],
+  "reportBinding": "Independent reviewer must bind actual completed design Phase 2/report bytes separately; no anticipated report hash",
+  "enterpriseInitializationAuthorized": false
+}

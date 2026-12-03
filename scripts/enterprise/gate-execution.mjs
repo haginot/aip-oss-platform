@@ -1,10 +1,41 @@
+import {resolveExecutionSuiteDeadline} from './execution-deadlines.mjs';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {existsSync,mkdirSync,readFileSync,writeFileSync,openSync,closeSync} from 'node:fs';
-import {dirname} from 'node:path';
+import {existsSync,mkdirSync,readFileSync,writeFileSync,openSync,closeSync,lstatSync,realpathSync} from 'node:fs';
+import {dirname,isAbsolute,resolve,join,parse} from 'node:path';
 import {hash,confined,inputs,snapshot,parseTap,validateRun} from './evidence.mjs';
 const read=(root,p)=>JSON.parse(readFileSync(confined(root,p)));
+function canonicalDirectory(path){
+ assert(typeof path==='string'&&isAbsolute(path)&&resolve(path)===path&&!path.includes('\\'),'absolute canonical suite directory required');
+ let current=parse(path).root;
+ for(const part of path.slice(current.length).split('/').filter(Boolean)){
+  current=join(current,part);const st=lstatSync(current);assert(st.isDirectory()&&!st.isSymbolicLink(),'suite directory symlink or non-directory');
+ }
+ assert.equal(realpathSync(path),path,'suite directory alias');
+ const st=lstatSync(path);return {path,dev:st.dev,ino:st.ino};
+}
+// Both supervising producers mint this contract for exactly one current suite.
+// It remains valid when a nested release runs below the supervising artifacts.
+export function ownedSuiteOutput(unitRoot){
+ const unit=canonicalDirectory(unitRoot),output=confined(unitRoot,'artifacts');mkdirSync(output);
+ const contract={schemaVersion:1,purpose:'CURRENT_OWNED_SUITE_OUTPUT',unit,output:canonicalDirectory(output),pid:process.pid,nonce:randomUUID()};
+ writeFileSync(join(output,'.enterprise-suite-owner.json'),JSON.stringify(contract),{flag:'wx',mode:0o600});
+ return {ENTERPRISE_SUITE_OUTPUT:output,ENTERPRISE_SUITE_OWNER:JSON.stringify(contract)};
+}
+export function validateOwnedSuiteOutput(env=process.env){
+ const c=JSON.parse(env.ENTERPRISE_SUITE_OWNER??'null');
+ assert(c?.schemaVersion===1&&c.purpose==='CURRENT_OWNED_SUITE_OUTPUT','current owned suite contract required');
+ assert.equal(env.ENTERPRISE_SUITE_OUTPUT,c.output.path,'suite output differs');
+ assert.deepEqual(canonicalDirectory(c.unit.path),c.unit,'suite owner changed');
+ assert.equal(c.output.path,confined(c.unit.path,'artifacts'),'suite isolation');
+ assert.deepEqual(canonicalDirectory(c.output.path),c.output,'suite output owner changed');
+ assert(Number.isSafeInteger(c.pid)&&c.pid>1&&typeof c.nonce==='string','suite producer identity');process.kill(c.pid,0);
+ const marker=confined(c.output.path,'.enterprise-suite-owner.json'),st=lstatSync(marker);
+ assert(st.isFile()&&st.nlink===1,'suite ownership marker');
+ assert.deepEqual(JSON.parse(readFileSync(marker,'utf8')),c,'suite ownership binding');
+ return c.output.path;
+}
 function save(root,path,value){const p=confined(root,path);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,JSON.stringify(value,null,2)+'\n');}
 export function suitesFor(plan, ids) {
   const suites=new Map();
@@ -39,9 +70,9 @@ export function execute(root,batchId,suites,implementationSession='TAKT-build-fo
       const startedAt=new Date().toISOString();
       process.stdout.write(`[${batchId}/${suite.id}] ${suite.command.join(' ')}\n`);
       let result;
-      const env={...process.env,ENTERPRISE_SUITE_OUTPUT:confined(root,`${outputDirectory}/artifacts`)};
+      const env={...process.env,...ownedSuiteOutput(confined(root,outputDirectory))};
       delete env.NODE_TEST_CONTEXT;
-      try {result=spawnSync(suite.command[0],suite.command.slice(1),{cwd:root,env,stdio:['ignore',out,err],timeout:suite.timeoutMs??3_600_000});}
+      try {result=spawnSync(suite.command[0],suite.command.slice(1),{cwd:root,env,stdio:['ignore',out,err],timeout:resolveExecutionSuiteDeadline(suite,root)});}
       finally {closeSync(out);closeSync(err);}
       const text=readFileSync(confined(root,stdout),'utf8');
       const r={id:suite.id,definitionHash:hash(JSON.stringify(suite)),argv:suite.command,cwd:root,runtime:{node:process.version,executable:process.execPath},startedAt,finishedAt:new Date().toISOString(),exitCode:result.status,signal:result.signal,error:result.error?.message,stdout,stderr,stdoutHash:hash(text),stderrHash:hash(readFileSync(confined(root,stderr))),outputDirectory,outputs:snapshot(root,[outputDirectory]),inputsAfter:inputs(root).digest};

@@ -1689,7 +1689,13 @@ export async function inspectRuntimePreparation(root){
  const known=new Set(idx.runs.map(e=>e.id));
  // Receipt timestamps are untrusted until indexed history authenticates them.
  // An unknown receipt cannot exempt itself by claiming an earlier start time.
- for(const id of readdirSync(confined(root,'evidence/enterprise/runs'))){if(!existsSync(confined(root,receiptPath(id))))continue;assert.ok(known.has(id),'unindexed source receipt');}
+ for(const id of readdirSync(confined(root,'evidence/enterprise/runs'))){
+  // The run store also contains regular metadata (index.json). Confine each
+  // entry before inspecting its type so symlinks cannot hide as non-directories.
+  if(!lstatSync(confined(root,`evidence/enterprise/runs/${id}`)).isDirectory())continue;
+  if(!existsSync(confined(root,receiptPath(id))))continue;
+  assert.ok(known.has(id),'unindexed source receipt');
+ }
  bound(a.retainedBuilderHandoff.path,a.retainedBuilderHandoff.sha256);
  // Recheck every local and orchestrator reference. No lock, archive, projection,
  // terminal assertion or current approval can be emitted by this diagnostic.

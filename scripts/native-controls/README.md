@@ -173,3 +173,63 @@ owns this externally supplied mount and must retain evidence then detach/remove
 it; the model does not write outside the engineering volume. Bind independent
 review to those hashes. No B00–B06, ENT-201 or all-issue approval follows from these
 control tests.
+
+## M2 product compatibility and qualification
+
+The authenticated V218 M2 choice preserves the public APIs and upstream ordering.
+The M2 deletion repair in the fresh 0.76.1 recipe changes generated `CentralTaskRepository.deleteTask`:
+it validates run containment and classifies each lexical entry with `lstat`
+before cleanup. Only ENOENT means absent. Symlinks (including dangling links),
+non-directories, aliases and mismatched device/inode identities refuse deletion.
+Existing state locks, generation/live/admission checks and the guards before and
+after awaited cleanup and every run removal remain; the task ledger is last.
+
+The positive guarantee covers cooperating official UI/worker launch exclusion
+and preservation when a replacement is detected before the next deletion.
+HTTP 202 is admission, not workflow success: the actual worker or successor can
+terminalize with `project_execution_conflict`. A later launch may succeed after
+the owner and its gate producers have exited. Every participant must use the
+compatible patched runtime.
+
+The V219 continuation also corrects implicit report-source selection in
+`CentralTaskRepository.requeueTask`. For a failed `project_execution_conflict`
+whose run entry is lexically absent (ENOENT), an ordinary requeue starts without
+that nonexistent source. Existing run entries still use upstream report
+inheritance; explicit execution requests are preserved, including refusal of a
+missing or invalid source. Other filesystem errors and failure codes retain
+their failure behavior. The official HTTP/worker test proves conflict recovery,
+byte-identical inheritance of a report produced by a real force-failed gate,
+and explicit missing-source failure before the next gate executes.
+
+Arbitrary same-OS-account post-check writes, including nested writes, are outside
+M2. These checks and advisory locks are not an OS security boundary. There is no
+schema migration, quarantine or chmod-based security guarantee. Per-run identity
+is captured for the deletion operation; it is not persisted creation identity.
+
+`options.cleanup(task)` is still awaited and propagates the original Error.
+Local TaskRunner cleanup and supported external local worktrees remain valid.
+Official merge performs Git merge first, followed by worktree/metadata/branch
+cleanup and central deletion. A later callback, removal or ledger-write failure
+does not roll back earlier Git or filesystem effects. Retained partial state and
+identity-confirmed dead-owner recovery are tested; universal rollback is not.
+
+The active [identity/deletion tests](../../tests/native-controls/runtime-identity-upgrade.test.mjs)
+cover P1/P2, D1–D4 and H1. The [serial lifecycle tests](../../tests/native-controls/m2-lifecycle.test.mjs)
+and [owned fixture](../../tests/native-controls/m2-lifecycle-fixture.mjs) exercise
+the full generated runtime, unchanged HTTP fixture in native-route mode, official
+actions, actual worker-entry and successors, Git compatibility and D5 process
+death. Only the provider is explicitly mock; business methods are not replaced.
+Native-route mode does not establish confinement or aggregate-capacity proof.
+
+[V215 history](../../fixtures/native-controls/m2-v215-history.json) is immutable
+data containing all 14 authenticated originals. Its 129 PASS / 8 FAIL stays FAIL;
+new M2 results never relabel the old post-check tests or grant approval. Original
+T01 lines 1–322 remain byte-identical, and both active test files stay in normal
+unfiltered discovery. No skip, todo, xfail or discovery exclusion is introduced.
+
+A1/A2 are implementation checks only. A3–A7, the original enterprise eight,
+native/host/legacy and actual-target-worker qualification remain pending under
+their existing authenticated process. Separate independent implementation review
+must actually APPROVE before downstream qualification, B00–B06, independent B06,
+ENT-201 API/browser/positive AC04/demo and all 231 obligations. Implementation
+approval and formal enterprise acceptance remain false until their own process.

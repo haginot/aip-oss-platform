@@ -1,0 +1,18 @@
+{
+  "purpose": "HISTORICAL_ROUTING_TEST_INPUTS_NOT_AUTHORITY",
+  "commit": "ef6f648806d7a1f4ada75a1a0b65af9fa2392309",
+  "files": [
+    {
+      "path": "runtime.yaml",
+      "original": ".takt/runtime.yaml",
+      "bytes": 1911,
+      "sha256": "e50da64fb3a954889eef8c955c01b5b5d6269d45757b852edfd164921fcec816"
+    },
+    {
+      "path": "tasks.yaml",
+      "original": ".takt/tasks.yaml",
+      "bytes": 551,
+      "sha256": "bf28e27766b107762978092d1637b473f4843b63a19df9f625b5dee437598caa"
+    }
+  ]
+}

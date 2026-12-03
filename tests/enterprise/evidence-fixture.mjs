@@ -11,12 +11,43 @@ import {savePersonaSessions} from '../../node_modules/takt/dist/infra/config/pro
 import {runSingleWorkflowIteration} from '../../node_modules/takt/dist/core/workflow/engine/WorkflowRunLoop.js';
 import {createInitialState} from '../../node_modules/takt/dist/core/workflow/engine/state-manager.js';
 import {runCommandQualityGate} from '../../node_modules/takt/dist/core/workflow/quality-gates/commandGateRunner.js';
-import {hash} from '../../scripts/enterprise/evidence.mjs';
+import {hash,confined} from '../../scripts/enterprise/evidence.mjs';
 import {normalizeWorkflowConfig} from '../../node_modules/takt/dist/infra/config/loaders/workflowParser.js';
+import {getGlobalConfigDir} from '../../node_modules/takt/dist/infra/config/paths.js';
 
 const source=resolve(import.meta.dirname,'../..');
+// Historical bytes are fixture data only; they confer no approval authority.
+export function preparationSourcePlan(root=source) {
+ const current=read(confined(root,'work/enterprise/plan.json'));
+ let plan=current;
+ if(current.entryMode==='fresh-project') {
+  const manifestPath='work/enterprise/fresh-entry-design/historical/manifest.json';
+  assert.equal(current.historicalContracts?.path,manifestPath,'historical manifest path');
+  const manifestRaw=fs.readFileSync(confined(root,manifestPath));
+  assert.equal(hash(manifestRaw),current.historicalContracts.sha256,'historical manifest hash');
+  const entries=JSON.parse(manifestRaw).entries.filter(e=>e.path==='work/enterprise/plan.json');
+  assert.equal(entries.length,1,'historical plan entry must be unique');
+  const entry=entries[0];
+  assert.equal(entry.sha256,'9f3efe7efab7d1ad1658ba4856ea74f80b373e911cf0029725009088f1ac18b4','original historical plan hash');
+  const raw=fs.readFileSync(confined(root,'work/enterprise/fresh-entry-design/historical/work/enterprise/plan.json'));
+  assert.equal(raw.length,entry.bytes,'historical plan length');
+  assert.equal(hash(raw),entry.sha256,'historical plan hash');
+  plan=JSON.parse(raw);
+ }
+ assert.ok(plan.preparationReview,'source preparationReview required');
+ return plan;
+}
 export function put(path,value) {fs.mkdirSync(dirname(path),{recursive:true});fs.writeFileSync(path,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');}
 export const read=p=>JSON.parse(fs.readFileSync(p));
+export async function legacyRepairFixture(t) {
+ const ambient=join(getGlobalConfigDir(),'projects');
+ const before=fs.existsSync(ambient)?tree(ambient):null;
+ const f=await fixture(t,{seal:false});
+ const home=join(f.temporary,'home');fs.mkdirSync(home);fs.symlinkSync(f.global,join(home,'.takt'),'dir');
+ f.env.HOME=home;
+ t.after(()=>assert.deepEqual(fs.existsSync(ambient)?tree(ambient):null,before,'ambient project registrations unchanged'));
+ return f;
+}
 export function tree(root) {
  const entries=[];
  function walk(path) {const s=fs.lstatSync(path);entries.push({path:path.slice(root.length),mode:s.mode,mtime:s.mtimeMs,bytes:s.isFile()?hash(fs.readFileSync(path)):null});if(s.isDirectory())for(const n of fs.readdirSync(path).sort())walk(join(path,n));}
@@ -41,7 +72,20 @@ export async function fixture(t,{seal=true,multi=false,selection=false,batchOver
  const root=join(temporary,'product'),global=join(temporary,'orchestrator');
  fs.mkdirSync(root);fs.mkdirSync(global);fs.symlinkSync(join(source,'node_modules'),join(root,'node_modules'),'dir');
  for(const p of ['scripts/enterprise','work/enterprise','.takt','evidence','src','tests'])fs.mkdirSync(join(root,p),{recursive:true});
+ // Keep the real transitive module graph. A hand-maintained subset can make a
+ // legacy acceptance test fail at import time instead of exercising its gate.
+ fs.cpSync(join(source,'scripts/enterprise'),join(root,'scripts/enterprise'),{recursive:true});
+ fs.cpSync(join(source,'scripts/native-controls'),join(root,'scripts/native-controls'),{recursive:true});
+ // engineering-export/host-relocation import the real coordination module;
+ // its authenticated source closure also includes the Ruby helper. The system
+ // directory runtime and its imports are already copied with scripts/enterprise.
+ fs.mkdirSync(join(root,'tests/native-controls'),{recursive:true});
+ for(const name of ['fixture-coordination.mjs','fixture-coordination.rb'])fs.copyFileSync(join(source,'tests/native-controls',name),join(root,'tests/native-controls',name));
  for(const name of ['verify.mjs','evidence.mjs','context.mjs','runtime.mjs','finalization.mjs','approval.mjs','selection.mjs','continuation.mjs','closure.mjs','rejected-regeneration.mjs','gate-execution.mjs'])fs.copyFileSync(join(source,'scripts/enterprise',name),join(root,'scripts/enterprise',name));
+ for(const name of ['fresh-inputs.mjs','fresh-runtime-binding.mjs','fresh-scope.mjs','plan-suite-evolution.mjs','evidence-read-port.mjs','retention.mjs'])fs.copyFileSync(join(source,'scripts/enterprise',name),join(root,'scripts/enterprise',name));
+ for(const name of ['capacity-ledger.mjs','retention-calibration.mjs','fresh-plan.mjs','product-transaction.mjs','bootstrap-executables.mjs','suite-process.mjs','gate-toolchain.mjs'])fs.copyFileSync(join(source,'scripts/enterprise',name),join(root,'scripts/enterprise',name));
+ fs.mkdirSync(join(root,'scripts/native-controls'),{recursive:true});
+ for(const name of ['patch.mjs','upstream.json','runtime-tree.mjs','describe-runtime.mjs','fresh-runtime.mjs','runtime-record.mjs'])fs.copyFileSync(join(source,'scripts/native-controls',name),join(root,'scripts/native-controls',name));
  for(const path of ['evidence/FAILURES.md','evidence/ACCEPTANCE_MATRIX.md','src/domain.mjs','work/enterprise/issues.md'])put(join(root,path),'synthetic fixture');
  const suite={id:'audit-preparation',path:'tests/assertion.test.mjs',command:[process.execPath,'--test','--test-reporter=tap','tests/assertion.test.mjs'],requiredAssertions:['real arithmetic assertion']};
  put(join(root,suite.path),"import test from 'node:test';import assert from 'node:assert/strict';import {mkdirSync,writeFileSync} from 'node:fs';test('real arithmetic assertion',()=>{assert.equal(6*7,42);mkdirSync(process.env.ENTERPRISE_SUITE_OUTPUT,{recursive:true});writeFileSync(process.env.ENTERPRISE_SUITE_OUTPUT+'/actual.json',JSON.stringify({actual:6*7}));});\n");
@@ -73,7 +117,16 @@ export async function fixture(t,{seal=true,multi=false,selection=false,batchOver
   put(join(root,'work/enterprise/plan.json'),plan);put(join(root,'work/enterprise/backlog.json'),{items:leaves});
  }
  if(recovery){const p=read(join(root,'work/enterprise/plan.json'));for(const i of p.issues)for(const ac of i.acceptanceTests)Object.assign(ac,{text:i.originalAcceptance[0],suiteIds:i.suites.filter(s=>s.id!=='complete-machine-gate').map(s=>s.id),assertionName:ac.id,verification:'fixture real assertions'});put(join(root,'work/enterprise/plan.json'),p);}
- if(designHistory)fs.copyFileSync(join(source,'.takt/runtime.yaml'),join(root,'.takt/runtime.yaml'));
+ // Fixture-owned historical policy matches the recorded design occurrences:
+ // Sol/medium first, then the workflow's at:2 promotion to Astra/high.
+ if(designHistory)put(join(root,'.takt/runtime.yaml'),{version:1,provider:{
+  profiles:{
+   design:{provider:'codex',model:'gpt-6.1-sol',options:{reasoning_effort:'medium'}},
+   promoted:{provider:'codex',model:'gpt-6-astra',options:{reasoning_effort:'high'}}
+  },
+  defaults:{profile:'design'},
+  targets:{steps:{'design-architecture':{ladder:['design','promoted']}}}
+ }});
  const registered=await registerProject({globalConfigDirectory:global,projectDirectory:root,command:'synthetic fixture'});
  const paths=resolveStatePaths(global,registered.stateId);fs.mkdirSync(paths.runsDirectory,{recursive:true});fs.mkdirSync(paths.sessionsDirectory,{recursive:true});
  const run=resolveRunPaths(paths,'fixture-run'),now=new Date().toISOString(),runStat=fs.statSync(paths.runsDirectory);
@@ -158,13 +211,13 @@ export async function fixture(t,{seal=true,multi=false,selection=false,batchOver
 }
 
 // Dedicated preparation fixture: synthetic evidence with real registry and sessions.
-export async function preparationComponentFixture(t,{frozen=false,suiteSource,reviewDefinition={},scopeMutation,legacyHistory=false,directProcess=false,sourceEngine=false}={}){
+export async function preparationComponentFixture(t,{frozen=false,suiteSource,reviewDefinition={},scopeMutation,legacyHistory=false,directProcess=false,sourceEngine=false,omitProspectiveContainmentHelper=false}={}){
  const file=(f,p)=>join(f.root,p),ip=f=>file(f,"evidence/enterprise/runs/index.json"),mutate=(f,p,fn)=>{const v=read(file(f,p));fn(v);put(file(f,p),v);};
  const ok=r=>{assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
  const fenced=(name,v)=>"```"+name+"\n"+JSON.stringify(v,null,2)+"\n```";
  const phases=(f,step,iteration,content)=>{f.context(step,iteration);for(const phase of [1,2])f.append({type:"phase_complete",timestamp:new Date().toISOString(),step,iteration,workflow:f.workflow.name,stack:f.stack(step),phase,status:"done",content});f.append({type:"step_complete",timestamp:new Date().toISOString(),step,iteration,workflow:f.workflow.name,stack:f.stack(step),status:"done",content});const name=f.workflow.steps.find(s=>s.name===step).outputContracts?.[0]?.name??"enterprise-03-build.md";put(join(f.run.reportsAbs,name),content+"\n");};
  let compiledWorkflow;
- if(frozen){const p=read(join(source,'work/enterprise/plan.json')),d=read(join(source,'fixtures/enterprise/preparation/routing-diagnosis.json'));assert.equal(hash(fs.readFileSync(join(source,'fixtures/enterprise/preparation/routing-diagnosis.json'))),p.preparationReview.routingDiagnosis.sha256);const ref=d.references.find(r=>r.path.includes('/workflow-bundle/objects/'));const bundle=join(source,'fixtures/enterprise/preparation/20261024121802-56fec935/workflow-bundle');const raw=fs.readFileSync(join(bundle,'objects',basename(ref.path)));assert.equal(hash(raw),ref.sha256);const object=JSON.parse(raw);const loaded=loadWorkflowExecutionBundle({slug:basename(dirname(bundle)),workflowBundleAbs:bundle,workflowBundleObjectsAbs:join(bundle,'objects'),workflowBundleResourcesAbs:join(bundle,'resources'),workflowBundleManifestAbs:join(bundle,'manifest.json'),workflowBundleManifestHashAbs:join(bundle,'manifest.sha256')});compiledWorkflow={...object,config:loaded.rootWorkflow,prepared:loaded.prepared};}
+ if(frozen){const p=preparationSourcePlan(),d=read(join(source,'fixtures/enterprise/preparation/routing-diagnosis.json'));assert.equal(hash(fs.readFileSync(join(source,'fixtures/enterprise/preparation/routing-diagnosis.json'))),p.preparationReview.routingDiagnosis.sha256);const ref=d.references.find(r=>r.path.includes('/workflow-bundle/objects/'));const bundle=join(source,'fixtures/enterprise/preparation/20261024121802-56fec935/workflow-bundle');const raw=fs.readFileSync(join(bundle,'objects',basename(ref.path)));assert.equal(hash(raw),ref.sha256);const object=JSON.parse(raw);const loaded=loadWorkflowExecutionBundle({slug:basename(dirname(bundle)),workflowBundleAbs:bundle,workflowBundleObjectsAbs:join(bundle,'objects'),workflowBundleResourcesAbs:join(bundle,'resources'),workflowBundleManifestAbs:join(bundle,'manifest.json'),workflowBundleManifestHashAbs:join(bundle,'manifest.sha256')});compiledWorkflow={...object,config:loaded.rootWorkflow,prepared:loaded.prepared};}
  const f=await fixture(t,{seal:false,recovery:true,compiledWorkflow,reviewDefinition});
  fs.copyFileSync(new URL('../../scripts/enterprise/runtime-preparation.mjs',import.meta.url),file(f,'scripts/enterprise/runtime-preparation.mjs'));
  const query=code=>ok(spawnSync(process.execPath,['--input-type=module','-e',code],{cwd:f.root,env:f.env,encoding:'utf8'}));
@@ -203,6 +256,8 @@ export async function preparationComponentFixture(t,{frozen=false,suiteSource,re
  put(file(f,'evidence/empty-checkpoint.json'),{schemaVersion:1,kind:'PREPARATION_LEGACY_PREFIX_ASSESSMENT',runSlug:f.run.slug,attempts:[],journal:{...ref('evidence/empty-journal.json'),bytes:fs.statSync(file(f,'evidence/empty-journal.json')).size},inventory:[]});
  const failureHistory={schemaVersion:1,eventFormatVersion:2,checkpointMeaning:'CURRENT_ASSESSMENT_NOT_CONTEMPORANEOUS_MANIFEST',checkpoint:ref('evidence/empty-checkpoint.json'),legacyAttempts:[],nextAttemptMinimum:1,caseIds:[]};
  mutate(f,'work/enterprise/plan.json',p=>{p.preparationEntry={...entry,sealPublication:{fullRegressionCommand:command},subcaseAssertions:[]};p.issues[0].suites[0].requiredAssertions.push('synthetic retained history');p.failedIntervalRecovery??={};p.failedIntervalRecovery.runtimeContinuation={delivery:{workPackages:[{id:'R1',dependsOn:[],requiredAssertions:['synthetic retained history']},{id:'R2',dependsOn:['R1'],requiredAssertions:[]},{id:'R3',dependsOn:['R1','R2'],requiredAssertions:[]}]}};p.preparationReview={schemaVersion:2,enabledRunSlug:f.run.slug,namespace:base+'/',increment:'P0',productVerified:false,gateRunsSuites:false,gateWrites:[],caseIds:['real arithmetic assertion'],fullRegressionCommand:command,acceptanceScope:scope,failureHistory};if(legacyHistory)p.preparationReview.acceptanceScope.requiredControlAssertions=['synthetic retained history'];if(scopeMutation)scopeMutation(p.preparationReview.acceptanceScope,p);p.sourceSnapshots.push(ref(scope.contract));});
+ // Narrow prospective-input fixture: omit only this helper before review.
+ if(omitProspectiveContainmentHelper)fs.unlinkSync(file(f,'scripts/enterprise/preparation-producer-linux.c'));
  f.reviewManifest=base+'/reviewed-inputs.json';
  const m=query("import {inputs} from './scripts/enterprise/evidence.mjs';console.log(JSON.stringify(inputs(process.cwd())));");put(file(f,f.reviewManifest),m);
  const c=query("import {currentContext} from './scripts/enterprise/context.mjs';console.log(JSON.stringify(await currentContext(process.cwd())));");
@@ -278,7 +333,7 @@ export async function sourceProvenanceFixture(t,{frozen=false,sourceOptions=true
  const hp='evidence/source-import-handoff.json';put(file(hp),{references:paths.map(ref)});
  f.records.splice(f.records.findLastIndex(r=>r.type==='step_start'),1);f.preparationPhases('build-foundation',5,{handoff:ref(hp)},'synthetic-import-observation');
  const anchor='evidence/source-predecessor/anchor.json';put(file(anchor),{schemaVersion:1,kind:'PREPARATION_ACCEPTED_COMPONENT_ANCHOR',runSlug:f.run.slug,currentAuthority:false,productVerified:false,acceptedComponents:['P0-control'],attempt:1,historyHead:c.historyHead,reportSha256:stored.reportSha256,reviewIteration:4,importIteration:5,handoff:ref(hp),references});
- const p=read(file('work/enterprise/plan.json')),d=structuredClone(read(join(source,'work/enterprise/plan.json')).preparationReview.acceptanceScope.sourceProvenanceDefinition),scope=p.preparationReview.acceptanceScope;
+ const p=read(file('work/enterprise/plan.json')),d=structuredClone(preparationSourcePlan().preparationReview.acceptanceScope.sourceProvenanceDefinition),scope=p.preparationReview.acceptanceScope;
  Object.assign(d,{profileId:'P0-source-provenance-v1',sourceRunSlug:f.oldRun.slug,sourceCheckpoint:p.preparationEntry.sourceCheckpoint,sourceMeta:ref('evidence/source-meta.json'),sourceLog:ref('evidence/source-log.jsonl'),predecessor:ref(anchor),nextAttemptMinimum:2,caseIds:[],acceptanceCases:[],fullRegressionCommand:p.preparationReview.fullRegressionCommand});
  Object.assign(scope,{profileId:'P0-source-provenance-v1',componentId:'P0-source-provenance',acceptedComponents:['P0-control','P0-source-provenance'],sourceProvenanceDefinition:d,sourceProvenanceCaseIds:[]});
  put(file('work/enterprise/plan.json'),p);

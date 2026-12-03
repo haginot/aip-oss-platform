@@ -1,0 +1,21 @@
+{
+  "purpose": "ALLOWLISTED_PROVIDER_METADATA_OBSERVATION_NOT_APPROVAL",
+  "matchingSessionFiles": 1,
+  "observations": [
+    {
+      "sessionMetadataFound": true,
+      "metadataTimestamp": "2026-11-13T02:41:30.550Z",
+      "modelProvider": "openai",
+      "settings": null,
+      "turnSettings": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "high",
+          "serviceTier": null
+        }
+      ],
+      "authority": "UNBOUND_UNTIL_TAKT_ROLE_SESSION_PERSISTS",
+      "serverSelectedServiceTier": "UNKNOWN"
+    }
+  ]
+}

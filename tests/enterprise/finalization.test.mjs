@@ -15,8 +15,9 @@ import {runCommandQualityGate} from '../../node_modules/takt/dist/core/workflow/
 import {hash,parseTap} from '../../scripts/enterprise/evidence.mjs';
 import {normalizeWorkflowConfig} from '../../node_modules/takt/dist/infra/config/loaders/workflowParser.js';
 
-import {fixture,put,read,tree} from './evidence-fixture.mjs';
+import {fixture,put,read,tree,preparationSourcePlan} from './evidence-fixture.mjs';
 import './batch-id.test.mjs';
+import {saveFixtureEvidence} from './fixture-evidence-storage.mjs';
 
 function final(f,args=['final','--check-report'],success=true,pattern) {
  const before=tree(f.temporary),r=f.cli(args);assert.deepEqual(tree(f.temporary),before,'final filesystem bytes/dirs/mtime unchanged');
@@ -616,13 +617,57 @@ test('preparation-acceptance-scope-regressions',async t=>{
 
  });
  await t.test('AS9 legacy schemas are not upgraded into current readiness or review',async t=>{
-  for(const oldVersion of [1,2])for(const target of ['request','receipt','candidate','review']){const f=await preparationComponentFixture(t),c=capture(f),journal=fs.readFileSync(join(f.root,f.preparationBase+'/journal.json'));
-   if(target==='request'){const p=join(f.root,c.request.path),a=read(p);a.schemaVersion=oldVersion;put(p,a);prepRefuse(f,()=>f.cli(['batch']),/request schemaVersion/);}
-   else if(target==='receipt'){const p=join(f.root,c.receipt.path),a=read(p);a.schemaVersion=oldVersion;put(p,a);const ref={path:c.receipt.path,sha256:hash(fs.readFileSync(p))},rp=join(f.root,c.request.path),req=read(rp),jp=join(f.root,f.preparationBase+'/journal.json'),j=read(jp);req.receipt=ref;j.events.at(-1).receipt=ref;put(rp,req);put(jp,j);prepRefuse(f,()=>f.cli(['batch']),/preparation receipt schemaVersion/);put(jp,JSON.parse(journal));}
-   else if(target==='candidate'){const old={...c,schemaVersion:oldVersion};finish(f,old);prepRefuse(f,()=>f.preparationCLI(['--import-component-review',prepReport(f)],{readonly:true}),/builder candidate/);}
-   else{const a={...prepDecision(f,c),schemaVersion:oldVersion+1};finish(f,c,a);prepRefuse(f,()=>f.preparationCLI(['--import-component-review',prepReport(f)],{readonly:true}),/review schemaVersion/);}
-   assert.deepEqual(fs.readFileSync(join(f.root,f.preparationBase+'/journal.json')),journal);
+  const f=await preparationComponentFixture(t);
+  const base=join(f.root,f.preparationBase), attempt=join(base,'attempts/1');
+  function observe(stage,expected,call){
+   const start=performance.now(),result=call(),elapsedMs=Math.round(performance.now()-start);
+   const output=value=>({bytes:Buffer.byteLength(value??''),preview:Buffer.from(value??'').subarray(0,384).toString()});
+   const markers=['writer.lock','attempts/1/scope.json','attempts/1/start.json','journal.json',
+    'attempts/1/output/producer-observations/spawn.json','attempts/1/execution.json','attempts/1/receipt.json','request.json'];
+   const diagnostic=JSON.stringify({stage,elapsedMs,status:result.status,signal:result.signal,
+    error:result.error?{code:result.error.code,message:result.error.message.slice(0,384)}:null,
+    present:markers.filter(name=>fs.existsSync(join(base,name))),stdout:output(result.stdout),stderr:output(result.stderr)});
+   t.diagnostic(diagnostic);
+   assert.equal(result.status,expected,diagnostic);assert.equal(result.signal,null,diagnostic);assert.ifError(result.error);
+   return result;
   }
+  const c=prepJSON(observe('AS9 capture P0',0,()=>f.preparationCLI(['--capture-component','P0'])));
+  const requestPath=join(f.root,c.request.path),receiptPath=join(f.root,c.receipt.path),journalPath=join(base,'journal.json');
+  const request=fs.readFileSync(requestPath),receipt=fs.readFileSync(receiptPath),journal=fs.readFileSync(journalPath);
+  assert.equal(hash(request),c.request.sha256);assert.equal(hash(receipt),c.receipt.sha256);
+  const closed=JSON.parse(receipt);
+  assert.equal(closed.execution.exitCode,0);assert.equal(closed.execution.signal,null);assert.equal(closed.execution.error,null);
+  assert.equal(JSON.parse(journal).events.at(-1).status,'PASSED');
+  for(const ref of [closed.stdout,closed.stderr])assert.equal(hash(fs.readFileSync(join(f.root,ref.path))),ref.sha256);
+  t.diagnostic(JSON.stringify({stage:'AS9 closed capture',request:c.request,receipt:c.receipt,journalSha256:hash(journal),
+   executionSha256:hash(fs.readFileSync(join(attempt,'execution.json'))),stdout:closed.stdout,stderr:closed.stderr}));
+  const refuse=(stage,call,pattern)=>prepRefuse(f,()=>observe(stage,1,call),pattern);
+  for(const version of [1,2]){
+   put(requestPath,{...JSON.parse(request),schemaVersion:version});
+   refuse(`AS9 request v${version}`,()=>f.cli(['batch']),/request schemaVersion/);
+   assert.deepEqual(fs.readFileSync(journalPath),journal);
+   fs.writeFileSync(requestPath,request);
+
+   put(receiptPath,{...JSON.parse(receipt),schemaVersion:version});
+   const ref={path:c.receipt.path,sha256:hash(fs.readFileSync(receiptPath))},j=JSON.parse(journal);
+   j.events.at(-1).receipt=ref;put(journalPath,j);put(requestPath,{...JSON.parse(request),receipt:ref});
+   refuse(`AS9 receipt v${version}`,()=>f.cli(['batch']),/preparation receipt schemaVersion/);
+   fs.writeFileSync(receiptPath,receipt);fs.writeFileSync(requestPath,request);fs.writeFileSync(journalPath,journal);
+   assert.deepEqual(fs.readFileSync(journalPath),journal);
+  }
+  // Each finish rewrites the complete builder/reviewer log, reports and current
+  // occurrence from the same captured prefix. The capture itself stays closed.
+  const prefix=f.records.slice();
+  for(const version of [1,2])for(const target of ['candidate','review']){
+   f.records.splice(0,f.records.length,...prefix);
+   const candidate={...c},decision=prepDecision(f,c);
+   if(target==='candidate')candidate.schemaVersion=version;else decision.schemaVersion=version+1;
+   finish(f,candidate,decision);
+   refuse(`AS9 ${target} v${target==='candidate'?candidate.schemaVersion:decision.schemaVersion}`,
+    ()=>f.preparationCLI(['--import-component-review',prepReport(f)],{readonly:true}),target==='candidate'?/builder candidate/:/review schemaVersion/);
+   assert.deepEqual(fs.readFileSync(journalPath),journal);
+  }
+  assert.deepEqual(fs.readFileSync(requestPath),request);assert.deepEqual(fs.readFileSync(receiptPath),receipt);
  });
  await t.test('AS10 later profiles and edits cannot reuse control acceptance',async t=>{
   for(const change of [s=>s.profileId='R1-v1',s=>s.requiredAssertions=[]]){const f=await preparationComponentFixture(t,{scopeMutation:change});prepRefuse(f,()=>f.preparationCLI(['--capture-component','P0'],{readonly:true}),/preparation profile|preparation partition/);}
@@ -646,7 +691,7 @@ function recordHistoryCalls(f){
  f.historyTrace=[];for(const method of ['preparationCLI','cli']){const call=f[method];f[method]=(...args)=>{const startedAt=new Date().toISOString(),r=call(...args);f.historyTrace.push({method,args,startedAt,finishedAt:new Date().toISOString(),status:r.status,signal:r.signal,stdout:r.stdout,stderr:r.stderr});return r;};}return f;
 }
 function saveHistoryEvidence(f,label){
- const out=process.env.ENTERPRISE_SUITE_OUTPUT;if(!out)return;const path=join(out,'preparation-failure-history',label);fs.mkdirSync(path,{recursive:true});fs.cpSync(join(f.root,f.preparationBase),join(path,f.preparationBase),{recursive:true});put(join(path,'execution-context.json'),{synthetic:true,productVerified:false,originalRoot:f.root,records:f.records,commands:f.historyTrace??[]});
+ const out=process.env.ENTERPRISE_SUITE_OUTPUT;if(!out)return;saveFixtureEvidence(join(f.root,f.preparationBase),join(out,'preparation-failure-history'),label,{sourceRelativePath:f.preparationBase,synthetic:true,productVerified:false,originalRoot:f.root,records:f.records,commands:f.historyTrace??[]});
 }
 async function failureHistoryFixture(t){
  const {preparationComponentFixture}=await import('./evidence-fixture.mjs');
@@ -1225,8 +1270,8 @@ test('preparation-recovery-latent-escaped-producer',async t=>{
 test('preparation-containment-new-source-authority',async t=>{
  const {preparationComponentFixture}=await import('./evidence-fixture.mjs');
  const helper='scripts/enterprise/preparation-producer-linux.c';
- const definition=read(resolve('work/enterprise/plan.json')).preparationReview.acceptanceScope.producerContainmentDefinition;
- const make=async(t,mode)=>preparationComponentFixture(t,{scopeMutation:(s,p)=>{
+ const definition=preparationSourcePlan().preparationReview.acceptanceScope.producerContainmentDefinition;
+ const make=async(t,mode)=>preparationComponentFixture(t,{omitProspectiveContainmentHelper:true,scopeMutation:(s,p)=>{
   if(mode!=='unlisted')p.preparationEntry.permittedPaths.push(helper);
   if(mode==='deleted-permitted-input')p.preparationEntry.permittedPaths.push('tests/assertion.test.mjs');
   if(mode!=='legacy'){
@@ -1241,7 +1286,7 @@ test('preparation-containment-new-source-authority',async t=>{
   if(process.env.ENTERPRISE_SUITE_OUTPUT)put(join(process.env.ENTERPRISE_SUITE_OUTPUT,'new-source-authority',String(++sequence)+'.json'),{syntheticApproval:true,nativeAcceptance:false,argv,cwd:f.root,startedAt,finishedAt:new Date().toISOString(),status:r.status,signal:r.signal,stdout:r.stdout,stderr:r.stderr});
   return r;};
  await t.test('explicit new helper is bound to current bytes without granting execution',async t=>{
-  const f=await make(t);assert.equal(inspect(f).status,0);
+  const f=await make(t);assert.equal(fs.existsSync(join(f.root,helper)),false);assert.ok(!read(join(f.root,f.reviewManifest)).entries.some(e=>e.path===helper));assert.equal(inspect(f).status,0);
   put(join(f.root,helper),'/* approved new source, not native proof */\n');
   const before=tree(f.temporary),r=inspect(f);assert.equal(r.status,0,r.stderr);assert.deepEqual(tree(f.temporary),before);
   const a=JSON.parse(r.stdout);assert.deepEqual(a.changedPaths,[helper]);
@@ -1252,6 +1297,7 @@ test('preparation-containment-new-source-authority',async t=>{
  });
  for(const mode of ['unlisted','omitted-definition-path','legacy','unlisted-sibling','deleted-reviewed-input','deleted-permitted-input','wrong-profile','wrong-definition-profile','symlink'])await t.test(mode,async t=>{
   const f=await make(t,mode),file=join(f.root,helper);
+  assert.equal(fs.existsSync(file),false);assert.ok(!read(join(f.root,f.reviewManifest)).entries.some(e=>e.path===helper));
   put(file,'/* no execution authority */\n');
   if(mode==='unlisted-sibling')put(join(f.root,'scripts/enterprise/unreviewed-producer.c'),'/* unapproved */\n');
   if(mode==='deleted-reviewed-input')fs.unlinkSync(join(f.root,'src/domain.mjs'));
@@ -1263,7 +1309,7 @@ test('preparation-containment-new-source-authority',async t=>{
 
 test('preparation-containment-definition-and-launch-refusal',async t=>{
  const {preparationComponentFixture}=await import('./evidence-fixture.mjs');
- const real=read(resolve('work/enterprise/plan.json'));
+ const real=preparationSourcePlan();
  const make=mutation=>preparationComponentFixture(t,{scopeMutation:(s,p)=>{
   const command=p.preparationReview.fullRegressionCommand;
   Object.assign(s,structuredClone(real.preparationReview.acceptanceScope));
