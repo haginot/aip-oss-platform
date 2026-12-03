@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+    # Subtest: positive ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+        # Subtest: persistence ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+        ok 1 - persistence ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+          ---
+          duration_ms: 3497.959167
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+      ---
+      duration_ms: 3498.212166
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-115 AC-01 positive persistence evidence version and finite usage boundaries
+  ---
+  duration_ms: 3498.403708
+  type: 'test'
+  ...
+# Subtest: ENT-115 AC-02 negative-authorization queued revoke expiry and reimport rejection
+    # Subtest: negative-authorization ENT-115 AC-02 negative-authorization queued revoke expiry and reimport rejection
+    ok 1 - negative-authorization ENT-115 AC-02 negative-authorization queued revoke expiry and reimport rejection
+      ---
+      duration_ms: 6132.706375
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-115 AC-02 negative-authorization queued revoke expiry and reimport rejection
+  ---
+  duration_ms: 6132.875875
+  type: 'test'
+  ...
+# Subtest: ENT-115 AC-03 failure-recovery suppression survives transaction rollback and restored row
+    # Subtest: failure-recovery ENT-115 AC-03 failure-recovery suppression survives transaction rollback and restored row
+    ok 1 - failure-recovery ENT-115 AC-03 failure-recovery suppression survives transaction rollback and restored row
+      ---
+      duration_ms: 4530.228209
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-115 AC-03 failure-recovery suppression survives transaction rollback and restored row
+  ---
+  duration_ms: 4530.413583
+  type: 'test'
+  ...
+# Subtest: ENT-115 real PostgreSQL snapshot restore cannot revive revoked consent queued publication
+ok 4 - ENT-115 real PostgreSQL snapshot restore cannot revive revoked consent queued publication
+  ---
+  duration_ms: 5393.764833
+  type: 'test'
+  ...
+# Subtest: ENT-115 negative-authorization exact subject material and complete lineage coverage
+    # Subtest: negative-authorization ENT-115 negative-authorization exact subject material and complete lineage coverage
+    ok 1 - negative-authorization ENT-115 negative-authorization exact subject material and complete lineage coverage
+      ---
+      duration_ms: 6922.619042
+      type: 'test'
+      ...
+    1..1
+ok 5 - ENT-115 negative-authorization exact subject material and complete lineage coverage
+  ---
+  duration_ms: 6923.153667
+  type: 'test'
+  ...
+# Subtest: ENT-115 failure-recovery current rights checked again immediately before I/O
+    # Subtest: failure-recovery ENT-115 failure-recovery current rights checked again immediately before I/O
+    ok 1 - failure-recovery ENT-115 failure-recovery current rights checked again immediately before I/O
+      ---
+      duration_ms: 5608.338833
+      type: 'test'
+      ...
+    1..1
+ok 6 - ENT-115 failure-recovery current rights checked again immediately before I/O
+  ---
+  duration_ms: 5608.474083
+  type: 'test'
+  ...
+# BF-33 classification observation {"classification":"STRICT","list":{"status":200,"body":{"contractVersion":"2.0.0","result":{"items":[]}}},"read":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"check":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}}}
+# Subtest: BF-33 HTTP rights retain STRICT and revoked classification survives PostgreSQL restore
+ok 7 - BF-33 HTTP rights retain STRICT and revoked classification survives PostgreSQL restore
+  ---
+  duration_ms: 6297.94375
+  type: 'test'
+  ...
+# BF-33 classification observation {"classification":"RESTRICTED","list":{"status":200,"body":{"contractVersion":"2.0.0","result":{"items":[]}}},"read":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"check":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}}}
+# Subtest: BF-33 HTTP rights retain RESTRICTED and revoked classification survives PostgreSQL restore
+ok 8 - BF-33 HTTP rights retain RESTRICTED and revoked classification survives PostgreSQL restore
+  ---
+  duration_ms: 6249.62925
+  type: 'test'
+  ...
+# {"bf33Publication":{"result":{"id":"9c6b0dfb-5b12-4b7f-86e2-44dda0ecc797","state":"UNKNOWN","code":"INCONSISTENT_STATE"},"reconciled":{"id":"9c6b0dfb-5b12-4b7f-86e2-44dda0ecc797","state":"UNKNOWN","observation":"ABSENT","requiresHumanReview":true},"ledger":[{"id":"c4b8707f-d921-49a9-9c21-4c7eb910bf7d","payload":{"kind":"release","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"STRICT"},"tenant":"t1","channel":"web","payload":{"text":"{\\"title\\":\\"Synthetic case\\"}","region":"JP","source":"f7621b55-1fca-485b-83b4-94ad93fec954","purpose":"disclosure","correctionOf":null,"sourceDigest":"6de446a49248bc6b5ce889ec1bac5e2823a674defcb1fa4e7b543189b8ef88f0"},"actionId":"a248b869-3891-4656-a0a4-a640628c82b1","sequence":1,"aggregateId":"21dea366-abbb-44e2-b108-714b2704b2bc","operationId":"c4b8707f-d921-49a9-9c21-4c7eb910bf7d","contractVersion":"2.0.0","destinationDigest":"9258a954a333831579dd044bb37171fad8bc5e3bf61730827b1b8ba7ef814e4d"},"applied":1,"withdrawn":1}],"requests":[{"method":"GET","path":"/effects/51ebac54-eae9-4fb4-92dd-fb4650b2ff56","id":"51ebac54-eae9-4fb4-92dd-fb4650b2ff56"},{"method":"POST","path":"/effects","id":"c4b8707f-d921-49a9-9c21-4c7eb910bf7d"},{"method":"POST","path":"/compensations","id":"c4b8707f-d921-49a9-9c21-4c7eb910bf7d"}]}}
+# Subtest: BF-33 persisted rights classification fences submission recovery and publication immediately before send
+ok 9 - BF-33 persisted rights classification fences submission recovery and publication immediately before send
+  ---
+  duration_ms: 7476.072542
+  type: 'test'
+  ...
+1..9
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52196.203625

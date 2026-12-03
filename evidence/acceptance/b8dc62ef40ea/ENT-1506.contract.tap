@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1506 lifecycle contract
+    # Subtest: ENT-1506 AC-01 対象定義→バックアップ→隔離復元→検証→改善 completes with synthetic data through the API
+        # Subtest: positive ENT-1506 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1506 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 421.710041
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1506 AC-01 対象定義→バックアップ→隔離復元→検証→改善 completes with synthetic data through the API
+      ---
+      duration_ms: 422.478167
+      type: 'test'
+      ...
+    # Subtest: ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (audience) is rejected, detected and corrected
+    ok 2 - ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 101.78425
+      type: 'test'
+      ...
+    # Subtest: ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (deadline) is rejected, detected and corrected
+    ok 3 - ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (deadline) is rejected, detected and corrected
+      ---
+      duration_ms: 437.96975
+      type: 'test'
+      ...
+    # Subtest: ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-1506 AC-02 counterexample 削除済情報や失効権限の復活 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 438.5015
+      type: 'test'
+      ...
+    # Subtest: ENT-1506 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1506 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 237.941208
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1506 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1506 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 243.413125
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1506 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1506 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 527.645458
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1506 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1506 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1001.807
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1506 lifecycle contract
+  ---
+  duration_ms: 6281.107625
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6368.700584

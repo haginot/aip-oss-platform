@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-305 lifecycle contract
+    # Subtest: ENT-305 AC-01 面談準備→承認済み開示資料のみ参照→QA案→レビュー→履歴 completes with synthetic data through the API
+        # Subtest: positive ENT-305 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-305 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 668.930583
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-305 AC-01 面談準備→承認済み開示資料のみ参照→QA案→レビュー→履歴 completes with synthetic data through the API
+      ---
+      duration_ms: 669.609667
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 未公表情報の混入 (subset) is rejected, detected and corrected
+    ok 2 - ENT-305 AC-02 counterexample 未公表情報の混入 (subset) is rejected, detected and corrected
+      ---
+      duration_ms: 164.557791
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 未公表情報の混入 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-305 AC-02 counterexample 未公表情報の混入 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 223.76825
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 未公表情報の混入 (redaction) is rejected, detected and corrected
+    ok 4 - ENT-305 AC-02 counterexample 未公表情報の混入 (redaction) is rejected, detected and corrected
+      ---
+      duration_ms: 146.189542
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 相手別権限 (boundary) is rejected, detected and corrected
+    ok 5 - ENT-305 AC-02 counterexample 相手別権限 (boundary) is rejected, detected and corrected
+      ---
+      duration_ms: 157.750917
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 未承認送信 (approvedVersion) is rejected, detected and corrected
+    ok 6 - ENT-305 AC-02 counterexample 未承認送信 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 652.176333
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-02 counterexample 情報の出典不足 (evidenceRequired) is rejected, detected and corrected
+    ok 7 - ENT-305 AC-02 counterexample 情報の出典不足 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 308.445542
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-305 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 191.039417
+      type: 'test'
+      ...
+    # Subtest: ENT-305 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-305 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 3.165167
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-305.json":"5b0ac519c8318d08daa63a93812060802670ff6ae9610b8ee9ac25cc2a8cb68d","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-305.test.mjs":"81cbe45be0f1ae4914a5704b5ba37c4b2c4290ec27de2e5ee68c230c43c3d889","tests/enterprise/ENT-305.browser.test.mjs":"5c1534c7715a791409a1a7ea39c93c39a24ccf082146f7bd0bcfa43cd7edc0dc"}
+    # Subtest: negative-authorization ENT-305 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-305 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 545.326167
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-305 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-305 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 582.059333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-305 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-305 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1977.041917
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-305 lifecycle contract
+  ---
+  duration_ms: 10257.368375
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10338.256083

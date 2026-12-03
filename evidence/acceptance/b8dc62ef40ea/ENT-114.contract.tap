@@ -1,0 +1,182 @@
+TAP version 13
+# Subtest: ENT-114 AC-01 positive persistence pinned approvals embargo correction
+    # Subtest: positive ENT-114 AC-01 positive persistence pinned approvals embargo correction
+        # Subtest: persistence ENT-114 AC-01 positive persistence pinned approvals embargo correction
+        ok 1 - persistence ENT-114 AC-01 positive persistence pinned approvals embargo correction
+          ---
+          duration_ms: 6035.38625
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-114 AC-01 positive persistence pinned approvals embargo correction
+      ---
+      duration_ms: 6035.660459
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-114 AC-01 positive persistence pinned approvals embargo correction
+  ---
+  duration_ms: 6035.8565
+  type: 'test'
+  ...
+# Subtest: ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+    # Subtest: negative-authorization ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+        # Subtest: failure-recovery ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+        ok 1 - failure-recovery ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+          ---
+          duration_ms: 5015.354666
+          type: 'test'
+          ...
+        1..1
+    ok 1 - negative-authorization ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+      ---
+      duration_ms: 5015.4835
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-114 AC-02 negative-authorization failure-recovery partial lost ack unsupported withdrawal
+  ---
+  duration_ms: 5015.716042
+  type: 'test'
+  ...
+# Subtest: ENT-114 AC-03 audit and current approval revocation before send
+ok 3 - ENT-114 AC-03 audit and current approval revocation before send
+  ---
+  duration_ms: 5139.270208
+  type: 'test'
+  ...
+# Subtest: ENT-114 worker termination after external commit recovery without duplicate apply
+ok 4 - ENT-114 worker termination after external commit recovery without duplicate apply
+  ---
+  duration_ms: 5881.354292
+  type: 'test'
+  ...
+# Subtest: ENT-114 restored READY delivery cannot resend after independent accepted effect
+ok 5 - ENT-114 restored READY delivery cannot resend after independent accepted effect
+  ---
+  duration_ms: 3774.80725
+  type: 'test'
+  ...
+# {"bf21":{"observed":{"status":200,"body":{"contractVersion":"2.0.0","result":{"id":"ea1030b8-9261-4d35-902c-910b0d0d9ce3","channel":"web","state":"ACCEPTED","residualExposure":false}}},"requests":[{"method":"GET","path":"/effects/02826190-8cee-4b61-8e69-e57c0148aa9b","id":"02826190-8cee-4b61-8e69-e57c0148aa9b"}],"ledger":[{"id":"02826190-8cee-4b61-8e69-e57c0148aa9b","payload":{"kind":"release","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"CONFIDENTIAL"},"tenant":"t1","channel":"web","payload":{"text":"{\\"title\\":\\"Synthetic case\\"}","region":"JP","source":"747cc018-01a6-4593-be28-be8eaa9bb83d","purpose":"disclosure","correctionOf":null,"sourceDigest":"2ed073cd1362544c5669a48d6ec533db48c65b01fe6ec3bbaad51716eb8605a6"},"actionId":"28b1a969-0972-4279-95b6-4c7482b1d079","sequence":1,"aggregateId":"ea1030b8-9261-4d35-902c-910b0d0d9ce3","operationId":"02826190-8cee-4b61-8e69-e57c0148aa9b","contractVersion":"2.0.0","destinationDigest":"6e9c974169366e242ea256360d2bfd3a44c00b237a6e76c3be8e5d6d8d636dcd"},"applied":1,"withdrawn":0}]}}
+# Subtest: BF-21 public HTTP reconciles after approver revocation and withdraws with new independent votes
+ok 6 - BF-21 public HTTP reconciles after approver revocation and withdraws with new independent votes
+  ---
+  duration_ms: 6466.921375
+  type: 'test'
+  ...
+# Subtest: BF-21 current recovery actor and fixed operation boundaries remain enforced
+ok 7 - BF-21 current recovery actor and fixed operation boundaries remain enforced
+  ---
+  duration_ms: 4457.79925
+  type: 'test'
+  ...
+# Subtest: BF-21 absent observation never dispatches after approval revision or restart
+ok 8 - BF-21 absent observation never dispatches after approval revision or restart
+  ---
+  duration_ms: 5869.85125
+  type: 'test'
+  ...
+# Subtest: BF-21 terminated worker and restored database retain revocation while observing exact effect
+ok 9 - BF-21 terminated worker and restored database retain revocation while observing exact effect
+  ---
+  duration_ms: 6645.179
+  type: 'test'
+  ...
+# Subtest: BF-21 lost withdrawal result can be observed after fresh withdrawal approver is revoked
+ok 10 - BF-21 lost withdrawal result can be observed after fresh withdrawal approver is revoked
+  ---
+  duration_ms: 5417.29225
+  type: 'test'
+  ...
+# {"bf22":{"result":{"status":200,"body":{"contractVersion":"2.0.0","result":{"id":"19f8c4ba-2e9c-468d-827c-abd7c1b4d2ef","channel":"web","state":"ACCEPTED","residualExposure":false}}},"requests":[{"method":"GET","path":"/effects/0b4fb149-e5f4-4f3f-9393-8dcf9ed655a3","id":"0b4fb149-e5f4-4f3f-9393-8dcf9ed655a3"}],"ledger":[{"id":"0b4fb149-e5f4-4f3f-9393-8dcf9ed655a3","payload":{"kind":"release","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"CONFIDENTIAL"},"tenant":"t1","channel":"web","payload":{"text":"{\\"title\\":\\"Synthetic case\\"}","region":"JP","source":"fa106d9f-a360-4832-8808-887b67c42496","purpose":"disclosure","correctionOf":null,"sourceDigest":"f3589dbda90f0edd04b6ee5fdbb974fb0dbc43d0557d2eeab2970a0423607465"},"actionId":"2ba4c0a4-9d01-4b47-bc26-7305652bba5d","sequence":1,"aggregateId":"19f8c4ba-2e9c-468d-827c-abd7c1b4d2ef","operationId":"0b4fb149-e5f4-4f3f-9393-8dcf9ed655a3","contractVersion":"2.0.0","destinationDigest":"4a2e61a123d5d2dd5a06a95a17d3e06f687808429798e0813f5ee77aad4c18b5"},"applied":1,"withdrawn":0}]}}
+# Subtest: BF-22 public edit after UNKNOWN permits fixed GET and fresh withdrawal but blocks new dispatch and derivation
+ok 11 - BF-22 public edit after UNKNOWN permits fixed GET and fresh withdrawal but blocks new dispatch and derivation
+  ---
+  duration_ms: 5889.804542
+  type: 'test'
+  ...
+# Subtest: BF-22 corrected source keeps current field purpose tenant and snapshot integrity boundaries
+ok 12 - BF-22 corrected source keeps current field purpose tenant and snapshot integrity boundaries
+  ---
+  duration_ms: 5577.204542
+  type: 'test'
+  ...
+# Subtest: BF-22 worker exit and restored corrected source observe same operation after restart without resend
+ok 13 - BF-22 worker exit and restored corrected source observe same operation after restart without resend
+  ---
+  duration_ms: 7184.064083
+  type: 'test'
+  ...
+# Subtest: BF-22 accepted publication correction supports withdrawal observation and unsupported media without success forgery
+ok 14 - BF-22 accepted publication correction supports withdrawal observation and unsupported media without success forgery
+  ---
+  duration_ms: 6000.370458
+  type: 'test'
+  ...
+# Subtest: BF-22 source edit after unsent UNKNOWN remains ABSENT after restart with no auto resend
+ok 15 - BF-22 source edit after unsent UNKNOWN remains ABSENT after restart with no auto resend
+  ---
+  duration_ms: 6707.843083
+  type: 'test'
+  ...
+# {"bf34BeforeOrAfter":{"status":200,"body":{"contractVersion":"2.0.0","result":{"id":"b317cf1e-f819-4ad9-b7a9-16c77863715a","kind":"release","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"CONFIDENTIAL"},"revision":4,"data":{"id":"b317cf1e-f819-4ad9-b7a9-16c77863715a","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"CONFIDENTIAL"},"label":"CONFIDENTIAL","state":"SCHEDULED","version":1,"source":"9b8b3310-4020-4053-97db-8ff840c54cd1","sourceDigest":"4d6764471d268e167327c8c6b37615ef832d8c97ec035ac933dfacd723025e6d","subject":"synthetic-subject","purpose":"disclosure","channels":["web","mail"],"rights":["862d8677-1f87-49b9-9fc7-9370ed32041b"],"region":"JP","indirect":false,"embargo":"2020-01-01T00:00:00Z","author":{"subject":"operator"},"approvals":[{"role":"legal","subject":"manager"},{"role":"pr","subject":"reviewer"},{"role":"ir","subject":"publisher"}]},"history":[{"revision":1,"event":{"event":"releaseCreate"}},{"revision":2,"event":{"event":"releaseApprove"}},{"revision":3,"event":{"event":"releaseApprove"}},{"revision":4,"event":{"event":"releaseApprove"}}],"historyMode":"progress","deliveries":[{"channel":"mail","operation_id":"212bd6a5-2fd0-46c4-b6d9-e66359e12c5d","state":"READY","receipt":null},{"channel":"web","operation_id":"bca36773-0f0a-48e0-ae44-a461bcda0941","state":"READY","receipt":null}],"publicationBasis":{"text":"{\\"title\\":\\"Synthetic case\\"}","source":"9b8b3310-4020-4053-97db-8ff840c54cd1","sourceDigest":"4d6764471d268e167327c8c6b37615ef832d8c97ec035ac933dfacd723025e6d","historical":true}}}}}
+# {"bf34Ledger":[{"id":"bca36773-0f0a-48e0-ae44-a461bcda0941","payload":{"kind":"release","scope":{"caseId":"synthetic-project","departmentId":"synthetic-corporate","legalEntityId":"synthetic-co","classification":"CONFIDENTIAL"},"tenant":"t1","channel":"web","payload":{"text":"{\\"title\\":\\"Synthetic case\\"}","region":"JP","source":"9b8b3310-4020-4053-97db-8ff840c54cd1","purpose":"disclosure","correctionOf":null,"sourceDigest":"4d6764471d268e167327c8c6b37615ef832d8c97ec035ac933dfacd723025e6d"},"actionId":"34416f3f-a9be-4305-a24b-36f83c4ed42d","sequence":1,"aggregateId":"b317cf1e-f819-4ad9-b7a9-16c77863715a","operationId":"bca36773-0f0a-48e0-ae44-a461bcda0941","contractVersion":"2.0.0","destinationDigest":"b9c5484423aa2e07ca882a5ec631b2a3894fe4489211a5507f796da0053eaf15"},"applied":1,"withdrawn":1}],"requests":[{"method":"POST","path":"/effects","id":"bca36773-0f0a-48e0-ae44-a461bcda0941"},{"method":"GET","path":"/effects/bca36773-0f0a-48e0-ae44-a461bcda0941","id":"bca36773-0f0a-48e0-ae44-a461bcda0941"},{"method":"POST","path":"/compensations","id":"bca36773-0f0a-48e0-ae44-a461bcda0941"},{"method":"GET","path":"/effects/bca36773-0f0a-48e0-ae44-a461bcda0941","id":"bca36773-0f0a-48e0-ae44-a461bcda0941"}]}
+# Subtest: BF-34 public HTTP limits author and approval display across restore and withdrawal
+ok 16 - BF-34 public HTTP limits author and approval display across restore and withdrawal
+  ---
+  duration_ms: 8734.774625
+  type: 'test'
+  ...
+# Subtest: BF-37 publication list enforces current lineage policy without changing approval basis after restore
+ok 17 - BF-37 publication list enforces current lineage policy without changing approval basis after restore
+  ---
+  duration_ms: 10320.9445
+  type: 'test'
+  ...
+# Subtest: BF-38-current-lineage-audit-denied-before-fix real HTTP regression
+    # Subtest: BF-38-current-lineage-audit-boundary-after-fix
+    ok 1 - BF-38-current-lineage-audit-boundary-after-fix
+      ---
+      duration_ms: 0.131041
+      type: 'test'
+      ...
+    # Subtest: BF-38-authorized-audit-and-immutable-history-retained
+    ok 2 - BF-38-authorized-audit-and-immutable-history-retained
+      ---
+      duration_ms: 0.1945
+      type: 'test'
+      ...
+    1..2
+ok 18 - BF-38-current-lineage-audit-denied-before-fix real HTTP regression
+  ---
+  duration_ms: 8795.55825
+  type: 'test'
+  ...
+# Subtest: BF-61-current-lineage-new-and-replayed-approval-denied-before-fix public HTTP
+    # Subtest: BF-61-new-release-and-withdrawal-votes-current-boundary-after-fix
+    ok 1 - BF-61-new-release-and-withdrawal-votes-current-boundary-after-fix
+      ---
+      duration_ms: 1.272291
+      type: 'test'
+      ...
+    # Subtest: BF-61-original-purpose-replay-immutable-history-and-legitimate-withdrawal-retained
+    ok 2 - BF-61-original-purpose-replay-immutable-history-and-legitimate-withdrawal-retained
+      ---
+      duration_ms: 5688.105792
+      type: 'test'
+      ...
+    1..2
+ok 19 - BF-61-current-lineage-new-and-replayed-approval-denied-before-fix public HTTP
+  ---
+  duration_ms: 11236.011959
+  type: 'test'
+  ...
+1..19
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125236.933583

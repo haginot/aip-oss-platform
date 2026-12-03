@@ -1,0 +1,115 @@
+TAP version 13
+# Subtest: ENT-201 AC-01 public API purchase comparison approval order and independent receipt
+    # Subtest: positive independent receipt is idempotent and cannot be registered twice
+    ok 1 - positive independent receipt is idempotent and cannot be registered twice
+      ---
+      duration_ms: 57.745875
+      type: 'test'
+      ...
+    # Subtest: persistence receipt survives restart
+    ok 2 - persistence receipt survives restart
+      ---
+      duration_ms: 17.148083
+      type: 'test'
+      ...
+    1..2
+ok 1 - ENT-201 AC-01 public API purchase comparison approval order and independent receipt
+  ---
+  duration_ms: 5474.951375
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-02 amounts currency related parties self proxy approval and public bypass rejected
+    # Subtest: negative-authorization out-of-scope and unauthorized callers cannot read purchase
+    ok 1 - negative-authorization out-of-scope and unauthorized callers cannot read purchase
+      ---
+      duration_ms: 7.106292
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-201 AC-02 amounts currency related parties self proxy approval and public bypass rejected
+  ---
+  duration_ms: 5532.573042
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-02 final approvals compete atomically for budget and order is unique across keys
+ok 3 - ENT-201 AC-02 final approvals compete atomically for budget and order is unique across keys
+  ---
+  duration_ms: 2707.360375
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 audit rollback commit response loss restart and replay mismatch
+    # Subtest: failure-recovery lost response reconciles the original reservation and fences changed replay
+    ok 1 - failure-recovery lost response reconciles the original reservation and fences changed replay
+      ---
+      duration_ms: 87.999083
+      type: 'test'
+      ...
+    1..1
+ok 4 - ENT-201 AC-03 audit rollback commit response loss restart and replay mismatch
+  ---
+  duration_ms: 3789.755791
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 lost external acknowledgement reconciles once and ABSENT never auto resends
+ok 5 - ENT-201 AC-03 lost external acknowledgement reconciles once and ABSENT never auto resends
+  ---
+  duration_ms: 4821.388791
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 revoked authority released budget and deadline prohibit dispatch
+ok 6 - ENT-201 AC-03 revoked authority released budget and deadline prohibit dispatch
+  ---
+  duration_ms: 3324.1
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 public reservation release and expired approval fail closed
+ok 7 - ENT-201 AC-03 public reservation release and expired approval fail closed
+  ---
+  duration_ms: 2862.819083
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 real worker process death after order application reconciles without resending
+ok 8 - ENT-201 AC-03 real worker process death after order application reconciles without resending
+  ---
+  duration_ms: 4280.337542
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 real SQL restore fences missing reservation purchase and receipt evidence
+ok 9 - ENT-201 AC-03 real SQL restore fences missing reservation purchase and receipt evidence
+  ---
+  duration_ms: 8985.1965
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-03 return cancellation expiry and package bypass are explicit
+ok 10 - ENT-201 AC-03 return cancellation expiry and package bypass are explicit
+  ---
+  duration_ms: 5082.841292
+  type: 'test'
+  ...
+# Subtest: ENT-201 R1 pre-send SQL restore retains external intent fence and reserved budget
+ok 11 - ENT-201 R1 pre-send SQL restore retains external intent fence and reserved budget
+  ---
+  duration_ms: 7593.981709
+  type: 'test'
+  ...
+# Subtest: ENT-201 R2 STRICT scope enforces detail list aggregate generic replay and worker classification
+ok 12 - ENT-201 R2 STRICT scope enforces detail list aggregate generic replay and worker classification
+  ---
+  duration_ms: 8753.538375
+  type: 'test'
+  ...
+# Subtest: ENT-201 AC-04 canonical gate rejects missing, same-session, stale and wrong-scope approval
+ok 13 - ENT-201 AC-04 canonical gate rejects missing, same-session, stale and wrong-scope approval
+  ---
+  duration_ms: 2.542166
+  type: 'test'
+  ...
+1..13
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63911.064625

@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: ENT-2412 probabilistic models contract
+    # Subtest: ENT-2412 AC-01 distributions, dependencies, correlations, estimated parameters, constraints and shocks are versioned and computed reproducibly
+        # Subtest: positive ENT-2412 a model estimated from sales data runs as a seeded Monte Carlo job and reproduces exactly
+        ok 1 - positive ENT-2412 a model estimated from sales data runs as a seeded Monte Carlo job and reproduces exactly
+          ---
+          duration_ms: 1151.49
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2412 AC-01 distributions, dependencies, correlations, estimated parameters, constraints and shocks are versioned and computed reproducibly
+      ---
+      duration_ms: 1529.96575
+      type: 'test'
+      ...
+    # Subtest: ENT-2412 AC-02 observation noise, parameter estimation and model assumptions are separated; quantiles, intervals, target probability, sensitivity and applicability are output
+    ok 2 - ENT-2412 AC-02 observation noise, parameter estimation and model assumptions are separated; quantiles, intervals, target probability, sensitivity and applicability are output
+      ---
+      duration_ms: 1616.665208
+      type: 'test'
+      ...
+    # Subtest: ENT-2412 AC-03 a known-solution model is verified and seed, trial count, invalid distribution and truncation are recorded
+    ok 3 - ENT-2412 AC-03 a known-solution model is verified and seed, trial count, invalid distribution and truncation are recorded
+      ---
+      duration_ms: 1730.043042
+      type: 'test'
+      ...
+    # Subtest: ENT-2412 AC-04 rejection, conflict, stale inputs and failure recovery are verified against persisted state
+    ok 4 - ENT-2412 AC-04 rejection, conflict, stale inputs and failure recovery are verified against persisted state
+      ---
+      duration_ms: 689.425334
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2412 models built from sales data are invisible outside; only authors create models and purposes are enforced
+    ok 5 - negative-authorization ENT-2412 models built from sales data are invisible outside; only authors create models and purposes are enforced
+      ---
+      duration_ms: 463.379959
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2412 model versions and job results survive a restart unchanged
+    ok 6 - persistence ENT-2412 model versions and job results survive a restart unchanged
+      ---
+      duration_ms: 410.191708
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2412 a crash inside a chunk is rolled back and the resumed job equals an uninterrupted run exactly
+    ok 7 - failure-recovery ENT-2412 a crash inside a chunk is rolled back and the resumed job equals an uninterrupted run exactly
+      ---
+      duration_ms: 1245.251917
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-2412 probabilistic models contract
+  ---
+  duration_ms: 11992.8965
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12065.037667

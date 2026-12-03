@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1504 lifecycle contract
+    # Subtest: ENT-1504 AC-01 起票→影響評価→承認→変更→監視→切戻し completes with synthetic data through the API
+        # Subtest: positive ENT-1504 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1504 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 459.071042
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1504 AC-01 起票→影響評価→承認→変更→監視→切戻し completes with synthetic data through the API
+      ---
+      duration_ms: 459.658208
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-02 counterexample 緊急変更の無記録 (approvedVersion) is rejected, detected and corrected
+    ok 2 - ENT-1504 AC-02 counterexample 緊急変更の無記録 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 450.604833
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-02 counterexample 変更実施者による自己承認 (segregation) is rejected, detected and corrected
+    ok 3 - ENT-1504 AC-02 counterexample 変更実施者による自己承認 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 469.711667
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-02 counterexample 同時変更競合 (unique) is rejected, detected and corrected
+    ok 4 - ENT-1504 AC-02 counterexample 同時変更競合 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 259.94375
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-02 counterexample 同時変更競合 (notBefore) is rejected, detected and corrected
+    ok 5 - ENT-1504 AC-02 counterexample 同時変更競合 (notBefore) is rejected, detected and corrected
+      ---
+      duration_ms: 774.505
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-02 counterexample 同時変更競合 (deadline) is rejected, detected and corrected
+    ok 6 - ENT-1504 AC-02 counterexample 同時変更競合 (deadline) is rejected, detected and corrected
+      ---
+      duration_ms: 896.4985
+      type: 'test'
+      ...
+    # Subtest: ENT-1504 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1504 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 195.127917
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1504 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1504 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 444.538458
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1504 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1504 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 660.041
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1504 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1504 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1876.578458
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1504 lifecycle contract
+  ---
+  duration_ms: 10712.864584
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10798.11725

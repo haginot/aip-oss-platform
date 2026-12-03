@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2505 post-announcement updates browser
+    # Subtest: real-browser-interaction ENT-2505 publication is refused before the official release and sent per channel afterwards
+    ok 1 - real-browser-interaction ENT-2505 publication is refused before the official release and sent per channel afterwards
+      ---
+      duration_ms: 1071.273667
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2505 an impossible remediation is refused and the correct one is typed in Japanese
+    ok 2 - japanese-keyboard-error-recovery ENT-2505 an impossible remediation is refused and the correct one is typed in Japanese
+      ---
+      duration_ms: 753.230875
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2505 another department cannot open the plan
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2505 another department cannot open the plan
+      ---
+      duration_ms: 198.642417
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2505 plan history survives reload
+    ok 4 - persistent-history-after-reload ENT-2505 plan history survives reload
+      ---
+      duration_ms: 300.623541
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2505 post-announcement updates browser
+  ---
+  duration_ms: 7964.364583
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8053.188791

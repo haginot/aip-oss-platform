@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1903 lifecycle contract
+    # Subtest: ENT-1903 AC-01 定義→データ系譜→検証→公開承認→更新 completes with synthetic data through the API
+        # Subtest: positive ENT-1903 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1903 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 503.96425
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1903 AC-01 定義→データ系譜→検証→公開承認→更新 completes with synthetic data through the API
+      ---
+      duration_ms: 504.676458
+      type: 'test'
+      ...
+    # Subtest: ENT-1903 AC-02 counterexample 部門別数値不一致 (sum) is rejected, detected and corrected
+    ok 2 - ENT-1903 AC-02 counterexample 部門別数値不一致 (sum) is rejected, detected and corrected
+      ---
+      duration_ms: 153.160333
+      type: 'test'
+      ...
+    # Subtest: ENT-1903 AC-02 counterexample 少数集団漏洩 (minimumGroup) is rejected, detected and corrected
+    ok 3 - ENT-1903 AC-02 counterexample 少数集団漏洩 (minimumGroup) is rejected, detected and corrected
+      ---
+      duration_ms: 635.351209
+      type: 'test'
+      ...
+    # Subtest: ENT-1903 AC-02 counterexample 承認版と異なる数値の公開 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-1903 AC-02 counterexample 承認版と異なる数値の公開 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 611.631084
+      type: 'test'
+      ...
+    # Subtest: ENT-1903 AC-02 counterexample 系譜根拠のない指標の公開 (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-1903 AC-02 counterexample 系譜根拠のない指標の公開 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 154.572542
+      type: 'test'
+      ...
+    # Subtest: ENT-1903 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1903 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 125.97025
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1903 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1903 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 327.684167
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1903 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1903 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 342.062875
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1903 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1903 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1597.592
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1903 lifecycle contract
+  ---
+  duration_ms: 7873.846542
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7958.20825

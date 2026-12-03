@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+    # Subtest: positive ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+        # Subtest: persistence ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+        ok 1 - persistence ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+          ---
+          duration_ms: 3215.001333
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+      ---
+      duration_ms: 3215.296416
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-602 AC-01 positive persistence public HTTP definition diff simulation separate review publication rollback
+  ---
+  duration_ms: 3215.489042
+  type: 'test'
+  ...
+# Subtest: ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+    # Subtest: negative-authorization ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+        # Subtest: failure-recovery ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+        ok 1 - failure-recovery ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+          ---
+          duration_ms: 4241.925375
+          type: 'test'
+          ...
+        1..1
+    ok 1 - negative-authorization ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+      ---
+      duration_ms: 4242.14325
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-602 AC-02 negative-authorization failure-recovery finite authoring rejects arbitrary code SQL and invalid versions without saving
+  ---
+  duration_ms: 4242.474334
+  type: 'test'
+  ...
+# Subtest: ENT-602 BF-20 revoked reviewer cannot publish and fresh review restores publication
+ok 3 - ENT-602 BF-20 revoked reviewer cannot publish and fresh review restores publication
+  ---
+  duration_ms: 4550.489208
+  type: 'test'
+  ...
+# Subtest: ENT-602 BF-20 restored database cannot revive reviewer and renewed review permits rollback
+ok 4 - ENT-602 BF-20 restored database cannot revive reviewer and renewed review permits rollback
+  ---
+  duration_ms: 4410.350583
+  type: 'test'
+  ...
+1..4
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16501.237208

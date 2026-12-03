@@ -1,0 +1,127 @@
+TAP version 13
+# Subtest: ENT-2506 information state cross-flow contract
+    # Subtest: ENT-2506 AC-01 considering→terminated, considering→partial announcement→completed and post-publication correction for members, outsiders and external destinations
+        # Subtest: positive ENT-2506 the three paths complete with the expected visibility
+        ok 1 - positive ENT-2506 the three paths complete with the expected visibility
+          ---
+          duration_ms: 2077.198
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2506 AC-01 considering→terminated, considering→partial announcement→completed and post-publication correction for members, outsiders and external destinations
+      ---
+      duration_ms: 2077.487542
+      type: 'test'
+      ...
+    # Subtest: ENT-2506 AC-02 counterexamples: post-approval swap, expiry during generation, send vs cancel, stale caches, event faults, partial success, restarts and overdue updates
+    ok 2 - ENT-2506 AC-02 counterexamples: post-approval swap, expiry during generation, send vs cancel, stale caches, event faults, partial success, restarts and overdue updates
+      ---
+      duration_ms: 4614.350583
+      type: 'test'
+      ...
+    # Subtest: ENT-2506 AC-03 simulations never treat a terminated deal as likely; past and current outlooks are distinct and adoption is traceable
+    ok 3 - ENT-2506 AC-03 simulations never treat a terminated deal as likely; past and current outlooks are distinct and adoption is traceable
+      ---
+      duration_ms: 290.3735
+      type: 'test'
+      ...
+    # Subtest: ENT-2506 AC-04 evidence is bound to current inputs and external connections are labelled as synthetic
+    ok 4 - ENT-2506 AC-04 evidence is bound to current inputs and external connections are labelled as synthetic
+      ---
+      duration_ms: 0.468958
+      type: 'test'
+      ...
+    # input-sha256 {"src/enterprise/information-state.mjs":"48763998eca3e2cb7f2f914bbc4c532dc554055236ffa5dc4ad7f014ed78ad82","src/enterprise/information-worker.mjs":"5ecfeb32bdb7e96635e845dfa0006bd795c610000d288637773bbe2aea536680","src/enterprise/information-updates.mjs":"636bdd99e1acf491e14521b6c63397781792f2393f00c51e975d9c4afad7e703","tests/enterprise/ENT-2506.test.mjs":"f6c1b8c0c769d721f86a9ac01aa9a2defdedef391c0b597cc33ddee85e059933"}
+    # Subtest: DISC-01 undisclosed information does not leak through search, AI reference, generation, export or distribution
+    ok 5 - DISC-01 undisclosed information does not leak through search, AI reference, generation, export or distribution
+      ---
+      duration_ms: 66.356
+      type: 'test'
+      ...
+    # Subtest: DISC-02 authorized staff prepare updates privately and approval is bound to the content version and channels
+    ok 6 - DISC-02 authorized staff prepare updates privately and approval is bound to the content version and channels
+      ---
+      duration_ms: 216.197208
+      type: 'test'
+      ...
+    # Subtest: DISC-03 reaching the scheduled time does not release; official evidence of the approved version does
+    ok 7 - DISC-03 reaching the scheduled time does not release; official evidence of the approved version does
+      ---
+      duration_ms: 148.579208
+      type: 'test'
+      ...
+    # Subtest: DISC-04 delayed, failed, cancelled or unknown official disclosure stops later publication
+    ok 8 - DISC-04 delayed, failed, cancelled or unknown official disclosure stops later publication
+      ---
+      duration_ms: 315.061584
+      type: 'test'
+      ...
+    # Subtest: DISC-05 partial disclosure releases only the published items and constraints reach derived material
+    ok 9 - DISC-05 partial disclosure releases only the published items and constraints reach derived material
+      ---
+      duration_ms: 69.7205
+      type: 'test'
+      ...
+    # Subtest: DISC-06 channels, materials and owners are identified and completion is confirmed against content and version
+    ok 10 - DISC-06 channels, materials and owners are identified and completion is confirmed against content and version
+      ---
+      duration_ms: 67.347334
+      type: 'test'
+      ...
+    # Subtest: DISC-07 partial success is kept, unfinished channels are visible, and retries never duplicate delivered posts
+    ok 11 - DISC-07 partial success is kept, unfinished channels are visible, and retries never duplicate delivered posts
+      ---
+      duration_ms: 87.839458
+      type: 'test'
+      ...
+    # Subtest: DISC-08 corrections trace affected channels and never record unrecoverable copies as recalled
+    ok 12 - DISC-08 corrections trace affected channels and never record unrecoverable copies as recalled
+      ---
+      duration_ms: 153.566792
+      type: 'test'
+      ...
+    # Subtest: DISC-09 who approved which version, on what basis, and what was reflected where is recorded and shared
+    ok 13 - DISC-09 who approved which version, on what basis, and what was reflected where is recorded and shared
+      ---
+      duration_ms: 7.811542
+      type: 'test'
+      ...
+    # Subtest: DISC-10 the abnormal paths run through the API and the screen suite against current sources
+    ok 14 - DISC-10 the abnormal paths run through the API and the screen suite against current sources
+      ---
+      duration_ms: 294.034833
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2506 outsiders and other departments see no state, plan or channel
+    ok 15 - negative-authorization ENT-2506 outsiders and other departments see no state, plan or channel
+      ---
+      duration_ms: 12.122
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2506 the cross-flow state is rebuilt from storage after a restart
+    ok 16 - persistence ENT-2506 the cross-flow state is rebuilt from storage after a restart
+      ---
+      duration_ms: 12.532333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2506 a send interrupted before the request is confirmed absent and sent once
+    ok 17 - failure-recovery ENT-2506 a send interrupted before the request is confirmed absent and sent once
+      ---
+      duration_ms: 1004.977666
+      type: 'test'
+      ...
+    1..17
+ok 1 - ENT-2506 information state cross-flow contract
+  ---
+  duration_ms: 14131.573292
+  type: 'test'
+  ...
+1..1
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14215.910083

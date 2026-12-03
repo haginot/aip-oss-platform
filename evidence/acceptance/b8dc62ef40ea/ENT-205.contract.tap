@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-205 lifecycle contract
+    # Subtest: ENT-205 AC-01 購入/貸与→管理者変更→棚卸→返却/廃棄 completes with synthetic data through the API
+        # Subtest: positive ENT-205 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-205 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 479.250125
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-205 AC-01 購入/貸与→管理者変更→棚卸→返却/廃棄 completes with synthetic data through the API
+      ---
+      duration_ms: 479.965458
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 退職時の未返却 (validity) is rejected, detected and corrected
+    ok 2 - ENT-205 AC-02 counterexample 退職時の未返却 (validity) is rejected, detected and corrected
+      ---
+      duration_ms: 517.515625
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 退職時の未返却 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-205 AC-02 counterexample 退職時の未返却 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 313.521125
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 所在変更競合 (unique) is rejected, detected and corrected
+    ok 4 - ENT-205 AC-02 counterexample 所在変更競合 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 299.392375
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 所在変更競合 (concurrency) is rejected, detected and corrected
+    ok 5 - ENT-205 AC-02 counterexample 所在変更競合 (concurrency) is rejected, detected and corrected
+      ---
+      duration_ms: 241.351291
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 廃棄の別承認 (segregation) is rejected, detected and corrected
+    ok 6 - ENT-205 AC-02 counterexample 廃棄の別承認 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 559.107416
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-02 counterexample 廃棄の別承認 (conflict) is rejected, detected and corrected
+    ok 7 - ENT-205 AC-02 counterexample 廃棄の別承認 (conflict) is rejected, detected and corrected
+      ---
+      duration_ms: 298.994083
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-205 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 158.53675
+      type: 'test'
+      ...
+    # Subtest: ENT-205 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-205 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 3.804167
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-205.json":"36d2c6dcbb394d288f86541a794f255a6ad0edd50b736547d6aaf2e549e40428","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-205.test.mjs":"3f2e05f2dd336fab09b3d712c08f63c971a62d217a736e7d3cec127c1d3d35a0","tests/enterprise/ENT-205.browser.test.mjs":"1e2493050fcf4573ec3ef6fe8cbdfa9b9f24bb28709ab07ccba15ffd6516eb49"}
+    # Subtest: negative-authorization ENT-205 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-205 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 450.915375
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-205 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-205 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 388.721291
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-205 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-205 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 477.016583
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-205 lifecycle contract
+  ---
+  duration_ms: 8966.051042
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9046.872459

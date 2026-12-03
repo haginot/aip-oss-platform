@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-905 lifecycle browser
+    # Subtest: real-browser-interaction ENT-905 lifecycle completed through the screen by separate role holders
+    ok 1 - real-browser-interaction ENT-905 lifecycle completed through the screen by separate role holders
+      ---
+      duration_ms: 2814.109125
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-905 invalid case ID is rejected and corrected with keyboard input
+    ok 2 - japanese-keyboard-error-recovery ENT-905 invalid case ID is rejected and corrected with keyboard input
+      ---
+      duration_ms: 397.242166
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-905 other department sees neither the case nor its content
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-905 other department sees neither the case nor its content
+      ---
+      duration_ms: 394.042125
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-905 history is read back from storage after reload
+    ok 4 - persistent-history-after-reload ENT-905 history is read back from storage after reload
+      ---
+      duration_ms: 300.706084
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-905 lifecycle browser
+  ---
+  duration_ms: 9784.356166
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9867.982959

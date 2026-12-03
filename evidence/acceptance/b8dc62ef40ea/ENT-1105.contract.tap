@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1105 lifecycle contract
+    # Subtest: ENT-1105 AC-01 受付→証拠保全→責任者割当→対応承認→終結 completes with synthetic data through the API
+        # Subtest: positive ENT-1105 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1105 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 572.206417
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1105 AC-01 受付→証拠保全→責任者割当→対応承認→終結 completes with synthetic data through the API
+      ---
+      duration_ms: 572.903583
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-02 counterexample 不都合な苦情削除 (evidenceRequired) is rejected, detected and corrected
+    ok 2 - ENT-1105 AC-02 counterexample 不都合な苦情削除 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 217.500833
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-02 counterexample 不都合な苦情削除 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1105 AC-02 counterexample 不都合な苦情削除 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 218.131333
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-02 counterexample 報復的対応 (conflict) is rejected, detected and corrected
+    ok 4 - ENT-1105 AC-02 counterexample 報復的対応 (conflict) is rejected, detected and corrected
+      ---
+      duration_ms: 286.655833
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-02 counterexample 報復的対応 (prohibited) is rejected, detected and corrected
+    ok 5 - ENT-1105 AC-02 counterexample 報復的対応 (prohibited) is rejected, detected and corrected
+      ---
+      duration_ms: 113.281042
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-02 counterexample 報復的対応 (approvedVersion) is rejected, detected and corrected
+    ok 6 - ENT-1105 AC-02 counterexample 報復的対応 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 737.758667
+      type: 'test'
+      ...
+    # Subtest: ENT-1105 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1105 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 217.713542
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1105 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1105 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 712.019958
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1105 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1105 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 725.059166
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1105 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1105 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2500.855625
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1105 lifecycle contract
+  ---
+  duration_ms: 11500.22325
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11583.3935

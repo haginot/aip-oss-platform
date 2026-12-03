@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-203 lifecycle contract
+    # Subtest: ENT-203 AC-01 申請→証憑→規程/上限検査→承認→精算連携 completes with synthetic data through the API
+        # Subtest: positive ENT-203 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-203 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 621.464042
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-203 AC-01 申請→証憑→規程/上限検査→承認→精算連携 completes with synthetic data through the API
+      ---
+      duration_ms: 622.132833
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 重複領収書 (unique) is rejected, detected and corrected
+    ok 2 - ENT-203 AC-02 counterexample 重複領収書 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 849.794125
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 通貨/税率版 (audience) is rejected, detected and corrected
+    ok 3 - ENT-203 AC-02 counterexample 通貨/税率版 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 163.682541
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 通貨/税率版 (match) is rejected, detected and corrected
+    ok 4 - ENT-203 AC-02 counterexample 通貨/税率版 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 202.799
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 出張取消 (terminal) is rejected, detected and corrected
+    ok 5 - ENT-203 AC-02 counterexample 出張取消 (terminal) is rejected, detected and corrected
+      ---
+      duration_ms: 1081.317666
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 出張取消 (concurrency) is rejected, detected and corrected
+    ok 6 - ENT-203 AC-02 counterexample 出張取消 (concurrency) is rejected, detected and corrected
+      ---
+      duration_ms: 974.663375
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-02 counterexample 自己承認 (segregation) is rejected, detected and corrected
+    ok 7 - ENT-203 AC-02 counterexample 自己承認 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 578.177334
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-203 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 208.378917
+      type: 'test'
+      ...
+    # Subtest: ENT-203 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-203 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 4.471125
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-203.json":"21c72ed82a525499a730d43988e7b28cd898291d17499a017b715ccf7e7c6159","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-203.test.mjs":"c4e963fa7d506f85121ecfa2b7ae9634f3eea343a006c7d562c3c3a4a1495893","tests/enterprise/ENT-203.browser.test.mjs":"7b1169784785cb7508500f252cff44935cf720adadab73c17a2602cc96365719"}
+    # Subtest: negative-authorization ENT-203 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-203 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 573.752833
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-203 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-203 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 599.303333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-203 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-203 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1725.830375
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-203 lifecycle contract
+  ---
+  duration_ms: 12034.826584
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12117.756875

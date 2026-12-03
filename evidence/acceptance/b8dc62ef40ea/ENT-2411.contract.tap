@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: ENT-2411 semantic data contract
+    # Subtest: ENT-2411 AC-01 business, product, deal, contract, revenue, cost, headcount, equipment, initiative and KPI carry grain, unit, currency, fiscal period, valid time, definition version and lineage
+        # Subtest: positive ENT-2411 a typed revenue record is related to its product and business and keeps its lineage
+        ok 1 - positive ENT-2411 a typed revenue record is related to its product and business and keeps its lineage
+          ---
+          duration_ms: 22.795917
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2411 AC-01 business, product, deal, contract, revenue, cost, headcount, equipment, initiative and KPI carry grain, unit, currency, fiscal period, valid time, definition version and lineage
+      ---
+      duration_ms: 346.701166
+      type: 'test'
+      ...
+    # Subtest: ENT-2411 AC-02 joins only by declared type, key and aggregation rules and use only data available at the forecast time
+    ok 2 - ENT-2411 AC-02 joins only by declared type, key and aggregation rules and use only data available at the forecast time
+      ---
+      duration_ms: 947.230583
+      type: 'test'
+      ...
+    # Subtest: ENT-2411 AC-03 row, column, purpose and undisclosed-information constraints propagate to features, aggregates, training sets, model artifacts and simulation outputs
+    ok 3 - ENT-2411 AC-03 row, column, purpose and undisclosed-information constraints propagate to features, aggregates, training sets, model artifacts and simulation outputs
+      ---
+      duration_ms: 491.386042
+      type: 'test'
+      ...
+    # Subtest: ENT-2411 AC-04 rejection, conflict, staleness and failure recovery are verified against persisted state
+    ok 4 - ENT-2411 AC-04 rejection, conflict, staleness and failure recovery are verified against persisted state
+      ---
+      duration_ms: 318.61825
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2411 other tenants, other departments and limited readers cannot tell artifacts from missing ones
+    ok 5 - negative-authorization ENT-2411 other tenants, other departments and limited readers cannot tell artifacts from missing ones
+      ---
+      duration_ms: 180.165542
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2411 definitions, records, artifacts and their history survive a restart
+    ok 6 - persistence ENT-2411 definitions, records, artifacts and their history survive a restart
+      ---
+      duration_ms: 127.549834
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2411 an import interrupted before commit leaves nothing behind and is applied once on retry
+    ok 7 - failure-recovery ENT-2411 an import interrupted before commit leaves nothing behind and is applied once on retry
+      ---
+      duration_ms: 206.236583
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-2411 semantic data contract
+  ---
+  duration_ms: 7572.011458
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7648.956166

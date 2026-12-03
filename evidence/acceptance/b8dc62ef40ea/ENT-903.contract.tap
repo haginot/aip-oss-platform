@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-903 lifecycle contract
+    # Subtest: ENT-903 AC-01 企画→制作→引用/権利確認→校閲→公開→更新 completes with synthetic data through the API
+        # Subtest: positive ENT-903 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-903 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 721.525583
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-903 AC-01 企画→制作→引用/権利確認→校閲→公開→更新 completes with synthetic data through the API
+      ---
+      duration_ms: 722.361958
+      type: 'test'
+      ...
+    # Subtest: ENT-903 AC-02 counterexample 他社素材の無断利用 (boundary) is rejected, detected and corrected
+    ok 2 - ENT-903 AC-02 counterexample 他社素材の無断利用 (boundary) is rejected, detected and corrected
+      ---
+      duration_ms: 201.463708
+      type: 'test'
+      ...
+    # Subtest: ENT-903 AC-02 counterexample 他社素材の無断利用 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-903 AC-02 counterexample 他社素材の無断利用 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 440.757083
+      type: 'test'
+      ...
+    # Subtest: ENT-903 AC-02 counterexample 他社素材の無断利用 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-903 AC-02 counterexample 他社素材の無断利用 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 758.755
+      type: 'test'
+      ...
+    # Subtest: ENT-903 AC-02 counterexample 古い情報の再公開 (validity) is rejected, detected and corrected
+    ok 5 - ENT-903 AC-02 counterexample 古い情報の再公開 (validity) is rejected, detected and corrected
+      ---
+      duration_ms: 990.659041
+      type: 'test'
+      ...
+    # Subtest: ENT-903 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-903 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 180.562667
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-903 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-903 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 538.278375
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-903 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-903 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 564.919625
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-903 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-903 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1926.673791
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-903 lifecycle contract
+  ---
+  duration_ms: 11173.437542
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11254.807792

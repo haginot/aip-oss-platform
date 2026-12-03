@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: procure-to-pay cross-domain browser
+    # Subtest: procure-to-pay positive desks create, offer and accept the handoff and start the bound case on screen
+    ok 1 - procure-to-pay positive desks create, offer and accept the handoff and start the bound case on screen
+      ---
+      duration_ms: 4712.456083
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay negative-authorization other departments and outsiders see neither the bound handoff nor the cases
+    ok 2 - procure-to-pay negative-authorization other departments and outsiders see neither the bound handoff nor the cases
+      ---
+      duration_ms: 1214.817958
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay persistence the bound case and the journey keep their history after reload
+    ok 3 - procure-to-pay persistence the bound case and the journey keep their history after reload
+      ---
+      duration_ms: 495.099875
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay failure-recovery early starts and cancelled journeys are refused on screen and the corrected order succeeds
+    ok 4 - procure-to-pay failure-recovery early starts and cancelled journeys are refused on screen and the corrected order succeeds
+      ---
+      duration_ms: 3767.248959
+      type: 'test'
+      ...
+    1..4
+ok 1 - procure-to-pay cross-domain browser
+  ---
+  duration_ms: 17322.020458
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17413.31925

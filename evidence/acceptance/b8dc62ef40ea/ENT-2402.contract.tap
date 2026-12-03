@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2402 budget vs actual and landing forecast contract
+    # Subtest: ENT-2402 AC-01 actual, budget and latest forecast are kept apart and price, volume, mix, timing and allocation differences trace back to records and definitions
+        # Subtest: positive ENT-2402 the September variance reconciles exactly and every effect matches the independent computation
+        ok 1 - positive ENT-2402 the September variance reconciles exactly and every effect matches the independent computation
+          ---
+          duration_ms: 113.785333
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2402 AC-01 actual, budget and latest forecast are kept apart and price, volume, mix, timing and allocation differences trace back to records and definitions
+      ---
+      duration_ms: 114.219459
+      type: 'test'
+      ...
+    # Subtest: ENT-2402 AC-02 late actuals, adjusting entries, organisation changes, missing data and closed-period recalculation are handled and actuals are never changed to match the budget
+    ok 2 - ENT-2402 AC-02 late actuals, adjusting entries, organisation changes, missing data and closed-period recalculation are handled and actuals are never changed to match the budget
+      ---
+      duration_ms: 1481.558458
+      type: 'test'
+      ...
+    # Subtest: ENT-2402 AC-03 rejection, access limits on allocation data and failure recovery are verified against persisted state
+    ok 3 - ENT-2402 AC-03 rejection, access limits on allocation data and failure recovery are verified against persisted state
+      ---
+      duration_ms: 302.040708
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2402 variance reports are invisible outside and readers cannot run analyses
+    ok 4 - negative-authorization ENT-2402 variance reports are invisible outside and readers cannot run analyses
+      ---
+      duration_ms: 170.365042
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2402 variance report versions survive a restart unchanged
+    ok 5 - persistence ENT-2402 variance report versions survive a restart unchanged
+      ---
+      duration_ms: 149.490125
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2402 a period close interrupted before commit is retried once
+    ok 6 - failure-recovery ENT-2402 a period close interrupted before commit is retried once
+      ---
+      duration_ms: 170.385334
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2402 budget vs actual and landing forecast contract
+  ---
+  duration_ms: 6906.937708
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6983.54325

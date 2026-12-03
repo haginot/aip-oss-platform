@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2504 M&A information browser
+    # Subtest: real-browser-interaction ENT-2504 members find the deal and completion is not claimed before it happens
+    ok 1 - real-browser-interaction ENT-2504 members find the deal and completion is not claimed before it happens
+      ---
+      duration_ms: 858.243125
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2504 empty search is rejected and a Japanese query typed by keyboard works
+    ok 2 - japanese-keyboard-error-recovery ENT-2504 empty search is rejected and a Japanese query typed by keyboard works
+      ---
+      duration_ms: 245.845292
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2504 the codename reveals nothing to non-members
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2504 the codename reveals nothing to non-members
+      ---
+      duration_ms: 370.136625
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2504 announcement history survives reload
+    ok 4 - persistent-history-after-reload ENT-2504 announcement history survives reload
+      ---
+      duration_ms: 289.614125
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2504 M&A information browser
+  ---
+  duration_ms: 7337.369625
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7420.714083

@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1302 lifecycle contract
+    # Subtest: ENT-1302 AC-01 計画→倫理/安全審査→実験→記録→再現性レビュー completes with synthetic data through the API
+        # Subtest: positive ENT-1302 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1302 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 537.005
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1302 AC-01 計画→倫理/安全審査→実験→記録→再現性レビュー completes with synthetic data through the API
+      ---
+      duration_ms: 537.713542
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-02 counterexample 規制対象の無審査実験 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-1302 AC-02 counterexample 規制対象の無審査実験 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 309.793334
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-02 counterexample 規制対象の無審査実験 (segregation) is rejected, detected and corrected
+    ok 3 - ENT-1302 AC-02 counterexample 規制対象の無審査実験 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 451.502583
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-02 counterexample 実験結果改ざん (immutableAfter) is rejected, detected and corrected
+    ok 4 - ENT-1302 AC-02 counterexample 実験結果改ざん (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 501.046125
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-02 counterexample 実験結果改ざん (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-1302 AC-02 counterexample 実験結果改ざん (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 471.772125
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-02 counterexample 実験結果改ざん (segregation) is rejected, detected and corrected
+    ok 6 - ENT-1302 AC-02 counterexample 実験結果改ざん (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 654.183375
+      type: 'test'
+      ...
+    # Subtest: ENT-1302 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1302 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 331.731833
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1302 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1302 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 400.431541
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1302 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1302 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 631.2695
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1302 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1302 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 508.809625
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1302 lifecycle contract
+  ---
+  duration_ms: 11235.475917
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11319.540417

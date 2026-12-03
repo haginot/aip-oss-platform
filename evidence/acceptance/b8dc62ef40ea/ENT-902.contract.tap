@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-902 lifecycle contract
+    # Subtest: ENT-902 AC-01 制作→根拠/権利審査→媒体承認→予約→出稿→停止 completes with synthetic data through the API
+        # Subtest: positive ENT-902 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-902 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 1077.679958
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-902 AC-01 制作→根拠/権利審査→媒体承認→予約→出稿→停止 completes with synthetic data through the API
+      ---
+      duration_ms: 1078.552125
+      type: 'test'
+      ...
+    # Subtest: ENT-902 AC-02 counterexample 根拠のない表示 (evidenceRequired) is rejected, detected and corrected
+    ok 2 - ENT-902 AC-02 counterexample 根拠のない表示 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 318.349334
+      type: 'test'
+      ...
+    # Subtest: ENT-902 AC-02 counterexample 根拠のない表示 (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-902 AC-02 counterexample 根拠のない表示 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 883.858667
+      type: 'test'
+      ...
+    # Subtest: ENT-902 AC-02 counterexample 停止後の再出稿 (terminal) is rejected, detected and corrected
+    ok 4 - ENT-902 AC-02 counterexample 停止後の再出稿 (terminal) is rejected, detected and corrected
+      ---
+      duration_ms: 1080.240375
+      type: 'test'
+      ...
+    # Subtest: ENT-902 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-902 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 181.959625
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-902 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-902 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 546.935916
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-902 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-902 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 702.261208
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-902 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-902 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1627.698083
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-902 lifecycle contract
+  ---
+  duration_ms: 9419.644292
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9500.272708

@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: real-browser-interaction ENT-113 information
+    # Subtest: japanese-keyboard-error-recovery correct invalid identifier with keyboard
+    ok 1 - japanese-keyboard-error-recovery correct invalid identifier with keyboard
+      ---
+      duration_ms: 281.781541
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload command history survives reload
+    ok 2 - persistent-history-after-reload command history survives reload
+      ---
+      duration_ms: 237.723542
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom reader cannot see classified record
+    ok 3 - forbidden-data-absent-in-response-and-dom reader cannot see classified record
+      ---
+      duration_ms: 262.431375
+      type: 'test'
+      ...
+    1..3
+ok 1 - real-browser-interaction ENT-113 information
+  ---
+  duration_ms: 6716.646958
+  type: 'test'
+  ...
+# Subtest: BF-35 multi-scope source selection creation derivation publication handoff and restored revocation
+ok 2 - BF-35 multi-scope source selection creation derivation publication handoff and restored revocation
+  ---
+  duration_ms: 10437.755584
+  type: 'test'
+  ...
+# Subtest: BF-36 browser AI form and disclosure-only HTTP derivation preserve actual model purpose
+ok 3 - BF-36 browser AI form and disclosure-only HTTP derivation preserve actual model purpose
+  ---
+  duration_ms: 5731.508208
+  type: 'test'
+  ...
+1..3
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22973.036666

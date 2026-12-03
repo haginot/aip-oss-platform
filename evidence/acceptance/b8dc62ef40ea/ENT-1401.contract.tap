@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1401 lifecycle contract
+    # Subtest: ENT-1401 AC-01 申請→適格性審査→契約→登録→定期再審査 completes with synthetic data through the API
+        # Subtest: positive ENT-1401 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1401 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 562.628041
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1401 AC-01 申請→適格性審査→契約→登録→定期再審査 completes with synthetic data through the API
+      ---
+      duration_ms: 563.249916
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-02 counterexample 利益相反 (conflict) is rejected, detected and corrected
+    ok 2 - ENT-1401 AC-02 counterexample 利益相反 (conflict) is rejected, detected and corrected
+      ---
+      duration_ms: 182.79675
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-02 counterexample 利益相反 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1401 AC-02 counterexample 利益相反 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 124.277875
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-02 counterexample 口座変更詐欺 (verifiedChange) is rejected, detected and corrected
+    ok 4 - ENT-1401 AC-02 counterexample 口座変更詐欺 (verifiedChange) is rejected, detected and corrected
+      ---
+      duration_ms: 593.065959
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-02 counterexample 口座変更詐欺 (approvedVersion) is rejected, detected and corrected
+    ok 5 - ENT-1401 AC-02 counterexample 口座変更詐欺 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 497.156375
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-02 counterexample 同一取引先の重複登録 (unique) is rejected, detected and corrected
+    ok 6 - ENT-1401 AC-02 counterexample 同一取引先の重複登録 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 271.811334
+      type: 'test'
+      ...
+    # Subtest: ENT-1401 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1401 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 225.730541
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1401 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1401 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 560.7
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1401 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1401 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 636.558666
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1401 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1401 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1428.461792
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1401 lifecycle contract
+  ---
+  duration_ms: 9835.354958
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9918.174375

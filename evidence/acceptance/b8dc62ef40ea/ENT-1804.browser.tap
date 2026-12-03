@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-1804 lifecycle browser
+    # Subtest: real-browser-interaction ENT-1804 lifecycle completed through the screen by separate role holders
+    ok 1 - real-browser-interaction ENT-1804 lifecycle completed through the screen by separate role holders
+      ---
+      duration_ms: 2225.08525
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-1804 invalid case ID is rejected and corrected with keyboard input
+    ok 2 - japanese-keyboard-error-recovery ENT-1804 invalid case ID is rejected and corrected with keyboard input
+      ---
+      duration_ms: 374.221125
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-1804 other department sees neither the case nor its content
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-1804 other department sees neither the case nor its content
+      ---
+      duration_ms: 384.914125
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-1804 history is read back from storage after reload
+    ok 4 - persistent-history-after-reload ENT-1804 history is read back from storage after reload
+      ---
+      duration_ms: 284.638458
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-1804 lifecycle browser
+  ---
+  duration_ms: 8851.607541
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8936.91825

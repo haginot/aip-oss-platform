@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2404 scenario comparison contract
+    # Subtest: ENT-2404 AC-01 initiatives are compared on the same as-of data and definitions with distributions of revenue, profit, cash and resources, target probability and sensitivity
+        # Subtest: positive ENT-2404 three initiatives are compared and each distribution agrees with its simulation result
+        ok 1 - positive ENT-2404 three initiatives are compared and each distribution agrees with its simulation result
+          ---
+          duration_ms: 144.939
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2404 AC-01 initiatives are compared on the same as-of data and definitions with distributions of revenue, profit, cash and resources, target probability and sensitivity
+      ---
+      duration_ms: 3272.641458
+      type: 'test'
+      ...
+    # Subtest: ENT-2404 AC-02 pessimistic, base and optimistic scenarios stay distinct from probabilistic results; correlation, shocks, tail losses and assumption changes are shown; association is never presented as a causal effect
+    ok 2 - ENT-2404 AC-02 pessimistic, base and optimistic scenarios stay distinct from probabilistic results; correlation, shocks, tail losses and assumption changes are shown; association is never presented as a causal effect
+      ---
+      duration_ms: 1548.388791
+      type: 'test'
+      ...
+    # Subtest: ENT-2404 AC-03 rejection, conflict, staleness and failure recovery are verified against persisted state
+    ok 3 - ENT-2404 AC-03 rejection, conflict, staleness and failure recovery are verified against persisted state
+      ---
+      duration_ms: 781.356625
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2404 comparisons are invisible outside the departments whose data they use
+    ok 4 - negative-authorization ENT-2404 comparisons are invisible outside the departments whose data they use
+      ---
+      duration_ms: 72.14725
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2404 a comparison survives a restart with the same figures
+    ok 5 - persistence ENT-2404 a comparison survives a restart with the same figures
+      ---
+      duration_ms: 17.970208
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2404 a comparison whose acknowledgement was lost is reconciled and returned once
+    ok 6 - failure-recovery ENT-2404 a comparison whose acknowledgement was lost is reconciled and returned once
+      ---
+      duration_ms: 1782.266417
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2404 scenario comparison contract
+  ---
+  duration_ms: 17172.6365
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17245.830792

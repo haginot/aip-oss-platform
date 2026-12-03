@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1602 lifecycle contract
+    # Subtest: ENT-1602 AC-01 義務抽出→期限通知→履行→違反検知→紛争対応 completes with synthetic data through the API
+        # Subtest: positive ENT-1602 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1602 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 471.140083
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1602 AC-01 義務抽出→期限通知→履行→違反検知→紛争対応 completes with synthetic data through the API
+      ---
+      duration_ms: 471.860084
+      type: 'test'
+      ...
+    # Subtest: ENT-1602 AC-02 counterexample 原文と異なるAI解釈 (match) is rejected, detected and corrected
+    ok 2 - ENT-1602 AC-02 counterexample 原文と異なるAI解釈 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 132.925416
+      type: 'test'
+      ...
+    # Subtest: ENT-1602 AC-02 counterexample 証拠削除 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1602 AC-02 counterexample 証拠削除 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 328.668667
+      type: 'test'
+      ...
+    # Subtest: ENT-1602 AC-02 counterexample 証拠削除 (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-1602 AC-02 counterexample 証拠削除 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 325.005291
+      type: 'test'
+      ...
+    # Subtest: ENT-1602 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1602 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 137.774416
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1602 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1602 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 156.258292
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1602 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1602 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 342.273167
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1602 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1602 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1025.269709
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1602 lifecycle contract
+  ---
+  duration_ms: 6719.404916
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6801.976291

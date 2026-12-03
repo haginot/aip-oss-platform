@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: real-browser-interaction ENT-116 journey
+    # Subtest: japanese-keyboard-error-recovery correct invalid identifier with keyboard
+    ok 1 - japanese-keyboard-error-recovery correct invalid identifier with keyboard
+      ---
+      duration_ms: 272.253459
+      type: 'test'
+      ...
+    # Subtest: BF-24 delegated self acceptance cannot create delivery and browser shows offered state
+    ok 2 - BF-24 delegated self acceptance cannot create delivery and browser shows offered state
+      ---
+      duration_ms: 781.172083
+      type: 'test'
+      ...
+    # Subtest: BF-23 browser recovers after original recipient revocation without reauthorizing dispatch
+    ok 3 - BF-23 browser recovers after original recipient revocation without reauthorizing dispatch
+      ---
+      duration_ms: 780.060083
+      type: 'test'
+      ...
+    # Subtest: BF-14 browser rejects unclassified compensation and verifies authorized reversal
+    ok 4 - BF-14 browser rejects unclassified compensation and verifies authorized reversal
+      ---
+      duration_ms: 1243.720708
+      type: 'test'
+      ...
+    # Subtest: BF-25 browser audit excludes colliding foreign delegation in response and DOM
+    ok 5 - BF-25 browser audit excludes colliding foreign delegation in response and DOM
+      ---
+      duration_ms: 1024.63175
+      type: 'test'
+      ...
+    # Subtest: BF-26 scoped progress and audit permission remain separate in detail response and DOM
+    ok 6 - BF-26 scoped progress and audit permission remain separate in detail response and DOM
+      ---
+      duration_ms: 1331.498625
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload command history survives reload
+    ok 7 - persistent-history-after-reload command history survives reload
+      ---
+      duration_ms: 228.113833
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom reader cannot see classified record
+    ok 8 - forbidden-data-absent-in-response-and-dom reader cannot see classified record
+      ---
+      duration_ms: 254.440167
+      type: 'test'
+      ...
+    1..8
+ok 1 - real-browser-interaction ENT-116 journey
+  ---
+  duration_ms: 12338.216917
+  type: 'test'
+  ...
+# Subtest: BF-27 real browser two-step reverse recovery and historical recipient
+ok 2 - BF-27 real browser two-step reverse recovery and historical recipient
+  ---
+  duration_ms: 9567.178583
+  type: 'test'
+  ...
+# Subtest: BF-28 real browser compensation after pre-cancel database restore and author revocation
+ok 3 - BF-28 real browser compensation after pre-cancel database restore and author revocation
+  ---
+  duration_ms: 12595.624417
+  type: 'test'
+  ...
+# Subtest: BF-29 real browser recovery with committed and unresolved repeat cancellation after restore
+ok 4 - BF-29 real browser recovery with committed and unresolved repeat cancellation after restore
+  ---
+  duration_ms: 9136.136584
+  type: 'test'
+  ...
+# Subtest: BF-30 real browser three-department payload boundary and authorized reverse recovery
+ok 5 - BF-30 real browser three-department payload boundary and authorized reverse recovery
+  ---
+  duration_ms: 10538.769709
+  type: 'test'
+  ...
+# {"bf31Browser":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"foreignDOM":"案件へ戻る情報・公開・権利・部門連携ログイン中: reader業務情報分類同意・利用権対外公開部門間引継ぎ再読込み処理できません: NOT_FOUND\\n新規登録管理ID新規台帳・引継ぎの登録先synthetic-co / synthetic-hr / bf31-foreign / CONFIDENTIAL情報分類と対外公開は、選択した元案件・元情報の法人・部門・案件を引き継ぎます。\\n元の案件分類CONFIDENTIALSTRICTINTERNALPUBLIC\\n合成対象者素材証拠版期限\\n分類済み情報対象者利用権（根拠素材ごとに選択）解禁時刻媒体合成Web合成メール（撤回不可）両媒体訂正元ID（任意）\\n業務経路lead-to-cashprocure-to-payhire-to-retireincident-to-resolutionpublish-correct-withdraw登録\\n登録済み対象ID表示権限内の進捗履歴操作名と版を表示します。操作主体などの詳細は監査権限で取得してください。監査記録権限内の監査を表示\\n操作派生先ID変換検索用3件以上を集計AI提案出力用通知用集計・派生の根拠（複数選択可）分類を保持して派生集計は異なる根拠3件以上が必要です。通知用データは公開承認前に送信されません。\\n同意・権利を撤回日本向けWeb利用を検査\\n審査役割法務広報IR承認撤回申請対象媒体webmail配信照合承認済み撤回を実行媒体によって撤回できない既配信物が残ります。合成環境のみ接続しています。\\n引継ぎ先部門参照番号依頼内容引継ぎ依頼受入承認受入拒否中止復旧対象の工程補償を承認受入済み工程を実行工程結果を照合補償を実行\\n"}
+# Subtest: BF-31 real browser cross-case offer rejected without disclosure and same-case recovery
+ok 6 - BF-31 real browser cross-case offer rejected without disclosure and same-case recovery
+  ---
+  duration_ms: 7430.970708
+  type: 'test'
+  ...
+# {"bf32Browser":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"foreignDOM":"案件へ戻る情報・公開・権利・部門連携ログイン中: reader業務情報分類同意・利用権対外公開部門間引継ぎ再読込み処理できません: PERMISSION_DENIED\\n新規登録管理ID新規台帳・引継ぎの登録先synthetic-co / synthetic-hr / synthetic-project / CONFIDENTIAL情報分類と対外公開は、選択した元案件・元情報の法人・部門・案件を引き継ぎます。\\n元の案件分類CONFIDENTIALSTRICTINTERNALPUBLIC\\n合成対象者素材証拠版期限\\n分類済み情報対象者利用権（根拠素材ごとに選択）解禁時刻媒体合成Web合成メール（撤回不可）両媒体訂正元ID（任意）\\n業務経路lead-to-cashprocure-to-payhire-to-retireincident-to-resolutionpublish-correct-withdraw登録\\n登録済み対象ID表示権限内の進捗履歴操作名と版を表示します。操作主体などの詳細は監査権限で取得してください。監査記録権限内の監査を表示\\n操作派生先ID変換検索用3件以上を集計AI提案出力用通知用集計・派生の根拠（複数選択可）分類を保持して派生集計は異なる根拠3件以上が必要です。通知用データは公開承認前に送信されません。\\n同意・権利を撤回日本向けWeb利用を検査\\n審査役割法務広報IR承認撤回申請対象媒体webmail配信照合承認済み撤回を実行媒体によって撤回できない既配信物が残ります。合成環境のみ接続しています。\\n引継ぎ先部門参照番号依頼内容引継ぎ依頼受入承認受入拒否中止復旧対象の工程補償を承認受入済み工程を実行工程結果を照合補償を実行\\n"}
+# Subtest: BF-32 real browser classification downgrade rejected and strict authorized recovery
+ok 7 - BF-32 real browser classification downgrade rejected and strict authorized recovery
+  ---
+  duration_ms: 8980.013792
+  type: 'test'
+  ...
+1..7
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70670.234542

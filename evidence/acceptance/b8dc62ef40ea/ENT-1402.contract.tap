@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1402 lifecycle contract
+    # Subtest: ENT-1402 AC-01 需要取込→能力/材料照合→計画承認→指示→実績 completes with synthetic data through the API
+        # Subtest: positive ENT-1402 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1402 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 442.616959
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1402 AC-01 需要取込→能力/材料照合→計画承認→指示→実績 completes with synthetic data through the API
+      ---
+      duration_ms: 443.25625
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-02 counterexample 欠品 (limit) is rejected, detected and corrected
+    ok 2 - ENT-1402 AC-02 counterexample 欠品 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 114.495209
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-02 counterexample 欠品 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-1402 AC-02 counterexample 欠品 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 192.8255
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (limit) is rejected, detected and corrected
+    ok 4 - ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 130.8715
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (segregation) is rejected, detected and corrected
+    ok 5 - ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 357.801333
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (approvedVersion) is rejected, detected and corrected
+    ok 6 - ENT-1402 AC-02 counterexample 能力超過を無視した自動確約 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 600.236292
+      type: 'test'
+      ...
+    # Subtest: ENT-1402 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1402 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 191.124292
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1402 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1402 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 487.654667
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1402 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1402 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 511.878708
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1402 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1402 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1221.943083
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1402 lifecycle contract
+  ---
+  duration_ms: 8635.51
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8721.390292

@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1103 lifecycle contract
+    # Subtest: ENT-1103 AC-01 影響特定→通知承認→対応→復旧→報告 completes with synthetic data through the API
+        # Subtest: positive ENT-1103 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1103 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 693.789417
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1103 AC-01 影響特定→通知承認→対応→復旧→報告 completes with synthetic data through the API
+      ---
+      duration_ms: 694.427792
+      type: 'test'
+      ...
+    # Subtest: ENT-1103 AC-02 counterexample 影響外顧客への機密通知 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-1103 AC-02 counterexample 影響外顧客への機密通知 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 314.073333
+      type: 'test'
+      ...
+    # Subtest: ENT-1103 AC-02 counterexample 影響外顧客への機密通知 (match) is rejected, detected and corrected
+    ok 3 - ENT-1103 AC-02 counterexample 影響外顧客への機密通知 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 151.034292
+      type: 'test'
+      ...
+    # Subtest: ENT-1103 AC-02 counterexample SLA時計の改変 (immutableAfter) is rejected, detected and corrected
+    ok 4 - ENT-1103 AC-02 counterexample SLA時計の改変 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 292.675375
+      type: 'test'
+      ...
+    # Subtest: ENT-1103 AC-02 counterexample SLA時計の改変 (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-1103 AC-02 counterexample SLA時計の改変 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 469.433584
+      type: 'test'
+      ...
+    # Subtest: ENT-1103 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1103 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 226.313208
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1103 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1103 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 320.402875
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1103 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1103 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 530.53925
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1103 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1103 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2265.936167
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1103 lifecycle contract
+  ---
+  duration_ms: 11115.075833
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11197.592958

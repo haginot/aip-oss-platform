@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2412 probabilistic models browser
+    # Subtest: real-browser-interaction ENT-2412 a model estimated from data is registered and its Monte Carlo result separates the sources of uncertainty
+    ok 1 - real-browser-interaction ENT-2412 a model estimated from data is registered and its Monte Carlo result separates the sources of uncertainty
+      ---
+      duration_ms: 947.762084
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2412 a distribution name typed in Japanese is rejected and the corrected model is registered
+    ok 2 - japanese-keyboard-error-recovery ENT-2412 a distribution name typed in Japanese is rejected and the corrected model is registered
+      ---
+      duration_ms: 461.987959
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2412 a model estimated from sales data is not visible to HR or to non-authors
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2412 a model estimated from sales data is not visible to HR or to non-authors
+      ---
+      duration_ms: 366.39475
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2412 a second model version keeps the first and both survive a reload
+    ok 4 - persistent-history-after-reload ENT-2412 a second model version keeps the first and both survive a reload
+      ---
+      duration_ms: 470.090208
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2412 probabilistic models browser
+  ---
+  duration_ms: 8631.120666
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8717.437916

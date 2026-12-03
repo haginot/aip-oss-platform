@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-904 lifecycle contract
+    # Subtest: ENT-904 AC-01 企画→登壇/同意管理→募集→開催→フォロー completes with synthetic data through the API
+        # Subtest: positive ENT-904 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-904 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 739.403833
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-904 AC-01 企画→登壇/同意管理→募集→開催→フォロー completes with synthetic data through the API
+      ---
+      duration_ms: 740.186458
+      type: 'test'
+      ...
+    # Subtest: ENT-904 AC-02 counterexample 同意外の参加者情報共有 (consent) is rejected, detected and corrected
+    ok 2 - ENT-904 AC-02 counterexample 同意外の参加者情報共有 (consent) is rejected, detected and corrected
+      ---
+      duration_ms: 780.023459
+      type: 'test'
+      ...
+    # Subtest: ENT-904 AC-02 counterexample 同意外の参加者情報共有 (audience) is rejected, detected and corrected
+    ok 3 - ENT-904 AC-02 counterexample 同意外の参加者情報共有 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 197.227292
+      type: 'test'
+      ...
+    # Subtest: ENT-904 AC-02 counterexample 登壇同意の証跡欠落 (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-904 AC-02 counterexample 登壇同意の証跡欠落 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 290.198292
+      type: 'test'
+      ...
+    # Subtest: ENT-904 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-904 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 267.711541
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-904 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-904 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 294.833209
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-904 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-904 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 726.159709
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-904 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-904 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1283.421958
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-904 lifecycle contract
+  ---
+  duration_ms: 9571.657625
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9654.08575

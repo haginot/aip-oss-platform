@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: ENT-112 BF-05 additive provenance migration preserves legacy data without inventing author subject
+ok 1 - ENT-112 BF-05 additive provenance migration preserves legacy data without inventing author subject
+  ---
+  duration_ms: 3834.919084
+  type: 'test'
+  ...
+# Subtest: ENT-112 BF-05 delegated authorship and review preserve separation after restart
+ok 2 - ENT-112 BF-05 delegated authorship and review preserve separation after restart
+  ---
+  duration_ms: 3247.037167
+  type: 'test'
+  ...
+# Subtest: ENT-112 AC-01 positive package includes typed form Action routes permissions fixtures version
+    # Subtest: positive ENT-112 executable contract scenario
+    ok 1 - positive ENT-112 executable contract scenario
+      ---
+      duration_ms: 4240.638583
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-112 AC-01 positive package includes typed form Action routes permissions fixtures version
+  ---
+  duration_ms: 4240.882333
+  type: 'test'
+  ...
+# Subtest: ENT-112 AC-02 negative-authorization public contract rejects SQL executable hooks and self review
+    # Subtest: negative-authorization ENT-112 executable contract scenario
+    ok 1 - negative-authorization ENT-112 executable contract scenario
+      ---
+      duration_ms: 2726.600583
+      type: 'test'
+      ...
+    1..1
+ok 4 - ENT-112 AC-02 negative-authorization public contract rejects SQL executable hooks and self review
+  ---
+  duration_ms: 2726.892583
+  type: 'test'
+  ...
+# Subtest: ENT-112 persistence failure-recovery pinned instances publication rollback and restart
+    # Subtest: persistence ENT-112 executable contract scenario
+        # Subtest: failure-recovery ENT-112 executable contract scenario
+        ok 1 - failure-recovery ENT-112 executable contract scenario
+          ---
+          duration_ms: 4355.011
+          type: 'test'
+          ...
+        1..1
+    ok 1 - persistence ENT-112 executable contract scenario
+      ---
+      duration_ms: 4355.209083
+      type: 'test'
+      ...
+    1..1
+ok 5 - ENT-112 persistence failure-recovery pinned instances publication rollback and restart
+  ---
+  duration_ms: 4355.528458
+  type: 'test'
+  ...
+# Subtest: ENT-112 BF-20 publication rejects revoked principal delegation and changed or missing review proof
+    # Subtest: principal inactive
+    ok 1 - principal inactive
+      ---
+      duration_ms: 2830.991041
+      type: 'test'
+      ...
+    # Subtest: delegation revoked
+    ok 2 - delegation revoked
+      ---
+      duration_ms: 3762.614625
+      type: 'test'
+      ...
+    # Subtest: delegation expired
+    ok 3 - delegation expired
+      ---
+      duration_ms: 4044.834125
+      type: 'test'
+      ...
+    # Subtest: delegation subject changed
+    ok 4 - delegation subject changed
+      ---
+      duration_ms: 3821.915625
+      type: 'test'
+      ...
+    # Subtest: grant revision changed
+    ok 5 - grant revision changed
+      ---
+      duration_ms: 2331.0335
+      type: 'test'
+      ...
+    # Subtest: legacy proof
+    ok 6 - legacy proof
+      ---
+      duration_ms: 3047.964875
+      type: 'test'
+      ...
+    # Subtest: manifest changed
+    ok 7 - manifest changed
+      ---
+      duration_ms: 2153.888125
+      type: 'test'
+      ...
+    # Subtest: digest changed
+    ok 8 - digest changed
+      ---
+      duration_ms: 3604.121542
+      type: 'test'
+      ...
+    1..8
+ok 6 - ENT-112 BF-20 publication rejects revoked principal delegation and changed or missing review proof
+  ---
+  duration_ms: 25598.205542
+  type: 'test'
+  ...
+# Subtest: ENT-112 BF-20 delegation expiry during publication rolls back before commit
+ok 7 - ENT-112 BF-20 delegation expiry during publication rolls back before commit
+  ---
+  duration_ms: 4167.009292
+  type: 'test'
+  ...
+# Subtest: ENT-112 BF-20 valid delegated review publishes after restart and revoked subject blocks retry
+ok 8 - ENT-112 BF-20 valid delegated review publishes after restart and revoked subject blocks retry
+  ---
+  duration_ms: 3006.279125
+  type: 'test'
+  ...
+1..8
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51248.724625

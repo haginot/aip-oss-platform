@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: ENT-2502 dynamic use decisions contract
+    # Subtest: ENT-2502 AC-01 decisions combine participation, barrier, entity, item permission, purpose, destination and version
+        # Subtest: positive ENT-2502 a participant may use internal items for a declared purpose
+        ok 1 - positive ENT-2502 a participant may use internal items for a declared purpose
+          ---
+          duration_ms: 178.016583
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2502 AC-01 decisions combine participation, barrier, entity, item permission, purpose, destination and version
+      ---
+      duration_ms: 178.312875
+      type: 'test'
+      ...
+    # Subtest: ENT-2502 AC-02 internal visibility never admits public use; derived outputs inherit constraints and lineage; only published items become public facts
+    ok 2 - ENT-2502 AC-02 internal visibility never admits public use; derived outputs inherit constraints and lineage; only published items become public facts
+      ---
+      duration_ms: 648.424959
+      type: 'test'
+      ...
+    # Subtest: ENT-2502 AC-03 current authority and state are re-checked at generation, send and retry; cancel and send order is defined; sent content is recorded for correction
+    ok 3 - ENT-2502 AC-03 current authority and state are re-checked at generation, send and retry; cancel and send order is defined; sent content is recorded for correction
+      ---
+      duration_ms: 1776.822208
+      type: 'test'
+      ...
+    # Subtest: ENT-2502 AC-04 past-time analysis uses current access; denials do not reveal unknown cases
+    ok 4 - ENT-2502 AC-04 past-time analysis uses current access; denials do not reveal unknown cases
+      ---
+      duration_ms: 434.258375
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2502 artifacts are re-decided for the current reader
+    ok 5 - negative-authorization ENT-2502 artifacts are re-decided for the current reader
+      ---
+      duration_ms: 141.219958
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2502 distributions and artifacts survive a restart
+    ok 6 - persistence ENT-2502 distributions and artifacts survive a restart
+      ---
+      duration_ms: 521.993958
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2502 lost acknowledgement is reconciled without a second delivery
+    ok 7 - failure-recovery ENT-2502 lost acknowledgement is reconciled without a second delivery
+      ---
+      duration_ms: 1071.576083
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-2502 dynamic use decisions contract
+  ---
+  duration_ms: 7927.617834
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8008.817459

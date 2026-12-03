@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: ENT-202 AC-01 positive public HTTP full quantity order independent receipt invoice exception approval payment reconciliation
+ok 1 - ENT-202 AC-01 positive public HTTP full quantity order independent receipt invoice exception approval payment reconciliation
+  ---
+  duration_ms: 7774.030417
+  type: 'test'
+  ...
+# Subtest: ENT-202 AC-02 duplicate mismatch quarantine and partial concurrent cumulative purchase overpayment
+ok 2 - ENT-202 AC-02 duplicate mismatch quarantine and partial concurrent cumulative purchase overpayment
+  ---
+  duration_ms: 7704.764333
+  type: 'test'
+  ...
+# Subtest: ENT-202 AC-02 account change invalidates old approvals cancellation releases only unsent reservations UNKNOWN observes immutable snapshot
+ok 3 - ENT-202 AC-02 account change invalidates old approvals cancellation releases only unsent reservations UNKNOWN observes immutable snapshot
+  ---
+  duration_ms: 7490.882167
+  type: 'test'
+  ...
+# Subtest: ENT-202 AC-03 negative-authorization importer receiver self proxy boundaries immutable approval and revoked authority
+ok 4 - ENT-202 AC-03 negative-authorization importer receiver self proxy boundaries immutable approval and revoked authority
+  ---
+  duration_ms: 6259.305833
+  type: 'test'
+  ...
+# Subtest: persistence failure-recovery atomic invoice payment reservation and final approval audit rollback commit response loss restart
+ok 5 - persistence failure-recovery atomic invoice payment reservation and final approval audit rollback commit response loss restart
+  ---
+  duration_ms: 7167.858083
+  type: 'test'
+  ...
+# Subtest: failure-recovery UNKNOWN ABSENT retains reservation no resend and successful observation after real worker process death
+ok 6 - failure-recovery UNKNOWN ABSENT retains reservation no resend and successful observation after real worker process death
+  ---
+  duration_ms: 9113.711875
+  type: 'test'
+  ...
+# Subtest: failure-recovery actual SQL restore fences missing invoice reservation account history and pre-send payment state
+ok 7 - failure-recovery actual SQL restore fences missing invoice reservation account history and pre-send payment state
+  ---
+  duration_ms: 8700.320583
+  type: 'test'
+  ...
+# Subtest: negative-authorization STRICT classification current reads replay query and worker fail closed while correctable input is preserved
+ok 8 - negative-authorization STRICT classification current reads replay query and worker fail closed while correctable input is preserved
+  ---
+  duration_ms: 6602.158083
+  type: 'test'
+  ...
+# Subtest: ENT-202 AC-04 current source test config and original four AC hashes are recorded for separate independent review
+ok 9 - ENT-202 AC-04 current source test config and original four AC hashes are recorded for separate independent review
+  ---
+  duration_ms: 1077.97525
+  type: 'test'
+  ...
+# Subtest: positive three point match requires publicly ordered independent full receipt and refuses legacy UNKNOWN quantity
+ok 10 - positive three point match requires publicly ordered independent full receipt and refuses legacy UNKNOWN quantity
+  ---
+  duration_ms: 8503.878459
+  type: 'test'
+  ...
+# Subtest: failure-recovery approval SQL rollback fence and payment operation destination separation reject corrupted events without sending
+ok 11 - failure-recovery approval SQL rollback fence and payment operation destination separation reject corrupted events without sending
+  ---
+  duration_ms: 7818.519334
+  type: 'test'
+  ...
+# Subtest: failure-recovery invoice witnesses coexist with committed authority change acknowledgement loss and current revocation recovery
+ok 12 - failure-recovery invoice witnesses coexist with committed authority change acknowledgement loss and current revocation recovery
+  ---
+  duration_ms: 6104.024292
+  type: 'test'
+  ...
+# Subtest: positive reproducible local startup publishes exact independently reviewed invoice and quantity packages and synthetic seed
+ok 13 - positive reproducible local startup publishes exact independently reviewed invoice and quantity packages and synthetic seed
+  ---
+  duration_ms: 5798.515667
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90207.659416

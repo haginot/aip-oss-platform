@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1407 lifecycle contract
+    # Subtest: ENT-1407 AC-01 対象ロット特定→判断承認→通知→回収→完了照合 completes with synthetic data through the API
+        # Subtest: positive ENT-1407 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1407 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 478.251458
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1407 AC-01 対象ロット特定→判断承認→通知→回収→完了照合 completes with synthetic data through the API
+      ---
+      duration_ms: 478.796083
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-02 counterexample 対象漏れ (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-1407 AC-02 counterexample 対象漏れ (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 357.216083
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-02 counterexample 対象漏れ (match) is rejected, detected and corrected
+    ok 3 - ENT-1407 AC-02 counterexample 対象漏れ (match) is rejected, detected and corrected
+      ---
+      duration_ms: 128.864542
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-02 counterexample 対象漏れ (sum) is rejected, detected and corrected
+    ok 4 - ENT-1407 AC-02 counterexample 対象漏れ (sum) is rejected, detected and corrected
+      ---
+      duration_ms: 120.121292
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-02 counterexample 機密顧客一覧の過剰配布 (audience) is rejected, detected and corrected
+    ok 5 - ENT-1407 AC-02 counterexample 機密顧客一覧の過剰配布 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 116.237375
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-02 counterexample 機密顧客一覧の過剰配布 (purpose) is rejected, detected and corrected
+    ok 6 - ENT-1407 AC-02 counterexample 機密顧客一覧の過剰配布 (purpose) is rejected, detected and corrected
+      ---
+      duration_ms: 95.002792
+      type: 'test'
+      ...
+    # Subtest: ENT-1407 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1407 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 202.759583
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1407 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1407 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 265.319791
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1407 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1407 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 604.168333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1407 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1407 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1648.664333
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1407 lifecycle contract
+  ---
+  duration_ms: 8412.851708
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8494.370166

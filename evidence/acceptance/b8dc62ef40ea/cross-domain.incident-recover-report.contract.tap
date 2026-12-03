@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: incident-recover-report cross-domain contract
+    # Subtest: incident-recover-report positive every department completes its bound case and the chain is traceable end to end
+    ok 1 - incident-recover-report positive every department completes its bound case and the chain is traceable end to end
+      ---
+      duration_ms: 2686.631333
+      type: 'test'
+      ...
+    # Subtest: incident-recover-report negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+    ok 2 - incident-recover-report negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+      ---
+      duration_ms: 1417.088083
+      type: 'test'
+      ...
+    # Subtest: incident-recover-report persistence the journey, bindings and histories survive kernel restarts and replays
+    ok 3 - incident-recover-report persistence the journey, bindings and histories survive kernel restarts and replays
+      ---
+      duration_ms: 837.394208
+      type: 'test'
+      ...
+    # Subtest: incident-recover-report failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+    ok 4 - incident-recover-report failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+      ---
+      duration_ms: 3115.767417
+      type: 'test'
+      ...
+    1..4
+ok 1 - incident-recover-report cross-domain contract
+  ---
+  duration_ms: 17319.222125
+  type: 'test'
+  ...
+# incident-recover-report: synthetic-security/ENT-1801 -> synthetic-it/ENT-1504 -> synthetic-customer-support/ENT-1103
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17398.825542

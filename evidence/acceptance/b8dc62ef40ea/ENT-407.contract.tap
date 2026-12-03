@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-407 lifecycle contract
+    # Subtest: ENT-407 AC-01 限定受付→担当ケース管理→文書作成→発行承認→保存/削除 completes with synthetic data through the API
+        # Subtest: positive ENT-407 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-407 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 631.10125
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-407 AC-01 限定受付→担当ケース管理→文書作成→発行承認→保存/削除 completes with synthetic data through the API
+      ---
+      duration_ms: 631.811625
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 上司にも見せない相談 (embargo) is rejected, detected and corrected
+    ok 2 - ENT-407 AC-02 counterexample 上司にも見せない相談 (embargo) is rejected, detected and corrected
+      ---
+      duration_ms: 318.216667
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 健康情報 (consent) is rejected, detected and corrected
+    ok 3 - ENT-407 AC-02 counterexample 健康情報 (consent) is rejected, detected and corrected
+      ---
+      duration_ms: 508.035125
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 健康情報 (audience) is rejected, detected and corrected
+    ok 4 - ENT-407 AC-02 counterexample 健康情報 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 141.758792
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 当事者の利益相反 (conflict) is rejected, detected and corrected
+    ok 5 - ENT-407 AC-02 counterexample 当事者の利益相反 (conflict) is rejected, detected and corrected
+      ---
+      duration_ms: 269.028834
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 証明書の誤送信 (match) is rejected, detected and corrected
+    ok 6 - ENT-407 AC-02 counterexample 証明書の誤送信 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 105.260084
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-02 counterexample 証明書の誤送信 (audience) is rejected, detected and corrected
+    ok 7 - ENT-407 AC-02 counterexample 証明書の誤送信 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 119.13
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-407 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 102.716209
+      type: 'test'
+      ...
+    # Subtest: ENT-407 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-407 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 2.679708
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-407.json":"40fca1f80bf976e649f698efb964b79b4674dff8f50c0299729e321201ff0ab0","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-407.test.mjs":"17ff45b08d0b21eda7f13988cd52af4d1aba2442fd7fc9a5b58e72c47a119b1d","tests/enterprise/ENT-407.browser.test.mjs":"c8ee635c08a9891ce2e780cac54e7b6dc9c713aa9053431616c0420351b805cb"}
+    # Subtest: negative-authorization ENT-407 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-407 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 409.241875
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-407 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-407 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 326.093791
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-407 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-407 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 391.466708
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-407 lifecycle contract
+  ---
+  duration_ms: 7831.514625
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7913.396416

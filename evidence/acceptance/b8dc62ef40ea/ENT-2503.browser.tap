@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2503 freshness browser
+    # Subtest: real-browser-interaction ENT-2503 gaps, staleness and dependents appear and clear after reconciliation
+    ok 1 - real-browser-interaction ENT-2503 gaps, staleness and dependents appear and clear after reconciliation
+      ---
+      duration_ms: 1019.056542
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2503 a mistyped identifier is reported and corrected by keyboard
+    ok 2 - japanese-keyboard-error-recovery ENT-2503 a mistyped identifier is reported and corrected by keyboard
+      ---
+      duration_ms: 238.241917
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2503 freshness rows are absent for other departments and non-participants
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2503 freshness rows are absent for other departments and non-participants
+      ---
+      duration_ms: 663.226
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2503 applied event history is read back after reload
+    ok 4 - persistent-history-after-reload ENT-2503 applied event history is read back after reload
+      ---
+      duration_ms: 295.023791
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2503 freshness browser
+  ---
+  duration_ms: 7811.1285
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7894.676041

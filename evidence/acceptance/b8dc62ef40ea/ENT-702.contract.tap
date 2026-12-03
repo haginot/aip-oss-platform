@@ -1,0 +1,91 @@
+TAP version 13
+# Subtest: ENT-702 attack and leak verification contract
+    # Subtest: ENT-702 AC-01 privilege escalation, IDOR, CSRF, SSRF, prompt injection and leaks are executed and rejected
+        # Subtest: positive ENT-702 the legitimate path still works with the same principals
+        ok 1 - positive ENT-702 the legitimate path still works with the same principals
+          ---
+          duration_ms: 146.725625
+          type: 'test'
+          ...
+        # Subtest: privilege escalation: roles, grants and creation need the matching authority
+        ok 2 - privilege escalation: roles, grants and creation need the matching authority
+          ---
+          duration_ms: 272.731334
+          type: 'test'
+          ...
+        # Subtest: IDOR: identifiers from another department or tenant are indistinguishable from missing ones
+        ok 3 - IDOR: identifiers from another department or tenant are indistinguishable from missing ones
+          ---
+          duration_ms: 397.877292
+          type: 'test'
+          ...
+        # Subtest: CSRF: the real gateway refuses cross-site, token-less and wrong-token requests before any effect
+        ok 4 - CSRF: the real gateway refuses cross-site, token-less and wrong-token requests before any effect
+          ---
+          duration_ms: 7912.895292
+          type: 'test'
+          ...
+        # Subtest: SSRF: outbound ports accept only the fixed loopback reference origin
+        ok 5 - SSRF: outbound ports accept only the fixed loopback reference origin
+          ---
+          duration_ms: 0.599334
+          type: 'test'
+          ...
+        # Subtest: prompt injection: documents are data, extraction cannot add fields or act, and nothing is sent
+        ok 6 - prompt injection: documents are data, extraction cannot add fields or act, and nothing is sent
+          ---
+          duration_ms: 544.281375
+          type: 'test'
+          ...
+        # Subtest: leaks: attachments, search, audit records and error bodies carry no protected content
+        ok 7 - leaks: attachments, search, audit records and error bodies carry no protected content
+          ---
+          duration_ms: 221.794125
+          type: 'test'
+          ...
+        1..7
+    ok 1 - ENT-702 AC-01 privilege escalation, IDOR, CSRF, SSRF, prompt injection and leaks are executed and rejected
+      ---
+      duration_ms: 9498.366958
+      type: 'test'
+      ...
+    # Subtest: ENT-702 AC-02 fixed critical findings keep executable counterexamples and their suites were re-run
+    ok 2 - ENT-702 AC-02 fixed critical findings keep executable counterexamples and their suites were re-run
+      ---
+      duration_ms: 16474.196208
+      type: 'test'
+      ...
+    # findings F-01:high:49bfe3e F-02:high:466fd09 F-03:critical:7c015d4 F-04:high:7c015d4 F-05:high:7c015d4 F-06:medium:7c015d4 F-07:critical:a66ee4d F-08:high:362df61
+    # Subtest: negative-authorization ENT-702 nobody records their own roles, qualifications or relationships
+    ok 3 - negative-authorization ENT-702 nobody records their own roles, qualifications or relationships
+      ---
+      duration_ms: 554.996291
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-702 rejected attacks leave stored state and audit chain intact across a restart
+    ok 4 - persistence ENT-702 rejected attacks leave stored state and audit chain intact across a restart
+      ---
+      duration_ms: 208.345958
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-702 a version tampered in storage after approval is detected and never sent
+    ok 5 - failure-recovery ENT-702 a version tampered in storage after approval is detected and never sent
+      ---
+      duration_ms: 656.56975
+      type: 'test'
+      ...
+    1..5
+ok 1 - ENT-702 attack and leak verification contract
+  ---
+  duration_ms: 34063.996125
+  type: 'test'
+  ...
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34149.277167

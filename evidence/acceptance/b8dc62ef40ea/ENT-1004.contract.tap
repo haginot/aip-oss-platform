@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1004 lifecycle contract
+    # Subtest: ENT-1004 AC-01 契約照合→受注→提供条件引継ぎ→検収→請求依頼 completes with synthetic data through the API
+        # Subtest: positive ENT-1004 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1004 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 589.99925
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1004 AC-01 契約照合→受注→提供条件引継ぎ→検収→請求依頼 completes with synthetic data through the API
+      ---
+      duration_ms: 590.635458
+      type: 'test'
+      ...
+    # Subtest: ENT-1004 AC-02 counterexample 二重受注 (unique) is rejected, detected and corrected
+    ok 2 - ENT-1004 AC-02 counterexample 二重受注 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 703.885042
+      type: 'test'
+      ...
+    # Subtest: ENT-1004 AC-02 counterexample 契約外約束 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1004 AC-02 counterexample 契約外約束 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 244.549375
+      type: 'test'
+      ...
+    # Subtest: ENT-1004 AC-02 counterexample 契約外約束 (match) is rejected, detected and corrected
+    ok 4 - ENT-1004 AC-02 counterexample 契約外約束 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 166.207083
+      type: 'test'
+      ...
+    # Subtest: ENT-1004 AC-02 counterexample 検収証跡のない請求依頼 (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-1004 AC-02 counterexample 検収証跡のない請求依頼 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 382.400041
+      type: 'test'
+      ...
+    # Subtest: ENT-1004 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1004 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 156.31725
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1004 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1004 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 218.26575
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1004 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1004 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 813.884
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1004 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1004 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2474.311875
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1004 lifecycle contract
+  ---
+  duration_ms: 12163.8145
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12250.780708

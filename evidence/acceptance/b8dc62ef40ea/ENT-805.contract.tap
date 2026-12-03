@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-805 lifecycle contract
+    # Subtest: ENT-805 AC-01 企画→対象者選定→承認→配信→閲覧確認 completes with synthetic data through the API
+        # Subtest: positive ENT-805 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-805 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 776.989042
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-805 AC-01 企画→対象者選定→承認→配信→閲覧確認 completes with synthetic data through the API
+      ---
+      duration_ms: 777.786416
+      type: 'test'
+      ...
+    # Subtest: ENT-805 AC-02 counterexample 労務情報の対象外配信 (audience) is rejected, detected and corrected
+    ok 2 - ENT-805 AC-02 counterexample 労務情報の対象外配信 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 176.13875
+      type: 'test'
+      ...
+    # Subtest: ENT-805 AC-02 counterexample 労務情報の対象外配信 (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-805 AC-02 counterexample 労務情報の対象外配信 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 675.222125
+      type: 'test'
+      ...
+    # Subtest: ENT-805 AC-02 counterexample 対象者選定者による自己承認 (segregation) is rejected, detected and corrected
+    ok 4 - ENT-805 AC-02 counterexample 対象者選定者による自己承認 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 488.108917
+      type: 'test'
+      ...
+    # Subtest: ENT-805 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-805 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 147.398083
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-805 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-805 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 503.376458
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-805 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-805 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 542.414958
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-805 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-805 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1892.143083
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-805 lifecycle contract
+  ---
+  duration_ms: 10275.77575
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10367.3425

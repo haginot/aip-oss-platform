@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: real-browser-interaction definition author review publish rollback and AI proposal
+    # Subtest: japanese-keyboard-error-recovery invalid version corrected with keyboard
+    ok 1 - japanese-keyboard-error-recovery invalid version corrected with keyboard
+      ---
+      duration_ms: 578.339541
+      type: 'test'
+      ...
+    # Subtest: BF-20 revoked review blocks UI publication and renewed review recovers
+    ok 2 - BF-20 revoked review blocks UI publication and renewed review recovers
+      ---
+      duration_ms: 1068.957709
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload reviewed publications survive page reload
+    ok 3 - persistent-history-after-reload reviewed publications survive page reload
+      ---
+      duration_ms: 115.62575
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom unauthorized definitions contain no fixture data
+    ok 4 - forbidden-data-absent-in-response-and-dom unauthorized definitions contain no fixture data
+      ---
+      duration_ms: 183.234042
+      type: 'test'
+      ...
+    1..4
+ok 1 - real-browser-interaction definition author review publish rollback and AI proposal
+  ---
+  duration_ms: 5858.07625
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5945.305166

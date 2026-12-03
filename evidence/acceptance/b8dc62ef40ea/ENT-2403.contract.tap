@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2403 resource planning contract
+    # Subtest: ENT-2403 AC-01 people, skills, hours, hiring lead time, outsourcing, equipment capacity and spend are mapped to initiatives and periods with conflicts, shortages and utilization
+        # Subtest: positive ENT-2403 the plan shows the expected shortages, capacity and spend findings and utilization by business
+        ok 1 - positive ENT-2403 the plan shows the expected shortages, capacity and spend findings and utilization by business
+          ---
+          duration_ms: 96.987209
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2403 AC-01 people, skills, hours, hiring lead time, outsourcing, equipment capacity and spend are mapped to initiatives and periods with conflicts, shortages and utilization
+      ---
+      duration_ms: 97.292042
+      type: 'test'
+      ...
+    # Subtest: ENT-2403 AC-02 double allocation of shared staff, unavailable skills, capacity limits and period overlaps are detected, and personal-data limits also apply to aggregates and estimates
+    ok 2 - ENT-2403 AC-02 double allocation of shared staff, unavailable skills, capacity limits and period overlaps are detected, and personal-data limits also apply to aggregates and estimates
+      ---
+      duration_ms: 248.73225
+      type: 'test'
+      ...
+    # Subtest: ENT-2403 AC-03 rejection, conflict and failure recovery are verified against persisted state
+    ok 3 - ENT-2403 AC-03 rejection, conflict and failure recovery are verified against persisted state
+      ---
+      duration_ms: 252.139041
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2403 plans built from HR data are invisible to other tenants and departments without HR access
+    ok 4 - negative-authorization ENT-2403 plans built from HR data are invisible to other tenants and departments without HR access
+      ---
+      duration_ms: 57.650542
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2403 the plan and its findings survive a restart
+    ok 5 - persistence ENT-2403 the plan and its findings survive a restart
+      ---
+      duration_ms: 57.826625
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2403 a replay after a lost acknowledgement returns the committed plan without a second evaluation
+    ok 6 - failure-recovery ENT-2403 a replay after a lost acknowledgement returns the committed plan without a second evaluation
+      ---
+      duration_ms: 59.873417
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2403 resource planning contract
+  ---
+  duration_ms: 7545.058125
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7619.193667

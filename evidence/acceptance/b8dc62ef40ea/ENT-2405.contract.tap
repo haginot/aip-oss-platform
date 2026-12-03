@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2405 approval and reflection contract
+    # Subtest: ENT-2405 AC-01 a chosen initiative is approved with basis, constraints, risks and owner, and only the approved version becomes budget and headcount change proposals
+        # Subtest: positive ENT-2405 the approved decision becomes two proposals and the confirmed budget is untouched
+        ok 1 - positive ENT-2405 the approved decision becomes two proposals and the confirmed budget is untouched
+          ---
+          duration_ms: 744.382042
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2405 AC-01 a chosen initiative is approved with basis, constraints, risks and owner, and only the approved version becomes budget and headcount change proposals
+      ---
+      duration_ms: 745.010833
+      type: 'test'
+      ...
+    # Subtest: ENT-2405 AC-02 re-approval after changes, conflicts, cancellation, partial reflection, duplicate events and restarts
+    ok 2 - ENT-2405 AC-02 re-approval after changes, conflicts, cancellation, partial reflection, duplicate events and restarts
+      ---
+      duration_ms: 2231.021083
+      type: 'test'
+      ...
+    # Subtest: ENT-2405 AC-03 rejection, conflict and failure recovery are verified against persisted state
+    ok 3 - ENT-2405 AC-03 rejection, conflict and failure recovery are verified against persisted state
+      ---
+      duration_ms: 1257.74025
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2405 decisions are invisible outside and readers cannot propose
+    ok 4 - negative-authorization ENT-2405 decisions are invisible outside and readers cannot propose
+      ---
+      duration_ms: 206.717083
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2405 decisions, reflections and proposals survive a restart
+    ok 5 - persistence ENT-2405 decisions, reflections and proposals survive a restart
+      ---
+      duration_ms: 68.049292
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2405 an approval whose acknowledgement was lost is reconciled without approving twice, and stale comparisons block approval
+    ok 6 - failure-recovery ENT-2405 an approval whose acknowledgement was lost is reconciled without approving twice, and stale comparisons block approval
+      ---
+      duration_ms: 482.541625
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2405 approval and reflection contract
+  ---
+  duration_ms: 16853.155792
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16930.855833

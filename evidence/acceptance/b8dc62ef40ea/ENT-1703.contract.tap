@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1703 lifecycle contract
+    # Subtest: ENT-1703 AC-01 統制定義→サンプル抽出→評価→不備→是正 completes with synthetic data through the API
+        # Subtest: positive ENT-1703 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1703 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 358.709542
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1703 AC-01 統制定義→サンプル抽出→評価→不備→是正 completes with synthetic data through the API
+      ---
+      duration_ms: 359.3555
+      type: 'test'
+      ...
+    # Subtest: ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 149.556917
+      type: 'test'
+      ...
+    # Subtest: ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 261.262959
+      type: 'test'
+      ...
+    # Subtest: ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (systemSample) is rejected, detected and corrected
+    ok 4 - ENT-1703 AC-02 counterexample 都合のよいサンプル選別 (systemSample) is rejected, detected and corrected
+      ---
+      duration_ms: 355.224208
+      type: 'test'
+      ...
+    # Subtest: ENT-1703 AC-02 counterexample 統制オーナーによる自己評価 (segregation) is rejected, detected and corrected
+    ok 5 - ENT-1703 AC-02 counterexample 統制オーナーによる自己評価 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 404.937917
+      type: 'test'
+      ...
+    # Subtest: ENT-1703 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1703 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 159.809542
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1703 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1703 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 378.506041
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1703 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1703 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 424.177
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1703 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1703 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 535.316584
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1703 lifecycle contract
+  ---
+  duration_ms: 6159.471167
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6245.860333

@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-704 supply chain, upgrades and deployment prerequisites
+    # Subtest: ENT-704 AC-01 clean bootstrap, SBOM, licenses, vulnerabilities, secret scan and upgrade/rollback
+        # Subtest: clean bootstrap applies every migration to an empty cluster and completes a case
+        ok 1 - clean bootstrap applies every migration to an empty cluster and completes a case
+          ---
+          duration_ms: 10176.474708
+          type: 'test'
+          ...
+        # Subtest: the committed SBOM equals the one generated from the current lockfile
+        ok 2 - the committed SBOM equals the one generated from the current lockfile
+          ---
+          duration_ms: 8.076875
+          type: 'test'
+          ...
+        # Subtest: runtime licenses are allowed and every component declares a license
+        ok 3 - runtime licenses are allowed and every component declares a license
+          ---
+          duration_ms: 0.833416
+          type: 'test'
+          ...
+        # Subtest: the registry audit reports no known vulnerability for all and runtime dependencies
+        ok 4 - the registry audit reports no known vulnerability for all and runtime dependencies
+          ---
+          duration_ms: 1183.84675
+          type: 'test'
+          ...
+        # Subtest: the repository contains no credential-shaped content and the scanner detects planted ones
+        ok 5 - the repository contains no credential-shaped content and the scanner detects planted ones
+          ---
+          duration_ms: 2551.913875
+          type: 'test'
+          ...
+        # Subtest: an upgraded definition applies to new cases while existing cases keep their version
+        ok 6 - an upgraded definition applies to new cases while existing cases keep their version
+          ---
+          duration_ms: 10577.475583
+          type: 'test'
+          ...
+        1..6
+    ok 1 - ENT-704 AC-01 clean bootstrap, SBOM, licenses, vulnerabilities, secret scan and upgrade/rollback
+      ---
+      duration_ms: 24499.765083
+      type: 'test'
+      ...
+    # sbom components=341 runtime=14
+    # Subtest: ENT-704 AC-02 legal, labour and disclosure rules are company-specific templates with named confirmers
+    ok 2 - ENT-704 AC-02 legal, labour and disclosure rules are company-specific templates with named confirmers
+      ---
+      duration_ms: 6861.354166
+      type: 'test'
+      ...
+    # Subtest: ENT-704 AC-03 SSO, connections, keys, real data and production RPO/RTO are recorded as unverified prerequisites
+    ok 3 - ENT-704 AC-03 SSO, connections, keys, real data and production RPO/RTO are recorded as unverified prerequisites
+      ---
+      duration_ms: 52.203125
+      type: 'test'
+      ...
+    # Subtest: positive ENT-704 readiness passes only when every prerequisite and policy carries evidence
+    ok 4 - positive ENT-704 readiness passes only when every prerequisite and policy carries evidence
+      ---
+      duration_ms: 0.4095
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-704 self-declared verification, unconfirmed guarantees and prohibited licenses are refused
+    ok 5 - negative-authorization ENT-704 self-declared verification, unconfirmed guarantees and prohibited licenses are refused
+      ---
+      duration_ms: 2.625875
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-704 cases keep their definition version across upgrade, restart and rollback
+    ok 6 - persistence ENT-704 cases keep their definition version across upgrade, restart and rollback
+      ---
+      duration_ms: 6662.218333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-704 a broken upgrade is rejected whole and an in-place edit is detected until reverted
+    ok 7 - failure-recovery ENT-704 a broken upgrade is rejected whole and an in-place edit is detected until reverted
+      ---
+      duration_ms: 6075.045459
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-704 supply chain, upgrades and deployment prerequisites
+  ---
+  duration_ms: 44165.137792
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44249.457459

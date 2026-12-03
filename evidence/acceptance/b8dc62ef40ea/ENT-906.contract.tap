@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-906 lifecycle contract
+    # Subtest: ENT-906 AC-01 対象抽出→除外/同意確認→承認→配信→停止 completes with synthetic data through the API
+        # Subtest: positive ENT-906 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-906 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 741.50175
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-906 AC-01 対象抽出→除外/同意確認→承認→配信→停止 completes with synthetic data through the API
+      ---
+      duration_ms: 742.25725
+      type: 'test'
+      ...
+    # Subtest: ENT-906 AC-02 counterexample 配信拒否者への再送 (consent) is rejected, detected and corrected
+    ok 2 - ENT-906 AC-02 counterexample 配信拒否者への再送 (consent) is rejected, detected and corrected
+      ---
+      duration_ms: 444.834708
+      type: 'test'
+      ...
+    # Subtest: ENT-906 AC-02 counterexample 他顧客情報混入 (boundary) is rejected, detected and corrected
+    ok 3 - ENT-906 AC-02 counterexample 他顧客情報混入 (boundary) is rejected, detected and corrected
+      ---
+      duration_ms: 138.498167
+      type: 'test'
+      ...
+    # Subtest: ENT-906 AC-02 counterexample 他顧客情報混入 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-906 AC-02 counterexample 他顧客情報混入 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 596.665833
+      type: 'test'
+      ...
+    # Subtest: ENT-906 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-906 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 182.409083
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-906 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-906 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 499.946708
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-906 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-906 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 601.255
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-906 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-906 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1673.618333
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-906 lifecycle contract
+  ---
+  duration_ms: 11188.465
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11271.770875

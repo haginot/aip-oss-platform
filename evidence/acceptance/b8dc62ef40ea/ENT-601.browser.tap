@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-601 inbox browser
+    # Subtest: real-browser-interaction ENT-601 role inbox, detail, return and history in the browser
+    ok 1 - real-browser-interaction ENT-601 role inbox, detail, return and history in the browser
+      ---
+      duration_ms: 695.284125
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-601 keyboard filter and invalid case number recovery
+    ok 2 - japanese-keyboard-error-recovery ENT-601 keyboard filter and invalid case number recovery
+      ---
+      duration_ms: 249.348
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-601 other department inbox has no row, count or text
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-601 other department inbox has no row, count or text
+      ---
+      duration_ms: 267.800458
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-601 history and inbox survive reload
+    ok 4 - persistent-history-after-reload ENT-601 history and inbox survive reload
+      ---
+      duration_ms: 188.450291
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-601 inbox browser
+  ---
+  duration_ms: 5809.008625
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5892.582542

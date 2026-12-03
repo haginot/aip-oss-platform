@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: ENT-2413 forecast models contract
+    # Subtest: ENT-2413 AC-01 targets and purposes are explicit; training, validation and independent evaluation follow time; baselines and calibration are shown
+        # Subtest: positive ENT-2413 a demand model beats the seasonal-naive baseline with calibrated intervals and is approved for its use
+        ok 1 - positive ENT-2413 a demand model beats the seasonal-naive baseline with calibrated intervals and is approved for its use
+          ---
+          duration_ms: 371.150459
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2413 AC-01 targets and purposes are explicit; training, validation and independent evaluation follow time; baselines and calibration are shown
+      ---
+      duration_ms: 835.924833
+      type: 'test'
+      ...
+    # Subtest: ENT-2413 AC-02 future information, cross-time and cross-customer leakage, overfitting, selection bias, extrapolation and imbalance are checked; targets precede evaluation and a miss is not a pass
+    ok 2 - ENT-2413 AC-02 future information, cross-time and cross-customer leakage, overfitting, selection bias, extrapolation and imbalance are checked; targets precede evaluation and a miss is not a pass
+      ---
+      duration_ms: 985.211542
+      type: 'test'
+      ...
+    # Subtest: ENT-2413 AC-03 the registry links data, features, model, environment, evaluation, approval and expiry, and confidential data is never sent to an unapproved model
+    ok 3 - ENT-2413 AC-03 the registry links data, features, model, environment, evaluation, approval and expiry, and confidential data is never sent to an unapproved model
+      ---
+      duration_ms: 4484.560459
+      type: 'test'
+      ...
+    # Subtest: ENT-2413 AC-04 rejection, conflict, expiry and failure recovery are verified against persisted state
+    ok 4 - ENT-2413 AC-04 rejection, conflict, expiry and failure recovery are verified against persisted state
+      ---
+      duration_ms: 1180.487375
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2413 models are invisible outside, trainers cannot approve their own model and readers cannot train
+    ok 5 - negative-authorization ENT-2413 models are invisible outside, trainers cannot approve their own model and readers cannot train
+      ---
+      duration_ms: 593.428
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2413 the registry entry and its approval survive a restart unchanged
+    ok 6 - persistence ENT-2413 the registry entry and its approval survive a restart unchanged
+      ---
+      duration_ms: 403.090875
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2413 an approval interrupted before commit is retried once and the model stays PASSED until then
+    ok 7 - failure-recovery ENT-2413 an approval interrupted before commit is retried once and the model stays PASSED until then
+      ---
+      duration_ms: 504.9945
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-2413 forecast models contract
+  ---
+  duration_ms: 16250.36275
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16325.676

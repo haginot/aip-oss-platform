@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2501 information state browser
+    # Subtest: real-browser-interaction ENT-2501 register, request termination and approve by a second person
+    ok 1 - real-browser-interaction ENT-2501 register, request termination and approve by a second person
+      ---
+      duration_ms: 1013.1635
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2501 invalid identifier corrected with Japanese keyboard input
+    ok 2 - japanese-keyboard-error-recovery ENT-2501 invalid identifier corrected with Japanese keyboard input
+      ---
+      duration_ms: 360.947458
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2501 non-participants and other departments see nothing
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2501 non-participants and other departments see nothing
+      ---
+      duration_ms: 373.543459
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2501 versions and history are read back after reload
+    ok 4 - persistent-history-after-reload ENT-2501 versions and history are read back after reload
+      ---
+      duration_ms: 296.706125
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2501 information state browser
+  ---
+  duration_ms: 7456.263125
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7539.6105

@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1104 lifecycle contract
+    # Subtest: ENT-1104 AC-01 申請→条件照合→承認→処理→確認 completes with synthetic data through the API
+        # Subtest: positive ENT-1104 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1104 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 553.397833
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1104 AC-01 申請→条件照合→承認→処理→確認 completes with synthetic data through the API
+      ---
+      duration_ms: 554.009334
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-02 counterexample 二重返金 (unique) is rejected, detected and corrected
+    ok 2 - ENT-1104 AC-02 counterexample 二重返金 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 988.76725
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-02 counterexample 二重返金 (limit) is rejected, detected and corrected
+    ok 3 - ENT-1104 AC-02 counterexample 二重返金 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 113.274542
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-02 counterexample 解約後の課金継続 (match) is rejected, detected and corrected
+    ok 4 - ENT-1104 AC-02 counterexample 解約後の課金継続 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 202.795292
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-02 counterexample 解約後の課金継続 (approvedVersion) is rejected, detected and corrected
+    ok 5 - ENT-1104 AC-02 counterexample 解約後の課金継続 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 776.862375
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-02 counterexample 解約後の課金継続 (evidenceRequired) is rejected, detected and corrected
+    ok 6 - ENT-1104 AC-02 counterexample 解約後の課金継続 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 914.209375
+      type: 'test'
+      ...
+    # Subtest: ENT-1104 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1104 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 249.864917
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1104 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1104 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 1133.6655
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1104 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1104 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 621.158
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1104 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1104 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1532.856958
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1104 lifecycle contract
+  ---
+  duration_ms: 12037.183625
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12119.3115

@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2406 rolling forecast and effect tracking contract
+    # Subtest: ENT-2406 AC-01 forecasts are recomputed on new actuals without overwriting earlier ones, and error, interval coverage and decisions are compared with outcomes by forecast time
+        # Subtest: positive ENT-2406 four monthly rolls keep every snapshot and score them against the actuals
+        ok 1 - positive ENT-2406 four monthly rolls keep every snapshot and score them against the actuals
+          ---
+          duration_ms: 290.167167
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2406 AC-01 forecasts are recomputed on new actuals without overwriting earlier ones, and error, interval coverage and decisions are compared with outcomes by forecast time
+      ---
+      duration_ms: 290.691291
+      type: 'test'
+      ...
+    # Subtest: ENT-2406 AC-02 data and model degradation, extrapolation and assumption deviation lower validity and open a review that the owner resolves
+    ok 2 - ENT-2406 AC-02 data and model degradation, extrapolation and assumption deviation lower validity and open a review that the owner resolves
+      ---
+      duration_ms: 2229.849875
+      type: 'test'
+      ...
+    # Subtest: ENT-2406 AC-03 rejection, conflict and failure recovery are verified against persisted state
+    ok 3 - ENT-2406 AC-03 rejection, conflict and failure recovery are verified against persisted state
+      ---
+      duration_ms: 427.459917
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2406 rolling forecasts are invisible outside and readers cannot roll them
+    ok 4 - negative-authorization ENT-2406 rolling forecasts are invisible outside and readers cannot roll them
+      ---
+      duration_ms: 10.948625
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2406 snapshots and reviews survive a restart unchanged
+    ok 5 - persistence ENT-2406 snapshots and reviews survive a restart unchanged
+      ---
+      duration_ms: 19.071875
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2406 a roll whose acknowledgement was lost is reconciled without a duplicate snapshot
+    ok 6 - failure-recovery ENT-2406 a roll whose acknowledgement was lost is reconciled without a duplicate snapshot
+      ---
+      duration_ms: 205.189666
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2406 rolling forecast and effect tracking contract
+  ---
+  duration_ms: 15616.699208
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15689.183375

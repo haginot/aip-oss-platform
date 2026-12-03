@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2402 budget vs actual browser
+    # Subtest: real-browser-interaction ENT-2402 the approver closes September and the variance decomposes exactly with traceable records
+    ok 1 - real-browser-interaction ENT-2402 the approver closes September and the variance decomposes exactly with traceable records
+      ---
+      duration_ms: 641.347459
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2402 a month typed in Japanese is rejected and the analysis runs for the corrected month
+    ok 2 - japanese-keyboard-error-recovery ENT-2402 a month typed in Japanese is rejected and the analysis runs for the corrected month
+      ---
+      duration_ms: 456.5725
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2402 HR cannot open the variance report and its figures are not returned
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2402 HR cannot open the variance report and its figures are not returned
+      ---
+      duration_ms: 193.818792
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2402 a closed-period recalculation is added beside the original and both survive a reload
+    ok 4 - persistent-history-after-reload ENT-2402 a closed-period recalculation is added beside the original and both survive a reload
+      ---
+      duration_ms: 527.066375
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2402 budget vs actual browser
+  ---
+  duration_ms: 6771.676791
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6854.830417

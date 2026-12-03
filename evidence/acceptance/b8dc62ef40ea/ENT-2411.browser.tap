@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2411 semantic data contract browser
+    # Subtest: real-browser-interaction ENT-2411 a point-in-time query and its declared aggregate are shown with lineage and constraints
+    ok 1 - real-browser-interaction ENT-2411 a point-in-time query and its declared aggregate are shown with lineage and constraints
+      ---
+      duration_ms: 321.762125
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2411 a purpose typed in Japanese is rejected and the corrected query succeeds
+    ok 2 - japanese-keyboard-error-recovery ENT-2411 a purpose typed in Japanese is rejected and the corrected query succeeds
+      ---
+      duration_ms: 237.486459
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2411 personal data and small groups never reach the analyst and other departments see nothing
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2411 personal data and small groups never reach the analyst and other departments see nothing
+      ---
+      duration_ms: 529.146834
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2411 a derived dataset and its history survive a reload
+    ok 4 - persistent-history-after-reload ENT-2411 a derived dataset and its history survive a reload
+      ---
+      duration_ms: 362.53125
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2411 semantic data contract browser
+  ---
+  duration_ms: 9268.298583
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9355.899667

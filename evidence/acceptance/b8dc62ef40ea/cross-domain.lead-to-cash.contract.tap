@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: lead-to-cash cross-domain contract
+    # Subtest: lead-to-cash positive every department completes its bound case and the chain is traceable end to end
+    ok 1 - lead-to-cash positive every department completes its bound case and the chain is traceable end to end
+      ---
+      duration_ms: 2203.89375
+      type: 'test'
+      ...
+    # Subtest: lead-to-cash negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+    ok 2 - lead-to-cash negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+      ---
+      duration_ms: 1873.020875
+      type: 'test'
+      ...
+    # Subtest: lead-to-cash persistence the journey, bindings and histories survive kernel restarts and replays
+    ok 3 - lead-to-cash persistence the journey, bindings and histories survive kernel restarts and replays
+      ---
+      duration_ms: 1306.772459
+      type: 'test'
+      ...
+    # Subtest: lead-to-cash failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+    ok 4 - lead-to-cash failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+      ---
+      duration_ms: 3146.587625
+      type: 'test'
+      ...
+    1..4
+ok 1 - lead-to-cash cross-domain contract
+  ---
+  duration_ms: 13320.7625
+  type: 'test'
+  ...
+# lead-to-cash: synthetic-sales/ENT-1002 -> synthetic-order-management/ENT-1004 -> synthetic-finance/ENT-1202
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13430.6605

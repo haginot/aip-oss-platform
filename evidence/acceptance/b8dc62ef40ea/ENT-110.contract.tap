@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+    # Subtest: positive ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+        # Subtest: persistence ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+        ok 1 - persistence ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+          ---
+          duration_ms: 3241.285584
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+      ---
+      duration_ms: 3241.578584
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-110 AC-01 positive persistence running version pin and new instance switch rollback
+  ---
+  duration_ms: 3241.830291
+  type: 'test'
+  ...
+# Subtest: ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+    # Subtest: negative-authorization ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+        # Subtest: failure-recovery ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+        ok 1 - failure-recovery ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+          ---
+          duration_ms: 3000.25925
+          type: 'test'
+          ...
+        1..1
+    ok 1 - negative-authorization ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+      ---
+      duration_ms: 3000.386
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-110 AC-02 negative-authorization incompatible simulation separate review migration rollback failure-recovery
+  ---
+  duration_ms: 3000.547958
+  type: 'test'
+  ...
+# Subtest: ENT-110 BF-16 STRICT downgrade public HTTP cannot expose existing fields through get query or AI
+ok 3 - ENT-110 BF-16 STRICT downgrade public HTTP cannot expose existing fields through get query or AI
+  ---
+  duration_ms: 3298.1655
+  type: 'test'
+  ...
+# {"before":{"object":{"revision":1,"fields":{"memo":"synthetic BF-16 STRICT canary","title":"Synthetic case","amount":1200,"currency":"JPY"}},"instance":{"package_version":"2.0.0","binding":"d8719b49785cb8e45bd840f3725e92c8a8c63be877fe9a7b2fc3d17a6fbff263","votes":[]},"audits":[]},"migration":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"after":{"object":{"revision":1,"fields":{"memo":"synthetic BF-16 STRICT canary","title":"Synthetic case","amount":1200,"currency":"JPY"}},"instance":{"package_version":"2.0.0","binding":"d8719b49785cb8e45bd840f3725e92c8a8c63be877fe9a7b2fc3d17a6fbff263","votes":[]},"audits":[]},"read":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}}}
+# Subtest: ENT-110 BF-16 all accepted field classifications reject lowering and permit equal or stronger HTTP migrations
+    # Subtest: PUBLIC -> PUBLIC
+    ok 1 - PUBLIC -> PUBLIC
+      ---
+      duration_ms: 248.849542
+      type: 'test'
+      ...
+    # Subtest: PUBLIC -> INTERNAL
+    ok 2 - PUBLIC -> INTERNAL
+      ---
+      duration_ms: 251.501959
+      type: 'test'
+      ...
+    # Subtest: PUBLIC -> CONFIDENTIAL
+    ok 3 - PUBLIC -> CONFIDENTIAL
+      ---
+      duration_ms: 242.503333
+      type: 'test'
+      ...
+    # Subtest: PUBLIC -> STRICT
+    ok 4 - PUBLIC -> STRICT
+      ---
+      duration_ms: 235.544208
+      type: 'test'
+      ...
+    # Subtest: PUBLIC -> RESTRICTED
+    ok 5 - PUBLIC -> RESTRICTED
+      ---
+      duration_ms: 273.152125
+      type: 'test'
+      ...
+    # Subtest: INTERNAL -> PUBLIC
+    ok 6 - INTERNAL -> PUBLIC
+      ---
+      duration_ms: 231.003417
+      type: 'test'
+      ...
+    # Subtest: INTERNAL -> INTERNAL
+    ok 7 - INTERNAL -> INTERNAL
+      ---
+      duration_ms: 236.575292
+      type: 'test'
+      ...
+    # Subtest: INTERNAL -> CONFIDENTIAL
+    ok 8 - INTERNAL -> CONFIDENTIAL
+      ---
+      duration_ms: 181.48125
+      type: 'test'
+      ...
+    # Subtest: INTERNAL -> STRICT
+    ok 9 - INTERNAL -> STRICT
+      ---
+      duration_ms: 177.408
+      type: 'test'
+      ...
+    # Subtest: INTERNAL -> RESTRICTED
+    ok 10 - INTERNAL -> RESTRICTED
+      ---
+      duration_ms: 210.236792
+      type: 'test'
+      ...
+    # Subtest: CONFIDENTIAL -> PUBLIC
+    ok 11 - CONFIDENTIAL -> PUBLIC
+      ---
+      duration_ms: 176.481666
+      type: 'test'
+      ...
+    # Subtest: CONFIDENTIAL -> INTERNAL
+    ok 12 - CONFIDENTIAL -> INTERNAL
+      ---
+      duration_ms: 225.202833
+      type: 'test'
+      ...
+    # Subtest: CONFIDENTIAL -> CONFIDENTIAL
+    ok 13 - CONFIDENTIAL -> CONFIDENTIAL
+      ---
+      duration_ms: 284.882917
+      type: 'test'
+      ...
+    # Subtest: CONFIDENTIAL -> STRICT
+    ok 14 - CONFIDENTIAL -> STRICT
+      ---
+      duration_ms: 261.049417
+      type: 'test'
+      ...
+    # Subtest: CONFIDENTIAL -> RESTRICTED
+    ok 15 - CONFIDENTIAL -> RESTRICTED
+      ---
+      duration_ms: 253.973583
+      type: 'test'
+      ...
+    # Subtest: STRICT -> PUBLIC
+    ok 16 - STRICT -> PUBLIC
+      ---
+      duration_ms: 226.539708
+      type: 'test'
+      ...
+    # Subtest: STRICT -> INTERNAL
+    ok 17 - STRICT -> INTERNAL
+      ---
+      duration_ms: 221.051
+      type: 'test'
+      ...
+    # Subtest: STRICT -> CONFIDENTIAL
+    ok 18 - STRICT -> CONFIDENTIAL
+      ---
+      duration_ms: 209.922125
+      type: 'test'
+      ...
+    # Subtest: STRICT -> STRICT
+    ok 19 - STRICT -> STRICT
+      ---
+      duration_ms: 275.601625
+      type: 'test'
+      ...
+    # Subtest: STRICT -> RESTRICTED
+    ok 20 - STRICT -> RESTRICTED
+      ---
+      duration_ms: 252.60675
+      type: 'test'
+      ...
+    # Subtest: RESTRICTED -> PUBLIC
+    ok 21 - RESTRICTED -> PUBLIC
+      ---
+      duration_ms: 259.519583
+      type: 'test'
+      ...
+    # Subtest: RESTRICTED -> INTERNAL
+    ok 22 - RESTRICTED -> INTERNAL
+      ---
+      duration_ms: 252.83675
+      type: 'test'
+      ...
+    # Subtest: RESTRICTED -> CONFIDENTIAL
+    ok 23 - RESTRICTED -> CONFIDENTIAL
+      ---
+      duration_ms: 189.823292
+      type: 'test'
+      ...
+    # Subtest: RESTRICTED -> STRICT
+    ok 24 - RESTRICTED -> STRICT
+      ---
+      duration_ms: 195.817667
+      type: 'test'
+      ...
+    # Subtest: RESTRICTED -> RESTRICTED
+    ok 25 - RESTRICTED -> RESTRICTED
+      ---
+      duration_ms: 192.1685
+      type: 'test'
+      ...
+    1..25
+ok 4 - ENT-110 BF-16 all accepted field classifications reject lowering and permit equal or stronger HTTP migrations
+  ---
+  duration_ms: 9185.338792
+  type: 'test'
+  ...
+# Subtest: ENT-110 BF-45 HTTP current source policy guards new migration and replay through revocation restart and restore
+ok 5 - ENT-110 BF-45 HTTP current source policy guards new migration and replay through revocation restart and restore
+  ---
+  duration_ms: 9679.194083
+  type: 'test'
+  ...
+# Subtest: ENT-110 BF-45 authenticated browser public migration API rechecks current policy on replay
+ok 6 - ENT-110 BF-45 authenticated browser public migration API rechecks current policy on replay
+  ---
+  duration_ms: 7183.622042
+  type: 'test'
+  ...
+1..6
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35670.918084

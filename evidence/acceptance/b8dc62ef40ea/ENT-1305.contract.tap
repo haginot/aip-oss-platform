@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1305 lifecycle contract
+    # Subtest: ENT-1305 AC-01 候補→試験→変更審査→段階展開→監視→切戻し completes with synthetic data through the API
+        # Subtest: positive ENT-1305 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1305 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 620.173417
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1305 AC-01 候補→試験→変更審査→段階展開→監視→切戻し completes with synthetic data through the API
+      ---
+      duration_ms: 620.774709
+      type: 'test'
+      ...
+    # Subtest: ENT-1305 AC-02 counterexample 未検証成果物 (evidenceRequired) is rejected, detected and corrected
+    ok 2 - ENT-1305 AC-02 counterexample 未検証成果物 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 193.158416
+      type: 'test'
+      ...
+    # Subtest: ENT-1305 AC-02 counterexample 未検証成果物 (segregation) is rejected, detected and corrected
+    ok 3 - ENT-1305 AC-02 counterexample 未検証成果物 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 418.055542
+      type: 'test'
+      ...
+    # Subtest: ENT-1305 AC-02 counterexample 承認対象と配布物の不一致 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-1305 AC-02 counterexample 承認対象と配布物の不一致 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 496.156667
+      type: 'test'
+      ...
+    # Subtest: ENT-1305 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1305 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 150.536375
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1305 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1305 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 398.881833
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1305 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1305 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 630.059666
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1305 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1305 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1638.358417
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1305 lifecycle contract
+  ---
+  duration_ms: 11185.58675
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11267.445167

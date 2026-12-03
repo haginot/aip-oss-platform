@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: positive ENT-119 integrated assertions
+    # Subtest: ENT-119 AC-01 positive versioned applicability without legal claim
+        # Subtest: ENT-119 AC-02 negative-authorization unknown jurisdiction mixed version unreviewed
+            # Subtest: negative-authorization ENT-119 boundary assertions
+            ok 1 - negative-authorization ENT-119 boundary assertions
+              ---
+              duration_ms: 485.789375
+              type: 'test'
+              ...
+            1..1
+        ok 1 - ENT-119 AC-02 negative-authorization unknown jurisdiction mixed version unreviewed
+          ---
+          duration_ms: 486.199
+          type: 'test'
+          ...
+        # Subtest: ENT-119 AC-03 persistence failure-recovery policy rollback and restart
+            # Subtest: persistence ENT-119 stored state assertions
+                # Subtest: failure-recovery ENT-119 recovery assertions
+                ok 1 - failure-recovery ENT-119 recovery assertions
+                  ---
+                  duration_ms: 135.0885
+                  type: 'test'
+                  ...
+                1..1
+            ok 1 - persistence ENT-119 stored state assertions
+              ---
+              duration_ms: 135.213417
+              type: 'test'
+              ...
+            1..1
+        ok 2 - ENT-119 AC-03 persistence failure-recovery policy rollback and restart
+          ---
+          duration_ms: 135.371834
+          type: 'test'
+          ...
+        1..2
+    ok 1 - ENT-119 AC-01 positive versioned applicability without legal claim
+      ---
+      duration_ms: 5146.48
+      type: 'test'
+      ...
+    1..1
+ok 1 - positive ENT-119 integrated assertions
+  ---
+  duration_ms: 5146.778875
+  type: 'test'
+  ...
+# Subtest: ENT-119 failure-recovery real schema restore commit response loss and SQL tampering
+ok 2 - ENT-119 failure-recovery real schema restore commit response loss and SQL tampering
+  ---
+  duration_ms: 6293.008375
+  type: 'test'
+  ...
+# Subtest: ENT-119 BF-17 public HTTP replay revoked-review after restart and exact schema restore
+ok 3 - ENT-119 BF-17 public HTTP replay revoked-review after restart and exact schema restore
+  ---
+  duration_ms: 5552.0165
+  type: 'test'
+  ...
+# {"scenario":"revoked-review","phase":"current","fresh":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"replay":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"stateUnchanged":true}
+# {"scenario":"revoked-review","phase":"restarted","fresh":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"replay":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"stateUnchanged":true}
+# {"scenario":"revoked-review","phase":"exact-schema-restored","fresh":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"replay":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"stateUnchanged":true}
+# Subtest: ENT-119 BF-17 public HTTP replay changed-review-revision after restart and exact schema restore
+ok 4 - ENT-119 BF-17 public HTTP replay changed-review-revision after restart and exact schema restore
+  ---
+  duration_ms: 5656.048584
+  type: 'test'
+  ...
+# {"scenario":"changed-review-revision","phase":"current","fresh":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"replay":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"stateUnchanged":true}
+# {"scenario":"changed-review-revision","phase":"restarted","fresh":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"replay":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"stateUnchanged":true}
+# {"scenario":"changed-review-revision","phase":"exact-schema-restored","fresh":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"replay":{"status":400,"body":{"error":{"code":"STALE_APPROVAL"}}},"stateUnchanged":true}
+# Subtest: ENT-119 BF-17 public HTTP replay expired-policy after restart and exact schema restore
+ok 5 - ENT-119 BF-17 public HTTP replay expired-policy after restart and exact schema restore
+  ---
+  duration_ms: 5961.812792
+  type: 'test'
+  ...
+# {"scenario":"expired-policy","phase":"current","fresh":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"replay":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"stateUnchanged":true}
+# {"scenario":"expired-policy","phase":"restarted","fresh":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"replay":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"stateUnchanged":true}
+# {"scenario":"expired-policy","phase":"exact-schema-restored","fresh":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"replay":{"status":400,"body":{"error":{"code":"UNSUPPORTED_CAPABILITY"}}},"stateUnchanged":true}
+1..5
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28680.435542

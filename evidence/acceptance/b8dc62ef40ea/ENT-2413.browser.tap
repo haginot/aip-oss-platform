@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2413 forecast models browser
+    # Subtest: real-browser-interaction ENT-2413 a target declared on screen governs the evaluation, and a second person approves after acknowledging the warnings
+    ok 1 - real-browser-interaction ENT-2413 a target declared on screen governs the evaluation, and a second person approves after acknowledging the warnings
+      ---
+      duration_ms: 949.742791
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2413 an accuracy target typed in Japanese is rejected and the numeric target is declared
+    ok 2 - japanese-keyboard-error-recovery ENT-2413 an accuracy target typed in Japanese is rejected and the numeric target is declared
+      ---
+      duration_ms: 364.282166
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2413 confidential sales data is not sent to an unapproved model and HR cannot see the registry
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2413 confidential sales data is not sent to an unapproved model and HR cannot see the registry
+      ---
+      duration_ms: 507.083875
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2413 the evaluation and approval history survive a reload
+    ok 4 - persistent-history-after-reload ENT-2413 the evaluation and approval history survive a reload
+      ---
+      duration_ms: 292.71525
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2413 forecast models browser
+  ---
+  duration_ms: 11020.646583
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11105.994042

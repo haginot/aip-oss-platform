@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1503 lifecycle contract
+    # Subtest: ENT-1503 AC-01 申請→調達連携→配備→更新→返却/消去 completes with synthetic data through the API
+        # Subtest: positive ENT-1503 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1503 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 549.939166
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1503 AC-01 申請→調達連携→配備→更新→返却/消去 completes with synthetic data through the API
+      ---
+      duration_ms: 550.603167
+      type: 'test'
+      ...
+    # Subtest: ENT-1503 AC-02 counterexample 未管理端末への機密配布 (boundary) is rejected, detected and corrected
+    ok 2 - ENT-1503 AC-02 counterexample 未管理端末への機密配布 (boundary) is rejected, detected and corrected
+      ---
+      duration_ms: 145.278042
+      type: 'test'
+      ...
+    # Subtest: ENT-1503 AC-02 counterexample 消去証明欠落 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-1503 AC-02 counterexample 消去証明欠落 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 457.724292
+      type: 'test'
+      ...
+    # Subtest: ENT-1503 AC-02 counterexample 消去証明欠落 (segregation) is rejected, detected and corrected
+    ok 4 - ENT-1503 AC-02 counterexample 消去証明欠落 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 468.308125
+      type: 'test'
+      ...
+    # Subtest: ENT-1503 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1503 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 99.70275
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1503 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1503 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 172.002584
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1503 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1503 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 343.588709
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1503 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1503 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1052.357417
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1503 lifecycle contract
+  ---
+  duration_ms: 6922.685
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7005.56125

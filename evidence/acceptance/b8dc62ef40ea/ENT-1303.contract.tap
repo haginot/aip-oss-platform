@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1303 lifecycle contract
+    # Subtest: ENT-1303 AC-01 要件→設計→レビュー→変更承認→版管理→通知 completes with synthetic data through the API
+        # Subtest: positive ENT-1303 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1303 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 691.199459
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1303 AC-01 要件→設計→レビュー→変更承認→版管理→通知 completes with synthetic data through the API
+      ---
+      duration_ms: 691.886916
+      type: 'test'
+      ...
+    # Subtest: ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (approvedVersion) is rejected, detected and corrected
+    ok 2 - ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 754.399667
+      type: 'test'
+      ...
+    # Subtest: ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (unique) is rejected, detected and corrected
+    ok 3 - ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 432.38
+      type: 'test'
+      ...
+    # Subtest: ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-1303 AC-02 counterexample 旧版仕様の製造投入 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 964.161916
+      type: 'test'
+      ...
+    # Subtest: ENT-1303 AC-02 counterexample 設計者による自己レビュー (segregation) is rejected, detected and corrected
+    ok 5 - ENT-1303 AC-02 counterexample 設計者による自己レビュー (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 480.174334
+      type: 'test'
+      ...
+    # Subtest: ENT-1303 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1303 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 177.681791
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1303 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1303 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 546.819416
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1303 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1303 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 688.180125
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1303 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1303 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2297.3295
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1303 lifecycle contract
+  ---
+  duration_ms: 12018.701625
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12102.575209

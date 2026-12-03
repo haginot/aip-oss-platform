@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: ENT-109 AC-01 positive persistence audit joins definition approvals identity and operation
+    # Subtest: positive ENT-109 executable contract scenario
+        # Subtest: persistence ENT-109 executable contract scenario
+        ok 1 - persistence ENT-109 executable contract scenario
+          ---
+          duration_ms: 3352.396041
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-109 executable contract scenario
+      ---
+      duration_ms: 3352.695833
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-109 AC-01 positive persistence audit joins definition approvals identity and operation
+  ---
+  duration_ms: 3352.944208
+  type: 'test'
+  ...
+# Subtest: ENT-109 AC-02 negative-authorization audit read is separate and tenant scoped
+    # Subtest: negative-authorization ENT-109 executable contract scenario
+    ok 1 - negative-authorization ENT-109 executable contract scenario
+      ---
+      duration_ms: 3215.6895
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-109 AC-02 negative-authorization audit read is separate and tenant scoped
+  ---
+  duration_ms: 3215.897542
+  type: 'test'
+  ...
+# Subtest: ENT-109 AC-03 failure-recovery tamper and audit storage failure fail closed
+    # Subtest: failure-recovery ENT-109 executable contract scenario
+    ok 1 - failure-recovery ENT-109 executable contract scenario
+      ---
+      duration_ms: 3142.503125
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-109 AC-03 failure-recovery tamper and audit storage failure fail closed
+  ---
+  duration_ms: 3142.703542
+  type: 'test'
+  ...
+# Subtest: ENT-109 audit insertion failure rolls back business mutation
+ok 4 - ENT-109 audit insertion failure rolls back business mutation
+  ---
+  duration_ms: 3543.459167
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-44 audit HTTP current source policy purpose revocation restart and PostgreSQL restore
+ok 5 - ENT-109 BF-44 audit HTTP current source policy purpose revocation restart and PostgreSQL restore
+  ---
+  duration_ms: 5101.652333
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-44 browser audit button denies fresh response and download after classification and revocation
+ok 6 - ENT-109 BF-44 browser audit button denies fresh response and download after classification and revocation
+  ---
+  duration_ms: 5053.10025
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-57 HTTP typed tenant audit boundary collision restart restore and current policy
+ok 7 - ENT-109 BF-57 HTTP typed tenant audit boundary collision restart restore and current policy
+  ---
+  duration_ms: 9917.623458
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-57 browser real audit button and downloaded JSON exclude colliding foreign packages
+ok 8 - ENT-109 BF-57 browser real audit button and downloaded JSON exclude colliding foreign packages
+  ---
+  duration_ms: 7032.58925
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-58 HTTP migration rollback lineage legacy binding restart restore and isolation
+ok 9 - ENT-109 BF-58 HTTP migration rollback lineage legacy binding restart restore and isolation
+  ---
+  duration_ms: 8716.942958
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-58 browser real audit button downloads migration and rollback lineage
+ok 10 - ENT-109 BF-58 browser real audit button downloads migration and rollback lineage
+  ---
+  duration_ms: 5236.496125
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-59 HTTP draft ancestry migration rollback legacy binding restart restore and isolation
+ok 11 - ENT-109 BF-59 HTTP draft ancestry migration rollback legacy binding restart restore and isolation
+  ---
+  duration_ms: 8660.298042
+  type: 'test'
+  ...
+# Subtest: ENT-109 BF-59 browser real definition editor and audit download retain draft author lineage
+ok 12 - ENT-109 BF-59 browser real definition editor and audit download retain draft author lineage
+  ---
+  duration_ms: 6963.461375
+  type: 'test'
+  ...
+1..12
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70026.207125

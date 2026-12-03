@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-804 lifecycle contract
+    # Subtest: ENT-804 AC-01 依頼→原稿→根拠/機密確認→承認→登壇→記録 completes with synthetic data through the API
+        # Subtest: positive ENT-804 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-804 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 692.191375
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-804 AC-01 依頼→原稿→根拠/機密確認→承認→登壇→記録 completes with synthetic data through the API
+      ---
+      duration_ms: 693.193083
+      type: 'test'
+      ...
+    # Subtest: ENT-804 AC-02 counterexample 未公表業績の混入 (redaction) is rejected, detected and corrected
+    ok 2 - ENT-804 AC-02 counterexample 未公表業績の混入 (redaction) is rejected, detected and corrected
+      ---
+      duration_ms: 229.945541
+      type: 'test'
+      ...
+    # Subtest: ENT-804 AC-02 counterexample 未公表業績の混入 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-804 AC-02 counterexample 未公表業績の混入 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 422.936375
+      type: 'test'
+      ...
+    # Subtest: ENT-804 AC-02 counterexample 未公表業績の混入 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-804 AC-02 counterexample 未公表業績の混入 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 864.503833
+      type: 'test'
+      ...
+    # Subtest: ENT-804 AC-02 counterexample 代理名義の悪用 (segregation) is rejected, detected and corrected
+    ok 5 - ENT-804 AC-02 counterexample 代理名義の悪用 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 570.670833
+      type: 'test'
+      ...
+    # Subtest: ENT-804 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-804 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 183.061167
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-804 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-804 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 544.917167
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-804 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-804 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 626.252417
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-804 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-804 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1607.74975
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-804 lifecycle contract
+  ---
+  duration_ms: 10159.962875
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10243.478792

@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2505 post-announcement updates contract
+    # Subtest: ENT-2505 AC-01 approved obligations name channels, owners, deadlines and items, separately from permission to publish
+        # Subtest: positive ENT-2505 approved plan, prepared drafts and published channels after the official release
+        ok 1 - positive ENT-2505 approved plan, prepared drafts and published channels after the official release
+          ---
+          duration_ms: 822.090916
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2505 AC-01 approved obligations name channels, owners, deadlines and items, separately from permission to publish
+      ---
+      duration_ms: 1189.209084
+      type: 'test'
+      ...
+    # Subtest: ENT-2505 AC-02 a scheduled time never publishes; official evidence of the planned version is required; drafting and publishing are separate
+    ok 2 - ENT-2505 AC-02 a scheduled time never publishes; official evidence of the planned version is required; drafting and publishing are separate
+      ---
+      duration_ms: 1209.043167
+      type: 'test'
+      ...
+    # Subtest: ENT-2505 AC-03 per-channel partial success, unknown results, retries, deduplication, content checks and remediation that keeps history
+    ok 3 - ENT-2505 AC-03 per-channel partial success, unknown results, retries, deduplication, content checks and remediation that keeps history
+      ---
+      duration_ms: 1686.002625
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2505 plans are invisible to other departments and only assigned owners draft
+    ok 4 - negative-authorization ENT-2505 plans are invisible to other departments and only assigned owners draft
+      ---
+      duration_ms: 584.067458
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2505 plans and channel states survive a restart
+    ok 5 - persistence ENT-2505 plans and channel states survive a restart
+      ---
+      duration_ms: 585.926458
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2505 an aborted publish request leaves the draft ready and retries once
+    ok 6 - failure-recovery ENT-2505 an aborted publish request leaves the draft ready and retries once
+      ---
+      duration_ms: 936.193709
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2505 post-announcement updates contract
+  ---
+  duration_ms: 9639.771708
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9724.728125

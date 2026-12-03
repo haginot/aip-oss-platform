@@ -1,0 +1,171 @@
+TAP version 13
+# Subtest: ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+    # Subtest: positive ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+        # Subtest: persistence ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+        ok 1 - persistence ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+          ---
+          duration_ms: 3794.583291
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+      ---
+      duration_ms: 3794.808375
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-111 AC-01 positive persistence real schema restore includes workflow attachments approvals and independent external ledger
+  ---
+  duration_ms: 3795.014792
+  type: 'test'
+  ...
+# Subtest: ENT-111 AC-02 failure-recovery DB stop network response loss worker exit measured recovery
+    # Subtest: failure-recovery ENT-111 AC-02 failure-recovery DB stop network response loss worker exit measured recovery
+    ok 1 - failure-recovery ENT-111 AC-02 failure-recovery DB stop network response loss worker exit measured recovery
+      ---
+      duration_ms: 3275.692459
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-111 AC-02 failure-recovery DB stop network response loss worker exit measured recovery
+  ---
+  duration_ms: 3275.94825
+  type: 'test'
+  ...
+# Subtest: ENT-111 AC-03 negative-authorization restored erasures and revoked grants cannot resurrect access
+    # Subtest: negative-authorization ENT-111 AC-03 negative-authorization restored erasures and revoked grants cannot resurrect access
+    ok 1 - negative-authorization ENT-111 AC-03 negative-authorization restored erasures and revoked grants cannot resurrect access
+      ---
+      duration_ms: 3185.03275
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-111 AC-03 negative-authorization restored erasures and revoked grants cannot resurrect access
+  ---
+  duration_ms: 3185.177833
+  type: 'test'
+  ...
+# Subtest: ENT-111 AC-03 failure-recovery legacy authority migration requires complete current history and logout stays revoked
+    # Subtest: failure-recovery ENT-111 AC-03 failure-recovery legacy authority migration requires complete current history and logout stays revoked
+    ok 1 - failure-recovery ENT-111 AC-03 failure-recovery legacy authority migration requires complete current history and logout stays revoked
+      ---
+      duration_ms: 10433.142583
+      type: 'test'
+      ...
+    1..1
+ok 4 - ENT-111 AC-03 failure-recovery legacy authority migration requires complete current history and logout stays revoked
+  ---
+  duration_ms: 10433.465375
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 aborted grant cannot resurrect revoked authority after rollback restart retry or backup restore
+ok 5 - ENT-111 BF-12 aborted grant cannot resurrect revoked authority after rollback restart retry or backup restore
+  ---
+  duration_ms: 6423.227208
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 process stop before grant commit stays fenced without independent commit evidence
+ok 6 - ENT-111 BF-12 process stop before grant commit stays fenced without independent commit evidence
+  ---
+  duration_ms: 4506.157208
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 commit acknowledgement loss uses exact DB Action and retains same-key retry and later revocation
+ok 7 - ENT-111 BF-12 commit acknowledgement loss uses exact DB Action and retains same-key retry and later revocation
+  ---
+  duration_ms: 4301.203291
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 audit INSERT failure cannot turn an aborted grant into authority
+ok 8 - ENT-111 BF-12 audit INSERT failure cannot turn an aborted grant into authority
+  ---
+  duration_ms: 3719.499458
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 aborted migration checkpoint cannot enable access and migration retry commits a new checkpoint
+ok 9 - ENT-111 BF-12 aborted migration checkpoint cannot enable access and migration retry commits a new checkpoint
+  ---
+  duration_ms: 2928.8
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-12 restore after revocation commit acknowledgement loss cannot infer abort from an absent Action
+ok 10 - ENT-111 BF-12 restore after revocation commit acknowledgement loss cannot infer abort from an absent Action
+  ---
+  duration_ms: 5399.26925
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-46 HTTP recovery aggregates exclude currently protected cases across purpose revocation restart and restore
+ok 11 - ENT-111 BF-46 HTTP recovery aggregates exclude currently protected cases across purpose revocation restart and restore
+  ---
+  duration_ms: 8139.637375
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-46 authenticated browser public recovery aggregates honor current classification and purpose
+ok 12 - ENT-111 BF-46 authenticated browser public recovery aggregates honor current classification and purpose
+  ---
+  duration_ms: 5160.265709
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-47 HTTP external restore and replay enforce current source policy with recovery and rollback
+ok 13 - ENT-111 BF-47 HTTP external restore and replay enforce current source policy with recovery and rollback
+  ---
+  duration_ms: 8258.158291
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-47 authenticated browser external restore and replay reject classified and revoked requests
+ok 14 - ENT-111 BF-47 authenticated browser external restore and replay reject classified and revoked requests
+  ---
+  duration_ms: 4754.476
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-48 HTTP direct reconciliation and compensation enforce current operator policy before intent and I/O
+ok 15 - ENT-111 BF-48 HTTP direct reconciliation and compensation enforce current operator policy before intent and I/O
+  ---
+  duration_ms: 7979.819292
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-48 authenticated browser direct recovery rejects classified operators
+ok 16 - ENT-111 BF-48 authenticated browser direct recovery rejects classified operators
+  ---
+  duration_ms: 4219.338541
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-48 portal recovery buttons send purpose and enforce current source clearance
+ok 17 - ENT-111 BF-48 portal recovery buttons send purpose and enforce current source clearance
+  ---
+  duration_ms: 4937.409583
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-49 HTTP protected recovery errors do not reveal state across classification purpose revocation restart and restore
+ok 18 - ENT-111 BF-49 HTTP protected recovery errors do not reveal state across classification purpose revocation restart and restore
+  ---
+  duration_ms: 11493.001041
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-49 authenticated browser recovery response is uniform for protected state matrix
+ok 19 - ENT-111 BF-49 authenticated browser recovery response is uniform for protected state matrix
+  ---
+  duration_ms: 8024.275333
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-50 HTTP dispatch authorization precedes state and journal checks across classification revocation restart and restore
+ok 20 - ENT-111 BF-50 HTTP dispatch authorization precedes state and journal checks across classification revocation restart and restore
+  ---
+  duration_ms: 12863.323917
+  type: 'test'
+  ...
+# Subtest: ENT-111 BF-50 authenticated browser dispatch errors are uniform for all protected states
+ok 21 - ENT-111 BF-50 authenticated browser dispatch errors are uniform for all protected states
+  ---
+  duration_ms: 8843.400666
+  type: 'test'
+  ...
+1..21
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132725.861208

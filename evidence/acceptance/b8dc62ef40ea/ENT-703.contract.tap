@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: ENT-703 capacity, backpressure and recovery under a declared load
+    # Subtest: ENT-703 AC-01 latency, limit refusals and backpressure are measured at the declared concurrency and volume
+        # Subtest: the declared concurrent load stays within the declared latency objectives without errors
+        ok 1 - the declared concurrent load stays within the declared latency objectives without errors
+          ---
+          duration_ms: 35015.38825
+          type: 'test'
+          ...
+        # Subtest: commands beyond the admission deadline are refused with DEADLINE_EXCEEDED and leave nothing behind
+        ok 2 - commands beyond the admission deadline are refused with DEADLINE_EXCEEDED and leave nothing behind
+          ---
+          duration_ms: 5425.825917
+          type: 'test'
+          ...
+        # Subtest: the gateway refuses requests beyond the per-session and global in-flight limits at once
+        ok 3 - the gateway refuses requests beyond the per-session and global in-flight limits at once
+          ---
+          duration_ms: 6582.295208
+          type: 'test'
+          ...
+        # Subtest: the declared data volume is listed within the objective and oversized requests are refused
+        ok 4 - the declared data volume is listed within the objective and oversized requests are refused
+          ---
+          duration_ms: 4719.810083
+          type: 'test'
+          ...
+        1..4
+    ok 1 - ENT-703 AC-01 latency, limit refusals and backpressure are measured at the declared concurrency and volume
+      ---
+      duration_ms: 51744.530542
+      type: 'test'
+      ...
+    # latency {"lifecycleCreate":{"n":240,"p50":811,"p95":1590,"max":1906},"lifecycleRead":{"n":112,"p50":38,"p95":73,"max":88},"lifecycleList":{"n":112,"p50":269,"p95":425,"max":468},"lifecycleAdvance":{"n":96,"p50":1333,"p95":3095,"max":3173}}
+    # deadline refusal {"n":4,"p50":5001,"p95":5002,"max":5002}
+    # rate-limit refusal ms 3,6
+    # list {"items":244,"bytes":47651,"ms":20}
+    # Subtest: ENT-703 AC-02 recovery is measured and erasures and revocations survive restart and restore
+        # Subtest: a database stop under load loses no acknowledged command and service resumes within the declared time
+        ok 1 - a database stop under load loses no acknowledged command and service resumes within the declared time
+          ---
+          duration_ms: 1705.813084
+          type: 'test'
+          ...
+        # Subtest: erasures and revocations stay in force after a kernel restart and after restoring an earlier backup
+        ok 2 - erasures and revocations stay in force after a kernel restart and after restoring an earlier backup
+          ---
+          duration_ms: 1796.073583
+          type: 'test'
+          ...
+        1..2
+    ok 2 - ENT-703 AC-02 recovery is measured and erasures and revocations survive restart and restore
+      ---
+      duration_ms: 3502.19
+      type: 'test'
+      ...
+    # database restart recovery 1227ms acknowledged=3
+    # restore with erasure and revocation replay 574ms
+    # Subtest: positive ENT-703 every case advanced under load is complete and consistent
+    ok 3 - positive ENT-703 every case advanced under load is complete and consistent
+      ---
+      duration_ms: 590.805875
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-703 limits apply per session and refused or unauthenticated requests reveal nothing
+    ok 4 - negative-authorization ENT-703 limits apply per session and refused or unauthenticated requests reveal nothing
+      ---
+      duration_ms: 0.387833
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-703 measured cases keep their history across a kernel restart
+    ok 5 - persistence ENT-703 measured cases keep their history across a kernel restart
+      ---
+      duration_ms: 77.039708
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-703 a command aborted mid-flight under load is retried by key exactly once
+    ok 6 - failure-recovery ENT-703 a command aborted mid-flight under load is retried by key exactly once
+      ---
+      duration_ms: 346.347584
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-703 capacity, backpressure and recovery under a declared load
+  ---
+  duration_ms: 61295.307708
+  type: 'test'
+  ...
+# measurements {"profile":{"definition":"ENT-801","cases":240,"concurrentSessions":16,"operationsPerSession":20},"latency":{"lifecycleCreate":{"n":240,"p50":811,"p95":1590,"max":1906},"lifecycleRead":{"n":112,"p50":38,"p95":73,"max":88},"lifecycleList":{"n":112,"p50":269,"p95":425,"max":468},"lifecycleAdvance":{"n":96,"p50":1333,"p95":3095,"max":3173}},"errors":0,"deadlineRefusalMs":{"n":4,"p50":5001,"p95":5002,"max":5002},"rateLimitRefusalMs":[3,6],"list":{"items":244,"bytes":47651,"ms":20},"databaseRestartRecoveryMs":1227,"restoreMs":574}
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61383.390375

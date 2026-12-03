@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2501 information state contract
+    # Subtest: ENT-2501 AC-01 units hold case, entity, state, classification, published range, purpose, validity, owner, basis and origin version per item
+        # Subtest: positive ENT-2501 unit with item-level classification and publication
+        ok 1 - positive ENT-2501 unit with item-level classification and publication
+          ---
+          duration_ms: 187.535458
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2501 AC-01 units hold case, entity, state, classification, published range, purpose, validity, owner, basis and origin version per item
+      ---
+      duration_ms: 187.88625
+      type: 'test'
+      ...
+    # Subtest: ENT-2501 AC-02 business-valid time and record time are separate; termination keeps the past
+    ok 2 - ENT-2501 AC-02 business-valid time and record time are separate; termination keeps the past
+      ---
+      duration_ms: 497.081584
+      type: 'test'
+      ...
+    # Subtest: ENT-2501 AC-03 transitions need authority, approval and basis; unknown, expired and overdue never become usable automatically
+    ok 3 - ENT-2501 AC-03 transitions need authority, approval and basis; unknown, expired and overdue never become usable automatically
+      ---
+      duration_ms: 3530.320375
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2501 non-participants, other departments and classification-limited users cannot learn the unit exists
+    ok 4 - negative-authorization ENT-2501 non-participants, other departments and classification-limited users cannot learn the unit exists
+      ---
+      duration_ms: 914.282209
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2501 versions and history survive a restart
+    ok 5 - persistence ENT-2501 versions and history survive a restart
+      ---
+      duration_ms: 272.37675
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2501 an aborted transition leaves state and versions unchanged and retries once
+    ok 6 - failure-recovery ENT-2501 an aborted transition leaves state and versions unchanged and retries once
+      ---
+      duration_ms: 431.982167
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2501 information state contract
+  ---
+  duration_ms: 11004.993334
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11086.308166

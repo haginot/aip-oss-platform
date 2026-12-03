@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-605 grounded drafting contract
+    # Subtest: ENT-605 AC-01 evidence access is checked and mis-extraction or missing evidence is held
+        # Subtest: positive ENT-605 grounded model draft cites verbatim excerpts
+        ok 1 - positive ENT-605 grounded model draft cites verbatim excerpts
+          ---
+          duration_ms: 128.220791
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-605 AC-01 evidence access is checked and mis-extraction or missing evidence is held
+      ---
+      duration_ms: 1386.03025
+      type: 'test'
+      ...
+    # Subtest: ENT-605 AC-02 content, recipients and authority are confirmed by a person before any Action
+    ok 2 - ENT-605 AC-02 content, recipients and authority are confirmed by a person before any Action
+      ---
+      duration_ms: 517.41925
+      type: 'test'
+      ...
+    # Subtest: ENT-605 AC-03 manual path without a model completes the lifecycle
+    ok 3 - ENT-605 AC-03 manual path without a model completes the lifecycle
+      ---
+      duration_ms: 721.420834
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-605 drafts are invisible outside scope and only the requester confirms
+    ok 4 - negative-authorization ENT-605 drafts are invisible outside scope and only the requester confirms
+      ---
+      duration_ms: 211.03775
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-605 drafts survive a restart and can be confirmed afterwards
+    ok 5 - persistence ENT-605 drafts survive a restart and can be confirmed afterwards
+      ---
+      duration_ms: 237.857625
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-605 erased evidence stops confirmation and an aborted confirmation retries once
+    ok 6 - failure-recovery ENT-605 erased evidence stops confirmation and an aborted confirmation retries once
+      ---
+      duration_ms: 477.375084
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-605 grounded drafting contract
+  ---
+  duration_ms: 6943.049625
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7024.197042

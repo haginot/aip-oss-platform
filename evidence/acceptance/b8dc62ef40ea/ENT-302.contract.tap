@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-302 lifecycle contract
+    # Subtest: ENT-302 AC-01 議題受付→資料版確定→閲覧限定配布→議事録承認→宿題追跡 completes with synthetic data through the API
+        # Subtest: positive ENT-302 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-302 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 444.757084
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-302 AC-01 議題受付→資料版確定→閲覧限定配布→議事録承認→宿題追跡 completes with synthetic data through the API
+      ---
+      duration_ms: 445.320792
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 機密役員資料 (embargo) is rejected, detected and corrected
+    ok 2 - ENT-302 AC-02 counterexample 機密役員資料 (embargo) is rejected, detected and corrected
+      ---
+      duration_ms: 455.605708
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 差替え (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-302 AC-02 counterexample 差替え (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 544.413542
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 差替え (immutableAfter) is rejected, detected and corrected
+    ok 4 - ENT-302 AC-02 counterexample 差替え (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 568.629625
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 承認前配布 (grantWhileActive) is rejected, detected and corrected
+    ok 5 - ENT-302 AC-02 counterexample 承認前配布 (grantWhileActive) is rejected, detected and corrected
+      ---
+      duration_ms: 747.629083
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 不在代理 (qualification) is rejected, detected and corrected
+    ok 6 - ENT-302 AC-02 counterexample 不在代理 (qualification) is rejected, detected and corrected
+      ---
+      duration_ms: 921.289792
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-02 counterexample 不在代理 (segregation) is rejected, detected and corrected
+    ok 7 - ENT-302 AC-02 counterexample 不在代理 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 795.716958
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-302 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 339.310333
+      type: 'test'
+      ...
+    # Subtest: ENT-302 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-302 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 2.539459
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-302.json":"a162d35948c4230720ef395203ea49a172d321331b9c46f1988be1d9db4f5b5b","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-302.test.mjs":"52e60382ededb616871654112bbdb4bc0fcd690891c3d0272d0f471987ea1d0b","tests/enterprise/ENT-302.browser.test.mjs":"c25a8a382e34bdace8ab57bb1a87b2577623636056bcc0a424f341b248274356"}
+    # Subtest: negative-authorization ENT-302 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-302 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 408.871416
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-302 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-302 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 697.162583
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-302 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-302 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1428.28375
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-302 lifecycle contract
+  ---
+  duration_ms: 13200.99575
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13283.536875

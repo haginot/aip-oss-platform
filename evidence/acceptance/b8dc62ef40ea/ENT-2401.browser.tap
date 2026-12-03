@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2401 driver-based budgets browser
+    # Subtest: real-browser-interaction ENT-2401 a sales budget entered as drivers is confirmed by a second person and consolidated with elimination
+    ok 1 - real-browser-interaction ENT-2401 a sales budget entered as drivers is confirmed by a second person and consolidated with elimination
+      ---
+      duration_ms: 965.214708
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2401 a volume typed in Japanese numerals is rejected and the corrected budget is created
+    ok 2 - japanese-keyboard-error-recovery ENT-2401 a volume typed in Japanese numerals is rejected and the corrected budget is created
+      ---
+      duration_ms: 459.117583
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2401 HR cannot open or consolidate the sales budget
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2401 HR cannot open or consolidate the sales budget
+      ---
+      duration_ms: 252.260708
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2401 the budget versions and confirmation survive a reload
+    ok 4 - persistent-history-after-reload ENT-2401 the budget versions and confirmation survive a reload
+      ---
+      duration_ms: 292.52225
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2401 driver-based budgets browser
+  ---
+  duration_ms: 8998.769292
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9087.903792

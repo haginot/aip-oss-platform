@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: procure-to-pay cross-domain contract
+    # Subtest: procure-to-pay positive every department completes its bound case and the chain is traceable end to end
+    ok 1 - procure-to-pay positive every department completes its bound case and the chain is traceable end to end
+      ---
+      duration_ms: 3040.023875
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+    ok 2 - procure-to-pay negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+      ---
+      duration_ms: 1330.811292
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay persistence the journey, bindings and histories survive kernel restarts and replays
+    ok 3 - procure-to-pay persistence the journey, bindings and histories survive kernel restarts and replays
+      ---
+      duration_ms: 983.694166
+      type: 'test'
+      ...
+    # Subtest: procure-to-pay failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+    ok 4 - procure-to-pay failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+      ---
+      duration_ms: 2646.504875
+      type: 'test'
+      ...
+    1..4
+ok 1 - procure-to-pay cross-domain contract
+  ---
+  duration_ms: 15346.732417
+  type: 'test'
+  ...
+# procure-to-pay: synthetic-procurement/ENT-1401 -> synthetic-warehouse/ENT-1404 -> synthetic-finance/ENT-1203
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15430.54625

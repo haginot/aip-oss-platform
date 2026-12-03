@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: ENT-2506 information state cross-flow browser
+    # Subtest: DISC-01 undisclosed information is absent from search, detail and responses on screen
+    ok 1 - DISC-01 undisclosed information is absent from search, detail and responses on screen
+      ---
+      duration_ms: 276.488584
+      type: 'test'
+      ...
+    # Subtest: DISC-02 prepared drafts are shown to the plan owner and bound to the planned version
+    ok 2 - DISC-02 prepared drafts are shown to the plan owner and bound to the planned version
+      ---
+      duration_ms: 180.304792
+      type: 'test'
+      ...
+    # Subtest: DISC-03 the scheduled time alone does not release; publication works after the official evidence
+    ok 3 - DISC-03 the scheduled time alone does not release; publication works after the official evidence
+      ---
+      duration_ms: 1436.35025
+      type: 'test'
+      ...
+    # Subtest: DISC-04 an unknown official state stops later publication on screen
+    ok 4 - DISC-04 an unknown official state stops later publication on screen
+      ---
+      duration_ms: 598.111083
+      type: 'test'
+      ...
+    # Subtest: DISC-05 outsiders see only the published item of a partially disclosed document
+    ok 5 - DISC-05 outsiders see only the published item of a partially disclosed document
+      ---
+      duration_ms: 187.01675
+      type: 'test'
+      ...
+    # Subtest: DISC-06 completion is shown per channel after the delivered content is confirmed
+    ok 6 - DISC-06 completion is shown per channel after the delivered content is confirmed
+      ---
+      duration_ms: 201.600625
+      type: 'test'
+      ...
+    # Subtest: DISC-07 partial success and an unknown result are visible and resolved without a second post
+    ok 7 - DISC-07 partial success and an unknown result are visible and resolved without a second post
+      ---
+      duration_ms: 391.277333
+      type: 'test'
+      ...
+    # Subtest: DISC-08 a correction marks sent channels and unrecoverable copies are not recorded as recalled
+    ok 8 - DISC-08 a correction marks sent channels and unrecoverable copies are not recorded as recalled
+      ---
+      duration_ms: 494.347583
+      type: 'test'
+      ...
+    # Subtest: DISC-09 approvals, basis and reflected channels are visible to every function with access
+    ok 9 - DISC-09 approvals, basis and reflected channels are visible to every function with access
+      ---
+      duration_ms: 411.270375
+      type: 'test'
+      ...
+    # Subtest: DISC-10 the abnormal paths are exercised on screen and in the API suite
+    ok 10 - DISC-10 the abnormal paths are exercised on screen and in the API suite
+      ---
+      duration_ms: 181.833042
+      type: 'test'
+      ...
+    # Subtest: real-browser-interaction ENT-2506 the plan, channels and unit are operated in Chromium
+    ok 11 - real-browser-interaction ENT-2506 the plan, channels and unit are operated in Chromium
+      ---
+      duration_ms: 177.698125
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2506 a mistyped plan id is reported and corrected by keyboard
+    ok 12 - japanese-keyboard-error-recovery ENT-2506 a mistyped plan id is reported and corrected by keyboard
+      ---
+      duration_ms: 236.694875
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2506 other departments see neither the plan nor the unit
+    ok 13 - forbidden-data-absent-in-response-and-dom ENT-2506 other departments see neither the plan nor the unit
+      ---
+      duration_ms: 186.423125
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2506 plan and unit history survive reload
+    ok 14 - persistent-history-after-reload ENT-2506 plan and unit history survive reload
+      ---
+      duration_ms: 303.571541
+      type: 'test'
+      ...
+    1..14
+ok 1 - ENT-2506 information state cross-flow browser
+  ---
+  duration_ms: 11751.670875
+  type: 'test'
+  ...
+1..1
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11837.131

@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: ENT-604 AC-01 stable IDs schema mapping source of truth and changes
+    # Subtest: positive ENT-604 executable contract scenario
+        # Subtest: persistence ENT-604 executable contract scenario
+            # Subtest: failure-recovery ENT-604 executable contract scenario
+            ok 1 - failure-recovery ENT-604 executable contract scenario
+              ---
+              duration_ms: 4798.559667
+              type: 'test'
+              ...
+            1..1
+        ok 1 - persistence ENT-604 executable contract scenario
+          ---
+          duration_ms: 4798.872041
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-604 executable contract scenario
+      ---
+      duration_ms: 4799.013583
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-604 AC-01 stable IDs schema mapping source of truth and changes
+  ---
+  duration_ms: 4799.189791
+  type: 'test'
+  ...
+# Subtest: ENT-604 AC-02 independent reference contract rejects unauthorized connection and records SaaS gap
+    # Subtest: negative-authorization ENT-604 executable contract scenario
+    ok 1 - negative-authorization ENT-604 executable contract scenario
+      ---
+      duration_ms: 2508.640625
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-604 AC-02 independent reference contract rejects unauthorized connection and records SaaS gap
+  ---
+  duration_ms: 2508.915542
+  type: 'test'
+  ...
+1..2
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7394.216375

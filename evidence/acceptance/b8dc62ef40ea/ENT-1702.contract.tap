@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1702 lifecycle contract
+    # Subtest: ENT-1702 AC-01 計画→独立性確認→証拠収集→指摘→改善検証 completes with synthetic data through the API
+        # Subtest: positive ENT-1702 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1702 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 293.562667
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1702 AC-01 計画→独立性確認→証拠収集→指摘→改善検証 completes with synthetic data through the API
+      ---
+      duration_ms: 294.224791
+      type: 'test'
+      ...
+    # Subtest: ENT-1702 AC-02 counterexample 監査対象者の自己承認 (conflict) is rejected, detected and corrected
+    ok 2 - ENT-1702 AC-02 counterexample 監査対象者の自己承認 (conflict) is rejected, detected and corrected
+      ---
+      duration_ms: 150.153292
+      type: 'test'
+      ...
+    # Subtest: ENT-1702 AC-02 counterexample 証拠差替え (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1702 AC-02 counterexample 証拠差替え (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 202.75175
+      type: 'test'
+      ...
+    # Subtest: ENT-1702 AC-02 counterexample 証拠差替え (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-1702 AC-02 counterexample 証拠差替え (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 192.455333
+      type: 'test'
+      ...
+    # Subtest: ENT-1702 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1702 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 100.630417
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1702 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1702 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 577.053458
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1702 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1702 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 465.451708
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1702 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1702 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 505.123375
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1702 lifecycle contract
+  ---
+  duration_ms: 6459.928542
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6543.814125

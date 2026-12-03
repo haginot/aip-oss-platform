@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1408 lifecycle contract
+    # Subtest: ENT-1408 AC-01 計画→資格確認→作業許可→点検→復帰承認 completes with synthetic data through the API
+        # Subtest: positive ENT-1408 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1408 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 425.715
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1408 AC-01 計画→資格確認→作業許可→点検→復帰承認 completes with synthetic data through the API
+      ---
+      duration_ms: 426.377833
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-02 counterexample 無資格作業 (qualification) is rejected, detected and corrected
+    ok 2 - ENT-1408 AC-02 counterexample 無資格作業 (qualification) is rejected, detected and corrected
+      ---
+      duration_ms: 475.071375
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-02 counterexample 無資格作業 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-1408 AC-02 counterexample 無資格作業 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 242.75325
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-02 counterexample 故障設備の無断復帰 (segregation) is rejected, detected and corrected
+    ok 4 - ENT-1408 AC-02 counterexample 故障設備の無断復帰 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 508.600125
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-02 counterexample 故障設備の無断復帰 (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-1408 AC-02 counterexample 故障設備の無断復帰 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 354.259875
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-02 counterexample 作業許可期限切れでの作業 (validity) is rejected, detected and corrected
+    ok 6 - ENT-1408 AC-02 counterexample 作業許可期限切れでの作業 (validity) is rejected, detected and corrected
+      ---
+      duration_ms: 541.354958
+      type: 'test'
+      ...
+    # Subtest: ENT-1408 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1408 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 198.695125
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1408 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1408 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 493.074958
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1408 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1408 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 415.73225
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1408 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1408 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 400.847375
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1408 lifecycle contract
+  ---
+  duration_ms: 9068.7005
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9150.126875

@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: ENT-1605 lifecycle contract
+    # Subtest: ENT-1605 AC-01 申告→相手方/金額審査→承認→記録→再評価 completes with synthetic data through the API
+        # Subtest: positive ENT-1605 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1605 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 370.45175
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1605 AC-01 申告→相手方/金額審査→承認→記録→再評価 completes with synthetic data through the API
+      ---
+      duration_ms: 371.104708
+      type: 'test'
+      ...
+    # Subtest: ENT-1605 AC-02 counterexample 分割申請による閾値回避 (splitThreshold) is rejected, detected and corrected
+    ok 2 - ENT-1605 AC-02 counterexample 分割申請による閾値回避 (splitThreshold) is rejected, detected and corrected
+      ---
+      duration_ms: 464.672541
+      type: 'test'
+      ...
+    # Subtest: ENT-1605 AC-02 counterexample 審査者による承認の兼任 (segregation) is rejected, detected and corrected
+    ok 3 - ENT-1605 AC-02 counterexample 審査者による承認の兼任 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 458.529709
+      type: 'test'
+      ...
+    # Subtest: ENT-1605 AC-02 counterexample 現金・金券による供与 (prohibited) is rejected, detected and corrected
+    ok 4 - ENT-1605 AC-02 counterexample 現金・金券による供与 (prohibited) is rejected, detected and corrected
+      ---
+      duration_ms: 142.273667
+      type: 'test'
+      ...
+    # Subtest: ENT-1605 AC-03 governance definitions and current evidence are recorded
+    ok 5 - ENT-1605 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 193.743917
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1605 other department, tenant, classification and role boundaries
+    ok 6 - negative-authorization ENT-1605 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 466.686625
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1605 committed lifecycle survives a Kernel restart and continues
+    ok 7 - persistence ENT-1605 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 462.998916
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1605 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 8 - failure-recovery ENT-1605 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 432.457375
+      type: 'test'
+      ...
+    1..8
+ok 1 - ENT-1605 lifecycle contract
+  ---
+  duration_ms: 5589.050791
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5678.702625

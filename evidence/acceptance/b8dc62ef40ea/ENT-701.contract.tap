@@ -1,0 +1,812 @@
+TAP version 13
+# Subtest: ENT-701 all use cases, roles, abnormal paths and cross-department flows
+    # Subtest: ENT-701 AC-01 every use case is run by its applicant, approvers, an auditor and outsiders
+        # Subtest: ENT-203 applicant approver auditor outsider
+        ok 1 - ENT-203 applicant approver auditor outsider
+          ---
+          duration_ms: 1196.640667
+          type: 'test'
+          ...
+        # Subtest: ENT-204 applicant approver auditor outsider
+        ok 2 - ENT-204 applicant approver auditor outsider
+          ---
+          duration_ms: 1278.9495
+          type: 'test'
+          ...
+        # Subtest: ENT-205 applicant approver auditor outsider
+        ok 3 - ENT-205 applicant approver auditor outsider
+          ---
+          duration_ms: 1069.199542
+          type: 'test'
+          ...
+        # Subtest: ENT-206 applicant approver auditor outsider
+        ok 4 - ENT-206 applicant approver auditor outsider
+          ---
+          duration_ms: 1692.855166
+          type: 'test'
+          ...
+        # Subtest: ENT-301 applicant approver auditor outsider
+        ok 5 - ENT-301 applicant approver auditor outsider
+          ---
+          duration_ms: 1869.066125
+          type: 'test'
+          ...
+        # Subtest: ENT-302 applicant approver auditor outsider
+        ok 6 - ENT-302 applicant approver auditor outsider
+          ---
+          duration_ms: 1895.97575
+          type: 'test'
+          ...
+        # Subtest: ENT-303 applicant approver auditor outsider
+        ok 7 - ENT-303 applicant approver auditor outsider
+          ---
+          duration_ms: 1773.275209
+          type: 'test'
+          ...
+        # Subtest: ENT-304 applicant approver auditor outsider
+        ok 8 - ENT-304 applicant approver auditor outsider
+          ---
+          duration_ms: 1396.611
+          type: 'test'
+          ...
+        # Subtest: ENT-305 applicant approver auditor outsider
+        ok 9 - ENT-305 applicant approver auditor outsider
+          ---
+          duration_ms: 1370.353875
+          type: 'test'
+          ...
+        # Subtest: ENT-401 applicant approver auditor outsider
+        ok 10 - ENT-401 applicant approver auditor outsider
+          ---
+          duration_ms: 1176.080791
+          type: 'test'
+          ...
+        # Subtest: ENT-402 applicant approver auditor outsider
+        ok 11 - ENT-402 applicant approver auditor outsider
+          ---
+          duration_ms: 1547.264916
+          type: 'test'
+          ...
+        # Subtest: ENT-403 applicant approver auditor outsider
+        ok 12 - ENT-403 applicant approver auditor outsider
+          ---
+          duration_ms: 1406.886375
+          type: 'test'
+          ...
+        # Subtest: ENT-404 applicant approver auditor outsider
+        ok 13 - ENT-404 applicant approver auditor outsider
+          ---
+          duration_ms: 1052.597459
+          type: 'test'
+          ...
+        # Subtest: ENT-405 applicant approver auditor outsider
+        ok 14 - ENT-405 applicant approver auditor outsider
+          ---
+          duration_ms: 1572.297792
+          type: 'test'
+          ...
+        # Subtest: ENT-406 applicant approver auditor outsider
+        ok 15 - ENT-406 applicant approver auditor outsider
+          ---
+          duration_ms: 2081.021
+          type: 'test'
+          ...
+        # Subtest: ENT-407 applicant approver auditor outsider
+        ok 16 - ENT-407 applicant approver auditor outsider
+          ---
+          duration_ms: 1693.312959
+          type: 'test'
+          ...
+        # Subtest: ENT-501 applicant approver auditor outsider
+        ok 17 - ENT-501 applicant approver auditor outsider
+          ---
+          duration_ms: 1586.893959
+          type: 'test'
+          ...
+        # Subtest: ENT-502 applicant approver auditor outsider
+        ok 18 - ENT-502 applicant approver auditor outsider
+          ---
+          duration_ms: 1689.004334
+          type: 'test'
+          ...
+        # Subtest: ENT-503 applicant approver auditor outsider
+        ok 19 - ENT-503 applicant approver auditor outsider
+          ---
+          duration_ms: 1617.2495
+          type: 'test'
+          ...
+        # Subtest: ENT-504 applicant approver auditor outsider
+        ok 20 - ENT-504 applicant approver auditor outsider
+          ---
+          duration_ms: 1349.388417
+          type: 'test'
+          ...
+        # Subtest: ENT-801 applicant approver auditor outsider
+        ok 21 - ENT-801 applicant approver auditor outsider
+          ---
+          duration_ms: 1361.812667
+          type: 'test'
+          ...
+        # Subtest: ENT-802 applicant approver auditor outsider
+        ok 22 - ENT-802 applicant approver auditor outsider
+          ---
+          duration_ms: 1571.401916
+          type: 'test'
+          ...
+        # Subtest: ENT-803 applicant approver auditor outsider
+        ok 23 - ENT-803 applicant approver auditor outsider
+          ---
+          duration_ms: 1458.069459
+          type: 'test'
+          ...
+        # Subtest: ENT-804 applicant approver auditor outsider
+        ok 24 - ENT-804 applicant approver auditor outsider
+          ---
+          duration_ms: 1742.766292
+          type: 'test'
+          ...
+        # Subtest: ENT-805 applicant approver auditor outsider
+        ok 25 - ENT-805 applicant approver auditor outsider
+          ---
+          duration_ms: 1395.989625
+          type: 'test'
+          ...
+        # Subtest: ENT-806 applicant approver auditor outsider
+        ok 26 - ENT-806 applicant approver auditor outsider
+          ---
+          duration_ms: 1366.006542
+          type: 'test'
+          ...
+        # Subtest: ENT-807 applicant approver auditor outsider
+        ok 27 - ENT-807 applicant approver auditor outsider
+          ---
+          duration_ms: 1382.98025
+          type: 'test'
+          ...
+        # Subtest: ENT-901 applicant approver auditor outsider
+        ok 28 - ENT-901 applicant approver auditor outsider
+          ---
+          duration_ms: 1736.177333
+          type: 'test'
+          ...
+        # Subtest: ENT-902 applicant approver auditor outsider
+        ok 29 - ENT-902 applicant approver auditor outsider
+          ---
+          duration_ms: 1650.565
+          type: 'test'
+          ...
+        # Subtest: ENT-903 applicant approver auditor outsider
+        ok 30 - ENT-903 applicant approver auditor outsider
+          ---
+          duration_ms: 1546.084
+          type: 'test'
+          ...
+        # Subtest: ENT-904 applicant approver auditor outsider
+        ok 31 - ENT-904 applicant approver auditor outsider
+          ---
+          duration_ms: 1435.71875
+          type: 'test'
+          ...
+        # Subtest: ENT-905 applicant approver auditor outsider
+        ok 32 - ENT-905 applicant approver auditor outsider
+          ---
+          duration_ms: 1403.293709
+          type: 'test'
+          ...
+        # Subtest: ENT-906 applicant approver auditor outsider
+        ok 33 - ENT-906 applicant approver auditor outsider
+          ---
+          duration_ms: 1690.579292
+          type: 'test'
+          ...
+        # Subtest: ENT-907 applicant approver auditor outsider
+        ok 34 - ENT-907 applicant approver auditor outsider
+          ---
+          duration_ms: 1417.406833
+          type: 'test'
+          ...
+        # Subtest: ENT-908 applicant approver auditor outsider
+        ok 35 - ENT-908 applicant approver auditor outsider
+          ---
+          duration_ms: 1469.042875
+          type: 'test'
+          ...
+        # Subtest: ENT-1001 applicant approver auditor outsider
+        ok 36 - ENT-1001 applicant approver auditor outsider
+          ---
+          duration_ms: 1589.003375
+          type: 'test'
+          ...
+        # Subtest: ENT-1002 applicant approver auditor outsider
+        ok 37 - ENT-1002 applicant approver auditor outsider
+          ---
+          duration_ms: 1140.236125
+          type: 'test'
+          ...
+        # Subtest: ENT-1003 applicant approver auditor outsider
+        ok 38 - ENT-1003 applicant approver auditor outsider
+          ---
+          duration_ms: 1422.622709
+          type: 'test'
+          ...
+        # Subtest: ENT-1004 applicant approver auditor outsider
+        ok 39 - ENT-1004 applicant approver auditor outsider
+          ---
+          duration_ms: 1332.829834
+          type: 'test'
+          ...
+        # Subtest: ENT-1005 applicant approver auditor outsider
+        ok 40 - ENT-1005 applicant approver auditor outsider
+          ---
+          duration_ms: 1813.908333
+          type: 'test'
+          ...
+        # Subtest: ENT-1006 applicant approver auditor outsider
+        ok 41 - ENT-1006 applicant approver auditor outsider
+          ---
+          duration_ms: 1858.364167
+          type: 'test'
+          ...
+        # Subtest: ENT-1007 applicant approver auditor outsider
+        ok 42 - ENT-1007 applicant approver auditor outsider
+          ---
+          duration_ms: 1166.972125
+          type: 'test'
+          ...
+        # Subtest: ENT-1101 applicant approver auditor outsider
+        ok 43 - ENT-1101 applicant approver auditor outsider
+          ---
+          duration_ms: 1254.959875
+          type: 'test'
+          ...
+        # Subtest: ENT-1102 applicant approver auditor outsider
+        ok 44 - ENT-1102 applicant approver auditor outsider
+          ---
+          duration_ms: 1303.56375
+          type: 'test'
+          ...
+        # Subtest: ENT-1103 applicant approver auditor outsider
+        ok 45 - ENT-1103 applicant approver auditor outsider
+          ---
+          duration_ms: 1334.471917
+          type: 'test'
+          ...
+        # Subtest: ENT-1104 applicant approver auditor outsider
+        ok 46 - ENT-1104 applicant approver auditor outsider
+          ---
+          duration_ms: 1626.060083
+          type: 'test'
+          ...
+        # Subtest: ENT-1105 applicant approver auditor outsider
+        ok 47 - ENT-1105 applicant approver auditor outsider
+          ---
+          duration_ms: 1673.072084
+          type: 'test'
+          ...
+        # Subtest: ENT-1106 applicant approver auditor outsider
+        ok 48 - ENT-1106 applicant approver auditor outsider
+          ---
+          duration_ms: 1706.642166
+          type: 'test'
+          ...
+        # Subtest: ENT-1201 applicant approver auditor outsider
+        ok 49 - ENT-1201 applicant approver auditor outsider
+          ---
+          duration_ms: 1263.468875
+          type: 'test'
+          ...
+        # Subtest: ENT-1202 applicant approver auditor outsider
+        ok 50 - ENT-1202 applicant approver auditor outsider
+          ---
+          duration_ms: 1137.073375
+          type: 'test'
+          ...
+        # Subtest: ENT-1203 applicant approver auditor outsider
+        ok 51 - ENT-1203 applicant approver auditor outsider
+          ---
+          duration_ms: 1170.174708
+          type: 'test'
+          ...
+        # Subtest: ENT-1204 applicant approver auditor outsider
+        ok 52 - ENT-1204 applicant approver auditor outsider
+          ---
+          duration_ms: 1254.742958
+          type: 'test'
+          ...
+        # Subtest: ENT-1205 applicant approver auditor outsider
+        ok 53 - ENT-1205 applicant approver auditor outsider
+          ---
+          duration_ms: 1740.53425
+          type: 'test'
+          ...
+        # Subtest: ENT-1206 applicant approver auditor outsider
+        ok 54 - ENT-1206 applicant approver auditor outsider
+          ---
+          duration_ms: 1532.282292
+          type: 'test'
+          ...
+        # Subtest: ENT-1207 applicant approver auditor outsider
+        ok 55 - ENT-1207 applicant approver auditor outsider
+          ---
+          duration_ms: 1571.513875
+          type: 'test'
+          ...
+        # Subtest: ENT-1208 applicant approver auditor outsider
+        ok 56 - ENT-1208 applicant approver auditor outsider
+          ---
+          duration_ms: 1512.923292
+          type: 'test'
+          ...
+        # Subtest: ENT-1301 applicant approver auditor outsider
+        ok 57 - ENT-1301 applicant approver auditor outsider
+          ---
+          duration_ms: 1827.874833
+          type: 'test'
+          ...
+        # Subtest: ENT-1302 applicant approver auditor outsider
+        ok 58 - ENT-1302 applicant approver auditor outsider
+          ---
+          duration_ms: 1502.444167
+          type: 'test'
+          ...
+        # Subtest: ENT-1303 applicant approver auditor outsider
+        ok 59 - ENT-1303 applicant approver auditor outsider
+          ---
+          duration_ms: 1405.669959
+          type: 'test'
+          ...
+        # Subtest: ENT-1304 applicant approver auditor outsider
+        ok 60 - ENT-1304 applicant approver auditor outsider
+          ---
+          duration_ms: 1419.337625
+          type: 'test'
+          ...
+        # Subtest: ENT-1305 applicant approver auditor outsider
+        ok 61 - ENT-1305 applicant approver auditor outsider
+          ---
+          duration_ms: 1750.789
+          type: 'test'
+          ...
+        # Subtest: ENT-1306 applicant approver auditor outsider
+        ok 62 - ENT-1306 applicant approver auditor outsider
+          ---
+          duration_ms: 1494.358541
+          type: 'test'
+          ...
+        # Subtest: ENT-1307 applicant approver auditor outsider
+        ok 63 - ENT-1307 applicant approver auditor outsider
+          ---
+          duration_ms: 1023.407459
+          type: 'test'
+          ...
+        # Subtest: ENT-1401 applicant approver auditor outsider
+        ok 64 - ENT-1401 applicant approver auditor outsider
+          ---
+          duration_ms: 1193.775875
+          type: 'test'
+          ...
+        # Subtest: ENT-1402 applicant approver auditor outsider
+        ok 65 - ENT-1402 applicant approver auditor outsider
+          ---
+          duration_ms: 1012.212417
+          type: 'test'
+          ...
+        # Subtest: ENT-1403 applicant approver auditor outsider
+        ok 66 - ENT-1403 applicant approver auditor outsider
+          ---
+          duration_ms: 1153.593667
+          type: 'test'
+          ...
+        # Subtest: ENT-1404 applicant approver auditor outsider
+        ok 67 - ENT-1404 applicant approver auditor outsider
+          ---
+          duration_ms: 1133.70325
+          type: 'test'
+          ...
+        # Subtest: ENT-1405 applicant approver auditor outsider
+        ok 68 - ENT-1405 applicant approver auditor outsider
+          ---
+          duration_ms: 1415.849125
+          type: 'test'
+          ...
+        # Subtest: ENT-1406 applicant approver auditor outsider
+        ok 69 - ENT-1406 applicant approver auditor outsider
+          ---
+          duration_ms: 1300.525
+          type: 'test'
+          ...
+        # Subtest: ENT-1407 applicant approver auditor outsider
+        ok 70 - ENT-1407 applicant approver auditor outsider
+          ---
+          duration_ms: 1288.642041
+          type: 'test'
+          ...
+        # Subtest: ENT-1408 applicant approver auditor outsider
+        ok 71 - ENT-1408 applicant approver auditor outsider
+          ---
+          duration_ms: 1620.246417
+          type: 'test'
+          ...
+        # Subtest: ENT-1501 applicant approver auditor outsider
+        ok 72 - ENT-1501 applicant approver auditor outsider
+          ---
+          duration_ms: 1217.454375
+          type: 'test'
+          ...
+        # Subtest: ENT-1502 applicant approver auditor outsider
+        ok 73 - ENT-1502 applicant approver auditor outsider
+          ---
+          duration_ms: 1248.004375
+          type: 'test'
+          ...
+        # Subtest: ENT-1503 applicant approver auditor outsider
+        ok 74 - ENT-1503 applicant approver auditor outsider
+          ---
+          duration_ms: 1303.356042
+          type: 'test'
+          ...
+        # Subtest: ENT-1504 applicant approver auditor outsider
+        ok 75 - ENT-1504 applicant approver auditor outsider
+          ---
+          duration_ms: 1468.177042
+          type: 'test'
+          ...
+        # Subtest: ENT-1505 applicant approver auditor outsider
+        ok 76 - ENT-1505 applicant approver auditor outsider
+          ---
+          duration_ms: 1765.206209
+          type: 'test'
+          ...
+        # Subtest: ENT-1506 applicant approver auditor outsider
+        ok 77 - ENT-1506 applicant approver auditor outsider
+          ---
+          duration_ms: 1124.779167
+          type: 'test'
+          ...
+        # Subtest: ENT-1601 applicant approver auditor outsider
+        ok 78 - ENT-1601 applicant approver auditor outsider
+          ---
+          duration_ms: 991.206583
+          type: 'test'
+          ...
+        # Subtest: ENT-1602 applicant approver auditor outsider
+        ok 79 - ENT-1602 applicant approver auditor outsider
+          ---
+          duration_ms: 1233.702916
+          type: 'test'
+          ...
+        # Subtest: ENT-1603 applicant approver auditor outsider
+        ok 80 - ENT-1603 applicant approver auditor outsider
+          ---
+          duration_ms: 1176.717125
+          type: 'test'
+          ...
+        # Subtest: ENT-1604 applicant approver auditor outsider
+        ok 81 - ENT-1604 applicant approver auditor outsider
+          ---
+          duration_ms: 1536.415542
+          type: 'test'
+          ...
+        # Subtest: ENT-1605 applicant approver auditor outsider
+        ok 82 - ENT-1605 applicant approver auditor outsider
+          ---
+          duration_ms: 1431.843875
+          type: 'test'
+          ...
+        # Subtest: ENT-1606 applicant approver auditor outsider
+        ok 83 - ENT-1606 applicant approver auditor outsider
+          ---
+          duration_ms: 1325.362375
+          type: 'test'
+          ...
+        # Subtest: ENT-1701 applicant approver auditor outsider
+        ok 84 - ENT-1701 applicant approver auditor outsider
+          ---
+          duration_ms: 1351.417875
+          type: 'test'
+          ...
+        # Subtest: ENT-1702 applicant approver auditor outsider
+        ok 85 - ENT-1702 applicant approver auditor outsider
+          ---
+          duration_ms: 1161.922084
+          type: 'test'
+          ...
+        # Subtest: ENT-1703 applicant approver auditor outsider
+        ok 86 - ENT-1703 applicant approver auditor outsider
+          ---
+          duration_ms: 1387.744792
+          type: 'test'
+          ...
+        # Subtest: ENT-1704 applicant approver auditor outsider
+        ok 87 - ENT-1704 applicant approver auditor outsider
+          ---
+          duration_ms: 1188.435833
+          type: 'test'
+          ...
+        # Subtest: ENT-1705 applicant approver auditor outsider
+        ok 88 - ENT-1705 applicant approver auditor outsider
+          ---
+          duration_ms: 1373.227
+          type: 'test'
+          ...
+        # Subtest: ENT-1801 applicant approver auditor outsider
+        ok 89 - ENT-1801 applicant approver auditor outsider
+          ---
+          duration_ms: 1733.498291
+          type: 'test'
+          ...
+        # Subtest: ENT-1802 applicant approver auditor outsider
+        ok 90 - ENT-1802 applicant approver auditor outsider
+          ---
+          duration_ms: 1457.024458
+          type: 'test'
+          ...
+        # Subtest: ENT-1803 applicant approver auditor outsider
+        ok 91 - ENT-1803 applicant approver auditor outsider
+          ---
+          duration_ms: 1205.6945
+          type: 'test'
+          ...
+        # Subtest: ENT-1804 applicant approver auditor outsider
+        ok 92 - ENT-1804 applicant approver auditor outsider
+          ---
+          duration_ms: 1747.887375
+          type: 'test'
+          ...
+        # Subtest: ENT-1805 applicant approver auditor outsider
+        ok 93 - ENT-1805 applicant approver auditor outsider
+          ---
+          duration_ms: 1234.402375
+          type: 'test'
+          ...
+        # Subtest: ENT-1901 applicant approver auditor outsider
+        ok 94 - ENT-1901 applicant approver auditor outsider
+          ---
+          duration_ms: 1559.948416
+          type: 'test'
+          ...
+        # Subtest: ENT-1902 applicant approver auditor outsider
+        ok 95 - ENT-1902 applicant approver auditor outsider
+          ---
+          duration_ms: 1232.014791
+          type: 'test'
+          ...
+        # Subtest: ENT-1903 applicant approver auditor outsider
+        ok 96 - ENT-1903 applicant approver auditor outsider
+          ---
+          duration_ms: 1223.906625
+          type: 'test'
+          ...
+        # Subtest: ENT-1904 applicant approver auditor outsider
+        ok 97 - ENT-1904 applicant approver auditor outsider
+          ---
+          duration_ms: 1369.767
+          type: 'test'
+          ...
+        # Subtest: ENT-1905 applicant approver auditor outsider
+        ok 98 - ENT-1905 applicant approver auditor outsider
+          ---
+          duration_ms: 1459.216125
+          type: 'test'
+          ...
+        # Subtest: ENT-2001 applicant approver auditor outsider
+        ok 99 - ENT-2001 applicant approver auditor outsider
+          ---
+          duration_ms: 1341.78375
+          type: 'test'
+          ...
+        # Subtest: ENT-2002 applicant approver auditor outsider
+        ok 100 - ENT-2002 applicant approver auditor outsider
+          ---
+          duration_ms: 1381.069041
+          type: 'test'
+          ...
+        # Subtest: ENT-2003 applicant approver auditor outsider
+        ok 101 - ENT-2003 applicant approver auditor outsider
+          ---
+          duration_ms: 1834.689125
+          type: 'test'
+          ...
+        # Subtest: ENT-2004 applicant approver auditor outsider
+        ok 102 - ENT-2004 applicant approver auditor outsider
+          ---
+          duration_ms: 1064.533625
+          type: 'test'
+          ...
+        # Subtest: ENT-2101 applicant approver auditor outsider
+        ok 103 - ENT-2101 applicant approver auditor outsider
+          ---
+          duration_ms: 1113.818584
+          type: 'test'
+          ...
+        # Subtest: ENT-2102 applicant approver auditor outsider
+        ok 104 - ENT-2102 applicant approver auditor outsider
+          ---
+          duration_ms: 1173.620917
+          type: 'test'
+          ...
+        # Subtest: ENT-2103 applicant approver auditor outsider
+        ok 105 - ENT-2103 applicant approver auditor outsider
+          ---
+          duration_ms: 1455.348042
+          type: 'test'
+          ...
+        # Subtest: ENT-2104 applicant approver auditor outsider
+        ok 106 - ENT-2104 applicant approver auditor outsider
+          ---
+          duration_ms: 1425.365416
+          type: 'test'
+          ...
+        # Subtest: ENT-2201 applicant approver auditor outsider
+        ok 107 - ENT-2201 applicant approver auditor outsider
+          ---
+          duration_ms: 1773.205625
+          type: 'test'
+          ...
+        # Subtest: ENT-2202 applicant approver auditor outsider
+        ok 108 - ENT-2202 applicant approver auditor outsider
+          ---
+          duration_ms: 1576.935791
+          type: 'test'
+          ...
+        # Subtest: ENT-2203 applicant approver auditor outsider
+        ok 109 - ENT-2203 applicant approver auditor outsider
+          ---
+          duration_ms: 1459.549291
+          type: 'test'
+          ...
+        # Subtest: ENT-2204 applicant approver auditor outsider
+        ok 110 - ENT-2204 applicant approver auditor outsider
+          ---
+          duration_ms: 1186.263416
+          type: 'test'
+          ...
+        # Subtest: ENT-2205 applicant approver auditor outsider
+        ok 111 - ENT-2205 applicant approver auditor outsider
+          ---
+          duration_ms: 1432.519334
+          type: 'test'
+          ...
+        # Subtest: ENT-2301 applicant approver auditor outsider
+        ok 112 - ENT-2301 applicant approver auditor outsider
+          ---
+          duration_ms: 1198.975625
+          type: 'test'
+          ...
+        # Subtest: ENT-2302 applicant approver auditor outsider
+        ok 113 - ENT-2302 applicant approver auditor outsider
+          ---
+          duration_ms: 1566.739917
+          type: 'test'
+          ...
+        # Subtest: ENT-2303 applicant approver auditor outsider
+        ok 114 - ENT-2303 applicant approver auditor outsider
+          ---
+          duration_ms: 1529.52425
+          type: 'test'
+          ...
+        # Subtest: ENT-2304 applicant approver auditor outsider
+        ok 115 - ENT-2304 applicant approver auditor outsider
+          ---
+          duration_ms: 1240.681917
+          type: 'test'
+          ...
+        1..115
+    ok 1 - ENT-701 AC-01 every use case is run by its applicant, approvers, an auditor and outsiders
+      ---
+      duration_ms: 164162.530458
+      type: 'test'
+      ...
+    # Subtest: ENT-701 AC-02 concurrent approval, expiry, cancellation, restart, unknown delivery and tenant isolation across all use cases
+        # Subtest: concurrent approvals of one revision commit exactly once
+        ok 1 - concurrent approvals of one revision commit exactly once
+          ---
+          duration_ms: 64623.24175
+          type: 'test'
+          ...
+        # Subtest: expired validity and deadline values block the guarded stages
+        ok 2 - expired validity and deadline values block the guarded stages
+          ---
+          duration_ms: 24515.720083
+          type: 'test'
+          ...
+        # Subtest: cancellation and restart: a cancelled case survives a restart and accepts no further command
+        ok 3 - cancellation and restart: a cancelled case survives a restart and accepts no further command
+          ---
+          duration_ms: 60793.666584
+          type: 'test'
+          ...
+        # Subtest: an unknown delivery outcome is reconciled once and never resent blindly
+        ok 4 - an unknown delivery outcome is reconciled once and never resent blindly
+          ---
+          duration_ms: 88071.392
+          type: 'test'
+          ...
+        # Subtest: another tenant neither lists nor reads any use case
+        ok 5 - another tenant neither lists nor reads any use case
+          ---
+          duration_ms: 41628.700709
+          type: 'test'
+          ...
+        1..5
+    ok 2 - ENT-701 AC-02 concurrent approval, expiry, cancellation, restart, unknown delivery and tenant isolation across all use cases
+      ---
+      duration_ms: 279633.270625
+      type: 'test'
+      ...
+    # Subtest: ENT-701 AC-03 lead-to-cash, procure-to-pay, hire-to-exit, publish-correct-withdraw and incident-recover-report run across departments
+        # Subtest: lead-to-cash end to end
+        ok 1 - lead-to-cash end to end
+          ---
+          duration_ms: 3231.968167
+          type: 'test'
+          ...
+        # Subtest: procure-to-pay end to end
+        ok 2 - procure-to-pay end to end
+          ---
+          duration_ms: 4125.051291
+          type: 'test'
+          ...
+        # Subtest: hire-to-exit end to end
+        ok 3 - hire-to-exit end to end
+          ---
+          duration_ms: 2409.592833
+          type: 'test'
+          ...
+        # Subtest: publish-correct-withdraw end to end
+        ok 4 - publish-correct-withdraw end to end
+          ---
+          duration_ms: 3404.4995
+          type: 'test'
+          ...
+        # Subtest: incident-recover-report end to end
+        ok 5 - incident-recover-report end to end
+          ---
+          duration_ms: 3986.238625
+          type: 'test'
+          ...
+        1..5
+    ok 3 - ENT-701 AC-03 lead-to-cash, procure-to-pay, hire-to-exit, publish-correct-withdraw and incident-recover-report run across departments
+      ---
+      duration_ms: 17157.951625
+      type: 'test'
+      ...
+    # Subtest: positive ENT-701 every use case is stored as completed with its approvals and effects
+    ok 4 - positive ENT-701 every use case is stored as completed with its approvals and effects
+      ---
+      duration_ms: 43298.451792
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-701 the auditor, other departments and denied principals cannot act on any use case
+    ok 5 - negative-authorization ENT-701 the auditor, other departments and denied principals cannot act on any use case
+      ---
+      duration_ms: 45309.386459
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-701 histories and the audit chain are unchanged after a restart
+    ok 6 - persistence ENT-701 histories and the audit chain are unchanged after a restart
+      ---
+      duration_ms: 47068.9225
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-701 aborted approvals and lost deliveries recover without duplicates
+    ok 7 - failure-recovery ENT-701 aborted approvals and lost deliveries recover without duplicates
+      ---
+      duration_ms: 86809.767625
+      type: 'test'
+      ...
+    1..7
+ok 1 - ENT-701 all use cases, roles, abnormal paths and cross-department flows
+  ---
+  duration_ms: 687773.382416
+  type: 'test'
+  ...
+1..1
+# tests 133
+# suites 0
+# pass 133
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 687866.476542

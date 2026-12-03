@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: ENT-2401 driver-based budgets contract
+    # Subtest: ENT-2401 AC-01 budgets are built from volume, price, retention, cost and headcount drivers by business, product and segment, with versions, assumptions and owners
+        # Subtest: positive ENT-2401 a sales budget is computed from its drivers, revised to a second version and confirmed by a second person
+        ok 1 - positive ENT-2401 a sales budget is computed from its drivers, revised to a second version and confirmed by a second person
+          ---
+          duration_ms: 395.05425
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2401 AC-01 budgets are built from volume, price, retention, cost and headcount drivers by business, product and segment, with versions, assumptions and owners
+      ---
+      duration_ms: 734.544833
+      type: 'test'
+      ...
+    # Subtest: ENT-2401 AC-02 department budgets consolidate to the company with intercompany elimination and shared period, currency and allocation rules; double counting and definition mismatch are rejected
+    ok 2 - ENT-2401 AC-02 department budgets consolidate to the company with intercompany elimination and shared period, currency and allocation rules; double counting and definition mismatch are rejected
+      ---
+      duration_ms: 1968.576583
+      type: 'test'
+      ...
+    # Subtest: ENT-2401 AC-03 rejection, conflict, immutability of confirmed budgets and failure recovery are verified against persisted state
+    ok 3 - ENT-2401 AC-03 rejection, conflict, immutability of confirmed budgets and failure recovery are verified against persisted state
+      ---
+      duration_ms: 1108.12925
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2401 other departments and tenants cannot see or consolidate budgets and analysts cannot confirm
+    ok 4 - negative-authorization ENT-2401 other departments and tenants cannot see or consolidate budgets and analysts cannot confirm
+      ---
+      duration_ms: 199.298792
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2401 versions, confirmation and consolidation survive a restart
+    ok 5 - persistence ENT-2401 versions, confirmation and consolidation survive a restart
+      ---
+      duration_ms: 290.150584
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2401 a confirmation interrupted before commit leaves the draft and is applied once on retry
+    ok 6 - failure-recovery ENT-2401 a confirmation interrupted before commit leaves the draft and is applied once on retry
+      ---
+      duration_ms: 218.322458
+      type: 'test'
+      ...
+    1..6
+ok 1 - ENT-2401 driver-based budgets contract
+  ---
+  duration_ms: 10334.2855
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10407.833708

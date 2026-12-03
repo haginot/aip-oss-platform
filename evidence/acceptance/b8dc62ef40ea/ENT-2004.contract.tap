@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-2004 lifecycle contract
+    # Subtest: ENT-2004 AC-01 要件→比較→法務/投資審査→契約→更新/撤退 completes with synthetic data through the API
+        # Subtest: positive ENT-2004 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-2004 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 645.015583
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2004 AC-01 要件→比較→法務/投資審査→契約→更新/撤退 completes with synthetic data through the API
+      ---
+      duration_ms: 645.726875
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-02 counterexample 比較根拠のない拠点選定 (evidenceRequired) is rejected, detected and corrected
+    ok 2 - ENT-2004 AC-02 counterexample 比較根拠のない拠点選定 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 272.9075
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-02 counterexample 承認額超過 (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-2004 AC-02 counterexample 承認額超過 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 668.43825
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-02 counterexample 承認額超過 (immutableAfter) is rejected, detected and corrected
+    ok 4 - ENT-2004 AC-02 counterexample 承認額超過 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 538.276791
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-02 counterexample 承認額超過 (limit) is rejected, detected and corrected
+    ok 5 - ENT-2004 AC-02 counterexample 承認額超過 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 259.750666
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-02 counterexample 更新期限漏れ (deadline) is rejected, detected and corrected
+    ok 6 - ENT-2004 AC-02 counterexample 更新期限漏れ (deadline) is rejected, detected and corrected
+      ---
+      duration_ms: 1188.835209
+      type: 'test'
+      ...
+    # Subtest: ENT-2004 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-2004 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 184.841959
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2004 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-2004 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 471.385917
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2004 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-2004 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 630.345625
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2004 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-2004 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2259.922583
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-2004 lifecycle contract
+  ---
+  duration_ms: 10457.623667
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10540.442958

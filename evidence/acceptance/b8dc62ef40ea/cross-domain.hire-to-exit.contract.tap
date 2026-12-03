@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: hire-to-exit cross-domain contract
+    # Subtest: hire-to-exit positive every department completes its bound case and the chain is traceable end to end
+    ok 1 - hire-to-exit positive every department completes its bound case and the chain is traceable end to end
+      ---
+      duration_ms: 2734.59975
+      type: 'test'
+      ...
+    # Subtest: hire-to-exit negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+    ok 2 - hire-to-exit negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+      ---
+      duration_ms: 1836.244208
+      type: 'test'
+      ...
+    # Subtest: hire-to-exit persistence the journey, bindings and histories survive kernel restarts and replays
+    ok 3 - hire-to-exit persistence the journey, bindings and histories survive kernel restarts and replays
+      ---
+      duration_ms: 1282.2105
+      type: 'test'
+      ...
+    # Subtest: hire-to-exit failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+    ok 4 - hire-to-exit failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+      ---
+      duration_ms: 2573.160791
+      type: 'test'
+      ...
+    1..4
+ok 1 - hire-to-exit cross-domain contract
+  ---
+  duration_ms: 15280.606458
+  type: 'test'
+  ...
+# hire-to-exit: synthetic-people/ENT-403 -> synthetic-it/ENT-1502 -> synthetic-people/ENT-404
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15370.748667

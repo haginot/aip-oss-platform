@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: publish-correct-withdraw cross-domain contract
+    # Subtest: publish-correct-withdraw positive every department completes its bound case and the chain is traceable end to end
+    ok 1 - publish-correct-withdraw positive every department completes its bound case and the chain is traceable end to end
+      ---
+      duration_ms: 2713.711542
+      type: 'test'
+      ...
+    # Subtest: publish-correct-withdraw negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+    ok 2 - publish-correct-withdraw negative-authorization departments, outsiders and tenants cannot cross the handoff boundary
+      ---
+      duration_ms: 1742.223458
+      type: 'test'
+      ...
+    # Subtest: publish-correct-withdraw persistence the journey, bindings and histories survive kernel restarts and replays
+    ok 3 - publish-correct-withdraw persistence the journey, bindings and histories survive kernel restarts and replays
+      ---
+      duration_ms: 1029.941458
+      type: 'test'
+      ...
+    # Subtest: publish-correct-withdraw failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+    ok 4 - publish-correct-withdraw failure-recovery lost acknowledgements, aborted bindings and cancelled journeys leave no duplicate or orphan
+      ---
+      duration_ms: 3172.303166
+      type: 'test'
+      ...
+    1..4
+ok 1 - publish-correct-withdraw cross-domain contract
+  ---
+  duration_ms: 14260.1525
+  type: 'test'
+  ...
+# publish-correct-withdraw: synthetic-pr/ENT-801 -> synthetic-legal/ENT-1601 -> synthetic-marketing/ENT-902
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14344.250292

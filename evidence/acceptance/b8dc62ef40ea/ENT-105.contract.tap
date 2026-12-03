@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: ENT-105 BF-18 deadline crossed after preparation blocks dispatch and preserves ABSENT recovery
+ok 1 - ENT-105 BF-18 deadline crossed after preparation blocks dispatch and preserves ABSENT recovery
+  ---
+  duration_ms: 2753.326292
+  type: 'test'
+  ...
+# {"due":1796569200000,"now":1796569200000,"result":{"id":"20916316-bc1a-44d8-a93d-7b92cc2a5d98","state":"UNKNOWN"},"requests":[],"ledger":[]}
+# Subtest: ENT-105 BF-18 already expired preparation leaves READY and makes no external intent
+ok 2 - ENT-105 BF-18 already expired preparation leaves READY and makes no external intent
+  ---
+  duration_ms: 2509.997667
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-18 valid dispatch before deadline and compensation after deadline
+ok 3 - ENT-105 BF-18 valid dispatch before deadline and compensation after deadline
+  ---
+  duration_ms: 2851.70125
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-18 external success with lost acknowledgement reconciles and compensates after deadline
+ok 4 - ENT-105 BF-18 external success with lost acknowledgement reconciles and compensates after deadline
+  ---
+  duration_ms: 2599.514625
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-06 recovery after applicant and approver revocation never reapplies effect
+ok 5 - ENT-105 BF-06 recovery after applicant and approver revocation never reapplies effect
+  ---
+  duration_ms: 2823.845417
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-06 recovery requires current scoped field authority and intact binding
+ok 6 - ENT-105 BF-06 recovery requires current scoped field authority and intact binding
+  ---
+  duration_ms: 4027.636167
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-06 recovery revocation at I/O and unknown absence stay fail closed
+ok 7 - ENT-105 BF-06 recovery revocation at I/O and unknown absence stay fail closed
+  ---
+  duration_ms: 3387.591792
+  type: 'test'
+  ...
+# Subtest: ENT-105 AC-01 positive persistence SLA business calendar timezone and one notification
+    # Subtest: positive ENT-105 executable contract scenario
+        # Subtest: persistence ENT-105 executable contract scenario
+        ok 1 - persistence ENT-105 executable contract scenario
+          ---
+          duration_ms: 2965.926417
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-105 executable contract scenario
+      ---
+      duration_ms: 2966.124584
+      type: 'test'
+      ...
+    1..1
+ok 8 - ENT-105 AC-01 positive persistence SLA business calendar timezone and one notification
+  ---
+  duration_ms: 2966.828125
+  type: 'test'
+  ...
+# Subtest: ENT-105 AC-02 failure-recovery real process death after external success resume without duplicate effects
+    # Subtest: failure-recovery ENT-105 executable contract scenario
+    ok 1 - failure-recovery ENT-105 executable contract scenario
+      ---
+      duration_ms: 3005.975875
+      type: 'test'
+      ...
+    1..1
+ok 9 - ENT-105 AC-02 failure-recovery real process death after external success resume without duplicate effects
+  ---
+  duration_ms: 3006.154291
+  type: 'test'
+  ...
+# Subtest: ENT-105 AC-03 positive failure-recovery lost acknowledgement UNKNOWN reconciliation compensation
+ok 10 - ENT-105 AC-03 positive failure-recovery lost acknowledgement UNKNOWN reconciliation compensation
+  ---
+  duration_ms: 3205.091416
+  type: 'test'
+  ...
+# Subtest: ENT-105 negative-authorization revocation before send and scope block effects
+    # Subtest: negative-authorization ENT-105 executable contract scenario
+    ok 1 - negative-authorization ENT-105 executable contract scenario
+      ---
+      duration_ms: 3689.81675
+      type: 'test'
+      ...
+    1..1
+ok 11 - ENT-105 negative-authorization revocation before send and scope block effects
+  ---
+  duration_ms: 3690.030083
+  type: 'test'
+  ...
+# Subtest: ENT-105 failure-recovery submission commit acknowledgement journal reconciliation
+ok 12 - ENT-105 failure-recovery submission commit acknowledgement journal reconciliation
+  ---
+  duration_ms: 2897.671167
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-43 completed dispatch HTTP current policy field revocation and restore without duplicate effects
+ok 13 - ENT-105 BF-43 completed dispatch HTTP current policy field revocation and restore without duplicate effects
+  ---
+  duration_ms: 7045.469208
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-43 browser fresh dispatch from open completed case rejects strengthened source policy
+ok 14 - ENT-105 BF-43 browser fresh dispatch from open completed case rejects strengthened source policy
+  ---
+  duration_ms: 4479.752208
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-51 tick replay checks current source and scope without reexecution across restart and restore
+ok 15 - ENT-105 BF-51 tick replay checks current source and scope without reexecution across restart and restore
+  ---
+  duration_ms: 6521.430292
+  type: 'test'
+  ...
+# Subtest: ENT-105 BF-51 authenticated browser tick same-key replay denies newly classified saved result
+ok 16 - ENT-105 BF-51 authenticated browser tick same-key replay denies newly classified saved result
+  ---
+  duration_ms: 3246.080958
+  type: 'test'
+  ...
+1..16
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58097.511958

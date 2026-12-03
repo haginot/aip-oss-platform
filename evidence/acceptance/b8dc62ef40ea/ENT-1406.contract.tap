@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1406 lifecycle contract
+    # Subtest: ENT-1406 AC-01 検出→隔離→原因分析→是正承認→効果確認 completes with synthetic data through the API
+        # Subtest: positive ENT-1406 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1406 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 438.218833
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1406 AC-01 検出→隔離→原因分析→是正承認→効果確認 completes with synthetic data through the API
+      ---
+      duration_ms: 438.85575
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-02 counterexample 不良品の再出荷 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-1406 AC-02 counterexample 不良品の再出荷 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 239.745375
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-02 counterexample 不良品の再出荷 (prohibited) is rejected, detected and corrected
+    ok 3 - ENT-1406 AC-02 counterexample 不良品の再出荷 (prohibited) is rejected, detected and corrected
+      ---
+      duration_ms: 143.254125
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-02 counterexample 自己検査のみで解除 (segregation) is rejected, detected and corrected
+    ok 4 - ENT-1406 AC-02 counterexample 自己検査のみで解除 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 769.525042
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-02 counterexample 自己検査のみで解除 (qualification) is rejected, detected and corrected
+    ok 5 - ENT-1406 AC-02 counterexample 自己検査のみで解除 (qualification) is rejected, detected and corrected
+      ---
+      duration_ms: 699.476666
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-02 counterexample 自己検査のみで解除 (evidenceRequired) is rejected, detected and corrected
+    ok 6 - ENT-1406 AC-02 counterexample 自己検査のみで解除 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 536.920542
+      type: 'test'
+      ...
+    # Subtest: ENT-1406 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1406 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 214.091667
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1406 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1406 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 517.00075
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1406 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1406 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 444.595084
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1406 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1406 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1021.391083
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1406 lifecycle contract
+  ---
+  duration_ms: 9502.865666
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9583.89375

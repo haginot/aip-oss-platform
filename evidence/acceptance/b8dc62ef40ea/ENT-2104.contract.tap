@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-2104 lifecycle contract
+    # Subtest: ENT-2104 AC-01 指標定義→収集→根拠レビュー→承認→開示 completes with synthetic data through the API
+        # Subtest: positive ENT-2104 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-2104 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 1047.905625
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2104 AC-01 指標定義→収集→根拠レビュー→承認→開示 completes with synthetic data through the API
+      ---
+      duration_ms: 1048.576458
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-02 counterexample IR数値との不一致 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-2104 AC-02 counterexample IR数値との不一致 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 156.993917
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-02 counterexample IR数値との不一致 (match) is rejected, detected and corrected
+    ok 3 - ENT-2104 AC-02 counterexample IR数値との不一致 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 154.88725
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-02 counterexample 未保証値の保証済表示 (evidenceRequired) is rejected, detected and corrected
+    ok 4 - ENT-2104 AC-02 counterexample 未保証値の保証済表示 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 353.844333
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-02 counterexample 未保証値の保証済表示 (segregation) is rejected, detected and corrected
+    ok 5 - ENT-2104 AC-02 counterexample 未保証値の保証済表示 (segregation) is rejected, detected and corrected
+      ---
+      duration_ms: 393.154167
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-02 counterexample 未保証値の保証済表示 (approvedVersion) is rejected, detected and corrected
+    ok 6 - ENT-2104 AC-02 counterexample 未保証値の保証済表示 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 557.960625
+      type: 'test'
+      ...
+    # Subtest: ENT-2104 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-2104 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 122.687875
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2104 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-2104 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 391.422875
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2104 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-2104 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 582.890875
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2104 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-2104 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 2293.2145
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-2104 lifecycle contract
+  ---
+  duration_ms: 10360.1805
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10445.128833

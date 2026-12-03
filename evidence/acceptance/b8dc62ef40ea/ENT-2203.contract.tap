@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-2203 lifecycle contract
+    # Subtest: ENT-2203 AC-01 案件→情報隔壁→DD→承認→統合→統制再設定 completes with synthetic data through the API
+        # Subtest: positive ENT-2203 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-2203 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 648.992958
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2203 AC-01 案件→情報隔壁→DD→承認→統合→統制再設定 completes with synthetic data through the API
+      ---
+      duration_ms: 649.712375
+      type: 'test'
+      ...
+    # Subtest: ENT-2203 AC-02 counterexample 未公表情報漏洩 (embargo) is rejected, detected and corrected
+    ok 2 - ENT-2203 AC-02 counterexample 未公表情報漏洩 (embargo) is rejected, detected and corrected
+      ---
+      duration_ms: 624.176541
+      type: 'test'
+      ...
+    # Subtest: ENT-2203 AC-02 counterexample 買収前の権限統合 (notBefore) is rejected, detected and corrected
+    ok 3 - ENT-2203 AC-02 counterexample 買収前の権限統合 (notBefore) is rejected, detected and corrected
+      ---
+      duration_ms: 937.114792
+      type: 'test'
+      ...
+    # Subtest: ENT-2203 AC-02 counterexample 買収前の権限統合 (grantWhileActive) is rejected, detected and corrected
+    ok 4 - ENT-2203 AC-02 counterexample 買収前の権限統合 (grantWhileActive) is rejected, detected and corrected
+      ---
+      duration_ms: 809.77825
+      type: 'test'
+      ...
+    # Subtest: ENT-2203 AC-02 counterexample 承認版と異なる統制再設定 (approvedVersion) is rejected, detected and corrected
+    ok 5 - ENT-2203 AC-02 counterexample 承認版と異なる統制再設定 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 899.709209
+      type: 'test'
+      ...
+    # Subtest: ENT-2203 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-2203 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 175.952584
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2203 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-2203 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 628.011333
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2203 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-2203 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 721.481333
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2203 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-2203 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 3071.906375
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-2203 lifecycle contract
+  ---
+  duration_ms: 12994.940291
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13084.366

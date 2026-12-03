@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1904 lifecycle contract
+    # Subtest: ENT-1904 AC-01 用途申請→リスク評価→評価データ→承認→配備→監視 completes with synthetic data through the API
+        # Subtest: positive ENT-1904 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1904 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 718.879083
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1904 AC-01 用途申請→リスク評価→評価データ→承認→配備→監視 completes with synthetic data through the API
+      ---
+      duration_ms: 719.602
+      type: 'test'
+      ...
+    # Subtest: ENT-1904 AC-02 counterexample 未承認モデルへの機密転送 (audience) is rejected, detected and corrected
+    ok 2 - ENT-1904 AC-02 counterexample 未承認モデルへの機密転送 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 103.458417
+      type: 'test'
+      ...
+    # Subtest: ENT-1904 AC-02 counterexample 未承認モデルへの機密転送 (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-1904 AC-02 counterexample 未承認モデルへの機密転送 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 454.473334
+      type: 'test'
+      ...
+    # Subtest: ENT-1904 AC-02 counterexample 評価の使い回し (match) is rejected, detected and corrected
+    ok 4 - ENT-1904 AC-02 counterexample 評価の使い回し (match) is rejected, detected and corrected
+      ---
+      duration_ms: 97.929666
+      type: 'test'
+      ...
+    # Subtest: ENT-1904 AC-02 counterexample 評価の使い回し (systemSample) is rejected, detected and corrected
+    ok 5 - ENT-1904 AC-02 counterexample 評価の使い回し (systemSample) is rejected, detected and corrected
+      ---
+      duration_ms: 317.568208
+      type: 'test'
+      ...
+    # Subtest: ENT-1904 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1904 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 92.874
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1904 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1904 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 354.538708
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1904 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1904 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 586.915417
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1904 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1904 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1518.910667
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1904 lifecycle contract
+  ---
+  duration_ms: 7381.944959
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7463.020583

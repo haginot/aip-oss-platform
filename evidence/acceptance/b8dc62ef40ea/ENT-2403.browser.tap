@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2403 resource planning browser
+    # Subtest: real-browser-interaction ENT-2403 a plan entered on screen shows shortages, late hiring, capacity, spend and the people involved
+    ok 1 - real-browser-interaction ENT-2403 a plan entered on screen shows shortages, late hiring, capacity, spend and the people involved
+      ---
+      duration_ms: 417.941417
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2403 a month typed in Japanese is rejected and the corrected plan is checked
+    ok 2 - japanese-keyboard-error-recovery ENT-2403 a month typed in Japanese is rejected and the corrected plan is checked
+      ---
+      duration_ms: 520.779875
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2403 the analyst sees aggregates only and HR-less users see nothing
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2403 the analyst sees aggregates only and HR-less users see nothing
+      ---
+      duration_ms: 514.625458
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2403 the checked plan and its history survive a reload
+    ok 4 - persistent-history-after-reload ENT-2403 the checked plan and its history survive a reload
+      ---
+      duration_ms: 293.260208
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2403 resource planning browser
+  ---
+  duration_ms: 7816.757167
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7901.654125

@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2415 cross-domain acceptance browser
+    # Subtest: real-browser-interaction ENT-2415 budget, variance, comparison, approval, reflection and tracking are carried out on screen by the right people
+    ok 1 - real-browser-interaction ENT-2415 budget, variance, comparison, approval, reflection and tracking are carried out on screen by the right people
+      ---
+      duration_ms: 2550.316792
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2415 an owner typed as a Japanese name is rejected and the decision is proposed with the account
+    ok 2 - japanese-keyboard-error-recovery ENT-2415 an owner typed as a Japanese name is rejected and the decision is proposed with the account
+      ---
+      duration_ms: 372.386459
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2415 HR sees neither the chain nor its acceptance status
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2415 HR sees neither the chain nor its acceptance status
+      ---
+      duration_ms: 414.045
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2415 the decision and tracking histories survive a reload
+    ok 4 - persistent-history-after-reload ENT-2415 the decision and tracking histories survive a reload
+      ---
+      duration_ms: 407.474041
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2415 cross-domain acceptance browser
+  ---
+  duration_ms: 15529.47925
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15617.35675

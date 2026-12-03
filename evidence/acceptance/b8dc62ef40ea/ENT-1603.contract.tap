@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-1603 lifecycle contract
+    # Subtest: ENT-1603 AC-01 変更検知→影響評価→改定承認→周知→適用確認 completes with synthetic data through the API
+        # Subtest: positive ENT-1603 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1603 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 393.186958
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1603 AC-01 変更検知→影響評価→改定承認→周知→適用確認 completes with synthetic data through the API
+      ---
+      duration_ms: 393.83625
+      type: 'test'
+      ...
+    # Subtest: ENT-1603 AC-02 counterexample 未施行規則の適用 (notBefore) is rejected, detected and corrected
+    ok 2 - ENT-1603 AC-02 counterexample 未施行規則の適用 (notBefore) is rejected, detected and corrected
+      ---
+      duration_ms: 987.921917
+      type: 'test'
+      ...
+    # Subtest: ENT-1603 AC-02 counterexample 未施行規則の適用 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-1603 AC-02 counterexample 未施行規則の適用 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 396.659083
+      type: 'test'
+      ...
+    # Subtest: ENT-1603 AC-02 counterexample 旧版規程使用 (approvedVersion) is rejected, detected and corrected
+    ok 4 - ENT-1603 AC-02 counterexample 旧版規程使用 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 450.751917
+      type: 'test'
+      ...
+    # Subtest: ENT-1603 AC-02 counterexample 旧版規程使用 (match) is rejected, detected and corrected
+    ok 5 - ENT-1603 AC-02 counterexample 旧版規程使用 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 93.218542
+      type: 'test'
+      ...
+    # Subtest: ENT-1603 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-1603 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 205.861625
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1603 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-1603 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 487.526417
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1603 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-1603 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 613.371542
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1603 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-1603 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1588.348083
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-1603 lifecycle contract
+  ---
+  duration_ms: 9061.527958
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9151.587375

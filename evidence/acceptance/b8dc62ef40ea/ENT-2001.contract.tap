@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-2001 lifecycle contract
+    # Subtest: ENT-2001 AC-01 利用申請→承認→手配→点検→精算 completes with synthetic data through the API
+        # Subtest: positive ENT-2001 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-2001 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 750.857667
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2001 AC-01 利用申請→承認→手配→点検→精算 completes with synthetic data through the API
+      ---
+      duration_ms: 751.575667
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-02 counterexample 機密区域への無承認入室 (approvedVersion) is rejected, detected and corrected
+    ok 2 - ENT-2001 AC-02 counterexample 機密区域への無承認入室 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 435.067292
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-02 counterexample 機密区域への無承認入室 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-2001 AC-02 counterexample 機密区域への無承認入室 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 350.140625
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-02 counterexample 機密区域への無承認入室 (audience) is rejected, detected and corrected
+    ok 4 - ENT-2001 AC-02 counterexample 機密区域への無承認入室 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 96.665041
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-02 counterexample 機密区域への無承認入室 (evidenceRequired) is rejected, detected and corrected
+    ok 5 - ENT-2001 AC-02 counterexample 機密区域への無承認入室 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 334.880584
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-02 counterexample 決裁上限を超える精算 (limit) is rejected, detected and corrected
+    ok 6 - ENT-2001 AC-02 counterexample 決裁上限を超える精算 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 80.073458
+      type: 'test'
+      ...
+    # Subtest: ENT-2001 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-2001 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 165.749083
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2001 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-2001 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 165.173792
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2001 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-2001 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 388.16525
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2001 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-2001 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1249.831209
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-2001 lifecycle contract
+  ---
+  duration_ms: 7314.656708
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7398.846792

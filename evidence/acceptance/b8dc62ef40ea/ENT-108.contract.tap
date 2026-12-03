@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: ENT-108 BF-07 unchanged connection saves preserve crash recovery and compensation
+ok 1 - ENT-108 BF-07 unchanged connection saves preserve crash recovery and compensation
+  ---
+  duration_ms: 3705.0185
+  type: 'test'
+  ...
+# Subtest: ENT-108 BF-07 material connection changes still reject pinned recovery
+    # Subtest: active
+    ok 1 - active
+      ---
+      duration_ms: 4175.258167
+      type: 'test'
+      ...
+    # Subtest: destination
+    ok 2 - destination
+      ---
+      duration_ms: 2898.687291
+      type: 'test'
+      ...
+    # Subtest: secretRef
+    ok 3 - secretRef
+      ---
+      duration_ms: 3093.21925
+      type: 'test'
+      ...
+    # Subtest: scope
+    ok 4 - scope
+      ---
+      duration_ms: 3600.49925
+      type: 'test'
+      ...
+    # Subtest: provider
+    ok 5 - provider
+      ---
+      duration_ms: 2973.993
+      type: 'test'
+      ...
+    1..5
+ok 2 - ENT-108 BF-07 material connection changes still reject pinned recovery
+  ---
+  duration_ms: 16742.516958
+  type: 'test'
+  ...
+# Subtest: ENT-108 HTTP signed webhook authenticates without browser credentials
+ok 3 - ENT-108 HTTP signed webhook authenticates without browser credentials
+  ---
+  duration_ms: 2933.05475
+  type: 'test'
+  ...
+# Subtest: ENT-108 AC-01 destination and credential references are scoped
+    # Subtest: negative-authorization ENT-108 executable contract scenario
+    ok 1 - negative-authorization ENT-108 executable contract scenario
+      ---
+      duration_ms: 3751.689125
+      type: 'test'
+      ...
+    1..1
+ok 4 - ENT-108 AC-01 destination and credential references are scoped
+  ---
+  duration_ms: 3752.069542
+  type: 'test'
+  ...
+# Subtest: ENT-108 AC-02 signed webhook rejects forgery replay mutation and stale ordering
+    # Subtest: positive ENT-108 executable contract scenario
+    ok 1 - positive ENT-108 executable contract scenario
+      ---
+      duration_ms: 2658.885542
+      type: 'test'
+      ...
+    1..1
+ok 5 - ENT-108 AC-02 signed webhook rejects forgery replay mutation and stale ordering
+  ---
+  duration_ms: 2659.085708
+  type: 'test'
+  ...
+# Subtest: ENT-108 AC-03 process crash recovery and connection revocation
+    # Subtest: persistence ENT-108 executable contract scenario
+        # Subtest: failure-recovery ENT-108 executable contract scenario
+        ok 1 - failure-recovery ENT-108 executable contract scenario
+          ---
+          duration_ms: 3579.757834
+          type: 'test'
+          ...
+        1..1
+    ok 1 - persistence ENT-108 executable contract scenario
+      ---
+      duration_ms: 3579.882375
+      type: 'test'
+      ...
+    1..1
+ok 6 - ENT-108 AC-03 process crash recovery and connection revocation
+  ---
+  duration_ms: 3580.02225
+  type: 'test'
+  ...
+# Subtest: ENT-108 BF-60 HTTP route new and replay current policy restart restore no external effect
+ok 7 - ENT-108 BF-60 HTTP route new and replay current policy restart restore no external effect
+  ---
+  duration_ms: 8106.580292
+  type: 'test'
+  ...
+# Subtest: ENT-108 BF-60 browser actual route button denies current classification before route persistence
+ok 8 - ENT-108 BF-60 browser actual route button denies current classification before route persistence
+  ---
+  duration_ms: 4491.05075
+  type: 'test'
+  ...
+1..8
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46064.433625

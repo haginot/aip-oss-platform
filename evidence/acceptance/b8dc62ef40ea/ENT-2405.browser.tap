@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2405 approval and reflection browser
+    # Subtest: real-browser-interaction ENT-2405 a decision is proposed, approved by a second person and reflected into proposals; a repeated click creates nothing new
+    ok 1 - real-browser-interaction ENT-2405 a decision is proposed, approved by a second person and reflected into proposals; a repeated click creates nothing new
+      ---
+      duration_ms: 1006.660416
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2405 a headcount typed in Japanese is rejected and the corrected decision is proposed
+    ok 2 - japanese-keyboard-error-recovery ENT-2405 a headcount typed in Japanese is rejected and the corrected decision is proposed
+      ---
+      duration_ms: 345.855792
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2405 HR cannot see the decision or its proposals
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2405 HR cannot see the decision or its proposals
+      ---
+      duration_ms: 242.626708
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2405 the decision history survives a reload
+    ok 4 - persistent-history-after-reload ENT-2405 the decision history survives a reload
+      ---
+      duration_ms: 289.391959
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2405 approval and reflection browser
+  ---
+  duration_ms: 13203.213375
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13288.372834

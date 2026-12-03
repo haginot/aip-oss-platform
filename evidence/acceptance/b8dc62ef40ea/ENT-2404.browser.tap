@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2404 scenario comparison browser
+    # Subtest: real-browser-interaction ENT-2404 three initiatives are compared on screen with distributions, deterministic scenarios and the causal caveat
+    ok 1 - real-browser-interaction ENT-2404 three initiatives are compared on screen with distributions, deterministic scenarios and the causal caveat
+      ---
+      duration_ms: 351.324542
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2404 a target typed in Japanese numerals is rejected and the numeric target is compared
+    ok 2 - japanese-keyboard-error-recovery ENT-2404 a target typed in Japanese numerals is rejected and the numeric target is compared
+      ---
+      duration_ms: 410.33775
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2404 HR cannot open the comparison and no figures are returned
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2404 HR cannot open the comparison and no figures are returned
+      ---
+      duration_ms: 183.275042
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2404 the comparison and its history survive a reload
+    ok 4 - persistent-history-after-reload ENT-2404 the comparison and its history survive a reload
+      ---
+      duration_ms: 288.881792
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2404 scenario comparison browser
+  ---
+  duration_ms: 10647.275041
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10731.089667

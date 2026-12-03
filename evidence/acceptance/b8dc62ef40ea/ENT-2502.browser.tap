@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: ENT-2502 dynamic use decisions browser
+    # Subtest: real-browser-interaction ENT-2502 internal use is allowed while the public presentation of unpublished items is refused
+    ok 1 - real-browser-interaction ENT-2502 internal use is allowed while the public presentation of unpublished items is refused
+      ---
+      duration_ms: 355.401333
+      type: 'test'
+      ...
+    # Subtest: japanese-keyboard-error-recovery ENT-2502 invalid purpose typed in Japanese is rejected and corrected
+    ok 2 - japanese-keyboard-error-recovery ENT-2502 invalid purpose typed in Japanese is rejected and corrected
+      ---
+      duration_ms: 293.969833
+      type: 'test'
+      ...
+    # Subtest: forbidden-data-absent-in-response-and-dom ENT-2502 non-participants see only published items and other departments nothing
+    ok 3 - forbidden-data-absent-in-response-and-dom ENT-2502 non-participants see only published items and other departments nothing
+      ---
+      duration_ms: 370.028042
+      type: 'test'
+      ...
+    # Subtest: persistent-history-after-reload ENT-2502 the announced state and its history survive reload
+    ok 4 - persistent-history-after-reload ENT-2502 the announced state and its history survive reload
+      ---
+      duration_ms: 289.751417
+      type: 'test'
+      ...
+    1..4
+ok 1 - ENT-2502 dynamic use decisions browser
+  ---
+  duration_ms: 6685.715459
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6769.756875

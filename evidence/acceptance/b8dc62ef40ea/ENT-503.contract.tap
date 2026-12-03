@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-503 lifecycle contract
+    # Subtest: ENT-503 AC-01 許可された資料収集→根拠付きbrief→確認→会議→宿題/期限追跡 completes with synthetic data through the API
+        # Subtest: positive ENT-503 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-503 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 508.8555
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-503 AC-01 許可された資料収集→根拠付きbrief→確認→会議→宿題/期限追跡 completes with synthetic data through the API
+      ---
+      duration_ms: 509.521792
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 秘書が閲覧不可の資料 (audience) is rejected, detected and corrected
+    ok 2 - ENT-503 AC-02 counterexample 秘書が閲覧不可の資料 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 149.188042
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 出典なし要約 (evidenceRequired) is rejected, detected and corrected
+    ok 3 - ENT-503 AC-02 counterexample 出典なし要約 (evidenceRequired) is rejected, detected and corrected
+      ---
+      duration_ms: 250.263083
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 出典なし要約 (subset) is rejected, detected and corrected
+    ok 4 - ENT-503 AC-02 counterexample 出典なし要約 (subset) is rejected, detected and corrected
+      ---
+      duration_ms: 143.493334
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 役員交代 (qualification) is rejected, detected and corrected
+    ok 5 - ENT-503 AC-02 counterexample 役員交代 (qualification) is rejected, detected and corrected
+      ---
+      duration_ms: 415.037708
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 役員交代 (immutableAfter) is rejected, detected and corrected
+    ok 6 - ENT-503 AC-02 counterexample 役員交代 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 311.533875
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-02 counterexample 機密内容の通知漏えい (subset) is rejected, detected and corrected
+    ok 7 - ENT-503 AC-02 counterexample 機密内容の通知漏えい (subset) is rejected, detected and corrected
+      ---
+      duration_ms: 118.770208
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-503 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 191.196875
+      type: 'test'
+      ...
+    # Subtest: ENT-503 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-503 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 4.9145
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-503.json":"eb9031a62e8bd9b352c3957355c7003e55aaa4987069cc645ec602315667888f","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-503.test.mjs":"aaa71d82f101534939f9f64c692a4f5de2675aa67dcd216f4963f003004fcc7c","tests/enterprise/ENT-503.browser.test.mjs":"37dea6d809b103d09489ede5d8b80be028b45da901122d10b7fc8b48873482ed"}
+    # Subtest: negative-authorization ENT-503 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-503 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 550.742875
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-503 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-503 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 548.187583
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-503 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-503 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1958.884125
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-503 lifecycle contract
+  ---
+  duration_ms: 9849.065083
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9932.016125

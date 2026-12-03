@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: ENT-1905 lifecycle contract
+    # Subtest: ENT-1905 AC-01 権限/予算設定→試験→承認→実行→監視→停止 completes with synthetic data through the API
+        # Subtest: positive ENT-1905 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-1905 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 670.674042
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-1905 AC-01 権限/予算設定→試験→承認→実行→監視→停止 completes with synthetic data through the API
+      ---
+      duration_ms: 671.289916
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-02 counterexample ツール権限逸脱 (audience) is rejected, detected and corrected
+    ok 2 - ENT-1905 AC-02 counterexample ツール権限逸脱 (audience) is rejected, detected and corrected
+      ---
+      duration_ms: 126.586041
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-02 counterexample ツール権限逸脱 (approvedVersion) is rejected, detected and corrected
+    ok 3 - ENT-1905 AC-02 counterexample ツール権限逸脱 (approvedVersion) is rejected, detected and corrected
+      ---
+      duration_ms: 441.600709
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-02 counterexample 予算上限超過 (limit) is rejected, detected and corrected
+    ok 4 - ENT-1905 AC-02 counterexample 予算上限超過 (limit) is rejected, detected and corrected
+      ---
+      duration_ms: 123.579917
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-02 counterexample 停止後の予約処理実行 (grantWhileActive) is rejected, detected and corrected
+    ok 5 - ENT-1905 AC-02 counterexample 停止後の予約処理実行 (grantWhileActive) is rejected, detected and corrected
+      ---
+      duration_ms: 516.125416
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-02 counterexample 停止後の予約処理実行 (terminal) is rejected, detected and corrected
+    ok 6 - ENT-1905 AC-02 counterexample 停止後の予約処理実行 (terminal) is rejected, detected and corrected
+      ---
+      duration_ms: 731.432834
+      type: 'test'
+      ...
+    # Subtest: ENT-1905 AC-03 governance definitions and current evidence are recorded
+    ok 7 - ENT-1905 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 96.802584
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-1905 other department, tenant, classification and role boundaries
+    ok 8 - negative-authorization ENT-1905 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 274.975041
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-1905 committed lifecycle survives a Kernel restart and continues
+    ok 9 - persistence ENT-1905 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 611.237167
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-1905 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 10 - failure-recovery ENT-1905 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 1593.976375
+      type: 'test'
+      ...
+    1..10
+ok 1 - ENT-1905 lifecycle contract
+  ---
+  duration_ms: 8151.518667
+  type: 'test'
+  ...
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8240.917291

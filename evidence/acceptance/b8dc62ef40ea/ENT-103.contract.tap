@@ -1,0 +1,147 @@
+TAP version 13
+# Subtest: ENT-103 AC-01 positive negative-authorization real OIDC signature issuer audience expiry nonce CSRF session revocation
+    # Subtest: positive ENT-103 executable contract scenario
+    ok 1 - positive ENT-103 executable contract scenario
+      ---
+      duration_ms: 2657.649625
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-103 AC-01 positive negative-authorization real OIDC signature issuer audience expiry nonce CSRF session revocation
+  ---
+  duration_ms: 2658.086375
+  type: 'test'
+  ...
+# Subtest: ENT-103 AC-02 positive negative-authorization tenant department case field search aggregate attachment export
+    # Subtest: negative-authorization ENT-103 executable contract scenario
+    ok 1 - negative-authorization ENT-103 executable contract scenario
+      ---
+      duration_ms: 2817.202333
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-103 AC-02 positive negative-authorization tenant department case field search aggregate attachment export
+  ---
+  duration_ms: 2817.377917
+  type: 'test'
+  ...
+# Subtest: ENT-103 AC-03 persistence failure-recovery immediate role change termination and delegation revoke
+    # Subtest: persistence ENT-103 executable contract scenario
+        # Subtest: failure-recovery ENT-103 executable contract scenario
+        ok 1 - failure-recovery ENT-103 executable contract scenario
+          ---
+          duration_ms: 2733.761583
+          type: 'test'
+          ...
+        1..1
+    ok 1 - persistence ENT-103 executable contract scenario
+      ---
+      duration_ms: 2733.962125
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-103 AC-03 persistence failure-recovery immediate role change termination and delegation revoke
+  ---
+  duration_ms: 2734.113667
+  type: 'test'
+  ...
+# Subtest: ENT-103 browser positive negative-authorization OIDC form approval UNKNOWN reconciliation field and department isolation
+ok 4 - ENT-103 browser positive negative-authorization OIDC form approval UNKNOWN reconciliation field and department isolation
+  ---
+  duration_ms: 4930.681416
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-40 history HTTP current classification purpose revocation restart and PostgreSQL restore
+ok 5 - ENT-103 BF-40 history HTTP current classification purpose revocation restart and PostgreSQL restore
+  ---
+  duration_ms: 5660.109125
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-40 browser fresh history request after classification purpose restriction and grant revocation
+ok 6 - ENT-103 BF-40 browser fresh history request after classification purpose restriction and grant revocation
+  ---
+  duration_ms: 4852.130167
+  type: 'test'
+  ...
+# Subtest: ENT-103 negative-authorization publication cannot downgrade existing field search export protection
+ok 7 - ENT-103 negative-authorization publication cannot downgrade existing field search export protection
+  ---
+  duration_ms: 2444.859417
+  type: 'test'
+  ...
+# Subtest: ENT-103 negative-authorization replay after approval still checks current object scope
+ok 8 - ENT-103 negative-authorization replay after approval still checks current object scope
+  ---
+  duration_ms: 3038.692583
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-15 classified attachment HTTP reads enforce classification and explicit purpose
+ok 9 - ENT-103 BF-15 classified attachment HTTP reads enforce classification and explicit purpose
+  ---
+  duration_ms: 4178.303041
+  type: 'test'
+  ...
+# {"deniedGet":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"withoutClassification":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"missingPurposeGet":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"missingPurposeAttachment":{"status":403,"body":{"error":{"code":"PERMISSION_DENIED"}}},"successAudit":[]}
+# Subtest: ENT-103 BF-15 attachment known hash cannot bypass strengthened policy restart or PostgreSQL restore
+ok 10 - ENT-103 BF-15 attachment known hash cannot bypass strengthened policy restart or PostgreSQL restore
+  ---
+  duration_ms: 3552.497209
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-41 replay HTTP current policy preserves immutable Action digest result and idempotency across restore
+ok 11 - ENT-103 BF-41 replay HTTP current policy preserves immutable Action digest result and idempotency across restore
+  ---
+  duration_ms: 7292.287208
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-41 browser original create request replay denies current classification revocation and purpose
+ok 12 - ENT-103 BF-41 browser original create request replay denies current classification revocation and purpose
+  ---
+  duration_ms: 4448.162791
+  type: 'test'
+  ...
+# Subtest: BF-42-new-edit-attach-vote-cancel-current-purpose-after-fix ENT-103 BF-42 fresh commands HTTP enforce current purpose before mutation with recovery and replay consistency
+ok 13 - BF-42-new-edit-attach-vote-cancel-current-purpose-after-fix ENT-103 BF-42 fresh commands HTTP enforce current purpose before mutation with recovery and replay consistency
+  ---
+  duration_ms: 7335.72875
+  type: 'test'
+  ...
+# Subtest: BF-42-original-purpose-replay-and-authorized-edit-retained ENT-103 BF-42 browser explicit fresh edit API denies forbidden purpose and permits disclosed edit
+ok 14 - BF-42-original-purpose-replay-and-authorized-edit-retained ENT-103 BF-42 browser explicit fresh edit API denies forbidden purpose and permits disclosed edit
+  ---
+  duration_ms: 4780.35475
+  type: 'test'
+  ...
+# Subtest: BF-42-new-edit-current-purpose-denied-before-fix isolated negative control
+ok 15 - BF-42-new-edit-current-purpose-denied-before-fix isolated negative control
+  ---
+  duration_ms: 10650.631833
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-52 attachment replay HTTP current RESTRICTED scope purpose revoke restart restore and immutable result
+ok 16 - ENT-103 BF-52 attachment replay HTTP current RESTRICTED scope purpose revoke restart restore and immutable result
+  ---
+  duration_ms: 6523.815583
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-52 browser fresh attachment replay denies revoked RESTRICTED and permits restored authority
+ok 17 - ENT-103 BF-52 browser fresh attachment replay denies revoked RESTRICTED and permits restored authority
+  ---
+  duration_ms: 3392.613459
+  type: 'test'
+  ...
+# Subtest: ENT-103 BF-53 authorized query limit HTTP and actual reload UI ignore hidden rows and retain resource boundary
+ok 18 - ENT-103 BF-53 authorized query limit HTTP and actual reload UI ignore hidden rows and retain resource boundary
+  ---
+  duration_ms: 76925.677583
+  type: 'test'
+  ...
+1..18
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158306.701542

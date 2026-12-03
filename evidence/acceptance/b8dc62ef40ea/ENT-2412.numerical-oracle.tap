@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: ENT-2412 numerical oracle
+    # Subtest: analytic-known-distribution-and-correlation ENT-2412 six marginals, a Gaussian copula, a target probability, a shock and the variance decomposition match their analytic values
+    ok 1 - analytic-known-distribution-and-correlation ENT-2412 six marginals, a Gaussian copula, a target probability, a shock and the variance decomposition match their analytic values
+      ---
+      duration_ms: 2815.776458
+      type: 'test'
+      ...
+    # Subtest: predeclared-error-and-convergence-bounds ENT-2412 the standard error halves when trials quadruple, errors stay within declared bounds and the tolerance is fixed before the run
+    ok 2 - predeclared-error-and-convergence-bounds ENT-2412 the standard error halves when trials quadruple, errors stay within declared bounds and the tolerance is fixed before the run
+      ---
+      duration_ms: 2612.380708
+      type: 'test'
+      ...
+    # Subtest: invalid-distribution-and-truncated-job-not-success ENT-2412 invalid distributions and matrices are rejected; failed, truncated and cancelled jobs carry no result
+    ok 3 - invalid-distribution-and-truncated-job-not-success ENT-2412 invalid distributions and matrices are rejected; failed, truncated and cancelled jobs carry no result
+      ---
+      duration_ms: 2306.367208
+      type: 'test'
+      ...
+    1..3
+ok 1 - ENT-2412 numerical oracle
+  ---
+  duration_ms: 11227.114666
+  type: 'test'
+  ...
+1..1
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11302.505584

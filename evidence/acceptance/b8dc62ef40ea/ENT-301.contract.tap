@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: ENT-301 lifecycle contract
+    # Subtest: ENT-301 AC-01 部門予算→版付き集約→差分/根拠→経営承認→確定 completes with synthetic data through the API
+        # Subtest: positive ENT-301 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-301 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 519.7915
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-301 AC-01 部門予算→版付き集約→差分/根拠→経営承認→確定 completes with synthetic data through the API
+      ---
+      duration_ms: 520.513042
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 集計前の閲覧認可 (embargo) is rejected, detected and corrected
+    ok 2 - ENT-301 AC-02 counterexample 集計前の閲覧認可 (embargo) is rejected, detected and corrected
+      ---
+      duration_ms: 267.678416
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 二重計上 (unique) is rejected, detected and corrected
+    ok 3 - ENT-301 AC-02 counterexample 二重計上 (unique) is rejected, detected and corrected
+      ---
+      duration_ms: 749.028875
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 二重計上 (sum) is rejected, detected and corrected
+    ok 4 - ENT-301 AC-02 counterexample 二重計上 (sum) is rejected, detected and corrected
+      ---
+      duration_ms: 113.150958
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 期間/通貨混在 (match) is rejected, detected and corrected
+    ok 5 - ENT-301 AC-02 counterexample 期間/通貨混在 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 157.848833
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 期間/通貨混在 (match) is rejected, detected and corrected
+    ok 6 - ENT-301 AC-02 counterexample 期間/通貨混在 (match) is rejected, detected and corrected
+      ---
+      duration_ms: 133.933333
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-02 counterexample 古い見込 (validity) is rejected, detected and corrected
+    ok 7 - ENT-301 AC-02 counterexample 古い見込 (validity) is rejected, detected and corrected
+      ---
+      duration_ms: 863.299917
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-03 governance definitions and current evidence are recorded
+    ok 8 - ENT-301 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 177.014333
+      type: 'test'
+      ...
+    # Subtest: ENT-301 AC-04 test results are bound to the current input hashes
+    ok 9 - ENT-301 AC-04 test results are bound to the current input hashes
+      ---
+      duration_ms: 2.944375
+      type: 'test'
+      ...
+    # input-sha256 {"config/enterprise/lifecycles/ENT-301.json":"28baf5f1ab3a6e68d1c1d9839bfa8d7c2b1e05e574122a793330a25d982613da","src/enterprise/lifecycle.mjs":"8932ffda2b576b1fd53d1fad9115e6a363f7a7b7097c75e1a80d633e0b6a5886","src/enterprise/lifecycle-worker.mjs":"266b1d887846ac496c61442c5a4303cd0fd0b53fa994954e0dafa800088438c3","src/enterprise/lifecycle-ui.mjs":"fb2e9fa1f8e1175aa18c1a798ea513a89fec7bc8a400fa674c4dd95cfbdfe035","tests/enterprise/lifecycle-harness.mjs":"6d676ddaa6e3404bd9b0b9d6dc6c9991cb8fda525bbc5d339692fe1e43613497","tests/enterprise/lifecycle-browser-harness.mjs":"7d5654bf503022448535fa0ae1a15993ec965132ecacb844974abe45bf42c3f2","tests/enterprise/ENT-301.test.mjs":"151c56bde2b8dfb96e30ccd97f535bef0d8252a739f70d023222b2976df25666","tests/enterprise/ENT-301.browser.test.mjs":"3d7b8dc1cedba4d66e4c935e26ccef277f4a05c5aedc6d9e41450f7c29b9b0cf"}
+    # Subtest: negative-authorization ENT-301 other department, tenant, classification and role boundaries
+    ok 10 - negative-authorization ENT-301 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 563.529959
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-301 committed lifecycle survives a Kernel restart and continues
+    ok 11 - persistence ENT-301 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 611.463208
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-301 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 12 - failure-recovery ENT-301 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 591.068833
+      type: 'test'
+      ...
+    1..12
+ok 1 - ENT-301 lifecycle contract
+  ---
+  duration_ms: 9315.207334
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9395.423083

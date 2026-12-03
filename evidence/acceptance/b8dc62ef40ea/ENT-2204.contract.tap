@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: ENT-2204 lifecycle contract
+    # Subtest: ENT-2204 AC-01 法人/法域登録→権限委譲→報告→取引照合→監査 completes with synthetic data through the API
+        # Subtest: positive ENT-2204 full lifecycle with persisted history and reference effects
+        ok 1 - positive ENT-2204 full lifecycle with persisted history and reference effects
+          ---
+          duration_ms: 609.424083
+          type: 'test'
+          ...
+        1..1
+    ok 1 - ENT-2204 AC-01 法人/法域登録→権限委譲→報告→取引照合→監査 completes with synthetic data through the API
+      ---
+      duration_ms: 610.039375
+      type: 'test'
+      ...
+    # Subtest: ENT-2204 AC-02 counterexample 本社権限による子会社境界無視 (immutableAfter) is rejected, detected and corrected
+    ok 2 - ENT-2204 AC-02 counterexample 本社権限による子会社境界無視 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 329.447292
+      type: 'test'
+      ...
+    # Subtest: ENT-2204 AC-02 counterexample 越境移転違反 (immutableAfter) is rejected, detected and corrected
+    ok 3 - ENT-2204 AC-02 counterexample 越境移転違反 (immutableAfter) is rejected, detected and corrected
+      ---
+      duration_ms: 339.799042
+      type: 'test'
+      ...
+    # Subtest: ENT-2204 AC-02 counterexample 越境移転違反 (jurisdiction) is rejected, detected and corrected
+    ok 4 - ENT-2204 AC-02 counterexample 越境移転違反 (jurisdiction) is rejected, detected and corrected
+      ---
+      duration_ms: 209.186625
+      type: 'test'
+      ...
+    # Subtest: ENT-2204 AC-02 counterexample 本社権限による子会社境界無視 (boundary) is rejected, detected and corrected
+    ok 5 - ENT-2204 AC-02 counterexample 本社権限による子会社境界無視 (boundary) is rejected, detected and corrected
+      ---
+      duration_ms: 129.587292
+      type: 'test'
+      ...
+    # Subtest: ENT-2204 AC-03 governance definitions and current evidence are recorded
+    ok 6 - ENT-2204 AC-03 governance definitions and current evidence are recorded
+      ---
+      duration_ms: 343.897375
+      type: 'test'
+      ...
+    # Subtest: negative-authorization ENT-2204 other department, tenant, classification and role boundaries
+    ok 7 - negative-authorization ENT-2204 other department, tenant, classification and role boundaries
+      ---
+      duration_ms: 926.22775
+      type: 'test'
+      ...
+    # Subtest: persistence ENT-2204 committed lifecycle survives a Kernel restart and continues
+    ok 8 - persistence ENT-2204 committed lifecycle survives a Kernel restart and continues
+      ---
+      duration_ms: 923.635042
+      type: 'test'
+      ...
+    # Subtest: failure-recovery ENT-2204 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+    ok 9 - failure-recovery ENT-2204 aborted commands, lost acknowledgements and absent deliveries recover without duplicates
+      ---
+      duration_ms: 524.093375
+      type: 'test'
+      ...
+    1..9
+ok 1 - ENT-2204 lifecycle contract
+  ---
+  duration_ms: 8554.418125
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8636.74525

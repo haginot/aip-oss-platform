@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+    # Subtest: positive ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+        # Subtest: persistence ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+        ok 1 - persistence ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+          ---
+          duration_ms: 9259.576209
+          type: 'test'
+          ...
+        1..1
+    ok 1 - positive ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+      ---
+      duration_ms: 9259.896583
+      type: 'test'
+      ...
+    1..1
+ok 1 - ENT-113 AC-01 positive persistence document lineage search aggregate AI export notification
+  ---
+  duration_ms: 9260.084333
+  type: 'test'
+  ...
+# Subtest: ENT-113 AC-02 negative-authorization no downgrade hidden count or purpose expansion
+    # Subtest: negative-authorization ENT-113 AC-02 negative-authorization no downgrade hidden count or purpose expansion
+    ok 1 - negative-authorization ENT-113 AC-02 negative-authorization no downgrade hidden count or purpose expansion
+      ---
+      duration_ms: 4098.020542
+      type: 'test'
+      ...
+    1..1
+ok 2 - ENT-113 AC-02 negative-authorization no downgrade hidden count or purpose expansion
+  ---
+  duration_ms: 4098.29325
+  type: 'test'
+  ...
+# Subtest: ENT-113 AC-03 failure-recovery missing lineage and audit rollback
+    # Subtest: failure-recovery ENT-113 AC-03 failure-recovery missing lineage and audit rollback
+    ok 1 - failure-recovery ENT-113 AC-03 failure-recovery missing lineage and audit rollback
+      ---
+      duration_ms: 5138.690042
+      type: 'test'
+      ...
+    1..1
+ok 3 - ENT-113 AC-03 failure-recovery missing lineage and audit rollback
+  ---
+  duration_ms: 5138.99525
+  type: 'test'
+  ...
+# Subtest: ENT-113 PUBLIC INTERNAL CONFIDENTIAL STRICT classification lattice with scoped public API
+ok 4 - ENT-113 PUBLIC INTERNAL CONFIDENTIAL STRICT classification lattice with scoped public API
+  ---
+  duration_ms: 5700.064583
+  type: 'test'
+  ...
+# Subtest: ENT-113 tagged roots block legacy read search AI and dispatch bypasses
+ok 5 - ENT-113 tagged roots block legacy read search AI and dispatch bypasses
+  ---
+  duration_ms: 5303.341625
+  type: 'test'
+  ...
+# Subtest: BF-13 committed classification lost by real PostgreSQL restore fences legacy surfaces
+ok 6 - BF-13 committed classification lost by real PostgreSQL restore fences legacy surfaces
+  ---
+  duration_ms: 5241.365333
+  type: 'test'
+  ...
+# Subtest: BF-13 document policy strengthening rollback and real restore preserve purpose restrictions
+ok 7 - BF-13 document policy strengthening rollback and real restore preserve purpose restrictions
+  ---
+  duration_ms: 6905.910875
+  type: 'test'
+  ...
+# Subtest: BF-13 commit response loss then old DB restore cannot abort classification intent
+ok 8 - BF-13 commit response loss then old DB restore cannot abort classification intent
+  ---
+  duration_ms: 6026.638167
+  type: 'test'
+  ...
+# Subtest: BF-13 pre-upgrade journal cannot certify missing legacy classification as unclassified
+ok 9 - BF-13 pre-upgrade journal cannot certify missing legacy classification as unclassified
+  ---
+  duration_ms: 6906.5785
+  type: 'test'
+  ...
+# Subtest: BF-36 AI derivation binds authorized purpose to real model HTTP and preserves lineage recovery
+ok 10 - BF-36 AI derivation binds authorized purpose to real model HTTP and preserves lineage recovery
+  ---
+  duration_ms: 7889.588958
+  type: 'test'
+  ...
+1..10
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62551.069958
