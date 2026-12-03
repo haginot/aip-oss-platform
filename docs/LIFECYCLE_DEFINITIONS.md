@@ -144,3 +144,36 @@ retention period, jurisdiction, external effect, and the cancellation and
 recovery conditions. The screen shows them, and `lifecycleDefinitions` returns
 them. Each command is recorded in the Action table, the hash-chained audit log
 and the recovery journal.
+
+## Cross-department flows (ENT-701)
+
+A department can start a case from the handoff it accepted on a journey
+(`journeyCreate` → `handoffOffer` → `handoffAccept` on `/controls`). The receiving
+desk passes `handoff: {journey, eventId}` to `lifecycleCreate` (on `/lifecycle`, the
+"部門間の引継ぎから起案" fields). The engine binds the case only when, in the same
+transaction:
+
+- the event is the journey's latest accepted step and the journey is not cancelled;
+- the accepted step's department is the department of the new case (otherwise `NOT_FOUND`);
+- the offered reference is a `COMPLETED` case of the offering department (otherwise `INVALID_STATE`);
+- no other case is bound to the same event (`CONFLICT`, also enforced by a unique index).
+
+The binding (`journey`, `flow`, `eventId`, `sequence`, `upstream`, `upstreamDigest`) is
+stored in the case, shown by `lifecycleRead` and recorded as `HANDOFF_BOUND` in its
+history. The receiving department never gains read access to the upstream case; it
+only receives its identifier through the offer.
+
+The five synthetic flows are declared in `config/enterprise/flows/*.json` (steps with
+definition, department and label). `tests/enterprise/cross-domain/flow-harness.mjs`
+adds one desk principal per department (own department only, start roles of its
+steps) and runs each flow through the API; `flow-browser.mjs` operates the handoff on
+the real screens.
+
+## Audit view (ENT-701)
+
+`lifecycleAudit {id}` requires the `audit` operation and the case's scope. It verifies
+the whole hash-chained audit log (`INCONSISTENT_STATE` on any break) and returns the
+case's status, approvals (with whether each still matches the current version), stage
+completions (actor, time, number of evidence items), effects, handoff, history and the
+committed commands for the case from the audit log. It returns a digest of the content,
+never the title, content or attributes.

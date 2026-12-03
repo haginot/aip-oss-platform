@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "lead-to-cash",
+  "journeyFlow": "lead-to-cash",
+  "title": "見積から受注・入金消込まで",
+  "journeyClassification": "CONFIDENTIAL",
+  "note": "Synthetic cross-department flow. Each step is a lifecycle case started from the handoff the receiving department accepted; no real company, person or external system is involved.",
+  "steps": [
+    {
+      "definition": "ENT-1002",
+      "department": "synthetic-sales",
+      "label": "営業: 見積・値引き"
+    },
+    {
+      "definition": "ENT-1004",
+      "department": "synthetic-order-management",
+      "label": "受注管理: 受注・契約引継ぎ"
+    },
+    {
+      "definition": "ENT-1202",
+      "department": "synthetic-finance",
+      "label": "経理: 売掛・入金消込"
+    }
+  ]
+}

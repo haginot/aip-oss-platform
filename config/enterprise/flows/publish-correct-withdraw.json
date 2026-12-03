@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "publish-correct-withdraw",
+  "journeyFlow": "publish-correct-withdraw",
+  "title": "公表・訂正から関連広告の撤回まで",
+  "journeyClassification": "CONFIDENTIAL",
+  "note": "Synthetic cross-department flow. Each step is a lifecycle case started from the handoff the receiving department accepted; no real company, person or external system is involved.",
+  "steps": [
+    {
+      "definition": "ENT-801",
+      "department": "synthetic-pr",
+      "label": "広報: プレスリリースの公表と訂正"
+    },
+    {
+      "definition": "ENT-1601",
+      "department": "synthetic-legal",
+      "label": "法務: 訂正内容と撤回要否の審査"
+    },
+    {
+      "definition": "ENT-902",
+      "department": "synthetic-marketing",
+      "label": "マーケティング: 関連広告の出稿停止"
+    }
+  ]
+}

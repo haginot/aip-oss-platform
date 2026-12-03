@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "procure-to-pay",
+  "journeyFlow": "procure-to-pay",
+  "title": "取引先登録から入庫・支払まで",
+  "journeyClassification": "CONFIDENTIAL",
+  "note": "Synthetic cross-department flow. Each step is a lifecycle case started from the handoff the receiving department accepted; no real company, person or external system is involved.",
+  "steps": [
+    {
+      "definition": "ENT-1401",
+      "department": "synthetic-procurement",
+      "label": "購買: 取引先登録・審査"
+    },
+    {
+      "definition": "ENT-1404",
+      "department": "synthetic-warehouse",
+      "label": "倉庫: 入庫・在庫"
+    },
+    {
+      "definition": "ENT-1203",
+      "department": "synthetic-finance",
+      "label": "経理: 買掛・支払実行"
+    }
+  ]
+}

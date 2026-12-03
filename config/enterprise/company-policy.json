@@ -1,0 +1,1984 @@
+{
+ "schemaVersion": 1,
+ "company": "synthetic-co",
+ "statement": "保存期間・労務・開示・税務・会計・個人情報・契約に関する値は合成データ用のテンプレートであり、法的保証ではない。導入する会社ごとに確認担当者が法域・業種に照らして確認し、確認日・根拠を記録するまで本番利用の準備完了とはみなさない。",
+ "legalGuarantee": false,
+ "policies": [
+  {
+   "definition": "ent-1001-account-opportunity",
+   "issueId": "ENT-1001",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1002-quotation-discount",
+   "issueId": "ENT-1002",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1003-proposal-bidding",
+   "issueId": "ENT-1003",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1004-order-contract-handover",
+   "issueId": "ENT-1004",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1005-sales-partner",
+   "issueId": "ENT-1005",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1006-new-business-alliance",
+   "issueId": "ENT-1006",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1007-forecast-compensation",
+   "issueId": "ENT-1007",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1101-customer-support",
+   "issueId": "ENT-1101",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1102-customer-onboarding",
+   "issueId": "ENT-1102",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1103-incident-customer-sla",
+   "issueId": "ENT-1103",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1104-renewal-cancellation-refund",
+   "issueId": "ENT-1104",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1105-complaint-escalation",
+   "issueId": "ENT-1105",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1106-customer-feedback",
+   "issueId": "ENT-1106",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1201-financial-close",
+   "issueId": "ENT-1201",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1202-receivables-cash-application",
+   "issueId": "ENT-1202",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1203-payables-payment-execution",
+   "issueId": "ENT-1203",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1204-treasury-transaction",
+   "issueId": "ENT-1204",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1205-tax-filing-preparation",
+   "issueId": "ENT-1205",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "tax",
+     "confirmer": "税務責任者（税理士確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1206-intercompany-consolidation",
+   "issueId": "ENT-1206",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "tax",
+     "confirmer": "税務責任者（税理士確認）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1207-fixed-asset-inventory-valuation",
+   "issueId": "ENT-1207",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1208-audit-evidence-provision",
+   "issueId": "ENT-1208",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1301-product-roadmap",
+   "issueId": "ENT-1301",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1302-research-experiment",
+   "issueId": "ENT-1302",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1303-engineering-change",
+   "issueId": "ENT-1303",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1304-code-review",
+   "issueId": "ENT-1304",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1305-software-release",
+   "issueId": "ENT-1305",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1306-vulnerability-remediation",
+   "issueId": "ENT-1306",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1307-invention-management",
+   "issueId": "ENT-1307",
+   "jurisdictionTemplate": [
+    "JP",
+    "US"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P25Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1401-vendor-onboarding",
+   "issueId": "ENT-1401",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1402-demand-supply-planning",
+   "issueId": "ENT-1402",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1403-production-order",
+   "issueId": "ENT-1403",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1404-inventory-stocktake",
+   "issueId": "ENT-1404",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1405-shipping-trade",
+   "issueId": "ENT-1405",
+   "jurisdictionTemplate": [
+    "JP",
+    "SG"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1406-nonconformance-capa",
+   "issueId": "ENT-1406",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1407-product-recall",
+   "issueId": "ENT-1407",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1408-equipment-maintenance",
+   "issueId": "ENT-1408",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1501-it-service-request",
+   "issueId": "ENT-1501",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1502-account-access-lifecycle",
+   "issueId": "ENT-1502",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1503-endpoint-management",
+   "issueId": "ENT-1503",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1504-it-change-incident",
+   "issueId": "ENT-1504",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1505-saas-cloud-usage",
+   "issueId": "ENT-1505",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1506-backup-restore-drill",
+   "issueId": "ENT-1506",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1601-legal-consultation",
+   "issueId": "ENT-1601",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1602-contract-obligation-dispute",
+   "issueId": "ENT-1602",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1603-regulation-change",
+   "issueId": "ENT-1603",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1604-whistleblowing-investigation",
+   "issueId": "ENT-1604",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1605-anti-bribery-coi-declaration",
+   "issueId": "ENT-1605",
+   "jurisdictionTemplate": [
+    "JP",
+    "US",
+    "GB"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1606-corporate-governance-filing",
+   "issueId": "ENT-1606",
+   "jurisdictionTemplate": [
+    "JP",
+    "SG",
+    "US"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1701-enterprise-risk-management",
+   "issueId": "ENT-1701",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1702-internal-audit",
+   "issueId": "ENT-1702",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1703-internal-control-testing",
+   "issueId": "ENT-1703",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1704-business-continuity",
+   "issueId": "ENT-1704",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1705-insurance-incident-claim",
+   "issueId": "ENT-1705",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1801-security-incident-response",
+   "issueId": "ENT-1801",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1802-information-asset-classification",
+   "issueId": "ENT-1802",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1803-privacy-rights-request",
+   "issueId": "ENT-1803",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1804-third-party-risk",
+   "issueId": "ENT-1804",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1805-access-secret-review",
+   "issueId": "ENT-1805",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1901-data-use-request",
+   "issueId": "ENT-1901",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1902-master-data-change",
+   "issueId": "ENT-1902",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1903-metrics-bi-report",
+   "issueId": "ENT-1903",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1904-ai-model-evaluation",
+   "issueId": "ENT-1904",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-1905-ai-agent-operations",
+   "issueId": "ENT-1905",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2001-facility-operations",
+   "issueId": "ENT-2001",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2002-visitor-access",
+   "issueId": "ENT-2002",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2003-occupational-health",
+   "issueId": "ENT-2003",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2004-real-estate-sites",
+   "issueId": "ENT-2004",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-203-expense-travel-reimbursement",
+   "issueId": "ENT-203",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "tax",
+     "confirmer": "税務責任者（税理士確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-204-contract-review-renewal",
+   "issueId": "ENT-204",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-205-fixed-asset-loan-inventory",
+   "issueId": "ENT-205",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-206-internal-request-policy-revision",
+   "issueId": "ENT-206",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2101-emissions-accounting",
+   "issueId": "ENT-2101",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2102-human-rights-supply-chain",
+   "issueId": "ENT-2102",
+   "jurisdictionTemplate": [
+    "JP",
+    "VN"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2103-donations",
+   "issueId": "ENT-2103",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2104-non-financial-assurance",
+   "issueId": "ENT-2104",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2201-strategy-execution",
+   "issueId": "ENT-2201",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2202-project-staffing",
+   "issueId": "ENT-2202",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2203-merger-integration",
+   "issueId": "ENT-2203",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2204-subsidiary-governance",
+   "issueId": "ENT-2204",
+   "jurisdictionTemplate": [
+    "JP",
+    "SG",
+    "DE"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2205-divestiture-service-exit",
+   "issueId": "ENT-2205",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2301-store-service-operations",
+   "issueId": "ENT-2301",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2302-professional-engagement",
+   "issueId": "ENT-2302",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "contract",
+     "confirmer": "法務責任者（契約・取引法の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2303-regulated-package-acceptance",
+   "issueId": "ENT-2303",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-2304-business-inventory-review",
+   "issueId": "ENT-2304",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-301-budget-forecast-variance",
+   "issueId": "ENT-301",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "accounting",
+     "confirmer": "経理責任者（会計監査人確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-302-board-materials-decisions",
+   "issueId": "ENT-302",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-303-kpi-plan-initiative-tracking",
+   "issueId": "ENT-303",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-304-ir-disclosure-publication",
+   "issueId": "ENT-304",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-305-investor-meeting-qa",
+   "issueId": "ENT-305",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-401-hiring-requisition",
+   "issueId": "ENT-401",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-402-candidate-selection",
+   "issueId": "ENT-402",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P1Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-403-offer-onboarding",
+   "issueId": "ENT-403",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-404-employee-status-change",
+   "issueId": "ENT-404",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-405-attendance-leave-overtime",
+   "issueId": "ENT-405",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-406-payroll-change-close-check",
+   "issueId": "ENT-406",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-407-hr-consultation-certificate",
+   "issueId": "ENT-407",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "labour",
+     "confirmer": "労務責任者（社会保険労務士等の専門家確認）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-501-executive-scheduling-delegation",
+   "issueId": "ENT-501",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-502-executive-travel-arrangement",
+   "issueId": "ENT-502",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-503-meeting-briefing-action-tracking",
+   "issueId": "ENT-503",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-504-executive-mail-reply-draft",
+   "issueId": "ENT-504",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-801-press-release",
+   "issueId": "ENT-801",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-802-media-inquiry",
+   "issueId": "ENT-802",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-803-crisis-communications",
+   "issueId": "ENT-803",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-804-executive-speech",
+   "issueId": "ENT-804",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-805-internal-communications",
+   "issueId": "ENT-805",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-806-brand-asset-license",
+   "issueId": "ENT-806",
+   "jurisdictionTemplate": [
+    "JP",
+    "US",
+    "SG"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P10Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-807-reputation-monitoring",
+   "issueId": "ENT-807",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P1Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "disclosure",
+     "confirmer": "開示責任者（法務・IR、適時開示規則の確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-901-campaign-budget",
+   "issueId": "ENT-901",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P7Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-902-ad-placement",
+   "issueId": "ENT-902",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-903-content-seo",
+   "issueId": "ENT-903",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-904-event-webinar",
+   "issueId": "ENT-904",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-905-lead-consent",
+   "issueId": "ENT-905",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-906-email-crm-campaign",
+   "issueId": "ENT-906",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P3Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    },
+    {
+     "kind": "privacy",
+     "confirmer": "個人情報保護責任者（法域別確認）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-907-market-research",
+   "issueId": "ENT-907",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  },
+  {
+   "definition": "ent-908-marketing-experiment",
+   "issueId": "ENT-908",
+   "jurisdictionTemplate": [
+    "JP"
+   ],
+   "status": "UNCONFIRMED_TEMPLATE",
+   "rules": [
+    {
+     "kind": "retention",
+     "template": "P5Y",
+     "confirmer": "文書管理責任者（保存期間・削除保留）"
+    }
+   ]
+  }
+ ]
+}

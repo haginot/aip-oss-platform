@@ -25,6 +25,7 @@ export async function referenceOIDC(cluster){
   }res.writeHead(404).end();
  }catch{res.writeHead(400).end('{"error":"invalid_request"}');}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));issuer=`http://127.0.0.1:${server.address().port}`;
- return {issuer,claims(value){override=value;},signatureInvalid(value){badSignature=value;},async close(){await new Promise(resolve=>server.close(resolve));await db.end();}};
+ // Tests may register additional synthetic accounts (for example department desks).
+ return {issuer,addAccount(account){if(!/^[a-z][a-z0-9-]{1,40}$/.test(account))throw Error('invalid account');if(!accounts.includes(account))accounts.push(account);},claims(value){override=value;},signatureInvalid(value){badSignature=value;},async close(){await new Promise(resolve=>server.close(resolve));await db.end();}};
 }
 function escape(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

@@ -1,0 +1,55 @@
+{
+ "schemaVersion": 1,
+ "environment": "synthetic-local",
+ "statement": "このリポジトリの検証は合成データ・参照システム・ローカル環境に限られる。以下の導入前条件はいずれも未検証であり、導入責任者が証拠を添えて確認するまで本番接続・実データ投入・本番運用を行わない。",
+ "prerequisites": [
+  {
+   "id": "sso",
+   "title": "本番SSO/IdP接続",
+   "requirement": "本番IdP(OIDC)のissuer・client登録・署名鍵ローテーション・利用者と部門/職務の対応付けを導入先で設定し、失効と退職者の反映を確認する。",
+   "owner": "情報システム責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "参照IdP（scripts/enterprise/reference/oidc.mjs）による署名・issuer・audience・nonce・期限の検証のみ"
+  },
+  {
+   "id": "connections",
+   "title": "外部接続先（会計・人事・メール・決済・開示等）",
+   "requirement": "各接続先の本番エンドポイント、送信権限、冪等キー、照合API、障害時の結果不明処理を接続先ごとに確認する。",
+   "owner": "各業務システム責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "ループバック上の参照システム（効果台帳・公開・支払・抽出）のみ。外部送信はしない"
+  },
+  {
+   "id": "keys",
+   "title": "鍵・秘密情報の管理",
+   "requirement": "秘密情報は秘密管理基盤に保管し、参照名のみを設定に置く。ローテーション・失効・アクセス監査を確認する。",
+   "owner": "セキュリティ責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "合成の秘密参照名と、リポジトリの秘密情報スキャン（scripts/release/supply-chain.mjs）"
+  },
+  {
+   "id": "real-data",
+   "title": "実データの投入・移行",
+   "requirement": "個人情報・機密情報の移行範囲、匿名化、分類の初期付与、保存期間と削除保留の初期値を会社別に確認する。",
+   "owner": "データ管理責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "合成データのみ。実在の人物・企業・取引は扱わない"
+  },
+  {
+   "id": "rpo-rto",
+   "title": "本番RPO/RTO",
+   "requirement": "本番のバックアップ方式、復旧目標（RPO/RTO）、地理冗長、復旧訓練の頻度と合格基準を定め、実測する。",
+   "owner": "運用責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "ローカル単一ノードでの障害注入・再起動・バックアップ復元の実測（ENT-703の測定値）。本番の目標値ではない"
+  },
+  {
+   "id": "company-policy",
+   "title": "会社別の法令・規程設定",
+   "requirement": "config/enterprise/company-policy.json の全項目を確認担当者が確認し、確認日・根拠を記録する。",
+   "owner": "法務責任者",
+   "status": "NOT_VERIFIED",
+   "verifiedHere": "テンプレートのみ（UNCONFIRMED_TEMPLATE）"
+  }
+ ]
+}

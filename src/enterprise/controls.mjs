@@ -234,7 +234,7 @@ export async function controls(k,u,r,c,op,b,actionId){
   exact(b,['id']);const x=await controlRow(r,c,b.id,'release');visible(c,x);if(!['ACCEPTED','PARTIAL'].includes(x.data.state)||c.subject!==x.data.author.subject)fail('PERMISSION_DENIED');x.data.state='WITHDRAW_REQUESTED';x.data.withdrawalApprovals=[];return save(r,c,x,actionId,op);
  }
  if(op==='journeyCreate'){
-  exact(b,['id','scope','flow']);const x=await newRecord(r,c,b,'journey');if(!['lead-to-cash','procure-to-pay','hire-to-retire','incident-to-resolution'].includes(b.flow))fail('INVALID_ARGUMENT');const label=scopeLabel(x.scope);if(!permits(c,label))fail('PERMISSION_DENIED');x.data={flow:b.flow,label,state:'OPEN',author:c,sequence:0,steps:[]};return save(r,c,x,actionId,op);
+  exact(b,['id','scope','flow']);const x=await newRecord(r,c,b,'journey');if(!['lead-to-cash','procure-to-pay','hire-to-retire','incident-to-resolution','publish-correct-withdraw'].includes(b.flow))fail('INVALID_ARGUMENT');const label=scopeLabel(x.scope);if(!permits(c,label))fail('PERMISSION_DENIED');x.data={flow:b.flow,label,state:'OPEN',author:c,sequence:0,steps:[]};return save(r,c,x,actionId,op);
  }
  if(op==='handoffOffer'){
   exact(b,['id','recipientScope','payload','eventId','sequence']);const x=await controlRow(r,c,b.id,'journey');const current=x.data.steps.at(-1)?.scope??x.scope;authorize(c,{...scopes(c),enterprise_scope:current});if(!permits(c,x.data.label))fail('PERMISSION_DENIED');validScope(b.recipientScope);exact(b.payload,['reference','task']);id(b.payload.reference);if(typeof b.payload.task!=='string'||b.payload.task.length<1||b.payload.task.length>200)fail('INVALID_ARGUMENT');id(b.eventId);

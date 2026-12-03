@@ -31,3 +31,5 @@ CREATE TABLE enterprise_lifecycle_drafts (
  state text NOT NULL CHECK(state IN ('PROPOSED','HELD','CONFIRMED')),
  data jsonb NOT NULL, action_id text NOT NULL REFERENCES actions(id), PRIMARY KEY(tenant,id)
 );
+-- A journey handoff step starts at most one lifecycle case (ENT-701).
+CREATE UNIQUE INDEX enterprise_lifecycle_handoff ON enterprise_lifecycle(tenant,(data->'handoff'->>'eventId')) WHERE data ? 'handoff';

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "incident-recover-report",
+  "journeyFlow": "incident-to-resolution",
+  "title": "事故検知から復旧・顧客報告まで",
+  "journeyClassification": "CONFIDENTIAL",
+  "note": "Synthetic cross-department flow. Each step is a lifecycle case started from the handoff the receiving department accepted; no real company, person or external system is involved.",
+  "steps": [
+    {
+      "definition": "ENT-1801",
+      "department": "synthetic-security",
+      "label": "セキュリティ: 事故対応"
+    },
+    {
+      "definition": "ENT-1504",
+      "department": "synthetic-it",
+      "label": "IT: 変更による復旧"
+    },
+    {
+      "definition": "ENT-1103",
+      "department": "synthetic-customer-support",
+      "label": "顧客対応: 障害報告・SLA"
+    }
+  ]
+}

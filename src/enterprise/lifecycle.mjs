@@ -3,14 +3,16 @@
 // governance metadata and controls. Controls are enforced here, server side, on
 // every command; the browser and the definitions never grant authority.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {exact,fail,digest} from '../contracts.mjs';
 import {id,scope,classifications} from './contracts.mjs';
 import {authorize} from './security.mjs';
+import {journeyCancelled} from './controls.mjs';
 
-export const lifecyclePermissions={lifecycleDefinitions:'read',lifecycleRead:'read',lifecycleList:'search',lifecycleReport:'search',lifecycleAccess:'read',lifecycleInbox:'search',
+export const lifecyclePermissions={lifecycleDefinitions:'read',lifecycleRead:'read',lifecycleList:'search',lifecycleReport:'search',lifecycleAccess:'read',lifecycleInbox:'search',lifecycleAudit:'audit',
  lifecycleCreate:'action',lifecycleAdvance:'action',lifecycleApprove:'approve',lifecycleCancel:'action',lifecycleRegister:'records'};
-export const lifecycleReads=['lifecycleDefinitions','lifecycleRead','lifecycleList','lifecycleReport','lifecycleAccess','lifecycleInbox'];
-export const lifecycleCaseOps=new Set(['lifecycleRead','lifecycleAccess','lifecycleCreate','lifecycleAdvance','lifecycleApprove','lifecycleCancel']);
+export const lifecycleReads=['lifecycleDefinitions','lifecycleRead','lifecycleList','lifecycleReport','lifecycleAccess','lifecycleInbox','lifecycleAudit'];
+export const lifecycleCaseOps=new Set(['lifecycleRead','lifecycleAccess','lifecycleAudit','lifecycleCreate','lifecycleAdvance','lifecycleApprove','lifecycleCancel']);
 
 const STAGE_KINDS=['start','task','approval','effect'];
 const ATTRIBUTE_TYPES=['string','integer','boolean','strings','date'];
@@ -106,17 +108,38 @@ export function validateLifecycle(d){
 }
 const kindOf=(d,stageId)=>d.stages.find(s=>s.id===stageId)?.kind;
 
-function loadDefinitions(){
- const directory=new URL('../../config/enterprise/lifecycles/',import.meta.url),definitions=new Map();
- if(!fs.existsSync(directory))return definitions;
- for(const name of fs.readdirSync(directory).filter(n=>n.endsWith('.json')).sort()){
-  let d;
-  try{d=validateLifecycle(JSON.parse(fs.readFileSync(new URL(name,directory),'utf8')));if(definitions.has(d.id)||name!==d.issueId+'.json')fail('INVALID_ARGUMENT');}
-  catch(error){throw new Error(`invalid lifecycle definition ${name}: ${error.code??error.message}`,{cause:error});}
-  definitions.set(d.id,Object.freeze({...d,digest:digest(d)}));
+// Definitions are versioned (ENT-704). The files in lifecycles/ are the current versions
+// used for new cases; lifecycles/archive/<issueId>@<version>.json keeps earlier versions so
+// that a case continues under the version it was created with, after an upgrade and after a
+// rollback. ENTERPRISE_LIFECYCLE_DIR selects a company-specific directory at startup.
+function definitionDirectory(){const dir=process.env.ENTERPRISE_LIFECYCLE_DIR;return dir?pathToFileURL(dir.endsWith('/')?dir:dir+'/'):new URL('../../config/enterprise/lifecycles/',import.meta.url);}
+function loadDefinitions(directory=definitionDirectory()){
+ const current=new Map(),versions=new Map();
+ if(!fs.existsSync(directory))return {current,versions};
+ const read=(dir,name)=>{try{return validateLifecycle(JSON.parse(fs.readFileSync(new URL(name,dir),'utf8')));}catch(error){throw new Error(`invalid lifecycle definition ${name}: ${error.code??error.message}`,{cause:error});}};
+ const files=dir=>fs.readdirSync(dir).filter(n=>n.endsWith('.json')).sort();
+ for(const name of files(directory)){
+  const d=read(directory,name);if(current.has(d.id)||name!==d.issueId+'.json')throw new Error(`invalid lifecycle definition ${name}: INVALID_ARGUMENT`);
+  const frozen=Object.freeze({...d,digest:digest(d)});current.set(d.id,frozen);versions.set(d.id+'@'+d.version,frozen);
  }
- return definitions;
+ const archive=new URL('archive/',directory);
+ if(fs.existsSync(archive))for(const name of files(archive)){
+  const d=read(archive,name),key=d.id+'@'+d.version,frozen=Object.freeze({...d,digest:digest(d)});
+  if(name!==`${d.issueId}@${d.version}.json`)throw new Error(`invalid lifecycle definition archive/${name}: INVALID_ARGUMENT`);
+  if(versions.has(key)&&versions.get(key).digest!==frozen.digest)throw new Error(`invalid lifecycle definition archive/${name}: version ${d.version} differs from the current file`);
+  if(!versions.has(key))versions.set(key,frozen);
+ }
+ return {current,versions};
 }
+// Replaces the loaded definitions only when the whole directory validates, so a broken
+// upgrade leaves the previous definitions active (deployment upgrade or rollback).
+export function reloadLifecycleDefinitions(directory=definitionDirectory()){
+ const next=loadDefinitions(directory);
+ lifecycleDefinitions.clear();for(const [k,v] of next.current)lifecycleDefinitions.set(k,v);
+ lifecycleVersions.clear();for(const [k,v] of next.versions)lifecycleVersions.set(k,v);
+ return {current:next.current.size,versions:next.versions.size};
+}
+export function lifecycleDefinitionVersion(definitionId,version){const d=lifecycleVersions.get(definitionId+'@'+version);if(!d)fail('UNSUPPORTED_VERSION');return d;}
 export function lifecycleDefinition(definitionId){const d=lifecycleDefinitions.get(definitionId);if(!d)fail('NOT_FOUND');return d;}
 
 const visible=(c,label)=>label==='PUBLIC'||c.fields.includes(label)||label==='STRICT'&&c.fields.includes('RESTRICTED');
@@ -270,13 +293,34 @@ async function view(r,c,d,x,o){
   stages:d.stages.map(s=>({id:s.id,label:s.label,kind:s.kind,completed:!!completedBy(x.data,s.id)})),
   approvals:x.data.approvals.map(v=>({stage:v.stage,actor:v.actor,decision:v.decision,current:v.binding===binding(x.data)})),
   completed:x.data.completed.map(y=>({stage:y.stage,actor:y.actor,at:y.at,note:redact?null:y.note,evidence:redact?[]:y.evidence})),
-  effects:effects.map(e=>({stage:e.stage,operationId:e.operation_id,state:e.state})),history:x.data.history};
+  effects:effects.map(e=>({stage:e.stage,operationId:e.operation_id,state:e.state})),handoff:x.data.handoff??null,history:x.data.history};
+}
+
+// Cross-department flows (ENT-701). A receiving department may start a case from the
+// handoff it accepted on a journey. The binding is checked inside the same transaction:
+// the accepted step belongs to the case's department, the journey is not cancelled,
+// the offered reference is a completed case of the offering department, and each
+// accepted step starts at most one case (also enforced by a unique index).
+const sameDepartment=(a,b)=>Boolean(a&&b)&&a.legalEntityId===b.legalEntityId&&a.departmentId===b.departmentId&&a.caseId===b.caseId;
+async function bindHandoff(k,r,c,b){
+ exact(b.handoff,['journey','eventId']);id(b.handoff.journey);id(b.handoff.eventId);
+ const j=await r.one("SELECT * FROM enterprise_controls WHERE tenant=$1 AND id=$2 AND kind='journey' FOR UPDATE",[c.tenant,b.handoff.journey]);
+ const step=j?.data.steps.find(s=>s.eventId===b.handoff.eventId);
+ if(!j||!step&&j.data.offer?.eventId!==b.handoff.eventId||!sameDepartment(step?.scope??j.data.recipientScope,b.scope))fail('NOT_FOUND');
+ if(journeyCancelled(k,c.tenant,j.id)||j.data.state!=='ACCEPTED'||!step||j.data.offer?.eventId!==b.handoff.eventId)fail('INVALID_STATE',{control:'handoff'});
+ const sender=j.data.steps.find(s=>s.sequence===step.sequence-1)?.scope??j.scope,reference=j.data.offer.payload.reference;
+ const upstream=await r.one('SELECT data FROM enterprise_lifecycle WHERE tenant=$1 AND id=$2',[c.tenant,reference]),object=upstream&&await r.object(reference);
+ if(!upstream||upstream.data.status!=='COMPLETED'||!sameDepartment(object?.enterprise_scope,sender))fail('INVALID_STATE',{control:'handoff'});
+ if(await r.one("SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND data->'handoff'->>'eventId'=$2",[c.tenant,b.handoff.eventId]))fail('CONFLICT',{control:'handoff'});
+ return {journey:j.id,flow:j.data.flow,eventId:b.handoff.eventId,sequence:step.sequence,upstream:reference,upstreamDigest:digest(upstream.data)};
 }
 
 export async function load(k,r,c,key,{lock=true}={}){
  id(key);const o=await r.object(key);authorize(c,o);if(o.type!=='LifecycleCase'||!visible(c,o.enterprise_scope.classification))fail('NOT_FOUND');
  const x=await r.one(`SELECT * FROM enterprise_lifecycle WHERE tenant=$1 AND id=$2${lock?' FOR UPDATE':''}`,[c.tenant,key]);if(!x)fail('NOT_FOUND');
- const d=lifecycleDefinition(x.definition);if(d.version!==x.version)fail('UNSUPPORTED_VERSION');if(walled(c,d,x))fail('NOT_FOUND');
+ // A case runs under the definition version it was created with; a definition edited
+ // without a version bump no longer matches the digest the case recorded.
+ const d=lifecycleDefinitionVersion(x.definition,x.version);if(x.data.definitionDigest&&x.data.definitionDigest!==d.digest)fail('INCONSISTENT_STATE');if(walled(c,d,x))fail('NOT_FOUND');
  // Journal witness fences an SQL snapshot older than a committed lifecycle version.
  const latest=k.journal.records().filter(v=>v.operationKind==='lifecycle-version'&&v.tenant===c.tenant&&v.id===key).at(-1);
  if(latest&&latest.revision>x.revision){const aborted=k.journal.records().some(v=>v.actionId===latest.actionId&&v.operationKind==='submission'&&v.phase==='ABORTED');if(!aborted)fail('RECOVERING');}
@@ -286,7 +330,7 @@ export async function save(k,r,u,c,x,o,actionId,event,{witness=true}={}){
  x.revision++;
  x.data.history.push({at:new Date(k.clock()).toISOString(),actor:c.actor,subject:c.subject,...event});
  // A completed case keeps its business key when the definition forbids duplicates over the whole history.
- const keep=x.data.status==='ACTIVE'||x.data.status==='COMPLETED'&&!!lifecycleDefinitions.get(x.definition)&&control(lifecycleDefinitions.get(x.definition),'unique')[0]?.includeCompleted;
+ const keep=x.data.status==='ACTIVE'||x.data.status==='COMPLETED'&&!!lifecycleVersions.get(x.definition+'@'+x.version)&&control(lifecycleVersions.get(x.definition+'@'+x.version),'unique')[0]?.includeCompleted;
  const key=keep?x.business_key:null;
  if(witness)k.journal.append({operationKind:'lifecycle-version',tenant:c.tenant,id:x.id,revision:x.revision,digest:digest(x.data),actionId});
  await r.query('UPDATE enterprise_lifecycle SET revision=$3,data=$4,active=$5,business_key=$6,action_id=$7 WHERE tenant=$1 AND id=$2',[c.tenant,x.id,x.revision,JSON.stringify(x.data),x.data.status==='ACTIVE',key,actionId]);
@@ -308,7 +352,7 @@ async function createEffect(k,r,u,c,d,x,o,stage,actionId){
 export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
  if(op==='lifecycleDefinitions'){
   exact(b,['issueId'],[]);
-  return {definitions:[...lifecycleDefinitions.values()].filter(d=>!b.issueId||d.issueId===b.issueId).map(d=>({id:d.id,issueId:d.issueId,version:d.version,digest:d.digest,title:d.title,department:d.department,governance:d.governance,attributes:d.attributes,stages:d.stages,controls:d.controls.map(x=>({type:x.type,counterexample:x.counterexample}))}))};
+  return {definitions:[...lifecycleDefinitions.values()].filter(d=>!b.issueId||d.issueId===b.issueId).map(d=>({id:d.id,issueId:d.issueId,version:d.version,digest:d.digest,title:d.title,department:d.department,governance:d.governance,companyPolicy:companyPolicy(d),attributes:d.attributes,stages:d.stages,controls:d.controls.map(x=>({type:x.type,counterexample:x.counterexample}))}))};
  }
  if(op==='lifecycleRegister'){
   exact(b,['kind','key','data']);if(c.delegationId)fail('PERMISSION_DENIED');text(b.key,200);
@@ -331,7 +375,7 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   const actionable=[],mine=[],returned=[];
   for(const x of rows){
    if(!c.scopes.some(s=>digest(s)===digest(x.enterprise_scope))||!visible(c,x.enterprise_scope.classification))continue;
-   const d=lifecycleDefinitions.get(x.definition);if(!d||d.version!==x.version||b.department&&d.department!==b.department||walled(c,d,x))continue;
+   const d=lifecycleVersions.get(x.definition+'@'+x.version);if(!d||x.data.definitionDigest&&x.data.definitionDigest!==d.digest||b.department&&d.department!==b.department||walled(c,d,x))continue;
    const stage=d.stages[x.data.stageIndex],redact=await hidden(r,c,d,x)||control(d,'purpose').length>0;
    const item={id:x.id,definition:d.id,issueId:d.issueId,department:d.department,title:redact?null:x.data.title,status:x.data.status,stage:stage?.label??null,revision:x.revision};
    const creator=same(x.data.creator,c),last=x.data.history.at(-1)?.event;
@@ -349,36 +393,52 @@ export async function lifecycle(k,u,r,c,op,b,actionId,internal={}){
   purposeCheck(d,b.purpose);
   const rows=await r.query('SELECT l.*,o.enterprise_scope,o.revision AS object_revision,o.tenant AS object_tenant,o.store FROM enterprise_lifecycle l JOIN objects o ON o.id=l.id WHERE l.tenant=$1 AND l.definition=$2 ORDER BY l.id',[c.tenant,d.id]);
   const items=[];
-  for(const x of rows){const o={tenant:x.object_tenant,store:x.store,enterprise_scope:x.enterprise_scope};if(!c.scopes.some(s=>digest(s)===digest(o.enterprise_scope))||!visible(c,o.enterprise_scope.classification)||walled(c,d,x))continue;items.push(x);}
-  if(op==='lifecycleList'){const out=[];for(const x of items){const redact=await hidden(r,c,d,x);out.push({id:x.id,title:redact?null:x.data.title,status:x.data.status,stage:d.stages[x.data.stageIndex]?.label??null,revision:x.revision,embargoed:redact});}return {items:out};}
+  // Cases of every loaded version are listed, each judged by its own version.
+  const versionOf=x=>lifecycleVersions.get(x.definition+'@'+x.version);
+  for(const x of rows){const o={tenant:x.object_tenant,store:x.store,enterprise_scope:x.enterprise_scope},dx=versionOf(x);if(!dx||!c.scopes.some(s=>digest(s)===digest(o.enterprise_scope))||!visible(c,o.enterprise_scope.classification)||walled(c,dx,x))continue;items.push(x);}
+  if(op==='lifecycleList'){const out=[];for(const x of items){const dx=versionOf(x),redact=await hidden(r,c,dx,x);out.push({id:x.id,title:redact?null:x.data.title,status:x.data.status,stage:dx.stages[x.data.stageIndex]?.label??null,revision:x.revision,version:x.version,embargoed:redact});}return {items:out};}
   if(!d.attributes[b.groupBy])fail('INVALID_ARGUMENT');
   const k=control(d,'minimumGroup')[0]?.k??1,groups=new Map();
-  for(const x of items){if(await hidden(r,c,d,x))continue;const key=String(x.data.attributes[b.groupBy]??'');groups.set(key,(groups.get(key)??0)+1);}
+  for(const x of items){if(await hidden(r,c,versionOf(x),x))continue;const key=String(x.data.attributes[b.groupBy]??'');groups.set(key,(groups.get(key)??0)+1);}
   // Small groups are suppressed, never reported as exact counts or subtracted totals.
   const shown=[...groups].filter(([,n])=>n>=k).map(([value,count])=>({value,count}));
   return {groupBy:b.groupBy,minimumGroup:k,groups:shown,suppressedGroups:[...groups].filter(([,n])=>n<k).length};
  }
  if(op==='lifecycleCreate'){
-  exact(b,['id','definition','scope','title','content','attributes','purpose'],['id','definition','scope','title','content']);id(b.id);scope(b.scope);
+  exact(b,['id','definition','scope','title','content','attributes','purpose','handoff'],['id','definition','scope','title','content']);id(b.id);scope(b.scope);
   const d=lifecycleDefinition(b.definition);if(b.scope.classification!==d.governance.classification)fail('INVALID_ARGUMENT');
   const candidate={tenant:c.tenant,store:null,enterprise_scope:b.scope};authorize(c,candidate);if(!visible(c,b.scope.classification))fail('PERMISSION_DENIED');
   await requireRole(r,c,d.stages[0].roles);
   const next={title:text(b.title,200),content:text(b.content,20000),attributes:attributes(d,b.attributes??{})};
   if(await r.object(b.id))fail('CONFLICT');
   await enforce(k,r,c,d,null,'create',{stage:d.stages[0],next,b});
-  const data={status:'ACTIVE',stageIndex:1,...next,...(internal.provenance?{provenance:internal.provenance}:{}),creator:who(c),completed:[{stage:d.stages[0].id,...who(c),at:new Date(k.clock()).toISOString(),note:'起案',evidence:[]}],approvals:[],approvedBinding:{},history:[]};
+  const handoff=b.handoff===undefined?null:await bindHandoff(k,r,c,b);
+  const data={status:'ACTIVE',stageIndex:1,definitionDigest:d.digest,...next,...(internal.provenance?{provenance:internal.provenance}:{}),...(handoff?{handoff}:{}),creator:who(c),completed:[{stage:d.stages[0].id,...who(c),at:new Date(k.clock()).toISOString(),note:'起案',evidence:[]}],approvals:[],approvedBinding:{},history:[]};
   const key=businessKey(d,next.attributes);
   if(key&&await r.one('SELECT 1 FROM enterprise_lifecycle WHERE tenant=$1 AND definition=$2 AND business_key=$3',[c.tenant,d.id,key]))fail('CONFLICT',{control:'unique'});
   const o=await r.create(c,{id:b.id,type:'LifecycleCase',scope:b.scope,fields:{definition:d.id,status:'ACTIVE',stage:1}},actionId);
   data.history.push({at:new Date(k.clock()).toISOString(),actor:c.actor,subject:c.subject,event:'CREATED',stage:d.stages[0].id});
+  if(handoff)data.history.push({at:new Date(k.clock()).toISOString(),actor:c.actor,subject:c.subject,event:'HANDOFF_BOUND',stage:d.stages[0].id,journey:handoff.journey,sequence:handoff.sequence});
   try{await r.query('INSERT INTO enterprise_lifecycle(tenant,id,definition,version,revision,data,business_key,active,action_id) VALUES($1,$2,$3,$4,1,$5,$6,true,$7)',[c.tenant,b.id,d.id,d.version,JSON.stringify(data),key,actionId]);}
-  catch(error){if(error.code==='23505')fail('CONFLICT',{control:'unique'});throw error;}
+  catch(error){if(error.code==='23505')fail('CONFLICT',{control:error.constraint==='enterprise_lifecycle_handoff'?'handoff':'unique'});throw error;}
   k.journal.append({operationKind:'lifecycle-version',tenant:c.tenant,id:b.id,revision:1,digest:digest(data),actionId});
   const x=await r.one('SELECT * FROM enterprise_lifecycle WHERE tenant=$1 AND id=$2',[c.tenant,b.id]);
   return {...await view(r,c,d,x,o),state:'ACTIVE'};
  }
  const {o,x,d}=await load(k,r,c,b?.id);
  if(op==='lifecycleRead'){exact(b,['id','purpose'],['id']);purposeCheck(d,b.purpose);return view(r,c,d,x,o);}
+ if(op==='lifecycleAudit'){
+  // Auditors (ENT-701) see who did what, under which approval and with which external
+  // effects, checked against the hash-chained audit log. Case content is never returned.
+  exact(b,['id']);
+  const rows=await r.query('SELECT sequence,previous_hash,hash,record FROM audit ORDER BY sequence');let previous='GENESIS';
+  for(const row of rows){if(row.previous_hash!==previous||row.hash!==digest({previous,record:row.record}))fail('INCONSISTENT_STATE');previous=row.hash;}
+  const v=await view(r,c,d,x,o);
+  const events=rows.filter(row=>row.record.kind==='EnterpriseCommand'&&row.record.objectId===x.id).map(row=>({sequence:Number(row.sequence),operation:row.record.operation,actor:row.record.actor,subject:row.record.subject,delegationId:row.record.delegationId??null,actionId:row.record.actionId,operationId:row.record.operationId,inputDigest:row.record.inputDigest,resultDigest:row.record.resultDigest}));
+  return {id:x.id,definition:d.id,version:x.version,revision:x.revision,status:x.data.status,stage:v.stage,chain:{verified:true,records:rows.length,head:previous},
+   contentDigest:digest({title:x.data.title,content:x.data.content,attributes:x.data.attributes}),approvals:v.approvals,completed:x.data.completed.map(y=>({stage:y.stage,actor:y.actor,at:y.at,evidence:(y.evidence??[]).length})),
+   effects:v.effects,handoff:v.handoff,history:x.data.history.map(({at,actor,subject,event,stage})=>({at,actor,subject,event,stage})),events};
+ }
  if(op==='lifecycleAccess'){
   exact(b,['id','subject']);id(b.subject);const g=control(d,'grantWhileActive')[0];if(!g)fail('UNSUPPORTED_CAPABILITY');
   const granted=(x.data.attributes[g.attribute]??[]).includes(b.subject)&&!!completedBy(x.data,g.from)&&!(g.until&&completedBy(x.data,g.until));
@@ -455,4 +515,12 @@ export async function lifecycleReplay(k,r,c,op,b){
 }
 
 // Loaded last: validation uses helpers declared above.
-export const lifecycleDefinitions=loadDefinitions();
+const loaded=loadDefinitions();
+export const lifecycleDefinitions=loaded.current;
+const lifecycleVersions=loaded.versions;
+
+// Company-specific legal/regulatory settings are templates until a named confirmer
+// confirms them (ENT-704); the status is shown with each definition, never a guarantee.
+const policyFile=process.env.ENTERPRISE_COMPANY_POLICY?pathToFileURL(process.env.ENTERPRISE_COMPANY_POLICY):new URL('../../config/enterprise/company-policy.json',import.meta.url);
+const policies=fs.existsSync(policyFile)?new Map(JSON.parse(fs.readFileSync(policyFile,'utf8')).policies.map(e=>[e.definition,e])):new Map();
+function companyPolicy(d){const e=policies.get(d.id);if(!e)return {status:'MISSING',legalGuarantee:false,rules:[]};return {status:e.status,legalGuarantee:false,rules:e.rules.map(r=>({kind:r.kind,confirmer:r.confirmer})),...(e.status==='CONFIRMED'?{confirmedBy:e.confirmedBy,confirmedAt:e.confirmedAt}:{})};}

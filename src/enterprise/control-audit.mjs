@@ -14,7 +14,7 @@ function commandResource(x,op,b){
 }
 export const caseResource=o=>({namespace:'enterprise-case',tenant:o.tenant,kind:o.type,id:o.id});
 const caseCommands=new Set(['lifecycleCreate','lifecycleAdvance','lifecycleApprove','lifecycleCancel','invoiceImport','invoiceCorrect','paymentAccountSet','paymentRequest','paymentCancel','purchaseCreate','purchaseQuote','purchaseSelect','purchaseReceive','create','edit','vote','cancel','attach','documentUpload','documentHold','documentDelete','routeSet','definitionMigrate']);
-const caseReads=new Set(['lifecycleRead','lifecycleAccess','invoiceRead','invoiceAudit','paymentRead','paymentAccountRead','purchaseRead','get','history','attachment','documentRead','documentSearch','auditExport']);
+const caseReads=new Set(['lifecycleRead','lifecycleAccess','lifecycleAudit','invoiceRead','invoiceAudit','paymentRead','paymentAccountRead','purchaseRead','get','history','attachment','documentRead','documentSearch','auditExport']);
 export async function commandAuditResource(r,c,op,b){
  if(op==='definitionDraft'){const p=await r.package(c.tenant,b.id,b.version);if(!p)fail('INCONSISTENT_STATE');return {namespace:'enterprise-definition',tenant:c.tenant,kind:'Package',id:p.id,version:p.version,digest:p.digest};}
  if(caseCommands.has(op)||caseReads.has(op)){

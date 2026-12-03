@@ -17,17 +17,19 @@ async function api(operation,body={},key=crypto.randomUUID()){
  return data.result;
 }
 const read=id=>api('lifecycleRead',{id,purpose:definition.governance.purpose});
+// Legal and regulatory values are templates until the company's confirmers confirm them.
+const companyPolicyText=p=>!p||p.status==='MISSING'?'会社別設定なし（導入不可）':(p.status==='CONFIRMED'?`確認済み（${p.confirmedBy} ${p.confirmedAt}）`:'未確認のテンプレート（法的保証ではありません）')+' / 確認担当: '+[...new Set(p.rules.map(r=>r.confirmer))].join('、');
 async function guard(fn){try{$('message').textContent='';await fn();}catch(error){$('message').textContent='操作を完了できません: '+error.message;}}
 function clearDetail(){
  selected=undefined;$('detail').hidden=true;delete $('detail').dataset.id;
- for(const key of ['status','stages','case-title','case-content','case-attributes','approvals','effects','history'])$(key).replaceChildren();
+ for(const key of ['status','handoff','stages','case-title','case-content','case-attributes','approvals','effects','history'])$(key).replaceChildren();
  for(const key of ['note','evidence-source','evidence-label','edit-content','cancel-reason','target'])$(key).value='';
 }
 function item(parent,text,tag='li'){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;}
 
 function renderDefinition(){
  definition=definitions.find(d=>d.id===$('definition').value)??definitions[0];if(!definition)return;
- const g=definition.governance,rows=[['業務',definition.issueId+' '+definition.title],['主管',g.owner],['担当',g.assignee],['承認者',g.approvers.join('、')],['情報分類',g.classification],['利用目的',g.purpose],['保全期限',g.retention],['法域',g.jurisdiction.join('、')],['外部効果',g.externalEffect],['取消条件',g.cancellation],['復旧条件',g.recovery],['工程',definition.stages.map(s=>s.label).join('→')]];
+ const g=definition.governance,rows=[['業務',definition.issueId+' '+definition.title],['主管',g.owner],['担当',g.assignee],['承認者',g.approvers.join('、')],['情報分類',g.classification],['利用目的',g.purpose],['保全期限',g.retention],['法域',g.jurisdiction.join('、')],['外部効果',g.externalEffect],['取消条件',g.cancellation],['復旧条件',g.recovery],['工程',definition.stages.map(s=>s.label).join('→')],['版',definition.version],['会社別確認',companyPolicyText(definition.companyPolicy)]];
  $('governance').replaceChildren();for(const [k,v] of rows){item($('governance'),k,'dt');item($('governance'),v,'dd');}
  $('controls').replaceChildren();for(const c of definition.controls)item($('controls'),'統制: '+c.counterexample+' を拒否・検出');
  const fieldset=$('attributes');fieldset.replaceChildren();item(fieldset,'業務属性','legend');
@@ -56,6 +58,7 @@ async function loadCases(){
 async function show(id){
  const x=await read(id);selected=x;$('detail').hidden=false;$('detail').dataset.id=x.id;$('detail').dataset.status=x.status;
  $('status').textContent=`状態: ${statusLabels[x.status]} / 現在工程: ${x.stage?.label??'なし'} / 版: ${x.revision}`;
+ $('handoff').textContent=x.handoff?`部門間引継ぎ: 経路 ${x.handoff.journey} / 工程 ${x.handoff.sequence} / 前工程の案件 ${x.handoff.upstream}`:'';
  $('stages').replaceChildren();for(const s of x.stages){const node=item($('stages'),s.label+(s.completed?'（完了）':''));node.className=s.completed?'done':x.stage?.id===s.id?'current':'';}
  $('case-title').textContent=x.embargoed?'解禁前のため内容は表示されません':x.title;$('case-content').textContent=x.content??'';
  $('case-attributes').replaceChildren();for(const [k,v] of Object.entries(x.attributes)){item($('case-attributes'),definition.attributes[k]?.label??k,'dt');item($('case-attributes'),Array.isArray(v)?v.join('、'):String(v),'dd');}
@@ -66,7 +69,8 @@ async function show(id){
 $('definition').onchange=()=>guard(async()=>{renderDefinition();renderManual();clearDetail();history.replaceState(null,'','/lifecycle?definition='+encodeURIComponent(definition.id));await loadCases();});
 $('create').onsubmit=event=>{event.preventDefault();guard(async()=>{
  const scope=session.scopes.find(s=>s.classification===definition.governance.classification);if(!scope)throw Error('PERMISSION_DENIED');
- const result=await api('lifecycleCreate',{id:$('new-id').value,definition:definition.id,scope,title:$('title').value,content:$('content').value,attributes:attributeValues()});
+ const journey=$('handoff-journey').value.trim(),eventId=$('handoff-event').value.trim();
+ const result=await api('lifecycleCreate',{id:$('new-id').value,definition:definition.id,scope,title:$('title').value,content:$('content').value,attributes:attributeValues(),...(journey||eventId?{handoff:{journey,eventId}}:{})});
  $('new-id').value=crypto.randomUUID();await loadCases();await show(result.id);$('message').textContent='起案を保存しました';
 });};
 $('advance').onsubmit=event=>{event.preventDefault();guard(async()=>{

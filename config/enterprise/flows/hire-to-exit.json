@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "hire-to-exit",
+  "journeyFlow": "hire-to-retire",
+  "title": "内定・入社から権限管理・退職まで",
+  "journeyClassification": "CONFIDENTIAL",
+  "note": "Synthetic cross-department flow. Each step is a lifecycle case started from the handoff the receiving department accepted; no real company, person or external system is involved.",
+  "steps": [
+    {
+      "definition": "ENT-403",
+      "department": "synthetic-people",
+      "label": "人事: オファー・入社オンボーディング"
+    },
+    {
+      "definition": "ENT-1502",
+      "department": "synthetic-it",
+      "label": "IT: アカウント・権限ライフサイクル"
+    },
+    {
+      "definition": "ENT-404",
+      "department": "synthetic-people",
+      "label": "人事: 退職・権限失効の確認"
+    }
+  ]
+}
