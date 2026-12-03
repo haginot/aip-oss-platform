@@ -16,7 +16,8 @@
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {homedir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseTap} from './evidence.mjs';
@@ -38,13 +39,21 @@ function cleanCommit(){
  return {commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}')};
 }
 
+// Supervised suites require an explicit Chromium path; use the same local headless shell
+// the browser helper discovers when none is configured.
+function chromium(){
+ if(process.env.ENTERPRISE_CHROME)return process.env.ENTERPRISE_CHROME;
+ const base=join(homedir(),'Library/Caches/ms-playwright');if(!existsSync(base))return undefined;
+ for(const version of readdirSync(base).filter(x=>x.startsWith('chromium_headless_shell-')).sort().reverse()){const candidate=join(base,version,'chrome-headless-shell-mac-arm64/chrome-headless-shell');if(existsSync(candidate))return candidate;}
+ return undefined;
+}
 // Each suite gets its own git-ignored output directory under the harness's owned-output
 // contract (ENTERPRISE_SUITE_OUTPUT + ENTERPRISE_SUITE_OWNER, bound to this live process).
 // The capture helper never overwrites a screenshot, so shared directories would collide.
 function runOne(suite,unitRoot){
  return new Promise(resolveRun=>{
-  mkdirSync(unitRoot,{recursive:true});
-  const begin=Date.now(),child=spawn(suite.command[0],suite.command.slice(1),{cwd:root,env:{...process.env,NODE_TEST_CONTEXT:undefined,...ownedSuiteOutput(unitRoot)}});
+  mkdirSync(unitRoot,{recursive:true});const chrome=chromium();
+  const begin=Date.now(),child=spawn(suite.command[0],suite.command.slice(1),{cwd:root,env:{...process.env,NODE_TEST_CONTEXT:undefined,...(chrome?{ENTERPRISE_CHROME:chrome}:{}),...ownedSuiteOutput(unitRoot)}});
   const out=[],err=[];let settled=false;
   const timer=setTimeout(()=>child.kill('SIGKILL'),1_800_000);
   child.stdout.on('data',c=>out.push(c));child.stderr.on('data',c=>err.push(c));
