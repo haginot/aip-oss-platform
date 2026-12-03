@@ -121,6 +121,7 @@ async function initializeEnterpriseFixture(f,options,trace){
  await f.owner.query(await readFile(new URL('../../migrations/007-enterprise-procurement.sql',import.meta.url),'utf8'));
  await f.owner.query(await readFile(new URL('../../migrations/009-enterprise-lifecycle.sql',import.meta.url),'utf8'));
  await f.owner.query(await readFile(new URL('../../migrations/010-enterprise-information-state.sql',import.meta.url),'utf8'));
+ await f.owner.query(await readFile(new URL('../../migrations/011-enterprise-planning.sql',import.meta.url),'utf8'));
  trace.phase('seed');
  await f.owner.query('GRANT INSERT ON sessions TO foundation_app');
  const tables=(await f.owner.query("SELECT tablename FROM pg_tables WHERE schemaname=current_schema() AND tablename LIKE 'enterprise_%'")).rows;

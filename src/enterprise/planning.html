@@ -1,0 +1,54 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>事業計画とシミュレーション</title>
+<style>body{font:15px system-ui;max-width:1100px;margin:1.5rem auto;padding:0 16px;color:#132e3b}label{display:inline-block;margin:6px 12px 6px 0}input,select,textarea,button{font:inherit;padding:5px}textarea{width:100%;font-family:ui-monospace,monospace;font-size:13px}button{margin:4px 4px 4px 0;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left;vertical-align:top}th{background:#f3f6f8}section{padding:12px 16px;border:1px solid #ccc;margin:14px 0}h2{margin:.2rem 0 .6rem;font-size:1.2rem}
+#message{white-space:pre-wrap;color:#7e2700;min-height:1.2em}.warn{color:#7e2700;font-weight:bold}.note{color:#4a5d68;font-size:.9rem}nav a{margin-right:10px}.num{text-align:right;font-variant-numeric:tabular-nums}</style>
+<h1>事業計画とシミュレーション</h1><a href="/login">ログイン</a> / <a href="/">業務一覧</a><p id="identity"></p><p role="status" id="message"></p>
+<nav><a href="#semantic">データ契約</a><a href="#models">確率モデル</a><a href="#jobs">試算ジョブ</a><a href="#forecasts">予測モデル</a><a href="#budgets">予算</a><a href="#variance">予実</a><a href="#resources">資源</a><a href="#compare">施策比較</a><a href="#decisions">承認・反映</a><a href="#rolling">ローリング予測</a><a href="#object">オブジェクト</a></nav>
+<main id="workspace" hidden>
+<section id="semantic"><h2>データ契約と時点照会</h2>
+<label>種別 <select id="q-type"><option value="revenue">売上</option><option value="cost">費用</option><option value="headcount">人員</option><option value="deal">案件</option><option value="contract">契約</option><option value="product">製品</option><option value="business">事業</option><option value="equipment">設備</option><option value="initiative">施策</option><option value="kpi">KPI</option></select></label>
+<label>時点（この時点までに記録された値のみ） <input id="q-asof" size="26"></label><label>利用目的 <input id="q-purpose" value="forecast" size="14"></label>
+<label>条件（項目=値、カンマ区切り） <input id="q-where" size="30"></label><label>期間 <input id="q-from" size="8" placeholder="YYYY-MM">〜<input id="q-to" size="8" placeholder="YYYY-MM"></label>
+<label>集計する指標 <input id="q-measure" size="10"></label><label>集計単位（カンマ区切り） <input id="q-by" size="16"></label>
+<button id="q-run">照会</button><label>派生データID <input id="q-artifact" size="18"></label><button id="q-derive">派生データとして保存</button>
+<p id="q-summary"></p><table><thead id="q-head"></thead><tbody id="q-rows"></tbody></table></section>
+<section id="models"><h2>確率モデル（版管理）</h2>
+<label>モデルID <input id="m-id" size="18"></label><label>版 <input id="m-version" size="4" value="1"></label><label>利用目的 <input id="m-purpose" value="simulation" size="12"></label>
+<label>入力データ（派生データID、カンマ区切り） <input id="m-inputs" size="30"></label>
+<p class="note">分布: normal / lognormal / triangular / uniform / beta / poisson。相関はガウスコピュラ（正定値のみ）。</p>
+<textarea id="m-spec" rows="12"></textarea><button id="m-create">モデルを登録</button></section>
+<section id="jobs"><h2>試算ジョブ（再現可能な実行）</h2>
+<label>ジョブID <input id="j-id" size="18"></label><label>モデルID <input id="j-model" size="18"></label><label>版 <input id="j-version" size="4" value="1"></label>
+<label>乱数seed <input id="j-seed" size="10" value="20261203"></label><label>試行回数 <input id="j-trials" size="8" value="20000"></label><label>計算時間上限（ミリ秒） <input id="j-millis" size="8" value="60000"></label><label>費用上限（単位） <input id="j-cost" size="10" value="5000000"></label>
+<button id="j-create">ジョブを作成</button><button id="j-run">実行</button><button id="j-cancel">取消</button><button id="j-retry">再試行</button><button id="j-verify">再現性を確認</button><button id="j-approve">結果を承認</button>
+<p id="j-status"></p><table><thead><tr><th>出力</th><th>平均</th><th>標準誤差</th><th>5%点</th><th>中央値</th><th>95%点</th><th>目標達成確率</th><th>下位5%平均（裾損失）</th></tr></thead><tbody id="j-outputs"></tbody></table>
+<h3>不確実性の内訳（分散）</h3><table><thead><tr><th>出力</th><th>観測ノイズ</th><th>パラメータ推定</th><th>モデル仮定</th></tr></thead><tbody id="j-uncertainty"></tbody></table>
+<h3>感度（順位相関。観測上の関連であり因果効果ではありません）</h3><table><thead><tr><th>出力</th><th>入力</th><th>順位相関</th></tr></thead><tbody id="j-sensitivity"></tbody></table></section>
+<section id="forecasts"><h2>予測モデル（学習・検証・登録）</h2>
+<label>宣言ID <input id="f-decl" size="18"></label><label>予測対象 <select id="f-target"><option value="demand">需要</option><option value="churn">解約</option><option value="unitPrice">単価</option><option value="unitCost">原価</option></select></label><label>用途 <input id="f-use" value="budget-planning" size="16"></label>
+<label>精度指標 <select id="f-metric"><option value="mape">MAPE（以下）</option><option value="brierSkill">Brierスキル（以上）</option></select></label><label>目標値 <input id="f-threshold" size="6" value="0.15"></label><label>区間被覆率の目標 <input id="f-coverage" size="6" value="0.8"></label><button id="f-declare">評価前に目標を宣言</button><br>
+<label>モデルID <input id="f-id" size="18"></label><label>学習データ（派生データID） <input id="f-dataset" size="18"></label><label>学習期間の終わり <input id="f-train-to" size="8"></label><label>検証期間の終わり <input id="f-valid-to" size="8"></label><label>送信先モデル <select id="f-endpoint"><option value="local-statistics">社内統計エンジン</option><option value="external-unapproved">外部の未承認モデル</option></select></label>
+<button id="f-train">学習・評価</button><label><input type="checkbox" id="f-ack"> 外挿・偏り等の注意事項を確認した</label><button id="f-approve">承認（30日間有効）</button><p id="f-status"></p><table><tbody id="f-evaluation"></tbody></table></section>
+<section id="budgets"><h2>ドライバー予算</h2>
+<label>予算ID <input id="b-id" size="18"></label><label>部門 <select id="b-dept"><option value="synthetic-sales">営業</option><option value="synthetic-marketing">マーケティング</option><option value="synthetic-corporate">管理</option></select></label><label>年度 <input id="b-year" size="6" value="2027"></label><label>責任者 <input id="b-owner" size="10"></label>
+<p class="note">ドライバー行: 事業,製品,顧客区分,月間数量,単価,継続率,単位原価,人員,一人当たり月額費用</p><textarea id="b-drivers" rows="4"></textarea><label>前提 <input id="b-assumption" size="40"></label>
+<button id="b-create">予算案を作成</button><button id="b-confirm">確定</button><label>集約する予算ID（カンマ区切り） <input id="b-consolidate-ids" size="40"></label><button id="b-consolidate">全社集約</button>
+<p id="b-status"></p><table><tbody id="b-lines"></tbody></table></section>
+<section id="variance"><h2>予実・着地見込と差異分析</h2>
+<label>分析ID <input id="v-id" size="18"></label><label>予算ID <input id="v-budget" size="18"></label><label>対象月 <input id="v-period" size="8"></label><label>基準 <select id="v-basis"><option value="close">締め時点の実績</option><option value="latest">最新の実績（再計算）</option></select></label><label>再計算の理由 <input id="v-reason" size="24"></label>
+<label>配賦: 予算上の負担割合 <input id="v-share" size="5"></label><label>共通費プール（年額） <input id="v-pool" size="10"></label><button id="v-run">差異を分析</button><button id="v-close">月次を締める</button>
+<p id="v-status"></p><table><thead><tr><th>区分</th><th>金額</th><th>根拠</th></tr></thead><tbody id="v-rows"></tbody></table></section>
+<section id="resources"><h2>資源計画</h2><label>計画ID <input id="r-id" size="18"></label><textarea id="r-plan" rows="6"></textarea><button id="r-create">計画を検証</button>
+<p id="r-status"></p><table><thead><tr><th>種類</th><th>対象</th><th>内容</th></tr></thead><tbody id="r-findings"></tbody></table><table><thead><tr><th>集計単位</th><th>稼働率</th><th>人数</th></tr></thead><tbody id="r-utilization"></tbody></table></section>
+<section id="compare"><h2>施策の確率的比較</h2><label>比較ID <input id="c-id" size="18"></label><label>施策=ジョブID（カンマ区切り） <input id="c-jobs" size="60"></label><label>比較する出力 <input id="c-outputs" size="24" value="revenue,profit,cash,fte"></label><label>目標（出力=値） <input id="c-target" size="20" value="profit=4000000"></label><button id="c-run">比較</button>
+<p id="c-status"></p><table><thead><tr><th>施策</th><th>種類</th><th>出力</th><th>5%点</th><th>中央値</th><th>95%点</th><th>目標達成確率</th><th>裾損失</th></tr></thead><tbody id="c-rows"></tbody></table><p id="c-causal" class="note"></p></section>
+<section id="decisions"><h2>承認と計画への反映</h2><label>決定ID <input id="d-id" size="18"></label><label>比較ID <input id="d-comparison" size="18"></label><label>採用する施策 <input id="d-choice" size="18"></label><label>担当者 <input id="d-owner" size="10"></label><label>根拠 <input id="d-basis" size="30"></label><label>制約 <input id="d-constraint" size="24"></label><label>リスク <input id="d-risk" size="30"></label>
+<label>変更する予算 <input id="d-budget" size="16"></label><label>予算行 <input id="d-line" size="24"></label><label>新しい月間数量 <input id="d-units" size="8"></label><label>増員（人） <input id="d-hires" size="4"></label>
+<button id="d-propose">決定を起案</button><button id="d-approve">承認</button><button id="d-reflect">変更案へ反映</button><button id="d-cancel">取消</button><label>予測モデル（受入状況用） <input id="d-forecast" size="16"></label><button id="d-acceptance">受入状況</button><p id="d-status"></p><table><tbody id="d-reflections"></tbody></table>
+<table><thead><tr><th>検証範囲</th><th>状態</th><th>内容</th></tr></thead><tbody id="d-scopes"></tbody></table></section>
+<section id="rolling"><h2>ローリング予測と効果追跡</h2><label>系列ID <input id="w-id" size="18"></label><label>予測モデル <input id="w-model" size="18"></label><label>責任者 <input id="w-owner" size="10"></label><label>予測時点 <input id="w-asof" size="26"></label><button id="w-roll">見込を再計算</button><button id="w-compare">予測時点別に比較</button>
+<p id="w-status"></p><table><thead><tr><th>予測時点</th><th>対象月</th><th>予測</th><th>実績</th><th>誤差</th><th>区間内</th></tr></thead><tbody id="w-rows"></tbody></table><ol id="w-reviews"></ol></section>
+<section id="object"><h2>オブジェクト</h2><label>ID <input id="target" size="26"></label><button id="open">開く</button><p id="summary"></p>
+<table><tbody id="facts"></tbody></table><h3>制約（伝播）</h3><p id="constraints"></p><h3>履歴</h3><ol id="history"></ol></section>
+</main>
+<script type="module" src="/planning.mjs"></script></html>

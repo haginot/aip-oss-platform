@@ -71,7 +71,8 @@ test('Q02_REAL_INITIALIZER_MIGRATION_FAILURE',async()=>{
 test('Q03_REAL_INITIALIZER_FIRST_AUTHORITY_FAILURE',async()=>{
  const env=fake({failOperation:1});await fails(env);assert.equal(env.log.operations.length,1);
  assert.equal(env.log.operations[0].request.operation,'authorityMigrate');assert.equal(env.log.operations[0].credential,env.f.credentials.publisher);
- assert.equal(env.log.queries.length,22);
+ // Migrations 009 (lifecycle), 010 (information state) and 011 (planning) add one query each.
+ assert.equal(env.log.queries.length,25);
 });
 
 test('Q04_REAL_INITIALIZER_LATER_BOOTSTRAP_FAILURE',async()=>{
@@ -259,7 +260,7 @@ test('Q16_CANCELLED_AND_EXPIRED_ORIGINAL_REQUEST_REJECTS',async()=>{
 test('Q17_INSTALL_FALSE_PATH_AND_NORMAL_CALL_SEMANTICS',async()=>{
  const env=fake();const scanner={},connections={},scopes=[{...scope,caseId:'custom-case'}];
  const result=await bootstrapEnterpriseFixture(env.f,{install:false,documentScanner:scanner,connections,enterpriseScopes:scopes},quiet);
- assert.equal(env.log.operations.length,0);assert.equal(env.log.queries.length,20);assert.equal(env.log.stateClose,0);assert.equal(env.log.ownerEnd,0);
+ assert.equal(env.log.operations.length,0);assert.equal(env.log.queries.length,23);assert.equal(env.log.stateClose,0);assert.equal(env.log.ownerEnd,0);
  assert.equal(env.f.kernel.documentScanner,scanner);assert.equal(env.f.kernel.connections,connections);
  const grants=env.log.queries.filter(x=>x.sql.startsWith('INSERT INTO enterprise_grants'));
  assert.equal(grants.length,8);assert.deepEqual(JSON.parse(grants[0].args[0][1]),scopes);
