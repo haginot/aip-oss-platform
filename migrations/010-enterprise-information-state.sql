@@ -33,3 +33,10 @@ CREATE TABLE enterprise_info_distributions (
  operation_id text NOT NULL UNIQUE, state text NOT NULL, data jsonb NOT NULL,
  action_id text NOT NULL REFERENCES actions(id), PRIMARY KEY(tenant,id)
 );
+-- Post-announcement update plans (ENT-2505): approved obligations per channel,
+-- separate from the permission to publish, with per-channel results and remediation.
+CREATE TABLE enterprise_info_update_plans (
+ tenant text NOT NULL, id text NOT NULL, unit text NOT NULL, revision integer NOT NULL,
+ state text NOT NULL CHECK(state IN ('PROPOSED','APPROVED','REJECTED')),
+ data jsonb NOT NULL, action_id text NOT NULL REFERENCES actions(id), PRIMARY KEY(tenant,id)
+);

@@ -14,8 +14,10 @@ import {authorize} from './security.mjs';
 
 export const infoPermissions={infoCreate:'action',infoMember:'records',infoTransition:'action',infoApprove:'approve',infoRecheck:'action',
  infoRead:'read',infoAsOf:'read',infoDecide:'read',infoList:'search',infoFreshness:'search',infoDerive:'action',infoArtifactRead:'read',
- infoDistribute:'action',infoDistributionCancel:'action',infoEvent:'worker',infoReconcile:'records',infoDependentRegister:'records',infoDependentResolve:'records'};
-export const infoReads=['infoRead','infoAsOf','infoDecide','infoList','infoFreshness','infoArtifactRead'];
+ infoDistribute:'action',infoDistributionCancel:'action',infoEvent:'worker',infoReconcile:'records',infoDependentRegister:'records',infoDependentResolve:'records',infoSearch:'search',infoHold:'records',infoErase:'records'};
+export const infoReads=['infoRead','infoAsOf','infoDecide','infoList','infoFreshness','infoArtifactRead','infoSearch'];
+// Facts that a use may claim. Announcement, signing and completion are separate events.
+const CLAIMS={planned:s=>!['TERMINATED','WITHDRAWN'].includes(s),announced:(s,x)=>PUBLIC_STATES.has(s)&&!!x.data.publication,signed:s=>['SIGNED','COMPLETED'].includes(s),completed:s=>s==='COMPLETED',terminated:s=>s==='TERMINATED'};
 
 export const STATES=['CONSIDERING','ANNOUNCEMENT_PLANNED','ANNOUNCED','SIGNED','COMPLETED','TERMINATED','CORRECTED','WITHDRAWN','UNKNOWN'];
 const TRANSITIONS={CONSIDERING:['ANNOUNCEMENT_PLANNED','SIGNED','TERMINATED','UNKNOWN'],ANNOUNCEMENT_PLANNED:['ANNOUNCED','TERMINATED','UNKNOWN'],
@@ -61,11 +63,12 @@ function view(k,x,isMember,c){
  return {id:x.id,revision:x.revision,member:isMember,title:isMember?x.data.title:null,caseId:isMember?x.data.caseId:null,legalEntityId:x.data.legalEntityId,
   state:x.data.state,version:x.data.version,items:shown,purposes:isMember?x.data.purposes:['public-disclosure'],validFrom:x.data.validFrom,validTo:x.data.validTo??null,recordedAt:x.data.recordedAt,
   owner:isMember?x.data.owner.actor:null,basis:isMember?x.data.basis:[],recheckDue:isMember?x.data.recheckDue:null,publication:x.data.publication,
+  retainUntil:isMember?x.data.retainUntil:null,legalHold:isMember?x.data.legalHold:null,erased:!!x.data.erased,
   pending:isMember?x.data.pending:null,source:isMember?{...x.data.source,...freshness(k,x)}:null,history:isMember?x.data.history:[]};
 }
 
 // ENT-2502: one decision function used by reads, generation, approval and every send attempt.
-export function decide(k,c,x,isMember,{action,purpose,destination,itemKeys}){
+export function decide(k,c,x,isMember,{action,purpose,destination,itemKeys,claim}){
  const reasons=[],keys=itemKeys??Object.keys(x.data.items),f=freshness(k,x),state=x.data.state;
  if(!ACTIONS.includes(action)||!DESTINATIONS.includes(destination))fail('INVALID_ARGUMENT');
  const external=destination!=='internal';
@@ -90,6 +93,8 @@ export function decide(k,c,x,isMember,{action,purpose,destination,itemKeys}){
  }
  if(action==='distribute'&&external&&(f.stale||f.overdue))reasons.push('RECONCILE_REQUIRED');
  if(x.data.pending&&action==='distribute')reasons.push('PENDING_STATE_CHANGE');
+ if(claim!==undefined){if(!CLAIMS[claim])fail('INVALID_ARGUMENT');if(!CLAIMS[claim](state,x))reasons.push('FACT_NOT_ESTABLISHED');}
+ if(x.data.erased&&action!=='read')reasons.push('ERASED');
  return {allowed:!reasons.length,reasons:[...new Set(reasons)]};
 }
 
@@ -113,7 +118,7 @@ async function canManage(r,c,x){return same(x.data.owner,c)||await hasRole(r,c,'
 
 export async function information(k,u,r,c,op,b,actionId){
  if(op==='infoCreate'){
-  exact(b,['id','scope','title','caseId','legalEntityId','state','items','purposes','validFrom','validTo','basis','recheckDue','maxAgeMinutes','originVersion'],['id','scope','title','caseId','legalEntityId','state','items','purposes','validFrom','basis','recheckDue']);
+  exact(b,['id','scope','title','caseId','legalEntityId','state','items','purposes','validFrom','validTo','basis','recheckDue','maxAgeMinutes','originVersion','retainUntil'],['id','scope','title','caseId','legalEntityId','state','items','purposes','validFrom','basis','recheckDue']);
   id(b.id);scope(b.scope);authorize(c,{tenant:c.tenant,store:null,enterprise_scope:b.scope});if(!visibleLabel(c,b.scope.classification))fail('PERMISSION_DENIED');
   text(b.title,200);id(b.caseId);id(b.legalEntityId);if(!['CONSIDERING','UNKNOWN'].includes(b.state))fail('INVALID_ARGUMENT');items(b.items);
   if(Object.values(b.items).some(v=>v.published))fail('INVALID_ARGUMENT',{reason:'publication requires an approved announcement'});
@@ -123,6 +128,7 @@ export async function information(k,u,r,c,op,b,actionId){
   const now=new Date(k.clock()).toISOString();
   const data={title:b.title,caseId:b.caseId,legalEntityId:b.legalEntityId,owner:who(c),state:b.state,version:1,items:b.items,purposes:b.purposes,validFrom:time(b.validFrom),...(b.validTo?{validTo:time(b.validTo)}:{}),
    recordedAt:now,basis:b.basis,recheckDue:time(b.recheckDue),originVersion:b.originVersion??'1',publication:null,pending:null,conflict:false,
+   retainUntil:time(b.retainUntil??'2036-12-31T00:00:00.000Z'),legalHold:false,erased:false,
    source:{version:0,checkedAt:now,maxAgeMinutes:maxAge,gap:false,failures:0},history:[{at:now,actor:c.actor,version:1,event:'CREATED'}]};
   await r.query('INSERT INTO enterprise_info_units VALUES($1,$2,1,$3,$4,$5)',[c.tenant,b.id,JSON.stringify(b.scope),JSON.stringify(data),actionId]);
   await r.query('INSERT INTO enterprise_info_versions(tenant,id,version,valid_from,recorded_at,data,action_id) VALUES($1,$2,1,$3,$4,$5,$6)',[c.tenant,b.id,data.validFrom,now,JSON.stringify(snapshot({data})),actionId]);
@@ -144,19 +150,31 @@ export async function information(k,u,r,c,op,b,actionId){
   }
   return {items:out};
  }
+ if(op==='infoSearch'){
+  exact(b,['text']);text(b.text,200);const needle=b.text.toLowerCase(),out=[];
+  for(const x of await r.query('SELECT * FROM enterprise_info_units WHERE tenant=$1 ORDER BY id',[c.tenant])){
+   if(!c.scopes.some(s=>digest(s)===digest(x.scope))||!visibleLabel(c,x.scope.classification))continue;
+   const isMember=await member(r,c,x);if(!isMember&&!(PUBLIC_STATES.has(x.data.state)&&publicItems(x).length&&x.data.publication))continue;
+   const fields=Object.entries(x.data.items).filter(([,v])=>(isMember||v.published)&&visibleLabel(c,v.classification)).map(([key,v])=>[key,String(v.value)]);
+   if(isMember)fields.push(['title',x.data.title],['caseId',x.data.caseId]);
+   const matched=fields.filter(([,v])=>v.toLowerCase().includes(needle)).map(([key])=>key);
+   if(matched.length)out.push({id:x.id,title:isMember?x.data.title:null,state:x.data.state,matched});
+  }
+  return {items:out,count:out.length};
+ }
  if(op==='infoDerive'){
-  exact(b,['id','kind','scope','sources','purpose','destination']);id(b.id);scope(b.scope);authorize(c,{tenant:c.tenant,store:null,enterprise_scope:b.scope});
+  exact(b,['id','kind','scope','sources','purpose','destination','claim'],['id','kind','scope','sources','purpose','destination']);id(b.id);scope(b.scope);authorize(c,{tenant:c.tenant,store:null,enterprise_scope:b.scope});
   if(!['summary','aggregate','quote','ai-output','presentation','feature','simulation'].includes(b.kind)||!Array.isArray(b.sources)||!b.sources.length||b.sources.length>20)fail('INVALID_ARGUMENT');id(b.purpose);if(!DESTINATIONS.includes(b.destination))fail('INVALID_ARGUMENT');
   if(await r.one('SELECT 1 FROM enterprise_info_artifacts WHERE tenant=$1 AND id=$2',[c.tenant,b.id]))fail('CONFLICT');
   const lineage=[],content={};let label=0;
   for(const s of b.sources){
    exact(s,['unit','items']);const {x,isMember}=await load(r,c,s.unit);if(!Array.isArray(s.items)||!s.items.length)fail('INVALID_ARGUMENT');
-   const decision=decide(k,c,x,isMember,{action:'generate',purpose:b.purpose,destination:b.destination,itemKeys:s.items});if(!decision.allowed)fail('PERMISSION_DENIED',{reasons:decision.reasons});
+   const decision=decide(k,c,x,isMember,{action:'generate',purpose:b.purpose,destination:b.destination,itemKeys:s.items,claim:b.claim});if(!decision.allowed)fail('PERMISSION_DENIED',{reasons:decision.reasons});
    for(const key of s.items){content[`${x.id}.${key}`]=x.data.items[key].value;label=Math.max(label,levels.indexOf(x.data.items[key].classification));}
    lineage.push({unit:x.id,version:x.data.version,items:s.items,published:s.items.every(key=>x.data.items[key].published)});
   }
   // Derived outputs inherit the strictest source label, the purpose and the lineage.
-  const data={purpose:b.purpose,destination:b.destination,classification:levels[label],lineage,content,author:who(c),createdAt:new Date(k.clock()).toISOString()};
+  const data={purpose:b.purpose,destination:b.destination,claim:b.claim??null,classification:levels[label],lineage,content,author:who(c),createdAt:new Date(k.clock()).toISOString()};
   await r.query('INSERT INTO enterprise_info_artifacts VALUES($1,$2,$3,$4,$5,$6)',[c.tenant,b.id,b.kind,JSON.stringify(b.scope),JSON.stringify(data),actionId]);
   return {id:b.id,kind:b.kind,classification:data.classification,lineage,content};
  }
@@ -169,7 +187,7 @@ export async function information(k,u,r,c,op,b,actionId){
   const checks=[];
   for(const s of a.data.lineage){
    let loaded;try{loaded=await load(r,c,s.unit);}catch(error){if(error.code==='NOT_FOUND'){checks.push({unit:null,allowed:false,reasons:['NOT_AVAILABLE']});continue;}throw error;}
-   const decision=decide(k,c,loaded.x,loaded.isMember,{action:op==='infoDistribute'?'distribute':'read',purpose:a.data.purpose,destination,itemKeys:s.items});
+   const decision=decide(k,c,loaded.x,loaded.isMember,{action:op==='infoDistribute'?'distribute':'read',purpose:a.data.purpose,destination,itemKeys:s.items,claim:a.data.claim??undefined});
    checks.push({unit:s.unit,allowed:decision.allowed&&loaded.x.data.version===s.version,reasons:[...decision.reasons,...(loaded.x.data.version!==s.version?['SOURCE_VERSION_CHANGED']:[])]});
   }
   const usable=checks.every(x=>x.allowed);
@@ -239,7 +257,7 @@ export async function information(k,u,r,c,op,b,actionId){
  // Unit-addressed operations.
  const {x,isMember}=await load(r,c,b?.id,{lock:!['infoRead','infoAsOf','infoDecide'].includes(op)});
  if(op==='infoRead'){exact(b,['id']);return view(k,x,isMember,c);}
- if(op==='infoDecide'){exact(b,['id','action','purpose','destination','items'],['id','action','purpose','destination']);if(b.items!==undefined&&!Array.isArray(b.items))fail('INVALID_ARGUMENT');id(b.purpose);return decide(k,c,x,isMember,{action:b.action,purpose:b.purpose,destination:b.destination,itemKeys:b.items});}
+ if(op==='infoDecide'){exact(b,['id','action','purpose','destination','items','claim'],['id','action','purpose','destination']);if(b.items!==undefined&&!Array.isArray(b.items))fail('INVALID_ARGUMENT');id(b.purpose);return decide(k,c,x,isMember,{action:b.action,purpose:b.purpose,destination:b.destination,itemKeys:b.items,claim:b.claim});}
  if(op==='infoAsOf'){
   // Reconstruct what was valid at validAt as known at knownAt. Access is the caller's CURRENT access.
   exact(b,['id','validAt','knownAt']);const validAt=time(b.validAt),knownAt=time(b.knownAt);if(!isMember)fail('NOT_FOUND');
@@ -252,6 +270,16 @@ export async function information(k,u,r,c,op,b,actionId){
   if(b.present)await r.query('INSERT INTO enterprise_info_members VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[c.tenant,x.id,b.principal]);else await r.query('DELETE FROM enterprise_info_members WHERE tenant=$1 AND unit=$2 AND principal=$3',[c.tenant,x.id,b.principal]);
   await saveUnit(k,r,u,c,x,actionId,{event:b.present?'MEMBER_ADDED':'MEMBER_REMOVED',principal:b.principal});return {id:x.id,principal:b.principal,present:b.present};}
  if(b.revision!==x.revision)fail('CONFLICT');
+ if(op==='infoHold'){exact(b,['id','revision','hold','basis']);if(typeof b.hold!=='boolean'||!await canManage(r,c,x))fail('PERMISSION_DENIED');basis(b.basis);
+  x.data.legalHold=b.hold;await saveUnit(k,r,u,c,x,actionId,{event:b.hold?'LEGAL_HOLD_SET':'LEGAL_HOLD_RELEASED'});return view(k,x,isMember,c);}
+ if(op==='infoErase'){
+  // Termination is never a reason to erase: only an expired retention period without a legal hold is.
+  exact(b,['id','revision','basis']);if(!await canManage(r,c,x))fail('PERMISSION_DENIED');basis(b.basis);
+  if(x.data.legalHold||Date.parse(x.data.retainUntil)>k.clock())fail('PERMISSION_DENIED',{reason:'retention or legal hold'});
+  for(const v of Object.values(x.data.items)){v.value='（保存期限満了により消去）';v.published=false;}x.data.erased=true;
+  await r.query("UPDATE enterprise_info_versions SET data=jsonb_set(data,'{items}','{}'::jsonb) WHERE tenant=$1 AND id=$2",[c.tenant,x.id]);
+  await saveUnit(k,r,u,c,x,actionId,{event:'ERASED'},{newVersion:true});return view(k,x,isMember,c);
+ }
  if(op==='infoRecheck'){exact(b,['id','revision','recheckDue','basis']);if(!await canManage(r,c,x))fail('PERMISSION_DENIED');basis(b.basis);const due=time(b.recheckDue);if(Date.parse(due)<=k.clock())fail('INVALID_ARGUMENT');
   x.data.recheckDue=due;x.data.basis=b.basis;await saveUnit(k,r,u,c,x,actionId,{event:'RECHECKED',recheckDue:due});return view(k,x,isMember,c);}
  if(op==='infoTransition'){
@@ -287,4 +315,4 @@ async function apply(k,r,u,c,x,change,actionId){
  if(change.to==='WITHDRAWN')for(const v of Object.values(x.data.items))v.published=false;
  await saveUnit(k,r,u,c,x,actionId,{event:'TRANSITIONED',to:change.to,approvedBy:change.approvedBy?.actor??null},{newVersion:true,validFrom:change.validFrom});
 }
-export async function infoReplay(k,r,c,op,b){if(b?.id&&['infoTransition','infoApprove','infoRecheck','infoMember'].includes(op))await load(r,c,b.id);}
+export async function infoReplay(k,r,c,op,b){if(b?.id&&['infoTransition','infoApprove','infoRecheck','infoMember','infoHold','infoErase'].includes(op))await load(r,c,b.id);}
