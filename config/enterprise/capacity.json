@@ -1,0 +1,33 @@
+{
+ "schemaVersion": 1,
+ "scope": "Single local node (developer machine), local PostgreSQL 18.6, synthetic data, loopback reference systems. These are declared test bounds for this repository, not production objectives.",
+ "profile": {
+  "definition": "ENT-801",
+  "cases": 240,
+  "concurrentSessions": 16,
+  "operationsPerSession": 20
+ },
+ "limits": {
+  "gateway": {
+   "maxInFlight": 32,
+   "maxInFlightPerSession": 4,
+   "maxBodyBytes": 131072
+  },
+  "kernel": {
+   "admissionDeadlineMs": 5000
+  }
+ },
+ "objectives": {
+  "p95Ms": {
+   "lifecycleCreate": 3000,
+   "lifecycleRead": 500,
+   "lifecycleList": 1500,
+   "lifecycleAdvance": 4500
+  },
+  "maxErrorsUnderProfile": 0,
+  "rejectionMs": 250,
+  "deadlineToleranceMs": 1500,
+  "databaseRestartRecoveryMs": 15000,
+  "note": "Bounds hold while the acceptance runner executes four suites in parallel on the same machine; every command must still finish inside the 5 s admission deadline with zero errors."
+ }
+}

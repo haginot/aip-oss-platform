@@ -1,3 +1,4 @@
+import {admissionLimiter,DEFAULT_LIMITS} from './admission.mjs';
 import {procurementPublicRead,procurementCasePath} from './procurement-public-read.mjs';
 import {invoicePublicRead,casePath} from './invoice-public-read.mjs';
 import {invoicePublicSubmit} from './invoice-public-submit.mjs';
@@ -14,7 +15,8 @@ import {EnterpriseRepository} from '../adapters/enterprise.mjs';
 import {authority} from './security.mjs';
 import {receiveWebhook} from './connectors.mjs';
 import {EnterpriseOIDC} from './oidc.mjs';
-export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-local',port:externalPort}){
+export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-local',port:externalPort,limits=DEFAULT_LIMITS}){
+ const limiter=admissionLimiter(limits);
  const oidc=new EnterpriseOIDC(kernel,{issuer,clientId});let origin;
  const html=await readFile(new URL('./portal.html',import.meta.url));const js=await readFile(new URL('./portal.mjs',import.meta.url));
  const adminHtml=await readFile(new URL('./admin.html',import.meta.url)),adminJs=await readFile(new URL('./admin.mjs',import.meta.url));
@@ -35,6 +37,7 @@ export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-loca
  const publicCorrectHtml=await readFile(new URL('./invoice-public-correct.html',import.meta.url)),publicCorrectJs=await readFile(new URL('./invoice-public-correct-ui.mjs',import.meta.url));
  const publicReconcileHtml=await readFile(new URL('./invoice-public-reconcile.html',import.meta.url)),publicReconcileJs=await readFile(new URL('./invoice-public-reconcile-ui.mjs',import.meta.url));
  const server=createServer(async(req,res)=>{
+  let leave=null,refused=false;
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');res.setHeader('content-security-policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
   try{
    if(req.headers.host!==new URL(origin).host)fail('PERMISSION_DENIED');
@@ -71,13 +74,21 @@ export async function enterpriseGateway(kernel,{issuer,clientId='enterprise-loca
    if(req.method==='GET'&&url.pathname==='/enterprise/ENT-202-public-read.mjs'){res.setHeader('content-type','text/javascript');res.end(publicReadJs);return;}
    if(req.method==='GET'&&(url.pathname===casePath||url.pathname.startsWith(casePath+'/'))){if(url.pathname!==casePath){const parts=url.pathname.slice(casePath.length+1);if(!parts||parts.includes('/'))fail('NOT_FOUND');await invoicePublicRead(kernel,credential,{contractVersion:'2.0.0',packageId:'ENT-202',type:'ENT202Case',operation:'get',body:{id:decodeURIComponent(parts)}});}res.setHeader('content-type','text/html; charset=utf-8');res.end(publicReadHtml);return;}
    if(req.method!=='POST'||!['/api','/enterprise/v2/rpc','/enterprise/v2/reconcile'].includes(url.pathname))fail('NOT_FOUND');if(req.headers.origin!==origin||req.headers['x-csrf-token']!==identity.csrf||req.headers['content-type']!=='application/json')fail('PERMISSION_DENIED');
+   // ENT-703: bounded in-flight requests per session and overall; excess is refused at once.
+   leave=limiter.enter(tokenDigest(token));if(!leave){refused=true;fail('RATE_LIMITED');}
    let data='';for await(const chunk of req){data+=chunk;if(Buffer.byteLength(data)>131072)fail('INVALID_ARGUMENT');}let request;try{request=JSON.parse(data);}catch{fail('INVALID_ARGUMENT');}
    if(url.pathname==='/enterprise/v2/reconcile'){const result=await invoicePublicReconcile(kernel,credential,request,externalPort);res.setHeader('content-type','application/json');res.end(JSON.stringify(result));return;}
    if(url.pathname==='/enterprise/v2/rpc'){const result=await (request?.packageId==='ENT-201'?procurementPublicRead:request?.operation==='import'&&Object.hasOwn(request,'key')?invoicePublicImport:request?.operation==='correct'&&Object.hasOwn(request,'key')?invoicePublicCorrect:request?.operation==='submit'?invoicePublicSubmit:request?.operation==='cancel'&&Object.hasOwn(request,'key')?invoicePublicCancel:['approve','return'].includes(request?.operation)&&Object.hasOwn(request,'key')?invoicePublicApprove:invoicePublicRead)(kernel,credential,request);res.setHeader('content-type','application/json');res.end(JSON.stringify(result));return;}
    exact(request,['contractVersion','operation','body','key'],['contractVersion','operation','body']);if(request.contractVersion!=='2.0.0')fail('UNSUPPORTED_VERSION');
    let result;if(request.operation==='controlWork'){result=await kernel.enterpriseControlWork(credential,request.body);}else if(request.operation==='lifecycleWork'){result=await kernel.enterpriseLifecycleWork(credential,request.body);}else if(request.operation==='informationWork'){result=await kernel.enterpriseInformationWork(credential,request.body);}else if(request.operation==='recover'){exact(request.body,[]);result=await kernel.enterpriseRecover(credential);}else if(['dispatch','reconcile','compensate'].includes(request.operation)){exact(request.body,request.operation==='dispatch'?['id']:['id','purpose'],['id']);result=await kernel.enterpriseWork(credential,{...request.body,mode:request.operation},externalPort);}else{const {contractVersion,...command}=request;result=await kernel.enterprise(credential,command);}
    res.setHeader('content-type','application/json');res.end(JSON.stringify({contractVersion:'2.0.0',result}));
-  }catch(error){const code=error instanceof PlatformError?error.code:'UNAVAILABLE';try{await kernel.state.transaction(u=>u.audit({kind:'EnterpriseHTTPDenied',code}));}catch{}res.writeHead(code==='NOT_FOUND'?404:code==='PERMISSION_DENIED'?403:400,{'content-type':'application/json'}).end(JSON.stringify({error:{code}}));}
+  }catch(error){const code=error instanceof PlatformError?error.code:'UNAVAILABLE';
+   // In-flight refusals are counted in memory (limiter.stats) rather than written to the
+   // database, so an overload does not turn every refused request into a DB write. Other
+   // RATE_LIMITED results (for example a query over the row limit) keep their HTTP 400.
+   if(!refused){try{await kernel.state.transaction(u=>u.audit({kind:'EnterpriseHTTPDenied',code}));}catch{}}
+   res.writeHead(refused?429:code==='NOT_FOUND'?404:code==='PERMISSION_DENIED'?403:400,{'content-type':'application/json',...(refused?{'retry-after':'1'}:{})}).end(JSON.stringify({error:{code}}));
+  }finally{leave?.();}
  });
  server.requestTimeout=5000;server.headersTimeout=5000;
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin=`http://127.0.0.1:${server.address().port}`;
